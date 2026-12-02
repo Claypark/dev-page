@@ -226,9 +226,14 @@
                 <label for="f-dismiss">아래 줄 왼쪽 버튼</label>
                 <select id="f-dismiss" class="input">
                   <option value="today">오늘 하루 보지 않기</option>
+                  <option value="days">N일 동안 보지 않기</option>
                   <option value="forever">다시 보지 않기</option>
                   <option value="none">없음 (닫기만)</option>
                 </select>
+              </div>
+              <div class="field">
+                <label for="f-dismiss-days">며칠 동안 안 보기 (N일)</label>
+                <input id="f-dismiss-days" class="input" type="number" min="1" step="1" placeholder="30">
               </div>
               <div class="field">
                 <label for="f-dismiss-label">왼쪽 버튼 문구 (비우면 기본)</label>
@@ -302,6 +307,8 @@ const TABLE = 'common_popups';
 const KNOWN_APPS = ['dandori', 'naru', 'dustler', 'doughlab', 'hoegwan', 'ipsomun', 'sogak', 'bagshot', 'muhanpalace', 'cannon'];
 const FREQ_LABEL = { once: '한 번 보면 끝', daily: '하루 한 번', every_n_days: 'N일에 한 번', every_launch: '켤 때마다' };
 const DISMISS_DEFAULT = { today: '오늘 하루 보지 않기', forever: '다시 보지 않기', none: '' };
+// days 모드 기본 문구는 날 수에 따라 — 앱(cross_promo 0.4.1+)과 같은 글자.
+const dismissDefault = (mode, n) => mode === 'days' ? (n >= 1 ? `${n}일 동안 보지 않기` : 'N일 동안 보지 않기') : DISMISS_DEFAULT[mode];
 const IMG_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
 // #demo: 로그인 없이 편집 폼·미리보기만 띄운다(DB 읽기·쓰기 없음)
 const DEMO = location.hash === '#demo';
@@ -436,6 +443,7 @@ function fillForm(p) {
   $('f-days').value = p?.every_days ?? '';
   $('f-dismiss').value = p?.dismiss_mode ?? 'today';
   $('f-dismiss-label').value = p?.dismiss_label ?? '';
+  $('f-dismiss-days').value = p?.dismiss_days ?? '';
   $('f-close-label').value = p?.close_label ?? '';
   $('f-locales').value = (p?.locales ?? ['ko']).join(', ');
   const pf = p?.platforms ?? ['android', 'ios'];
@@ -463,7 +471,8 @@ function syncFields() {
   $('f-days').disabled = !nDays;
   const mode = $('f-dismiss').value;
   $('f-dismiss-label').disabled = mode === 'none';
-  $('f-dismiss-label').placeholder = DISMISS_DEFAULT[mode] || '없음';
+  $('f-dismiss-days').disabled = mode !== 'days';
+  $('f-dismiss-label').placeholder = dismissDefault(mode, $('f-dismiss-days').valueAsNumber) || '없음';
 }
 
 function openEditor(id) {
@@ -513,6 +522,7 @@ $('f-file').addEventListener('change', () => {
 
 $('f-freq').addEventListener('change', syncFields);
 $('f-dismiss').addEventListener('change', syncFields);
+$('f-dismiss-days').addEventListener('input', syncFields);
 $('edit-panel').addEventListener('input', renderPreview);
 $('edit-panel').addEventListener('change', renderPreview);
 
@@ -528,7 +538,7 @@ function renderPreview() {
   img.setAttribute('role', 'img');
   img.setAttribute('aria-label', $('f-alt').value);
   const mode = $('f-dismiss').value;
-  const dismiss = mode === 'none' ? '' : (orNull($('f-dismiss-label').value) ?? DISMISS_DEFAULT[mode]);
+  const dismiss = mode === 'none' ? '' : (orNull($('f-dismiss-label').value) ?? dismissDefault(mode, $('f-dismiss-days').valueAsNumber));
   $('pv-dismiss').textContent = dismiss;
   $('pv-dismiss').classList.toggle('hidden', !dismiss);
   $('pv-close').textContent = orNull($('f-close-label').value) ?? '닫기';
@@ -550,6 +560,7 @@ function readForm() {
     frequency,
     every_days: frequency === 'every_n_days' ? days : null,
     dismiss_mode,
+    dismiss_days: dismiss_mode === 'days' ? $('f-dismiss-days').valueAsNumber : null,
     dismiss_label: dismiss_mode === 'none' ? null : orNull($('f-dismiss-label').value),
     close_label: orNull($('f-close-label').value),
     locales: splitList($('f-locales').value),
@@ -571,6 +582,7 @@ function validate(row, hasImage) {
   if (!(row.aspect_ratio > 0)) return '가로세로 비율은 0보다 커야 합니다.';
   if (!row.alt_text) return '화면 읽기 문구를 입력하세요.';
   if (row.frequency === 'every_n_days' && !(Number.isInteger(row.every_days) && row.every_days >= 1)) return '며칠에 한 번인지 1 이상 정수로 입력하세요.';
+  if (row.dismiss_mode === 'days' && !(Number.isInteger(row.dismiss_days) && row.dismiss_days >= 1)) return '며칠 동안 안 보이게 할지 1 이상 정수로 입력하세요.';
   if (!row.locales.length) return '언어를 하나 이상 입력하세요.';
   if (!row.platforms.length) return '기기를 하나 이상 고르세요.';
   if (row.min_app_version && !/^\d+(\.\d+)*$/.test(row.min_app_version)) return '최소 앱 버전은 1.0.80 같은 숫자 형식입니다.';
