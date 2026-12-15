@@ -462,7 +462,7 @@
         .app-detail.has-media .app-meta-links { order: 6; }
         .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
         /* 정보 줄: 면 위에 3칸×2(내용 폭 칸, 사이를 고르게) — 지원 언어는 코드로 짧게 */
-        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px 12px; margin-top: 2px; }  /* 칸 폭=내용 폭, 남는 건 사이로 */
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 16px 12px; margin-top: 2px; }  /* 칸 폭=내용 폭, 남는 건 사이로 */
         /* 칸 = 작은 선 아이콘 + 값 + 작은 설명. 6개가 한눈에(밀 필요 없음), 값은 줄바꿈 없이 길면 말줄임 */
         .detail-facts > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .detail-facts svg { flex: none; width: 18px; height: 18px; color: #7d8590; }
@@ -1855,6 +1855,16 @@
                 setTimeout(() => track.removeEventListener('click', eat, true), 0);
             });
         }
+        // 지원 언어가 칸에 안 들어가면 앞에서부터 줄이고 나머지는 +N(전체는 title). 언어가 늘어도 잘리지 않게
+        function fitLangs(box) {
+            const el = box.querySelector('strong.lc');
+            if (!el || !el.clientWidth) return;
+            const all = el.dataset.all || (el.dataset.all = el.textContent), codes = all.split('·');
+            el.textContent = all;
+            for (let n = codes.length - 1; n >= 1 && el.scrollWidth > el.clientWidth + 1; n--)
+                el.textContent = codes.slice(0, n).join('·') + ' +' + (codes.length - n);
+        }
+        addEventListener('resize', () => document.querySelectorAll('.app-detail.active .detail-facts').forEach(fitLangs));
         function renderFacts(a, panel) {
             const box = panel.querySelector('.detail-facts');
             const langs = [...panel.querySelectorAll('.langs-list')].map(e => e.textContent.replace(/\s*·\s*/g, ' · ').trim()).join('');
@@ -1888,9 +1898,10 @@
                 parts.push(item('devices', devices, t('facts.devices')));
                 if (langs) {
                     const code = { '한국어': 'KO', 'English': 'EN', '日本語': 'JA', 'Español': 'ES', 'Français': 'FR', 'Deutsch': 'DE', '中文': 'ZH', '简体中文': 'ZH', '繁體中文': 'ZH', 'Português': 'PT' };
-                    parts.push(item('langs', langs.split(' · ').map(l => code[l] || l).join('·'), t('facts.langs'), '', langs));
+                    parts.push(item('langs', langs.split(' · ').map(l => code[l] || l).join('·'), t('facts.langs'), 'lc', langs));
                 }
                 box.innerHTML = parts.join('');
+                fitLangs(box);
             };
             draw(null);
             loadAppInfo().then(m => { if (m[a.id]) draw(m[a.id]); });
@@ -2201,6 +2212,7 @@
             panel.scrollTop = 0;
             if (panel.querySelector('.sheet-bar')) { panel.querySelector('.sheet-bar').classList.remove('titled'); sheetOpen(panel); }
             if (panel._gallerySync) panel._gallerySync();
+            const fb = panel.querySelector('.detail-facts'); if (fb) fitLangs(fb);
             document.body.classList.add('modal-open');
             // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
             if (lastPointer) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
