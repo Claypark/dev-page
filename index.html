@@ -1759,7 +1759,8 @@
             naru: { langs: ['ko', 'en', 'es', 'ja'], n: 6, ar: '1290 / 2796', gh: 420 },
             cannon: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '1320 / 2868', gh: 420 },
             hoegwan: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420 },
-            dandori: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420 },
+            // preferLocal: 새 스크린샷이 스토어 심사·반영 전이라 사이트 그림을 먼저(스토어에 새 그림이 뜨면 지운다)
+            dandori: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420, preferLocal: true },
             bagshot: { langs: ['ko', 'en', 'es'], n: 6, ar: '1290 / 2796', gh: 420 },
             doughlab: { langs: ['ko', 'en', 'es'], n: 9, ar: '1290 / 2796', gh: 420 },
             sogak: { langs: ['ko', 'en', 'es'], n: 7, ar: '1290 / 2796', gh: 420 },
@@ -1860,7 +1861,7 @@
             const lang = pickLang(m.langs);
             // 영상은 언어별 media/<id>/<lang>/promo.mp4 (+ promo.webp 표지)
             const items = m.video ? [{ video: `media/${a.id}/${lang}/promo.mp4`, poster: `media/${a.id}/${lang}/promo.webp` }] : [];
-            const store = appInfoRows && appInfoRows[a.id] && appInfoRows[a.id].screenshots || {};
+            const store = !m.preferLocal && appInfoRows && appInfoRows[a.id] && appInfoRows[a.id].screenshots || {};
             const sl = Object.keys(store).length ? pickLang(Object.keys(store)) : null;
             const w = full ? (land ? 1600 : 1000) : (land ? 1120 : 440);
             if (sl) store[sl].forEach(u => items.push({ src: `${u}/${w}x0w.webp` }));
