@@ -381,10 +381,8 @@
             .overlay-backdrop { align-items: flex-end; padding: 0; overflow: hidden; }
             .app-detail {
                 width: 100%; max-width: none;
-                /* 내용이 길어도 위쪽 화면이 보이게 — 시트처럼 보이도록 높이 상한, 나머지는 시트 안에서 스크롤 */
-                /* 88% 고정, 나머지는 시트 안에서 스크롤(svh=주소창 뺀 실제 보이는 높이 — vh만 쓰면 사파리에서 꽉 찼다).
-                   절반→펴기 방식은 살짝만 밀어도 확 펴져 어색해서 뺐다 */
-                max-height: 88vh; max-height: 88svh;
+                /* 최대 화면 전체(svh=주소창 뺀 실제 보이는 높이). 처음엔 절반으로 내려 두고(--y), 끌어올리면 전체로 */
+                max-height: 100vh; max-height: 100svh;
                 overflow-y: auto;
                 overscroll-behavior: contain;
                 border-radius: 24px 24px 0 0;
@@ -395,10 +393,13 @@
                 will-change: transform;
                 /* --y = 시트를 아래로 내린 만큼(절반 상태·끄는 중). 놓으면 transition으로 붙는다 */
                 transform: translateY(var(--y, 0px));
-                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s;
             }
             .app-detail.dragging { transition: none; }
             .app-detail.half { overflow-y: hidden; }
+            /* 다 펴지면 화면 전체 — 모서리를 펴고 맨 위 줄은 상태바 아래로 */
+            .app-detail.full { border-radius: 0; }
+            .app-detail.full > .sheet-bar { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-top: calc(8px + env(safe-area-inset-top)); height: calc(56px + env(safe-area-inset-top)); }
             .app-detail.closing { animation: sheetDown 0.22s ease-in forwards; }
             .app-detail > * { margin: 0 20px; }
             /* 손잡이 막대 */
@@ -459,6 +460,7 @@
         .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
         .detail-facts .langs span { color: #8b949e; }
         .detail-facts .live { color: #7ee2a8; }
+        .detail-facts .ver { font-size: 12px; font-weight: 600; color: #8b949e; margin-left: 2px; }
         /* 스크린샷 줄 — 가로 그림은 한 장을 가운데 두고 양옆이 살짝 보이게, 세로 그림은 PC에선 왼쪽부터 여러 장 */
         .app-detail .detail-gallery { order: 4; margin: 4px 0 0; position: relative; }
         .gal-track { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 var(--pad); scroll-padding: 0 var(--pad); }
@@ -952,7 +954,7 @@
                 app_page: '앱 소개 페이지',
                 more_apps: 'CLPAK의 다른 앱 보기',
                 langs_label: '지원 언어',
-                facts: { category: '분류', first: '처음 출시', latest: '최근 {v}', this_week: '이번 주', updates: '출시 후 업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
+                facts: { category: '분류', first: '처음 출시', latest: '최근 업데이트', this_week: '이번 주', updates: '출시 후 업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
                 dev_coming: '개발중 · 곧 출시 예정',
                 featured_title: '추천',
                 catalog_title: '이런 걸 만들고 있어요',
@@ -1097,7 +1099,7 @@
                 app_page: 'App page',
                 more_apps: 'More apps by CLPAK',
                 langs_label: 'Languages',
-                facts: { category: 'Category', first: 'First released', latest: 'Latest {v}', this_week: 'This week', updates: 'Updates since launch', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
+                facts: { category: 'Category', first: 'First released', latest: 'Last update', this_week: 'This week', updates: 'Updates since launch', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
                 dev_coming: 'In development · Launching soon',
                 featured_title: 'Featured',
                 catalog_title: 'What I\'m building',
@@ -1242,7 +1244,7 @@
                 app_page: 'Página de la app',
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
-                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Última {v}', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
+                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Última actualización', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
                 dev_coming: 'En desarrollo · Próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
@@ -1387,7 +1389,7 @@
                 app_page: 'アプリ紹介ページ',
                 more_apps: 'CLPAKのほかのアプリ',
                 langs_label: '対応言語',
-                facts: { category: 'カテゴリ', first: '初リリース', latest: '最新 {v}', this_week: '今週', updates: 'リリース後の更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
+                facts: { category: 'カテゴリ', first: '初リリース', latest: '最新アップデート', this_week: '今週', updates: 'リリース後の更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
                 dev_coming: '開発中 · 近日リリース予定',
                 featured_title: 'おすすめ',
                 catalog_title: 'こんなアプリを作っています',
@@ -1850,8 +1852,8 @@
                 if (info && info.first_release_at) parts.push(item(new Date(info.first_release_at).toLocaleDateString(loc, { year: 'numeric', month: 'long' }), t('facts.first')));
                 if (info && info.latest_release_at) {
                     const d = new Date(info.latest_release_at), recent = Date.now() - d < 7 * 864e5;
-                    parts.push(item(recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: 'long', day: 'numeric' }),
-                        t('facts.latest', { v: info.latest_version || '' }), recent ? 'live' : ''));
+                    const when = recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: 'long', day: 'numeric' });
+                    parts.push(`<div>${esc(t('facts.latest'))}<strong${recent ? ' class="live"' : ''}>${esc(when)}${info.latest_version ? ` <span class="ver">${esc(info.latest_version)}</span>` : ''}</strong></div>`);
                 }
                 if (info && info.update_count != null) parts.push(item(t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
                 parts.push(item(devices, t('facts.devices')));
@@ -1988,12 +1990,14 @@
             });
         }
 
-        // ---------- 휴대폰 바텀시트: 절반으로 열기 → 끌면 따라오고 놓으면 88%로 펴기 / 맨 위에서 아래로 끌면 내려가기·닫기 ----------
+        // ---------- 휴대폰 바텀시트: 절반으로 열기 → 끌면 따라오고 놓으면 화면 전체로 펴기 / 맨 위에서 아래로 끌면 내려가기·닫기 ----------
         const isSheet = () => innerWidth <= 760;
         function sheetSet(p, y, state) {
             p.style.setProperty('--y', y + 'px');
             p._state = state;
             p.classList.toggle('half', state === 'half');
+            // 화면 꼭대기까지 닿을 때만 전체 화면 모양(내용이 짧아 덜 올라온 시트는 둥근 모서리 그대로)
+            p.classList.toggle('full', state === 'full' && p.offsetHeight >= innerHeight - 2);
         }
         function sheetOpen(p) {
             if (!isSheet()) { p.style.removeProperty('--y'); p.classList.remove('half'); return; }
@@ -2009,8 +2013,9 @@
             p.prepend(bar);
             // 머리(아이콘·이름)가 맨 위 줄 뒤로 가려지면 줄에 작은 아이콘·이름
             p.addEventListener('scroll', () => {
-                const hd = p.querySelector('.detail-header');
-                bar.classList.toggle('titled', isSheet() && p.scrollTop > hd.offsetTop + hd.offsetHeight - bar.offsetHeight);
+                // 큰 이름이 맨 위 줄 뒤로 들어가기 시작하면 작은 이름을 띄운다
+                const h2 = p.querySelector('.detail-info h2').getBoundingClientRect();
+                bar.classList.toggle('titled', isSheet() && p.scrollTop > 4 && h2.top < bar.getBoundingClientRect().bottom - 2);
             }, { passive: true });
             let y0 = 0, x0 = 0, t0 = 0, start = 0, mode = null, lastY = 0, lastT = 0, vel = 0;
             p.addEventListener('touchstart', e => {
@@ -2033,6 +2038,7 @@
                     if (p._state === 'half' || (p.scrollTop <= 0 && t.clientY > lastY)) {
                         mode = 'drag'; y0 = t.clientY; start = parseFloat(p.style.getPropertyValue('--y')) || 0;
                         p.classList.add('dragging');
+                        p.classList.remove('full');  // 끄는 동안은 둥근 시트 모양
                     } else { lastY = t.clientY; lastT = e.timeStamp; return; }
                 }
                 e.preventDefault();
