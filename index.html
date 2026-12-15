@@ -436,13 +436,13 @@
         .app-detail.has-media .app-langs, .app-detail.has-media .detail-kicker { display: none; }
         .app-detail.has-media .description { order: 5; }
         .app-detail.has-media .app-meta-links { order: 6; }
-        .app-detail .close-btn:focus:not(:focus-visible) { outline: none; }
-        /* 정보 줄: PC 4칸(분류·처음 출시·최근·업데이트) + 기기 · 언어(3칸 폭), 휴대폰 3칸 */
-        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 20px; }
+        .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
+        /* 정보 줄: 값 칸 5개(PC 한 줄, 휴대폰 3칸) + 아래 지원 언어 한 줄 */
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; gap: 16px 20px; }
         .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; }
-        .detail-facts .wide { grid-column: span 3; }
-        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .detail-facts .wide strong { white-space: normal; }
+        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; white-space: nowrap; }
+        .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+        .detail-facts .langs span { color: #8b949e; }
         .detail-facts .live { color: #7ee2a8; }
         /* 스크린샷 줄 — 가로 그림은 한 장을 가운데 두고 양옆이 살짝 보이게, 세로 그림은 PC에선 왼쪽부터 여러 장 */
         .app-detail .detail-gallery { order: 4; margin: 4px 0 0; position: relative; }
@@ -481,12 +481,11 @@
         .gv-count { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 13px; color: #8b949e; font-variant-numeric: tabular-nums; }
         @media (max-width: 760px) {
             .app-detail.has-media { padding-top: 0; }
-            .app-detail .detail-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+            .app-detail .detail-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; gap: 16px 12px; }
             .detail-facts strong { font-size: 14px; }
-            .detail-facts .wide { grid-column: 1 / -1; }
             .gal-track { gap: 10px; }
             .detail-gallery.land { --iw: calc(100vw - 64px); --pad: 32px; }
-            .detail-gallery.port { --iw: 56vw; --pad: 22vw; }
+            .detail-gallery.port { --iw: 46vw; --pad: 27vw; }
             .port .gal-item { width: var(--iw); height: auto; scroll-snap-align: center; }
             .gal-item { border-radius: 14px; }
             .gv-slide { padding: 60px 12px 52px; }
@@ -1782,7 +1781,7 @@
                 }
                 if (info && info.update_count != null) parts.push(item(t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
                 parts.push(item(devices, t('facts.devices')));
-                if (langs) parts.push(item(langs, t('facts.langs'), '', true));
+                if (langs) parts.push(`<div class="langs"><span>${esc(t('facts.langs'))}</span>${esc(langs)}</div>`);
                 box.innerHTML = parts.join('');
             };
             draw(null);
@@ -1971,7 +1970,9 @@
                 if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
             }
             document.body.classList.add('modal-open');
-            panel.querySelector('.close-btn').focus({ preventScroll: true });
+            // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
+            if (lastPointer) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
+            else panel.querySelector('.close-btn').focus({ preventScroll: true });
             activeDetail = id;
             trackEvent('view_app_detail', { app_id: id, language: currentLang });
         }
@@ -2001,10 +2002,15 @@
             closingTimer = setTimeout(finishClose, 220);
             document.body.classList.remove('modal-open');
             activeDetail = null;
-            if (detailOpener && detailOpener.isConnected) detailOpener.focus();
+            // 키보드로 연 경우만 원래 카드로 포커스를 돌린다(마우스로 열고 Esc로 닫으면 카드에 링이 남았다)
+            if (detailOpener && detailOpener.isConnected && !lastPointer) detailOpener.focus();
             detailOpener = null;
         }
 
+        // 마지막으로 연 방식(마우스·터치 vs 키보드) — Esc 같은 닫기 키는 바꾸지 않는다
+        let lastPointer = true;
+        document.addEventListener('pointerdown', () => { lastPointer = true; }, true);
+        document.addEventListener('keydown', e => { if (['Tab', 'Enter', ' '].includes(e.key)) lastPointer = false; }, true);
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeDetail) closeAllDetails(); });
         window.addEventListener('popstate', () => { if (activeDetail) closeAllDetails(true); });
 
