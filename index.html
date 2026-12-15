@@ -393,12 +393,15 @@
                 will-change: transform;
                 /* --y = 시트를 아래로 내린 만큼(절반 상태·끄는 중). 놓으면 transition으로 붙는다 */
                 transform: translateY(var(--y, 0px));
-                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s;
+                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+                /* 꼭대기에 가까워질수록 모서리가 펴진다(--top=시트 윗변과 화면 위 사이 거리) */
+                border-radius: clamp(0px, calc(var(--top, 48px) * 0.5), 24px) clamp(0px, calc(var(--top, 48px) * 0.5), 24px) 0 0;
             }
             .app-detail.dragging { transition: none; }
+            /* 끌어서 닫을 때는 손을 뗀 자리에서 그대로 내려간다(닫힘 키프레임 대신) */
+            .app-detail.drag-close.closing { animation: none; transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1); }
             .app-detail.half { overflow-y: hidden; }
             /* 다 펴지면 화면 전체 — 모서리를 펴고 맨 위 줄은 상태바 아래로 */
-            .app-detail.full { border-radius: 0; }
             .app-detail.full > .sheet-bar { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); height: calc(52px + env(safe-area-inset-top)); }
             /* 다 펴지면 손잡이는 네비바 뒤로 쓱 올라가 사라진다(네비바 안에 손잡이가 남아 있지 않게) */
             .sheet-grip { transition: opacity 0.2s, transform 0.25s; }
@@ -1996,14 +1999,19 @@
 
         // ---------- 휴대폰 바텀시트: 절반으로 열기 → 끌면 따라오고 놓으면 화면 전체로 펴기 / 맨 위에서 아래로 끌면 내려가기·닫기 ----------
         const isSheet = () => innerWidth <= 760;
-        function sheetSet(p, y, state) {
+        function sheetY(p, y) {
             p.style.setProperty('--y', y + 'px');
+            p.style.setProperty('--top', Math.max(0, innerHeight - p.offsetHeight + y) + 'px');
+        }
+        function sheetSet(p, y, state) {
+            sheetY(p, y);
             p._state = state;
             p.classList.toggle('half', state === 'half');
             // 화면 꼭대기까지 닿을 때만 전체 화면 모양(내용이 짧아 덜 올라온 시트는 둥근 모서리 그대로)
             p.classList.toggle('full', state === 'full' && p.offsetHeight >= innerHeight - 2);
         }
         function sheetOpen(p) {
+            p.classList.remove('drag-close');
             if (!isSheet()) { p.style.removeProperty('--y'); p.classList.remove('half'); return; }
             const h = p.offsetHeight, half = h - innerHeight * 0.55;
             p._half = half > 60 ? half : 0;  // 내용이 짧으면 절반 단계 없이 바로
@@ -2048,7 +2056,7 @@
                 e.preventDefault();
                 let y = start + (t.clientY - y0);
                 if (y < 0) y = y / 4;  // 위로 더 끌면 고무줄처럼
-                p.style.setProperty('--y', y + 'px');
+                sheetY(p, y);
                 vel = (t.clientY - lastY) / Math.max(1, e.timeStamp - lastT);
                 lastY = t.clientY; lastT = e.timeStamp;
             }, { passive: false });
@@ -2057,7 +2065,7 @@
                 mode = null;
                 p.classList.remove('dragging');
                 const y = parseFloat(p.style.getPropertyValue('--y')) || 0, h = p.offsetHeight, moved = y - start;
-                const close = () => { p.style.setProperty('--y', h + 'px'); closeAllDetails(); };
+                const close = () => { p.classList.add('drag-close'); sheetY(p, h); closeAllDetails(); };
                 if (p._state === 'half') {
                     if (moved < -8 || vel < -0.3) return sheetSet(p, 0, 'full');  // 위로 조금이라도 끌었으면 다 펴기
                     if (moved > 90 || vel > 0.9) return close();
@@ -2180,7 +2188,7 @@
             closing.querySelectorAll('video').forEach(v => v.pause());
             closing.classList.add('closing');
             document.getElementById('overlayBackdrop').classList.add('closing');
-            closingTimer = setTimeout(finishClose, 220);
+            closingTimer = setTimeout(finishClose, closing.classList.contains('drag-close') ? 250 : 220);
             document.body.classList.remove('modal-open');
             activeDetail = null;
             // 키보드로 연 경우만 원래 카드로 포커스를 돌린다(마우스로 열고 Esc로 닫으면 카드에 링이 남았다)
