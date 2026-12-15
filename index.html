@@ -1821,7 +1821,7 @@
             gv.setAttribute('role', 'dialog');
             gv.setAttribute('aria-modal', 'true');
             gv.innerHTML = `<div class="gv-track">${items.map(it => `<div class="gv-slide">${it.video
-                ? `<video src="${it.video}" poster="${it.poster}" controls playsinline preload="metadata"></video>`
+                ? `<video src="${it.video}" poster="${it.poster}" controls muted playsinline preload="metadata"></video>`
                 : `<img src="${it.src}" alt="" draggable="false">`}</div>`).join('')}</div>` +
                 `<button type="button" class="gv-btn gv-x" aria-label="${esc(t('close_aria'))}">${svgIcon('M6 6l12 12M18 6L6 18', 20, 2.2)}</button>` +
                 `<button type="button" class="gv-btn gv-prev" aria-label="${esc(t('facts.prev'))}">${svgIcon('M15 6l-6 6 6 6')}</button>` +
@@ -1840,7 +1840,7 @@
             track.scrollLeft = start * track.clientWidth;
             update();
             const v0 = slides[start].querySelector('video');
-            if (v0) { v0.muted = false; v0.play().catch(() => {}); }
+            if (v0) v0.play().catch(() => {});  // 처음엔 음소거 — 소리는 컨트롤의 스피커로
             track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
             const go = d => track.scrollTo({ left: (cur() + d) * track.clientWidth, behavior: 'smooth' });
             gv.querySelector('.gv-prev').onclick = () => go(-1);
