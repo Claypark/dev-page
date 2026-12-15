@@ -462,15 +462,14 @@
         .app-detail.has-media .app-meta-links { order: 6; }
         .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
         /* 정보 줄: 면 위에 3칸×2(내용 폭 칸, 사이를 고르게) — 지원 언어는 코드로 짧게 */
-        .app-detail .detail-facts { order: 3; position: relative; flex: none; display: flex; gap: 32px; margin: 4px 0 0; padding: 2px 28px; scroll-padding: 0 28px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
-        .detail-facts::-webkit-scrollbar { display: none; }
-        /* 앱스토어처럼 한 줄로 늘어놓고 옆으로 민다 — 칸마다 줄바꿈 없음(다른 언어에서 두 줄로 꺾이던 것) */
-        .detail-facts div { flex: none; text-align: left; font-size: 12px; color: #8b949e; white-space: nowrap; line-height: 1.35; scroll-snap-align: start; }
-        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-top: 5px; line-height: 1.35; }
-        .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
-        .detail-facts .langs span { color: #8b949e; }
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin-top: 2px; }
+        /* 칸 = 작은 선 아이콘 + 값 + 작은 설명. 6개가 한눈에(밀 필요 없음), 값은 줄바꿈 없이 길면 말줄임 */
+        .detail-facts > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .detail-facts svg { flex: none; width: 18px; height: 18px; color: #7d8590; }
+        .detail-facts .fx { min-width: 0; }
+        .detail-facts strong { display: block; font-size: 14px; font-weight: 700; color: #e6edf3; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .detail-facts small { display: block; font-size: 11.5px; color: #8b949e; line-height: 1.35; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .detail-facts .live { color: #7ee2a8; }
-        .detail-facts .ver { font-size: 12px; font-weight: 600; color: #8b949e; margin-left: 2px; }
         /* 스크린샷 줄 — 가로 그림은 한 장을 가운데 두고 양옆이 살짝 보이게, 세로 그림은 PC에선 왼쪽부터 여러 장 */
         .app-detail .detail-gallery { order: 4; margin: 4px 0 0; position: relative; }
         .gal-track { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 var(--pad); scroll-padding: 0 var(--pad); }
@@ -510,7 +509,9 @@
         @media (max-width: 760px) {
             .app-detail.has-media { padding-top: 0; }
             .app-detail.has-media .detail-header { margin-top: -6px; }
-            .app-detail .detail-facts { margin: 2px 0 0; padding: 2px 20px; scroll-padding: 0 20px; gap: 26px; }
+            .app-detail .detail-facts { gap: 14px 10px; }
+            .detail-facts > div { gap: 8px; }
+            .detail-facts strong { font-size: 13.5px; }
             .gal-track { gap: 10px; }
             .detail-gallery.land { --iw: calc(100vw - 64px); --pad: 32px; }
             /* 세로 그림은 왼쪽부터 두 장 + 다음 장 살짝(가운데 정렬이면 첫 장 왼쪽이 비어 보였다) */
@@ -964,7 +965,7 @@
                 app_page: '앱 소개 페이지',
                 more_apps: 'CLPAK의 다른 앱 보기',
                 langs_label: '지원 언어',
-                facts: { category: '분류', first: '처음 출시', latest: '최근 업데이트', this_week: '이번 주', updates: '출시 후 업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
+                facts: { category: '분류', first: '처음 출시', latest: '최근 업데이트', this_week: '이번 주', updates: '업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
                 dev_coming: '개발중 · 곧 출시 예정',
                 featured_title: '추천',
                 catalog_title: '이런 걸 만들고 있어요',
@@ -1109,7 +1110,7 @@
                 app_page: 'App page',
                 more_apps: 'More apps by CLPAK',
                 langs_label: 'Languages',
-                facts: { category: 'Category', first: 'First released', latest: 'Last update', this_week: 'This week', updates: 'Updates since launch', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
+                facts: { category: 'Category', first: 'First released', latest: 'Last update', this_week: 'This week', updates: 'Updates', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
                 dev_coming: 'In development · Launching soon',
                 featured_title: 'Featured',
                 catalog_title: 'What I\'m building',
@@ -1254,7 +1255,7 @@
                 app_page: 'Página de la app',
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
-                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Actualizado', this_week: 'Esta sem.', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
+                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Actualizado', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
                 dev_coming: 'En desarrollo · Próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
@@ -1399,7 +1400,7 @@
                 app_page: 'アプリ紹介ページ',
                 more_apps: 'CLPAKのほかのアプリ',
                 langs_label: '対応言語',
-                facts: { category: 'カテゴリ', first: '初リリース', latest: '最新アップデート', this_week: '今週', updates: 'リリース後の更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
+                facts: { category: 'カテゴリ', first: '初リリース', latest: '最新アップデート', this_week: '今週', updates: '更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
                 dev_coming: '開発中 · 近日リリース予定',
                 featured_title: 'おすすめ',
                 catalog_title: 'こんなアプリを作っています',
@@ -1855,29 +1856,39 @@
             const box = panel.querySelector('.detail-facts');
             const langs = [...panel.querySelectorAll('.langs-list')].map(e => e.textContent.replace(/\s*·\s*/g, ' · ').trim()).join('');
             const devices = [a.ios && 'iOS', a.android && 'Android', a.mac && 'macOS'].filter(Boolean).join(' · ');
-            const item = (v, label, cls) => `<div>${esc(label)}<strong${cls ? ` class="${cls}"` : ''}>${esc(v)}</strong></div>`;  // 앱스토어처럼 작은 제목 위, 값 아래
+            const IC = {
+                cat: 'M4 6h16M4 12h16M4 18h10',
+                first: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.8 7.1 18.2l.9-5.5-4-3.9 5.5-.8z',
+                latest: 'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5',
+                updates: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+                devices: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2',
+                langs: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18',
+            };
+            const item = (ic, v, label, cls, title) => `<div${title ? ` title="${esc(title)}"` : ''}>${svgIcon(IC[ic], 18, 1.8)}<div class="fx"><strong${cls ? ` class="${cls}"` : ''}>${esc(v)}</strong><small>${esc(label)}</small></div></div>`;
             const draw = info => {
                 const loc = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' }[currentLang] || 'ko-KR';
-                const parts = [item(t('cats.' + a.cat), t('facts.category'))];
-                if (info && info.first_release_at) parts.push(item(new Date(info.first_release_at).toLocaleDateString(loc, { year: 'numeric', month: ['ko', 'ja'].includes(currentLang) ? 'long' : 'short' }), t('facts.first')));
+                const parts = [item('cat', t('cats.' + a.cat), t('facts.category'))];
+                if (info && info.first_release_at) {
+                    const f = new Date(info.first_release_at);
+                    // 2026.10 처럼 짧게(한국어·일본어), 다른 언어는 Oct 2026
+                    const fv = ['ko', 'ja'].includes(currentLang) ? `${f.getFullYear()}.${f.getMonth() + 1}` : f.toLocaleDateString(loc, { year: 'numeric', month: 'short' });
+                    parts.push(item('first', fv, t('facts.first')));
+                }
                 if (info && info.latest_release_at) {
                     const d = new Date(info.latest_release_at), recent = Date.now() - d < 7 * 864e5;
-                    const when = recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: ['ko', 'ja'].includes(currentLang) ? 'long' : 'short', day: 'numeric' });
-                    parts.push(`<div>${esc(t('facts.latest'))}<strong${recent ? ' class="live"' : ''}>${esc(when)}${info.latest_version ? ` <span class="ver">${esc(info.latest_version)}</span>` : ''}</strong></div>`);
+                    const when = recent ? t('facts.this_week') : d.toLocaleDateString(loc, { month: 'short', day: 'numeric' });
+                    parts.push(item('latest', when, info.latest_version || t('facts.latest'), recent ? 'live' : ''));
                 }
-                if (info && info.update_count != null) parts.push(item(t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
-                parts.push(item(devices, t('facts.devices')));
-                // 지원 언어 — 칸 폭에 맞게 코드로(KO · EN · JA · ES), 전체 이름은 마우스를 올리면
+                if (info && info.update_count != null) parts.push(item('updates', t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
+                parts.push(item('devices', devices, t('facts.devices')));
                 if (langs) {
                     const code = { '한국어': 'KO', 'English': 'EN', '日本語': 'JA', 'Español': 'ES', 'Français': 'FR', 'Deutsch': 'DE', '中文': 'ZH', '简体中文': 'ZH', '繁體中文': 'ZH', 'Português': 'PT' };
-                    const codes = langs.split(' · ').map(l => code[l] || l).join('·');  // 붙여 써야 좁은 칸에서 줄이 안 갈린다
-                    parts.push(`<div title="${esc(langs)}">${esc(t('facts.langs'))}<strong>${esc(codes)}</strong></div>`);
+                    parts.push(item('langs', langs.split(' · ').map(l => code[l] || l).join('·'), t('facts.langs'), '', langs));
                 }
                 box.innerHTML = parts.join('');
             };
             draw(null);
             loadAppInfo().then(m => { if (m[a.id]) draw(m[a.id]); });
-            if (!box._drag) { box._drag = true; addMouseDrag(box, () => [...box.children].map(c => Math.min(c.offsetLeft, box.scrollWidth - box.clientWidth))); }
         }
         const svgIcon = (d, w = 18, sw = 2.4) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
         const ICON_MUTED = 'M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6', ICON_SOUND = 'M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14';
