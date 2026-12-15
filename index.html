@@ -428,6 +428,38 @@
         .app-links .link-badge { transition: opacity 0.2s, transform 0.12s ease; }
         .banner-card:active, .app-card:active, .cat-chip:active, .lang-current:active, .app-links .link-badge:active { transform: scale(0.96); }
         @media (prefers-reduced-motion: reduce) { .banner-card:active, .app-card:active, .cat-chip:active, .lang-current:active, .app-links .link-badge:active { transform: none; } }
+
+        /* 스크린샷·영상이 있는 앱(MEDIA): 배너 대신 머리 → 배지 → 정보 줄 → 스크린샷 줄 → 설명 (앱스토어식) */
+        .app-detail.has-media { padding-top: 28px; }
+        .app-detail.has-media .detail-header { margin-top: 0; padding-right: 48px; }
+        .app-detail.has-media .close-btn { background: #21262d; }
+        .app-detail.has-media .app-langs, .app-detail.has-media .detail-kicker { display: none; }
+        .app-detail.has-media .description { order: 5; }
+        .app-detail.has-media .app-meta-links { order: 6; }
+        .gal-item.playing .gal-play { display: none; }
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
+        .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; }
+        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-bottom: 3px; line-height: 1.35; }
+        .detail-facts .live { color: #7ee2a8; }
+        .app-detail .detail-gallery { order: 4; margin: 4px 0 0; position: relative; }
+        .gal-track { display: flex; gap: 12px; overflow-x: auto; padding: 0 28px; scroll-snap-type: x mandatory; scroll-padding: 0 28px; scrollbar-width: none; overscroll-behavior-x: contain; }
+        .gal-track::-webkit-scrollbar { display: none; }
+        .gal-item { flex: none; height: var(--gh, 300px); aspect-ratio: var(--ar); border: 0; padding: 0; border-radius: 16px; overflow: hidden; scroll-snap-align: start; background: #0d1117; position: relative; cursor: zoom-in; }
+        .gal-item img, .gal-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gal-play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+        .gal-play span { width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+        .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(22, 27, 34, 0.88); color: #e6edf3; display: none; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+        .gal-nav.prev { left: 10px; } .gal-nav.next { right: 10px; }
+        @media (hover: hover) { .detail-gallery .gal-nav:not([hidden]) { display: grid; } }
+        .gal-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(1, 4, 9, 0.94); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+        .gal-lightbox img, .gal-lightbox video { max-width: 100%; max-height: 100%; border-radius: 14px; }
+        @media (max-width: 760px) {
+            .app-detail.has-media { padding-top: 0; }
+            .app-detail .detail-facts { gap: 14px 12px; }
+            .detail-facts strong { font-size: 14px; }
+            .gal-track { gap: 10px; padding: 0 20px; scroll-padding: 0 20px; }
+            .gal-item { height: var(--ghm, 190px); border-radius: 14px; }
+        }
     </style>
 </head>
 <body>
@@ -873,6 +905,7 @@
                 app_page: '앱 소개 페이지',
                 more_apps: 'CLPAK의 다른 앱 보기',
                 langs_label: '지원 언어',
+                facts: { category: '분류', first: '처음 출시', latest: '최근 {v}', this_week: '이번 주', updates: '출시 후 업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
                 dev_coming: '개발중 · 곧 출시 예정',
                 featured_title: '추천',
                 catalog_title: '이런 걸 만들고 있어요',
@@ -1017,6 +1050,7 @@
                 app_page: 'App page',
                 more_apps: 'More apps by CLPAK',
                 langs_label: 'Languages',
+                facts: { category: 'Category', first: 'First released', latest: 'Latest {v}', this_week: 'This week', updates: 'Updates since launch', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
                 dev_coming: 'In development · Launching soon',
                 featured_title: 'Featured',
                 catalog_title: 'What I\'m building',
@@ -1161,6 +1195,7 @@
                 app_page: 'Página de la app',
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
+                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Última {v}', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
                 dev_coming: 'En desarrollo · Próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
@@ -1305,6 +1340,7 @@
                 app_page: 'アプリ紹介ページ',
                 more_apps: 'CLPAKのほかのアプリ',
                 langs_label: '対応言語',
+                facts: { category: 'カテゴリ', first: '初リリース', latest: '最新 {v}', this_week: '今週', updates: 'リリース後の更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
                 dev_coming: '開発中 · 近日リリース予定',
                 featured_title: 'おすすめ',
                 catalog_title: 'こんなアプリを作っています',
@@ -1683,10 +1719,107 @@
 
         // ---------- Detail modal ----------
         // 머리 배너(banners/<id>.jpg — 개발중 앱은 banner: true가 아니면 색 면)와 카테고리 · 상태 줄은 APPS에서 채운다(언어 바뀔 때마다).
+        // 스크린샷·영상(앱스토어식 상세). shots = media/<id>/<lang>/NN.webp, 없는 언어는 langs[0]을 쓴다.
+        // gh/ghm = PC/휴대폰 줄 높이(px), ar = 스크린샷 비율
+        const MEDIA = {
+            muhanpalace: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '2796 / 1290', gh: 300, ghm: 180, video: 'media/muhanpalace/promo.mp4', poster: 'media/muhanpalace/promo.webp' },
+            doughlab: { langs: ['ko', 'en', 'es'], fallback: { ja: 'en' }, n: 9, ar: '1290 / 2796', gh: 420, ghm: 320 },
+        };
+        // 정보 줄 — 공용 Supabase common_app_info(스토어에 실제 출시된 값, app-dash가 2시간마다 갱신). 공개 읽기 전용 키.
+        const APP_INFO_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co/rest/v1/common_app_info?select=slug,first_release_at,latest_version,latest_release_at,update_count';
+        const APP_INFO_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ocm9sdW9reWp3ZGVjc21wYndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDYyMTAsImV4cCI6MjA4ODY4MjIxMH0.aj200jMjwdK3bHLDBVL0b22AJhWd3rDl9XVcWkAbcYc';
+        let appInfo = null;
+        function loadAppInfo() {
+            if (!appInfo) appInfo = fetch(APP_INFO_URL, { headers: { apikey: APP_INFO_KEY } })
+                .then(r => r.ok ? r.json() : []).then(rows => Object.fromEntries(rows.map(r => [r.slug, r]))).catch(() => ({}));
+            return appInfo;
+        }
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function renderFacts(a, panel) {
+            const box = panel.querySelector('.detail-facts');
+            const langs = [...panel.querySelectorAll('.langs-list')].map(e => e.textContent.replace(/\s*·\s*/g, ' · ').trim()).join('');
+            const devices = [a.ios && 'iOS', a.android && 'Android'].filter(Boolean).join(' · ');
+            const item = (v, label, cls) => `<div><strong${cls ? ` class="${cls}"` : ''}>${esc(v)}</strong>${esc(label)}</div>`;
+            const draw = info => {
+                const loc = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' }[currentLang] || 'ko-KR';
+                const parts = [item(t('cats.' + a.cat), t('facts.category'))];
+                if (info && info.first_release_at) parts.push(item(new Date(info.first_release_at).toLocaleDateString(loc, { year: 'numeric', month: 'long' }), t('facts.first')));
+                if (info && info.latest_release_at) {
+                    const d = new Date(info.latest_release_at), recent = Date.now() - d < 7 * 864e5;
+                    parts.push(item(recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: 'long', day: 'numeric' }),
+                        t('facts.latest', { v: info.latest_version || '' }), recent ? 'live' : ''));
+                }
+                if (info && info.update_count != null) parts.push(item(t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
+                parts.push(item(devices, t('facts.devices')));
+                if (langs) parts.push(item(langs, t('facts.langs')));
+                box.innerHTML = parts.join('');
+            };
+            draw(null);
+            loadAppInfo().then(m => { if (m[a.id]) draw(m[a.id]); });
+        }
+        function renderGallery(a, panel) {
+            const m = MEDIA[a.id];
+            const lang = m.langs.includes(currentLang) ? currentLang : (m.fallback && m.fallback[currentLang]) || m.langs[0];
+            const gal = panel.querySelector('.detail-gallery');
+            if (gal.dataset.lang === lang) return;
+            gal.dataset.lang = lang;
+            const track = gal.querySelector('.gal-track');
+            let html = '';
+            if (m.video) html += `<button type="button" class="gal-item" data-full="${m.video}" aria-label="${esc(t('facts.video'))}" style="--ar:16 / 9">` +
+                `<video muted loop playsinline preload="none" poster="${m.poster}" src="${m.video}" onplaying="this.parentNode.classList.add('playing')" onpause="this.parentNode.classList.remove('playing')"></video>` +
+                `<span class="gal-play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#161b22" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span></button>`;
+            for (let i = 1; i <= m.n; i++) {
+                const src = `media/${a.id}/${lang}/${String(i).padStart(2, '0')}.webp`;
+                html += `<button type="button" class="gal-item" data-full="${src}" aria-label="${esc(t('facts.shot', { n: i }))}" style="--ar:${m.ar}"><img src="${src}" alt="" loading="lazy" decoding="async"></button>`;
+            }
+            track.innerHTML = html;
+            track.scrollLeft = 0;
+        }
+        function setupGallery(a, panel) {
+            const m = MEDIA[a.id];
+            panel.classList.add('has-media');
+            const facts = document.createElement('div');
+            facts.className = 'detail-facts';
+            const gal = document.createElement('div');
+            gal.className = 'detail-gallery';
+            gal.style.cssText = `--gh:${m.gh}px;--ghm:${m.ghm}px`;
+            const arrow = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+            gal.innerHTML = `<div class="gal-track"></div><button type="button" class="gal-nav prev" hidden>${arrow('M15 6l-6 6 6 6')}</button><button type="button" class="gal-nav next">${arrow('M9 6l6 6-6 6')}</button>`;
+            panel.querySelector('.app-links').after(facts, gal);
+            const track = gal.querySelector('.gal-track'), prev = gal.querySelector('.prev'), next = gal.querySelector('.next');
+            const sync = () => { prev.hidden = track.scrollLeft < 8; next.hidden = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+            track.addEventListener('scroll', sync, { passive: true });
+            prev.onclick = () => track.scrollBy({ left: -track.clientWidth * 0.8, behavior: 'smooth' });
+            next.onclick = () => track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' });
+            track.addEventListener('click', e => {
+                const it = e.target.closest('.gal-item');
+                if (!it) return;
+                const lb = document.createElement('div');
+                lb.className = 'gal-lightbox';
+                lb.innerHTML = it.querySelector('video') ? `<video src="${it.dataset.full}" controls autoplay playsinline></video>` : `<img src="${it.dataset.full}" alt="">`;
+                const close = ev => { if (ev.type === 'keydown' && ev.key !== 'Escape') return; ev.stopPropagation(); lb.remove(); document.removeEventListener('keydown', close, true); };
+                lb.addEventListener('click', ev => { if (ev.target.tagName !== 'VIDEO') close(ev); });
+                document.addEventListener('keydown', close, true);
+                document.body.appendChild(lb);
+            });
+            panel._gallerySync = sync;
+        }
+
         function renderDetails() {
                         APPS.forEach(a => {
                 const panel = document.getElementById('detail-' + a.id);
-                if (!panel.querySelector('.detail-hero')) {
+                if (MEDIA[a.id]) {
+                    if (!panel.querySelector('.detail-gallery')) {
+                        setupGallery(a, panel);
+                        const kicker = document.createElement('span');
+                        kicker.className = 'detail-kicker';
+                        panel.querySelector('.detail-info').prepend(kicker);
+                        panel.setAttribute('role', 'dialog');
+                        panel.setAttribute('aria-modal', 'true');
+                    }
+                    renderGallery(a, panel);
+                    renderFacts(a, panel);
+                } else if (!panel.querySelector('.detail-hero')) {
                     const hero = document.createElement(a.dev && !a.banner ? 'div' : 'img');
                     hero.className = 'detail-hero';
                     if (hero.tagName === 'IMG') { hero.alt = ''; hero.decoding = 'async'; }
@@ -1742,6 +1875,11 @@
             document.getElementById('overlayBackdrop').classList.add('active');
             panel.classList.add('active');
             panel.scrollTop = 0;
+            if (panel._gallerySync) {
+                panel._gallerySync();
+                const v = panel.querySelector('.gal-track video');
+                if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+            }
             document.body.classList.add('modal-open');
             panel.querySelector('.close-btn').focus({ preventScroll: true });
             activeDetail = id;
@@ -1766,7 +1904,9 @@
             if (!activeDetail) return;
             // 닫기 버튼·배경·Esc로 닫을 때도 열 때 쌓은 기록을 걷어 낸다 — popstate가 다시 불러 닫는다.
             if (!fromPop && history.state && history.state.sheet) return history.back();
-            document.getElementById('detail-' + activeDetail).classList.add('closing');
+            const closing = document.getElementById('detail-' + activeDetail);
+            closing.querySelectorAll('video').forEach(v => v.pause());
+            closing.classList.add('closing');
             document.getElementById('overlayBackdrop').classList.add('closing');
             closingTimer = setTimeout(finishClose, 220);
             document.body.classList.remove('modal-open');
