@@ -379,9 +379,9 @@
             .app-detail {
                 width: 100%; max-width: none;
                 /* 내용이 길어도 위쪽 화면이 보이게 — 시트처럼 보이도록 높이 상한, 나머지는 시트 안에서 스크롤 */
-                /* 처음엔 절반쯤, 내용을 밀면 88%까지(svh=주소창 뺀 실제 보이는 높이 — vh만 쓰면 사파리에서 꽉 찼다) */
-                max-height: 52vh; max-height: 52svh;
-                transition: max-height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+                /* 88% 고정, 나머지는 시트 안에서 스크롤(svh=주소창 뺀 실제 보이는 높이 — vh만 쓰면 사파리에서 꽉 찼다).
+                   절반→펴기 방식은 살짝만 밀어도 확 펴져 어색해서 뺐다 */
+                max-height: 88vh; max-height: 88svh;
                 overflow-y: auto;
                 overscroll-behavior: contain;
                 border-radius: 24px 24px 0 0;
@@ -392,8 +392,6 @@
                 will-change: transform;
             }
             .app-detail.closing { animation: sheetDown 0.22s ease-in forwards; }
-            /* 내용을 밀어 올리면 88%까지 펴진다(꼭대기까지는 주소창 탓에 너무 높았다), 맨 위로 오면 다시 절반 */
-            .app-detail.expanded { max-height: 88vh; max-height: 88svh; }
             .app-detail > * { margin: 0 20px; }
             /* 손잡이 막대 */
             .app-detail::before {
@@ -2047,7 +2045,6 @@
             document.getElementById('overlayBackdrop').classList.add('active');
             panel.classList.add('active');
             panel.scrollTop = 0;
-            panel.classList.remove('expanded');
             if (panel._gallerySync) panel._gallerySync();
             document.body.classList.add('modal-open');
             // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
@@ -2092,13 +2089,6 @@
         document.addEventListener('pointerdown', () => { lastPointer = true; }, true);
         document.addEventListener('keydown', e => { if (['Tab', 'Enter', ' '].includes(e.key)) lastPointer = false; }, true);
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeDetail) closeAllDetails(); });
-        // 휴대폰 시트: 처음 절반, 스크롤을 시작하면 88%로 펴고 맨 위로 돌아오면 접는다
-        document.querySelectorAll('.app-detail').forEach(p => p.addEventListener('scroll', () => {
-            // 밀면 편다. 맨 위로 돌아오면 접되, 펴서 내용이 다 들어온 경우(스크롤이 0으로 밀려남)는 접지 않는다 — 접혔다 폈다 반복 방지
-            if (innerWidth > 760) return;
-            if (p.scrollTop > 4) p.classList.add('expanded');
-            else if (p.scrollHeight > p.clientHeight + 2) p.classList.remove('expanded');
-        }, { passive: true }));
         window.addEventListener('popstate', () => { if (activeDetail) closeAllDetails(true); });
 
         // ---------- Store badge click tracking ----------
