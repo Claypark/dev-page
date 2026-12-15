@@ -462,9 +462,9 @@
         .app-detail.has-media .app-meta-links { order: 6; }
         .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
         /* 정보 줄: 면 위에 3칸×2(내용 폭 칸, 사이를 고르게) — 지원 언어는 코드로 짧게 */
-        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 18px 24px; background: #1c2129; border-radius: 16px; padding: 18px 24px; }
-        .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; }
-        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.35; white-space: nowrap; }
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; background: #1c2129; border-radius: 16px; padding: 18px 24px; }
+        .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.35; overflow-wrap: anywhere; }  /* 다른 언어는 길어서 칸 안에서 줄바꿈 */
         .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
         .detail-facts .langs span { color: #8b949e; }
         .detail-facts .live { color: #7ee2a8; }
@@ -1252,7 +1252,7 @@
                 app_page: 'Página de la app',
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
-                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Última actualización', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
+                facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Actualizado', this_week: 'Esta sem.', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
                 dev_coming: 'En desarrollo · Próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
@@ -1782,7 +1782,7 @@
             muhanpalace: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '2796 / 1290', gh: 300, video: true },
             sheaf: { langs: ['ko', 'en', 'ja'], n: 5, ar: '1567 / 1028', gh: 300, video: true, silent: true },
             naru: { langs: ['ko', 'en', 'es', 'ja'], n: 6, ar: '1290 / 2796', gh: 420 },
-            cannon: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '1320 / 2868', gh: 420 },
+            cannon: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '1320 / 2868', gh: 420, video: true },
             hoegwan: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420 },
             // preferLocal: 새 스크린샷이 스토어 심사·반영 전이라 사이트 그림을 먼저(스토어에 새 그림이 뜨면 지운다)
             dandori: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420, preferLocal: true },
@@ -1857,10 +1857,10 @@
             const draw = info => {
                 const loc = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' }[currentLang] || 'ko-KR';
                 const parts = [item(t('cats.' + a.cat), t('facts.category'))];
-                if (info && info.first_release_at) parts.push(item(new Date(info.first_release_at).toLocaleDateString(loc, { year: 'numeric', month: 'long' }), t('facts.first')));
+                if (info && info.first_release_at) parts.push(item(new Date(info.first_release_at).toLocaleDateString(loc, { year: 'numeric', month: ['ko', 'ja'].includes(currentLang) ? 'long' : 'short' }), t('facts.first')));
                 if (info && info.latest_release_at) {
                     const d = new Date(info.latest_release_at), recent = Date.now() - d < 7 * 864e5;
-                    const when = recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: 'long', day: 'numeric' });
+                    const when = recent ? '● ' + t('facts.this_week') : d.toLocaleDateString(loc, { month: ['ko', 'ja'].includes(currentLang) ? 'long' : 'short', day: 'numeric' });
                     parts.push(`<div>${esc(t('facts.latest'))}<strong${recent ? ' class="live"' : ''}>${esc(when)}${info.latest_version ? ` <span class="ver">${esc(info.latest_version)}</span>` : ''}</strong></div>`);
                 }
                 if (info && info.update_count != null) parts.push(item(t('facts.updates_n', { n: info.update_count }), t('facts.updates')));
@@ -1868,7 +1868,7 @@
                 // 지원 언어 — 칸 폭에 맞게 코드로(KO · EN · JA · ES), 전체 이름은 마우스를 올리면
                 if (langs) {
                     const code = { '한국어': 'KO', 'English': 'EN', '日本語': 'JA', 'Español': 'ES', 'Français': 'FR', 'Deutsch': 'DE', '中文': 'ZH', '简体中文': 'ZH', '繁體中文': 'ZH', 'Português': 'PT' };
-                    const codes = langs.split(' · ').map(l => code[l] || l).join(' · ');
+                    const codes = langs.split(' · ').map(l => code[l] || l).join('·');  // 붙여 써야 좁은 칸에서 줄이 안 갈린다
                     parts.push(`<div title="${esc(langs)}">${esc(t('facts.langs'))}<strong>${esc(codes)}</strong></div>`);
                 }
                 box.innerHTML = parts.join('');
