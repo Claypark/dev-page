@@ -446,7 +446,7 @@
         .detail-facts .live { color: #7ee2a8; }
         /* 스크린샷 줄 — 가로 그림은 한 장을 가운데 두고 양옆이 살짝 보이게, 세로 그림은 PC에선 왼쪽부터 여러 장 */
         .app-detail .detail-gallery { order: 4; margin: 4px 0 0; position: relative; }
-        .gal-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 var(--pad); scroll-padding: 0 var(--pad); }
+        .gal-track { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 var(--pad); scroll-padding: 0 var(--pad); }
         .gal-track::-webkit-scrollbar { display: none; }
         .detail-gallery.land { --iw: 560px; --pad: 60px; }
         .detail-gallery.port { --pad: 28px; }
@@ -467,7 +467,7 @@
         /* 크게 보기 — 화면 가득, X로 닫기, 좌우로 넘기기 */
         .gv { position: fixed; inset: 0; z-index: 2000; background: rgba(1, 4, 9, 0.96); display: flex; flex-direction: column; animation: fadeIn 0.18s ease-out; }
         .gv:focus { outline: none; }
-        .gv-track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+        .gv-track { position: relative; flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
         .gv-track::-webkit-scrollbar { display: none; }
         .gv-slide { flex: none; width: 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 64px 24px 56px; box-sizing: border-box; }
         .gv-slide img, .gv-slide video { max-width: 100%; max-height: 100%; border-radius: 12px; display: block; }
@@ -1765,6 +1765,49 @@
             return appInfo;
         }
         const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        let viewerOpen = false;
+        const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function autoPlayInline(v) {
+            if (!v || viewerOpen || reduceMotion() || !v.closest('.app-detail.active') || (v._ratio || 0) < 0.6) return;
+            v.play().catch(() => {});
+        }
+        function watchInline(v) {
+            v._io = new IntersectionObserver(([e]) => {
+                v._ratio = e.intersectionRatio;
+                if (e.intersectionRatio >= 0.6) autoPlayInline(v); else v.pause();
+            }, { threshold: [0, 0.6, 1] });
+            v._io.observe(v);
+        }
+        // 마우스로 끌어서 넘기기(터치는 브라우저 기본 스크롤). 손을 떼면 끈 방향의 다음 칸으로 붙는다
+        function addMouseDrag(track, targets) {
+            let x0 = 0, sl0 = 0, down = false, moved = false;
+            track.addEventListener('pointerdown', e => {
+                if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('video[controls], .gal-sound')) return;
+                down = true; moved = false; x0 = e.clientX; sl0 = track.scrollLeft;
+            });
+            addEventListener('pointermove', e => {
+                if (!down) return;
+                const dx = e.clientX - x0;
+                if (!moved && Math.abs(dx) > 5) { moved = true; track.style.scrollSnapType = 'none'; track.style.cursor = 'grabbing'; }
+                if (moved) track.scrollLeft = sl0 - dx;
+            });
+            addEventListener('pointerup', e => {
+                if (!down) return;
+                down = false;
+                if (!moved) return;
+                const t = targets(), dx = e.clientX - x0;
+                let i = t.reduce((b, v, j) => Math.abs(v - sl0) < Math.abs(t[b] - sl0) ? j : b, 0);
+                if (dx < -40) i++; else if (dx > 40) i--;
+                i = Math.max(0, Math.min(t.length - 1, i));
+                track.style.cursor = '';
+                track.scrollTo({ left: t[i], behavior: 'smooth' });
+                setTimeout(() => { track.style.scrollSnapType = ''; }, 450);
+                // 끌기 끝의 click만 삼킨다(이 pointerup 직후에 오는 것만, 남아서 다음 진짜 클릭을 먹지 않게)
+                const eat = ev => { ev.stopPropagation(); ev.preventDefault(); };
+                track.addEventListener('click', eat, true);
+                setTimeout(() => track.removeEventListener('click', eat, true), 0);
+            });
+        }
         function renderFacts(a, panel) {
             const box = panel.querySelector('.detail-facts');
             const langs = [...panel.querySelectorAll('.langs-list')].map(e => e.textContent.replace(/\s*·\s*/g, ' · ').trim()).join('');
@@ -1818,7 +1861,7 @@
         function openViewer(a, start) {
             const { items } = galleryItems(a);
             const inline = document.querySelector('#detail-' + a.id + ' .gal-track video');
-            const wasPlaying = inline && !inline.paused;
+            viewerOpen = true;
             if (inline) inline.pause();
             const gv = document.createElement('div');
             gv.className = 'gv';
@@ -1846,6 +1889,7 @@
             const v0 = slides[start].querySelector('video');
             if (v0) v0.play().catch(() => {});  // 처음엔 음소거 — 소리는 컨트롤의 스피커로
             track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+            addMouseDrag(track, () => slides.map((_, j) => j * track.clientWidth));
             const go = d => track.scrollTo({ left: (cur() + d) * track.clientWidth, behavior: 'smooth' });
             gv.querySelector('.gv-prev').onclick = () => go(-1);
             gv.querySelector('.gv-next').onclick = () => go(1);
@@ -1853,7 +1897,8 @@
                 gv.querySelectorAll('video').forEach(v => v.pause());
                 gv.remove();
                 document.removeEventListener('keydown', onKey, true);
-                if (wasPlaying) inline.play().catch(() => {});
+                viewerOpen = false;
+                autoPlayInline(inline);  // 보이는 자리에 있을 때만 다시 재생
             };
             const onKey = e => {
                 if (e.key === 'Escape') { e.stopPropagation(); close(); }
@@ -1897,6 +1942,12 @@
             track.addEventListener('click', activate);
             track.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('gal-item')) { e.preventDefault(); activate(e); } });
             panel._gallerySync = sync;
+            // 영상은 화면에 60% 이상 보일 때만 소리 없이 재생, 벗어나면 멈춤
+            new MutationObserver(() => { const v = track.querySelector('video'); if (v && !v._io) watchInline(v); }).observe(track, { childList: true });
+            addMouseDrag(track, () => {
+                const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0, land = gal.classList.contains('land') || innerWidth <= 760;
+                return [...track.children].map(it => land ? it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2 : it.offsetLeft - pad);
+            });
         }
 
         function renderDetails() {
@@ -1969,11 +2020,7 @@
             document.getElementById('overlayBackdrop').classList.add('active');
             panel.classList.add('active');
             panel.scrollTop = 0;
-            if (panel._gallerySync) {
-                panel._gallerySync();
-                const v = panel.querySelector('.gal-track video');
-                if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
-            }
+            if (panel._gallerySync) panel._gallerySync();
             document.body.classList.add('modal-open');
             // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
             if (lastPointer) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
