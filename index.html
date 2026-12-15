@@ -381,8 +381,9 @@
             .overlay-backdrop { align-items: flex-end; padding: 0; overflow: hidden; }
             .app-detail {
                 width: 100%; max-width: none;
-                /* 최대 화면 전체(svh=주소창 뺀 실제 보이는 높이). 처음엔 절반으로 내려 두고(--y), 끌어올리면 전체로 */
-                max-height: 100vh; max-height: 100svh;
+                /* 최대 = 지금 보이는 화면 전체(dvh — 사파리 주소창이 접혔든 펴졌든 그때 높이).
+                   svh는 주소창이 펴진 기준이라 주소창이 접힌 상태로 열면 꼭대기에 못 닿고 88%쯤에서 멈췄다 */
+                max-height: 100vh; max-height: 100dvh;
                 overflow-y: auto;
                 overscroll-behavior: contain; overscroll-behavior-y: none;  /* 맨 위·아래 고무줄 스크롤 끔 — 끌어내리기와 다툰다 */
                 border-radius: 24px 24px 0 0;
