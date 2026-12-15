@@ -353,6 +353,9 @@
             cursor: pointer;
         }
         .app-detail .close-btn:hover { background: rgba(14, 17, 23, 0.95); }
+        /* PC: 맨 위 줄은 닫기 버튼 자리만(오른쪽 위), 손잡이·작은 제목 없음 */
+        .app-detail > .sheet-bar { position: absolute; top: 0; right: 0; width: 0; height: 0; margin: 0; }
+        .sheet-grip, .sheet-ic, .sheet-title { display: none; }
 
         .app-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .app-links .link-badge { display: block; line-height: 0; transition: opacity 0.2s; }
@@ -390,15 +393,24 @@
                 gap: 16px;
                 animation: sheetUp 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
                 will-change: transform;
+                /* --y = 시트를 아래로 내린 만큼(절반 상태·끄는 중). 놓으면 transition으로 붙는다 */
+                transform: translateY(var(--y, 0px));
+                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             }
+            .app-detail.dragging { transition: none; }
+            .app-detail.half { overflow-y: hidden; }
             .app-detail.closing { animation: sheetDown 0.22s ease-in forwards; }
             .app-detail > * { margin: 0 20px; }
             /* 손잡이 막대 */
-            .app-detail::before {
-                content: ''; order: -1; flex: none;
-                width: 40px; height: 5px; border-radius: 3px; background: #3a414b;
-                margin: 10px auto -2px;
-            }
+            /* 맨 위 줄: 손잡이 + (스크롤해 머리가 가려지면) 작은 아이콘·이름 + 닫기 */
+            .app-detail > .sheet-bar { order: -2; position: sticky; top: 0; right: auto; width: auto; z-index: 3; margin: 0; flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 64px 0 20px; transition: background-color 0.2s; }
+            .sheet-bar.titled { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(240, 246, 252, 0.06); }
+            .sheet-grip { display: block; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #3a414b; }
+            .sheet-ic, .sheet-title { opacity: 0; transform: translateY(4px); transition: opacity 0.18s, transform 0.18s; }
+            .sheet-bar.titled .sheet-ic, .sheet-bar.titled .sheet-title { opacity: 1; transform: none; }
+            .sheet-ic { display: block; width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+            .sheet-title { display: block; font-size: 16px; font-weight: 800; color: #e6edf3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .app-detail .sheet-bar .close-btn { top: 10px; right: 12px; background: #21262d; }
             .app-detail .detail-header { order: 1; margin-top: 0; gap: 14px; padding-right: 44px; }
             .app-detail .detail-hero { order: 2; margin: 0 20px; width: auto; border-radius: 14px; }
             .app-detail div.detail-hero { display: none; }
@@ -416,7 +428,7 @@
 
         @keyframes sheetUp {
             from { transform: translateY(100%); }
-            to { transform: translateY(0); }
+            to { transform: translateY(var(--y, 0px)); }
         }
         @keyframes sheetDown { to { transform: translateY(100%); } }
         @keyframes fadeIn { from { opacity: 0; } }
@@ -484,6 +496,7 @@
         .gv-count { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 13px; color: #8b949e; font-variant-numeric: tabular-nums; }
         @media (max-width: 760px) {
             .app-detail.has-media { padding-top: 0; }
+            .app-detail.has-media .detail-header { margin-top: -6px; }
             .app-detail .detail-facts { gap: 16px 14px; padding: 16px 18px; }
             .detail-facts strong { font-size: 14px; }
             .gal-track { gap: 10px; }
@@ -1975,12 +1988,90 @@
             });
         }
 
+        // ---------- 휴대폰 바텀시트: 절반으로 열기 → 끌면 따라오고 놓으면 88%로 펴기 / 맨 위에서 아래로 끌면 내려가기·닫기 ----------
+        const isSheet = () => innerWidth <= 760;
+        function sheetSet(p, y, state) {
+            p.style.setProperty('--y', y + 'px');
+            p._state = state;
+            p.classList.toggle('half', state === 'half');
+        }
+        function sheetOpen(p) {
+            if (!isSheet()) { p.style.removeProperty('--y'); p.classList.remove('half'); return; }
+            const h = p.offsetHeight, half = h - innerHeight * 0.55;
+            p._half = half > 60 ? half : 0;  // 내용이 짧으면 절반 단계 없이 바로
+            sheetSet(p, p._half, p._half ? 'half' : 'full');
+        }
+        function setupSheet(p) {
+            const bar = document.createElement('div');
+            bar.className = 'sheet-bar';
+            bar.innerHTML = '<span class="sheet-grip"></span><img class="sheet-ic" alt=""><span class="sheet-title"></span>';
+            bar.append(p.querySelector('.close-btn'));
+            p.prepend(bar);
+            // 머리(아이콘·이름)가 맨 위 줄 뒤로 가려지면 줄에 작은 아이콘·이름
+            p.addEventListener('scroll', () => {
+                const hd = p.querySelector('.detail-header');
+                bar.classList.toggle('titled', isSheet() && p.scrollTop > hd.offsetTop + hd.offsetHeight - bar.offsetHeight);
+            }, { passive: true });
+            let y0 = 0, x0 = 0, t0 = 0, start = 0, mode = null, lastY = 0, lastT = 0, vel = 0;
+            p.addEventListener('touchstart', e => {
+                if (!isSheet() || e.touches.length > 1) return;
+                const t = e.touches[0];
+                x0 = t.clientX; y0 = lastY = t.clientY; t0 = lastT = e.timeStamp; vel = 0; mode = null;
+                start = parseFloat(p.style.getPropertyValue('--y')) || 0;
+            }, { passive: true });
+            p.addEventListener('touchmove', e => {
+                if (!isSheet() || mode === 'skip') return;
+                const t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+                if (!mode) {
+                    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+                    // 옆으로 미는 건 스크린샷 줄 몫
+                    if (Math.abs(dx) > Math.abs(dy)) { mode = 'skip'; return; }
+                    mode = 'pending';
+                }
+                if (mode === 'pending') {
+                    // 절반 상태면 위아래 모두 시트를 끈다. 펴진 상태면 맨 위에서 아래로 끌 때만(그 전까진 내용 스크롤)
+                    if (p._state === 'half' || (p.scrollTop <= 0 && t.clientY > lastY)) {
+                        mode = 'drag'; y0 = t.clientY; start = parseFloat(p.style.getPropertyValue('--y')) || 0;
+                        p.classList.add('dragging');
+                    } else { lastY = t.clientY; lastT = e.timeStamp; return; }
+                }
+                e.preventDefault();
+                let y = start + (t.clientY - y0);
+                if (y < 0) y = y / 4;  // 위로 더 끌면 고무줄처럼
+                p.style.setProperty('--y', y + 'px');
+                vel = (t.clientY - lastY) / Math.max(1, e.timeStamp - lastT);
+                lastY = t.clientY; lastT = e.timeStamp;
+            }, { passive: false });
+            const end = () => {
+                if (mode !== 'drag') { mode = null; return; }
+                mode = null;
+                p.classList.remove('dragging');
+                const y = parseFloat(p.style.getPropertyValue('--y')) || 0, h = p.offsetHeight, moved = y - start;
+                const close = () => { p.style.setProperty('--y', h + 'px'); closeAllDetails(); };
+                if (p._state === 'half') {
+                    if (moved < -8 || vel < -0.3) return sheetSet(p, 0, 'full');  // 위로 조금이라도 끌었으면 다 펴기
+                    if (moved > 90 || vel > 0.9) return close();
+                    return sheetSet(p, p._half, 'half');
+                }
+                // 펴진 상태에서 맨 위부터 아래로: 조금이면 제자리, 많이·빠르게면 절반으로(절반 단계가 없거나 아주 많이·빠르게면 닫기)
+                if (moved > (p._half ? Math.min(140, p._half * 0.4) : 120) || vel > 0.9) {
+                    if (p._half && moved < p._half + 80 && vel < 1.8) return sheetSet(p, p._half, 'half');
+                    return close();
+                }
+                sheetSet(p, 0, 'full');
+            };
+            p.addEventListener('touchend', end);
+            p.addEventListener('touchcancel', end);
+            addEventListener('resize', () => { if (p.classList.contains('active')) sheetOpen(p); });
+        }
+
         function renderDetails() {
                         APPS.forEach(a => {
                 const panel = document.getElementById('detail-' + a.id);
                 if (MEDIA[a.id]) {
                     if (!panel.querySelector('.detail-gallery')) {
                         setupGallery(a, panel);
+                        setupSheet(panel);
                         const kicker = document.createElement('span');
                         kicker.className = 'detail-kicker';
                         panel.querySelector('.detail-info').prepend(kicker);
@@ -1989,6 +2080,8 @@
                     }
                     renderGallery(a, panel);
                     renderFacts(a, panel);
+                    panel.querySelector('.sheet-ic').src = panel.querySelector('.detail-icon').src;
+                    panel.querySelector('.sheet-title').textContent = panel.querySelector('.detail-info h2').textContent;
                 } else if (!panel.querySelector('.detail-hero')) {
                     const hero = document.createElement(a.dev && !a.banner ? 'div' : 'img');
                     hero.className = 'detail-hero';
@@ -2045,6 +2138,7 @@
             document.getElementById('overlayBackdrop').classList.add('active');
             panel.classList.add('active');
             panel.scrollTop = 0;
+            if (panel.querySelector('.sheet-bar')) { panel.querySelector('.sheet-bar').classList.remove('titled'); sheetOpen(panel); }
             if (panel._gallerySync) panel._gallerySync();
             document.body.classList.add('modal-open');
             // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
