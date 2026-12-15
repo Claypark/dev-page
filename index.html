@@ -438,7 +438,8 @@
         .app-detail.has-media .app-meta-links { order: 6; }
         .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
         /* 정보 줄: 6칸(PC 한 줄, 휴대폰 3칸×2) — 지원 언어는 코드로 짧게 */
-        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(6, minmax(0, auto)); justify-content: space-between; gap: 16px 20px; }
+        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, auto)); justify-content: space-between; gap: 16px 20px; }
+        .detail-facts.few { justify-content: start; column-gap: 48px; }
         .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; }
         .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; white-space: nowrap; }
         .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
@@ -1753,7 +1754,19 @@
         // gh/ghm = PC/휴대폰 줄 높이(px), ar = 스크린샷 비율
         const MEDIA = {
             muhanpalace: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '2796 / 1290', gh: 300, video: true },
-            doughlab: { langs: ['ko', 'en', 'es'], fallback: { ja: 'en' }, n: 9, ar: '1290 / 2796', gh: 420 },
+            sheaf: { langs: ['ko', 'en', 'ja'], n: 5, ar: '1567 / 1028', gh: 300, video: true, silent: true },
+            naru: { langs: ['ko', 'en', 'es', 'ja'], n: 6, ar: '1290 / 2796', gh: 420 },
+            cannon: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '1320 / 2868', gh: 420 },
+            hoegwan: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420 },
+            dandori: { langs: ['ko'], n: 8, ar: '1290 / 2796', gh: 420 },
+            bagshot: { langs: ['ko', 'en', 'es'], n: 6, ar: '1290 / 2796', gh: 420 },
+            doughlab: { langs: ['ko', 'en', 'es'], n: 9, ar: '1290 / 2796', gh: 420 },
+            sogak: { langs: ['ko', 'en', 'es'], n: 7, ar: '1290 / 2796', gh: 420 },
+            dustler: { langs: ['ko', 'en', 'es'], n: 9, ar: '1290 / 2796', gh: 420 },
+            amen: { langs: ['ko', 'en', 'es'], n: 7, ar: '1290 / 2796', gh: 420 },
+            ounwan: { langs: ['ko', 'en', 'es'], n: 6, ar: '1080 / 2160', gh: 420 },
+            ipsomun: { langs: ['ko'], n: 6, ar: '1290 / 2796', gh: 420 },
+            jukforest: { langs: ['ko', 'en', 'es'], n: 5, ar: '1290 / 2796', gh: 420 },
         };
         // 정보 줄 — 공용 Supabase common_app_info(스토어에 실제 출시된 값, app-dash가 2시간마다 갱신). 공개 읽기 전용 키.
         const APP_INFO_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co/rest/v1/common_app_info?select=slug,first_release_at,latest_version,latest_release_at,update_count';
@@ -1811,7 +1824,7 @@
         function renderFacts(a, panel) {
             const box = panel.querySelector('.detail-facts');
             const langs = [...panel.querySelectorAll('.langs-list')].map(e => e.textContent.replace(/\s*·\s*/g, ' · ').trim()).join('');
-            const devices = [a.ios && 'iOS', a.android && 'Android'].filter(Boolean).join(' · ');
+            const devices = [a.ios && 'iOS', a.android && 'Android', a.mac && 'macOS'].filter(Boolean).join(' · ');
             const item = (v, label, cls, wide) => `<div${wide ? ' class="wide"' : ''}><strong${cls ? ` class="${cls}"` : ''}>${esc(v)}</strong>${esc(label)}</div>`;
             const draw = info => {
                 const loc = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' }[currentLang] || 'ko-KR';
@@ -1831,6 +1844,8 @@
                     parts.push(`<div title="${esc(langs)}"><strong>${esc(codes)}</strong>${esc(t('facts.langs'))}</div>`);
                 }
                 box.innerHTML = parts.join('');
+                box.style.setProperty('--n', parts.length);
+                box.classList.toggle('few', parts.length < 5);  // 스토어 정보가 없는 앱(맥·Android 전용)은 칸 수만큼
             };
             draw(null);
             loadAppInfo().then(m => { if (m[a.id]) draw(m[a.id]); });
@@ -1839,7 +1854,8 @@
         const ICON_MUTED = 'M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6', ICON_SOUND = 'M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14';
         function galleryItems(a) {
             const m = MEDIA[a.id];
-            const lang = m.langs.includes(currentLang) ? currentLang : (m.fallback && m.fallback[currentLang]) || m.langs[0];
+            // 없는 언어는 영어판, 영어판도 없으면 한국어판
+            const lang = m.langs.includes(currentLang) ? currentLang : m.langs.includes('en') ? 'en' : m.langs[0];
             // 영상은 언어별 media/<id>/<lang>/promo.mp4 (+ promo.webp 표지)
             const items = m.video ? [{ video: `media/${a.id}/${lang}/promo.mp4`, poster: `media/${a.id}/${lang}/promo.webp` }] : [];
             for (let i = 1; i <= m.n; i++) items.push({ src: `media/${a.id}/${lang}/${String(i).padStart(2, '0')}.webp` });
@@ -1854,7 +1870,7 @@
                 ? `<div class="gal-item" role="button" tabindex="0" data-i="${i}" aria-label="${esc(t('facts.video'))}" style="--ar:${m.ar}">` +
                   `<video muted loop playsinline preload="none" poster="${it.poster}" src="${it.video}" onplaying="this.parentNode.classList.add('playing')" onpause="this.parentNode.classList.remove('playing')"></video>` +
                   `<span class="gal-play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#161b22" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>` +
-                  `<button type="button" class="gal-sound" aria-label="sound">${svgIcon(ICON_MUTED, 18, 2)}</button></div>`
+                  (m.silent ? '' : `<button type="button" class="gal-sound" aria-label="sound">${svgIcon(ICON_MUTED, 18, 2)}</button>`) + '</div>'
                 : `<div class="gal-item" role="button" tabindex="0" data-i="${i}" aria-label="${esc(t('facts.shot', { n: m.video ? i : i + 1 }))}" style="--ar:${m.ar}"><img src="${it.src}" alt="" loading="lazy" decoding="async" draggable="false"></div>`).join('');
             gal.querySelector('.gal-track').scrollLeft = 0;
         }
