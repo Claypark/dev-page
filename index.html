@@ -379,7 +379,8 @@
             .app-detail {
                 width: 100%; max-width: none;
                 /* 내용이 길어도 위쪽 화면이 보이게 — 시트처럼 보이도록 높이 상한, 나머지는 시트 안에서 스크롤 */
-                max-height: 88vh; max-height: 88svh;  /* svh=주소창 뺀 실제 보이는 높이(vh만 쓰면 사파리에서 꽉 찼다) */
+                max-height: 88vh; max-height: 88svh;
+                transition: max-height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.32s;  /* svh=주소창 뺀 실제 보이는 높이(vh만 쓰면 사파리에서 꽉 찼다) */
                 overflow-y: auto;
                 overscroll-behavior: contain;
                 border-radius: 24px 24px 0 0;
@@ -390,6 +391,8 @@
                 will-change: transform;
             }
             .app-detail.closing { animation: sheetDown 0.22s ease-in forwards; }
+            /* 내용을 밀어 올리면 화면 끝까지 펴진다(맨 위로 돌아오면 다시 88%) */
+            .app-detail.expanded { max-height: 100vh; max-height: 100svh; border-radius: 0; }
             .app-detail > * { margin: 0 20px; }
             /* 손잡이 막대 */
             .app-detail::before {
@@ -2043,6 +2046,7 @@
             document.getElementById('overlayBackdrop').classList.add('active');
             panel.classList.add('active');
             panel.scrollTop = 0;
+            panel.classList.remove('expanded');
             if (panel._gallerySync) panel._gallerySync();
             document.body.classList.add('modal-open');
             // 마우스·터치로 열면 창 자체에 포커스(나중에 Esc를 눌러도 X에 파란 링이 안 뜬다), 키보드로 열면 X에
@@ -2087,6 +2091,11 @@
         document.addEventListener('pointerdown', () => { lastPointer = true; }, true);
         document.addEventListener('keydown', e => { if (['Tab', 'Enter', ' '].includes(e.key)) lastPointer = false; }, true);
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeDetail) closeAllDetails(); });
+        // 휴대폰 시트: 스크롤을 시작하면 전체로 펴고, 맨 위로 돌아오면 접는다
+        document.querySelectorAll('.app-detail').forEach(p => p.addEventListener('scroll', () => {
+            // 내용이 화면보다 넉넉히 길 때만 편다(조금 긴 내용은 펴는 순간 스크롤이 0이 돼 접혔다 폈다 반복한다)
+            if (innerWidth <= 760) p.classList.toggle('expanded', p.scrollTop > 4 && p.scrollHeight > innerHeight + 40);
+        }, { passive: true }));
         window.addEventListener('popstate', () => { if (activeDetail) closeAllDetails(true); });
 
         // ---------- Store badge click tracking ----------
