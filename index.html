@@ -399,12 +399,16 @@
             .app-detail.half { overflow-y: hidden; }
             /* 다 펴지면 화면 전체 — 모서리를 펴고 맨 위 줄은 상태바 아래로 */
             .app-detail.full { border-radius: 0; }
-            .app-detail.full > .sheet-bar { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-top: calc(8px + env(safe-area-inset-top)); height: calc(56px + env(safe-area-inset-top)); }
+            .app-detail.full > .sheet-bar { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); height: calc(52px + env(safe-area-inset-top)); }
+            /* 다 펴지면 손잡이는 네비바 뒤로 쓱 올라가 사라진다(네비바 안에 손잡이가 남아 있지 않게) */
+            .sheet-grip { transition: opacity 0.2s, transform 0.25s; }
+            .app-detail.full .sheet-grip { opacity: 0; transform: translateY(-14px); }
+            .app-detail.full .sheet-bar .close-btn { top: calc(6px + env(safe-area-inset-top)); }
             .app-detail.closing { animation: sheetDown 0.22s ease-in forwards; }
             .app-detail > * { margin: 0 20px; }
             /* 손잡이 막대 */
             /* 맨 위 줄: 손잡이 + (스크롤해 머리가 가려지면) 작은 아이콘·이름 + 닫기 */
-            .app-detail > .sheet-bar { order: -2; position: sticky; top: 0; right: auto; width: auto; z-index: 3; margin: 0; flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 64px 0 20px; transition: background-color 0.2s; }
+            .app-detail > .sheet-bar { order: -2; position: sticky; top: 0; right: auto; width: auto; z-index: 3; margin: 0; flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 64px 0 20px; transition: background-color 0.2s, height 0.25s, padding 0.25s; }
             .sheet-bar.titled { background: rgba(22, 27, 34, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(240, 246, 252, 0.06); }
             .sheet-grip { display: block; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #3a414b; }
             .sheet-ic, .sheet-title { opacity: 0; transform: translateY(4px); transition: opacity 0.18s, transform 0.18s; }
