@@ -462,9 +462,11 @@
         .app-detail.has-media .app-meta-links { order: 6; }
         .app-detail .close-btn:focus:not(:focus-visible), .app-detail:focus { outline: none; }
         /* 정보 줄: 면 위에 3칸×2(내용 폭 칸, 사이를 고르게) — 지원 언어는 코드로 짧게 */
-        .app-detail .detail-facts { order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; background: #1c2129; border-radius: 16px; padding: 18px 24px; }
-        .detail-facts div { font-size: 12.5px; color: #8b949e; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
-        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.35; overflow-wrap: anywhere; }  /* 다른 언어는 길어서 칸 안에서 줄바꿈 */
+        .app-detail .detail-facts { order: 3; position: relative; flex: none; display: flex; gap: 0; background: #1c2129; border-radius: 16px; padding: 16px 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+        .detail-facts::-webkit-scrollbar { display: none; }
+        /* 앱스토어처럼 한 줄로 늘어놓고 옆으로 민다 — 칸마다 줄바꿈 없음(다른 언어에서 두 줄로 꺾이던 것) */
+        .detail-facts div { flex: 1 0 auto; padding: 0 22px; text-align: center; font-size: 12px; color: #8b949e; white-space: nowrap; line-height: 1.35; scroll-snap-align: start; }
+        .detail-facts strong { display: block; color: #e6edf3; font-size: 15px; font-weight: 700; margin-top: 5px; line-height: 1.35; }
         .detail-facts .langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
         .detail-facts .langs span { color: #8b949e; }
         .detail-facts .live { color: #7ee2a8; }
@@ -507,8 +509,8 @@
         @media (max-width: 760px) {
             .app-detail.has-media { padding-top: 0; }
             .app-detail.has-media .detail-header { margin-top: -6px; }
-            .app-detail .detail-facts { gap: 16px 14px; padding: 16px 18px; }
-            .detail-facts strong { font-size: 14px; }
+            .app-detail .detail-facts { padding: 14px 0; }
+            .detail-facts div { padding: 0 18px; }
             .gal-track { gap: 10px; }
             .detail-gallery.land { --iw: calc(100vw - 64px); --pad: 32px; }
             /* 세로 그림은 왼쪽부터 두 장 + 다음 장 살짝(가운데 정렬이면 첫 장 왼쪽이 비어 보였다) */
@@ -1875,6 +1877,7 @@
             };
             draw(null);
             loadAppInfo().then(m => { if (m[a.id]) draw(m[a.id]); });
+            if (!box._drag) { box._drag = true; addMouseDrag(box, () => [...box.children].map(c => Math.min(c.offsetLeft, box.scrollWidth - box.clientWidth))); }
         }
         const svgIcon = (d, w = 18, sw = 2.4) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
         const ICON_MUTED = 'M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6', ICON_SOUND = 'M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14';
