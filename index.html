@@ -378,7 +378,8 @@
             .overlay-backdrop { align-items: flex-end; padding: 0; overflow: hidden; }
             .app-detail {
                 width: 100%; max-width: none;
-                max-height: 88vh;
+                /* 내용이 길어도 위쪽 화면이 보이게 — 시트처럼 보이도록 높이 상한, 나머지는 시트 안에서 스크롤 */
+                max-height: 78vh; max-height: 78svh;
                 overflow-y: auto;
                 overscroll-behavior: contain;
                 border-radius: 24px 24px 0 0;
@@ -486,8 +487,9 @@
             .detail-facts strong { font-size: 14px; }
             .gal-track { gap: 10px; }
             .detail-gallery.land { --iw: calc(100vw - 64px); --pad: 32px; }
-            .detail-gallery.port { --iw: 46vw; --pad: 27vw; }
-            .port .gal-item { width: var(--iw); height: auto; scroll-snap-align: center; }
+            /* 세로 그림은 왼쪽부터 두 장 + 다음 장 살짝(가운데 정렬이면 첫 장 왼쪽이 비어 보였다) */
+            .detail-gallery.port { --iw: 44vw; --pad: 20px; }
+            .port .gal-item { width: var(--iw); height: auto; scroll-snap-align: start; }
             .gal-item { border-radius: 14px; }
             .gv-slide { padding: 60px 12px 52px; }
         }
@@ -1769,12 +1771,13 @@
             jukforest: { langs: ['ko', 'en', 'es'], n: 5, ar: '1290 / 2796', gh: 420 },
         };
         // 정보 줄 — 공용 Supabase common_app_info(스토어에 실제 출시된 값, app-dash가 2시간마다 갱신). 공개 읽기 전용 키.
-        const APP_INFO_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co/rest/v1/common_app_info?select=slug,first_release_at,latest_version,latest_release_at,update_count';
+        const APP_INFO_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co/rest/v1/common_app_info?select=slug,first_release_at,latest_version,latest_release_at,update_count,screenshots';
         const APP_INFO_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ocm9sdW9reWp3ZGVjc21wYndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDYyMTAsImV4cCI6MjA4ODY4MjIxMH0.aj200jMjwdK3bHLDBVL0b22AJhWd3rDl9XVcWkAbcYc';
-        let appInfo = null;
+        let appInfo = null, appInfoRows = null;
         function loadAppInfo() {
             if (!appInfo) appInfo = fetch(APP_INFO_URL, { headers: { apikey: APP_INFO_KEY } })
-                .then(r => r.ok ? r.json() : []).then(rows => Object.fromEntries(rows.map(r => [r.slug, r]))).catch(() => ({}));
+                .then(r => r.ok ? r.json() : []).then(rows => Object.fromEntries(rows.map(r => [r.slug, r]))).catch(() => ({}))
+                .then(m => { appInfoRows = m; renderDetails(); return m; });  // 스토어 스크린샷이 오면 갤러리를 다시 그린다
             return appInfo;
         }
         const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1852,14 +1855,20 @@
         }
         const svgIcon = (d, w = 18, sw = 2.4) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
         const ICON_MUTED = 'M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6', ICON_SOUND = 'M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14';
-        function galleryItems(a) {
-            const m = MEDIA[a.id];
-            // 없는 언어는 영어판, 영어판도 없으면 한국어판
-            const lang = m.langs.includes(currentLang) ? currentLang : m.langs.includes('en') ? 'en' : m.langs[0];
+        // 스크린샷: App Store 공개 정보(common_app_info.screenshots, 2시간마다 갱신)를 먼저, 없으면 사이트에 둔 그림.
+        // 없는 언어는 영어판, 영어판도 없으면 한국어판
+        const pickLang = langs => langs.includes(currentLang) ? currentLang : langs.includes('en') ? 'en' : langs[0];
+        function galleryItems(a, full) {
+            const m = MEDIA[a.id], land = m.ar.split('/').map(Number).reduce((w, h) => w / h) > 1;
+            const lang = pickLang(m.langs);
             // 영상은 언어별 media/<id>/<lang>/promo.mp4 (+ promo.webp 표지)
             const items = m.video ? [{ video: `media/${a.id}/${lang}/promo.mp4`, poster: `media/${a.id}/${lang}/promo.webp` }] : [];
-            for (let i = 1; i <= m.n; i++) items.push({ src: `media/${a.id}/${lang}/${String(i).padStart(2, '0')}.webp` });
-            return { lang, items };
+            const store = appInfoRows && appInfoRows[a.id] && appInfoRows[a.id].screenshots || {};
+            const sl = Object.keys(store).length ? pickLang(Object.keys(store)) : null;
+            const w = full ? (land ? 1600 : 1000) : (land ? 1120 : 440);
+            if (sl) store[sl].forEach(u => items.push({ src: `${u}/${w}x0w.webp` }));
+            else for (let i = 1; i <= m.n; i++) items.push({ src: `media/${a.id}/${lang}/${String(i).padStart(2, '0')}.webp` });
+            return { lang: (sl ? 'store-' + sl : lang), items };
         }
         function renderGallery(a, panel) {
             const m = MEDIA[a.id], { lang, items } = galleryItems(a);
@@ -1875,7 +1884,7 @@
             gal.querySelector('.gal-track').scrollLeft = 0;
         }
         function openViewer(a, start) {
-            const { items } = galleryItems(a);
+            const { items } = galleryItems(a, true);
             const inline = document.querySelector('#detail-' + a.id + ' .gal-track video');
             viewerOpen = true;
             if (inline) inline.pause();
@@ -1961,7 +1970,7 @@
             // 영상은 화면에 60% 이상 보일 때만 소리 없이 재생, 벗어나면 멈춤
             new MutationObserver(() => { const v = track.querySelector('video'); if (v && !v._io) watchInline(v); }).observe(track, { childList: true });
             addMouseDrag(track, () => {
-                const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0, land = gal.classList.contains('land') || innerWidth <= 760;
+                const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0, land = gal.classList.contains('land');
                 return [...track.children].map(it => land ? it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2 : it.offsetLeft - pad);
             });
         }
