@@ -384,7 +384,7 @@
                 /* 최대 화면 전체(svh=주소창 뺀 실제 보이는 높이). 처음엔 절반으로 내려 두고(--y), 끌어올리면 전체로 */
                 max-height: 100vh; max-height: 100svh;
                 overflow-y: auto;
-                overscroll-behavior: contain;
+                overscroll-behavior: contain; overscroll-behavior-y: none;  /* 맨 위·아래 고무줄 스크롤 끔 — 끌어내리기와 다툰다 */
                 border-radius: 24px 24px 0 0;
                 box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
                 padding-bottom: calc(32px + env(safe-area-inset-bottom));
@@ -2040,7 +2040,10 @@
                 if (!isSheet() || mode === 'skip') return;
                 const t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
                 if (!mode) {
-                    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+                    // 펴진 상태 맨 위에서 아래로는 첫 움직임부터 잡는다 — 6px을 기다리면 그 사이 사파리가 고무줄 스크롤을 시작해
+                    // 이후 preventDefault가 안 먹고 시트가 안 내려왔다(모서리도 안 생김)
+                    const topPull = p._state === 'full' && p.scrollTop <= 0 && dy > 0 && dy >= Math.abs(dx);
+                    if (!topPull && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
                     // 옆으로 미는 건 스크린샷 줄 몫
                     if (Math.abs(dx) > Math.abs(dy)) { mode = 'skip'; return; }
                     mode = 'pending';
