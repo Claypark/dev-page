@@ -75,7 +75,7 @@
 
     .sub { font-size: 13px; font-weight: 600; color: var(--text-bright); margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .sub:first-child { margin-top: 0; }
-    .rows { display: grid; gap: 4px; }
+    .rows { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
     .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-raised); }
     .row.pick { cursor: pointer; }
     .row.pick:hover { background: var(--bg-hover); }
