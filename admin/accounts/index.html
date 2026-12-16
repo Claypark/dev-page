@@ -42,7 +42,7 @@
     @media (max-width: 900px) {
       .shell { grid-template-columns: minmax(0, 1fr); }
       .side { position: static; height: auto; padding: 12px; gap: 10px; }
-      .side .lbl, .side .foot .who { display: none; }
+      .side .lbl, .side .foot { display: none; }
       .nav { grid-auto-flow: column; overflow-x: auto; }
       .nav a { white-space: nowrap; }
       .main { padding: 14px 12px 40px; }
@@ -96,8 +96,9 @@
       .t thead { display: none; }
       .t, .t tbody, .t tr, .t td { display: block; width: 100%; }
       .t tr { padding: 8px 0; border-top: 1px solid #1f252d; }
-      .t td { border: none; padding: 2px 4px; text-align: left !important; }
-      .t td[data-l]::before { content: attr(data-l) ' '; color: var(--text-muted); font-size: 11px; }
+      .t td { display: inline-block; width: auto; border: none; padding: 2px 10px 2px 0; text-align: left !important; vertical-align: middle; }
+      .t td:first-child { display: block; }
+      .t td:empty { display: none; }
       .t tbody tr:hover td { background: none; }
     }
 
