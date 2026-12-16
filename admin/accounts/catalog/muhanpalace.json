@@ -374,5 +374,46 @@
    700,
    "outfit"
   ]
+ },
+ "prices": {
+  "copper_100": "₩1,200",
+  "copper_550": "₩5,900",
+  "copper_1200": "₩11,000",
+  "copper_2500": "₩20,000",
+  "starter_live": "₩6,900",
+  "support_small": "₩1,200",
+  "support_medium": "₩5,900",
+  "support_large": "₩11,000"
+ },
+ "notice": {
+  "_from": "앱 lib/l10n/app_ko.arb(2026-12-16) — 미리보기용",
+  "sanctionTitle": "이용이 정지된 계정이에요",
+  "sanctionReason": "사유: {reason}",
+  "sanctionUntil": "기간: {date}까지",
+  "sanctionPermanent": "기간: 영구",
+  "sanctionContact": "문의 메일",
+  "sanctionTerms": "근거: 이용약관 제8조",
+  "termsLink": "clpak.dev/muhanpalace/terms",
+  "contactMail": "clpak@clpak.dev",
+  "sanctionTakenTitle": "회수 안내",
+  "sanctionTakenBody": "부정 이용으로 얻은 것을 회수했어요.",
+  "sanctionTakenWhat": "회수한 것: {list}",
+  "sanctionTakenItems": "물건 {n}개",
+  "sanctionTakenPurchases": "결제 {n}건",
+  "sanctionTakenCopper": "구리 {n}개",
+  "sanctionTakenGoods": "소모품 {n}개",
+  "commonOk": "확인",
+  "codes": {
+   "fraud_receipt": "부정 결제(위조 영수증)",
+   "cheat": "게임 조작",
+   "abuse": "다른 이용자에게 피해를 주는 행위"
+  }
+ },
+ "productCopper": {
+  "copper_100": 100,
+  "copper_550": 550,
+  "copper_1200": 1200,
+  "copper_2500": 2500,
+  "starter_live": 550
  }
 }

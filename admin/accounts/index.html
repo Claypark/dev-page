@@ -5,32 +5,48 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
-  <title>앱 계정·제재 Admin</title>
+  <title>계정·제재 Admin</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg: #0e1117; --bg-card: #161b22; --bg-input: #0d1117; --bg-raised: #1c2129; --bg-hover: #222831;
+      --bg: #0e1117; --bg-card: #161b22; --bg-input: #0d1117; --bg-raised: #1c2129; --bg-hover: #222831; --bg-side: #11161d;
       --text: #c9d1d9; --text-muted: #8b949e; --text-bright: #f0f6fc;
-      --accent: #238636; --accent-hover: #2ea043; --danger: #f85149; --warn: #d29922; --ok: #3fb950; --link: #58a6ff;
+      --accent: #238636; --danger: #f85149; --warn: #d29922; --ok: #3fb950; --link: #58a6ff; --copper: #e0915a;
       --radius: 12px;
     }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
-    #loading-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--text-muted); font-size: 14px; }
-    #app { display: none; padding-bottom: 220px; }
-
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--bg-card); }
-    .topbar-left { display: flex; align-items: center; gap: 16px; }
-    .back-link { color: var(--text-muted); text-decoration: none; font-size: 13px; }
-    .topbar-title { font-size: 15px; font-weight: 600; color: var(--text-bright); }
-    .user-name { font-size: 13px; color: var(--text-muted); margin-right: 10px; }
-
-    .wrap { max-width: 1180px; margin: 20px auto 32px; padding: 0 20px; }
-    .panel { background: var(--bg-card); border-radius: var(--radius); padding: 20px; }
-    .panel + .panel, .cols + .panel, .panel + .cols, .head + .cols { margin-top: 16px; }
-    .panel-title { font-size: 15px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
-    .panel-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
-    .muted { font-size: 13px; color: var(--text-muted); }
+    #loading-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--text-muted); }
+    #app { display: none; }
+    a.link { color: var(--link); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    .muted { color: var(--text-muted); }
     .small { font-size: 12px; }
+    .hidden { display: none !important; }
+
+    /* ── 틀: 왼쪽 고정 사이드 + 넓은 본문 ── */
+    .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .side { background: var(--bg-side); padding: 18px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 14px; }
+    .side .brand { display: flex; justify-content: space-between; align-items: baseline; }
+    .side .brand b { font-size: 16px; color: var(--text-bright); }
+    .side .brand a { color: var(--text-muted); font-size: 12px; text-decoration: none; }
+    .side .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+    .nav { display: grid; gap: 2px; }
+    .nav a { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: 8px; color: var(--text); text-decoration: none; }
+    .nav a:hover { background: var(--bg-hover); color: var(--text-bright); }
+    .nav a.on { background: var(--bg-raised); color: var(--text-bright); font-weight: 600; }
+    .nav .cnt { font-size: 12px; color: var(--danger); }
+    .side .foot { margin-top: auto; font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .main { padding: 24px 32px 48px; min-width: 0; }
+    .main h1 { font-size: 22px; color: var(--text-bright); font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .main .meta { margin-top: 6px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .side { position: static; height: auto; padding: 12px; gap: 10px; }
+      .side .lbl, .side .foot .who { display: none; }
+      .nav { grid-auto-flow: column; overflow-x: auto; }
+      .nav a { white-space: nowrap; }
+      .main { padding: 14px 12px 40px; }
+    }
 
     .input, select.input { width: 100%; background: var(--bg-input); border: none; border-radius: 8px; color: var(--text-bright); font-size: 14px; font-family: inherit; padding: 9px 12px; }
     .input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
@@ -38,121 +54,129 @@
     .btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-bright); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn.primary { background: var(--accent); color: #fff; font-weight: 600; }
-    .btn.danger-fill { background: var(--danger); color: #fff; font-weight: 600; }
+    .btn.danger { background: var(--danger); color: #fff; font-weight: 600; }
     .btn.small { padding: 5px 10px; font-size: 12px; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip { background: var(--bg-raised); color: var(--text-muted); border: none; border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .chip { background: var(--bg-raised); color: var(--text-muted); border: none; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
     .chip:hover { color: var(--text-bright); }
-    .chip.selected { background: #1f3a2a; color: var(--text-bright); font-weight: 600; }
-    .chip.selected.red { background: #3a1f22; }
-    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
+    .chip.on { background: #1f3a2a; color: var(--text-bright); font-weight: 600; }
+    .chip.on.red { background: #3a1f22; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .badge.on { background: #1f3a2a; color: var(--ok); }
     .badge.bad { background: #3a1f22; color: var(--danger); }
     .badge.warn { background: #2a2a1a; color: var(--warn); }
     .badge.off { background: #2a2f37; color: var(--text-muted); }
     .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--text-muted); cursor: copy; }
     .id:hover { color: var(--text-bright); }
-    a.link { color: var(--link); text-decoration: none; }
 
-    .search { display: flex; gap: 8px; }
-    .results { display: grid; gap: 6px; margin-top: 12px; }
-    .result { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; text-decoration: none; color: var(--text); }
-    .result:hover { background: var(--bg-hover); }
-    .result b { color: var(--text-bright); }
+    .sec { background: var(--bg-card); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+    .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sec-h b { font-size: 15px; color: var(--text-bright); }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .grid2 > .sec { margin-top: 16px; }
+    @media (max-width: 1100px) { .grid2 { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+    @media (max-width: 900px) { .sec { padding: 14px; } }
 
-    .head h1 { font-size: 24px; color: var(--text-bright); font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .head .meta { margin-top: 6px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+    /* ── 표 ── */
+    .tw { overflow-x: auto; }
+    table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .t th { text-align: left; font-weight: 600; font-size: 12px; color: var(--text-muted); padding: 8px 10px; white-space: nowrap; user-select: none; }
+    .t th.s { cursor: pointer; }
+    .t th.s:hover, .t th.sorted { color: var(--text-bright); }
+    .t td { padding: 9px 10px; vertical-align: middle; border-top: 1px solid #1f252d; }
+    .t tbody tr:hover td { background: var(--bg-hover); }
+    .t tr.click { cursor: pointer; }
+    .t tr.child td { background: #13181f; }
+    .t td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .t .when { white-space: nowrap; color: var(--text-muted); font-size: 12px; }
+    .ico { width: 28px; height: 28px; flex: none; image-rendering: pixelated; display: inline-block; vertical-align: middle; }
+    .itm { display: flex; gap: 8px; align-items: center; }
+    /* 폰: 표를 카드 줄로 */
+    @media (max-width: 900px) {
+      .t thead { display: none; }
+      .t, .t tbody, .t tr, .t td { display: block; width: 100%; }
+      .t tr { padding: 8px 0; border-top: 1px solid #1f252d; }
+      .t td { border: none; padding: 2px 4px; text-align: left !important; }
+      .t td[data-l]::before { content: attr(data-l) ' '; color: var(--text-muted); font-size: 11px; }
+      .t tbody tr:hover td { background: none; }
+    }
 
-    .cols > .panel { margin-top: 0 !important; }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 0 12px; } .panel { padding: 16px; } .topbar { padding: 12px 14px; } }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .filters select.input, .filters .input { width: auto; min-width: 140px; }
+    .pager { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .pager .chip { min-width: 34px; }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 18px; }
-    .stat { background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+    .stat { background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
     .stat .v { font-size: 18px; font-weight: 700; color: var(--text-bright); }
-    .stat .k { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .stat.copper .v { color: #e0915a; }
-
-    .sub { font-size: 13px; font-weight: 600; color: var(--text-bright); margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .sub:first-child { margin-top: 0; }
-    .rows { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
-    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-raised); }
-    .row.pick { cursor: pointer; }
-    .row.pick:hover { background: var(--bg-hover); }
-    .row.checked { background: #3a1f22; }
-    .row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--danger); flex: none; }
-    .row .main { flex: 1; min-width: 0; }
-    .row .name { color: var(--text-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .row .tag { flex: none; font-size: 12px; color: #e0915a; }
-    .ico { width: 28px; height: 28px; flex: none; image-rendering: pixelated; display: inline-block; }
-    .stat { display: flex; gap: 8px; align-items: center; }
+    .stat .k { font-size: 12px; color: var(--text-muted); }
+    .stat.cur .v { color: var(--copper); }
     .stat .ico { width: 32px; height: 32px; }
+    .tag { color: var(--copper); font-size: 12px; white-space: nowrap; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .tl { display: grid; gap: 4px; }
-    .ev { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-raised); }
-    .ev .t { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-    .ev .what { color: var(--text-bright); }
-    .ev .d { font-size: 12px; color: var(--text-muted); margin-top: 2px; word-break: break-all; }
-    .ev.bad .what { color: var(--danger); }
+    /* ── 단계 창 ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { background: var(--bg-card); border-radius: var(--radius); width: min(980px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column; }
+    .modal .mh { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal .steps { display: flex; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .modal .steps span.on { color: var(--text-bright); font-weight: 600; }
+    .modal .mb { padding: 0 20px; overflow-y: auto; flex: 1; }
+    .modal .mf { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg-side); border-radius: 0 0 var(--radius) var(--radius); flex-wrap: wrap; }
+    .pick { display: grid; gap: 4px; }
+    .pick label { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; background: var(--bg-raised); cursor: pointer; }
+    .pick label:hover { background: var(--bg-hover); }
+    .pick label.on { background: #3a1f22; }
+    .pick input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--danger); flex: none; }
+    .pick .main2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .extra { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+    .extra label { font-size: 12px; color: var(--text-muted); display: grid; gap: 4px; }
+    @media (max-width: 900px) { .modal-bg { padding: 0; } .modal { max-height: 100vh; height: 100vh; border-radius: 0; } }
+    /* 앱 안내 판 흉내(무한팰리스 HubNoticeBoard: 어두운 판, 픽셀 글씨 느낌) */
+    .phone { background: #0b0b10; border-radius: 22px; padding: 26px 18px; width: 340px; max-width: 100%; }
+    .board { background: #24201c; border-radius: 6px; padding: 18px 16px; color: #f3ead8; font-family: 'Galmuri11', 'DungGeunMo', ui-monospace, monospace; }
+    .board .bt { font-size: 20px; margin-bottom: 8px; }
+    .board p { font-size: 12px; line-height: 1.7; }
+    .board .bl { color: #f2b54b; text-decoration: underline; font-size: 12px; }
+    .board .ok { margin-top: 12px; text-align: right; }
+    .board .ok span { background: #f2b54b; color: #24201c; padding: 5px 14px; border-radius: 4px; font-size: 12px; }
 
-    details.sanc { background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; }
-    details.sanc + details.sanc { margin-top: 6px; }
-    details.sanc summary { cursor: pointer; display: flex; gap: 10px; align-items: center; justify-content: space-between; list-style: none; }
-    details.sanc summary::-webkit-details-marker { display: none; }
-    details.sanc .line { flex: 1; min-width: 0; }
-    details.sanc .body { margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--text); word-break: break-all; }
-
-    .dock { position: fixed; left: 0; right: 0; bottom: 0; background: #11161d; box-shadow: 0 -8px 24px rgba(0,0,0,.45); z-index: 5; }
-    .dock .in { max-width: 1180px; margin: 0 auto; padding: 14px 20px 16px; display: grid; gap: 10px; }
-    .dock .lbl { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .dock .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 860px) { .dock .twocol { grid-template-columns: 1fr; } .dock .in { padding: 12px; } }
-    .dock .sum { font-size: 13px; color: var(--text-bright); }
-    .dock .go { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .dock .toggle { display: none; }
-    @media (max-width: 860px) { .dock .toggle { display: inline-block; } .dock.folded .opts { display: none; } #app { padding-bottom: 90px; } }
-    .more summary { cursor: pointer; font-size: 12px; color: var(--text-muted); }
-    .more .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
-    .more label { font-size: 12px; color: var(--text-muted); display: grid; gap: 4px; }
-    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--bg-raised); color: var(--text-bright); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 9; }
-    .hidden { display: none !important; }
-    @media (max-width: 520px) { .user-name { display: none; } .topbar-left { gap: 10px; } }
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--bg-raised); color: var(--text-bright); padding: 9px 16px; border-radius: 8px; font-size: 13px; z-index: 40; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    details.more summary { cursor: pointer; font-size: 12px; color: var(--text-muted); }
   </style>
 </head>
 <body>
 <div id="loading-screen">불러오는 중…</div>
 <div id="app">
-  <div class="topbar">
-    <div class="topbar-left"><a class="back-link" href="../">← 관리</a><span class="topbar-title">계정·제재</span><select class="input" id="appSel" style="width:auto;padding:6px 10px"></select></div>
-    <div><span class="user-name" id="user-display"></span><button class="btn small" id="logoutBtn">로그아웃</button></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><b>계정·제재</b><a href="../">← 관리</a></div>
+      <div><div class="lbl">앱</div><select class="input" id="appSel"></select></div>
+      <div><div class="lbl">계정 찾기</div><input class="input" id="q" placeholder="닉네임이나 계정 번호"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="foot"><span class="who" id="user-display"></span><button class="btn small" id="logoutBtn">로그아웃</button></div>
+    </aside>
+    <main class="main" id="view"></main>
   </div>
-  <div class="wrap">
-    <div class="panel">
-      <div class="search"><input class="input" id="q" placeholder="닉네임이나 계정 번호"><button class="btn primary" id="searchBtn">찾기</button></div>
-      <div class="results" id="results"></div>
-    </div>
-    <div id="view"></div>
-  </div>
-  <div class="dock hidden" id="dock"></div>
 </div>
+<div id="modal"></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ocm9sdW9reWp3ZGVjc21wYndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDYyMTAsImV4cCI6MjA4ODY4MjIxMH0.aj200jMjwdK3bHLDBVL0b22AJhWd3rDl9XVcWkAbcYc';
-const APP = new URLSearchParams(location.search).get('app') || 'muhanpalace';
+const P = new URLSearchParams(location.search);
+const APP = P.get('app') || 'muhanpalace';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-// 사유 코드(앱이 4개 언어 문구로 바꿔 보인다 — app_gate.dart sanctionReasonText)
-const REASONS = { fraud_receipt: '부정 결제(위조 영수증)', cheat: '게임 조작', abuse: '다른 이용자에게 피해를 주는 행위' };
-// 앱별 카탈로그(catalog/<app>.json): 아이템 이름·재화 값·아이콘·소모품·보유 현황 숫자. 없는 앱은 빈 카탈로그(id 그대로 보인다).
-let CAT = { items: {}, icons: [], goods: {}, stats: [], statIcons: {}, currency: { key: 'copper', name: '재화' } };
+// 앱별 카탈로그(catalog/<app>.json): 아이템·재화·아이콘·소모품·보유 현황 칸·가격표·상품별 재화·앱 안내 문구. 없는 앱은 빈 카탈로그.
+let CAT = { items: {}, icons: [], goods: {}, stats: [], statIcons: {}, currency: { key: 'copper', name: '재화' }, prices: {}, productCopper: {}, notice: null };
 try { const r = await fetch(`catalog/${encodeURIComponent(APP)}.json`, { cache: 'no-cache' }); if (r.ok) CAT = { ...CAT, ...(await r.json()) }; } catch {}
-const ITEMS = CAT.items, GOODS = CAT.goods, STATS = CAT.stats, STAT_ICON = CAT.statIcons, CUR = CAT.currency;
-const ICONS = new Set(CAT.icons);
-const icon = (id) => ICONS.has(id) ? `<img class="ico" src="catalog/${encodeURIComponent(APP)}/${id}.webp" alt="">` : '<span class="ico"></span>';
-let APPS = []; // common_iap_apps
+const ITEMS = CAT.items, GOODS = CAT.goods, CUR = CAT.currency, ICONS = new Set(CAT.icons);
+const REASONS = { fraud_receipt: '부정 결제(위조 영수증)', cheat: '게임 조작', abuse: '다른 이용자에게 피해를 주는 행위' };
 const PERIODS = [['none', '정지 없음'], ['1', '1일'], ['3', '3일'], ['7', '7일'], ['30', '30일'], ['perm', '영구']];
+const VERDICT = { real: ['진짜', 'on'], fake: ['가짜', 'bad'], test: ['시험', 'warn'], refund: ['환불', 'warn'], unknown: ['모름', 'off'] };
+let APPS = [];
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, storageKey: 'admin-auth' },
@@ -161,23 +185,31 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KST = 9 * 3600000;
-const kst = (v) => { if (v == null) return ''; const d = new Date(typeof v === 'number' ? v : v); return isNaN(d) ? '' : new Date(d.getTime() + KST).toISOString().slice(0, 16).replace('T', ' '); };
-const kstShort = (v) => kst(v).slice(5); // 12-16 13:05
+const kst = (v) => { if (v == null) return ''; const d = new Date(v); return isNaN(d) ? '' : new Date(d.getTime() + KST).toISOString().slice(0, 16).replace('T', ' '); };
+const kstShort = (v) => kst(v).slice(5);
+const kstDay = (v) => kst(v).slice(0, 10);
+const when = (v, precision) => precision === 'hour' ? kstShort(v).slice(0, 8) + '시경' : kstShort(v);
 const num = (n) => (typeof n === 'number' ? n.toLocaleString('ko-KR') : (n ?? '-'));
 const itemName = (id) => ITEMS[id]?.[0] ?? id;
 const itemCopper = (id, fallback) => ITEMS[id]?.[1] || fallback || 0;
-// 긴 번호: 앞 8자만 보이고 누르면 전체 복사
+const icon = (id) => ICONS.has(id) ? `<img class="ico" src="catalog/${encodeURIComponent(APP)}/${id}.webp" alt="">` : '<span class="ico"></span>';
 const idChip = (s, keep = 8) => s ? `<span class="id" data-copy="${esc(s)}" title="눌러서 복사">${esc(s.length > keep + 2 ? s.slice(0, keep) + '…' : s)}</span>` : '';
 const reasonText = (r) => REASONS[r] ?? r;
+const verdictBadge = (v) => { const [t, c] = VERDICT[v] ?? VERDICT.unknown; return `<span class="badge ${c}">${t}</span>`; };
 const link = (q) => '?' + new URLSearchParams({ app: APP, ...q }).toString();
 const appRow = () => APPS.find((a) => a.app_id === APP);
 const appName = () => appRow()?.display_name ?? APP;
+const platform = (p) => ({ play_games: 'Android · Play 게임즈', game_center: 'iOS · Game Center', anonymous: '손님(게임 로그인 없음)' }[p] ?? p ?? '');
+const hasTake = (x) => x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length;
+const isOn = (x) => x.until === null || new Date(x.until).getTime() > Date.now();
+const takeText = (x) => [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean).join(' · ');
+const stopBadge = (x) => x.until === null ? '<span class="badge bad">영구 정지</span>' : isOn(x) ? `<span class="badge bad">정지 · ${kstShort(x.until)}까지</span>` : '<span class="badge off">정지 없음</span>';
 
-function toast(msg) {
+function toast(msg, ms = 2200) {
   const t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1600);
+  setTimeout(() => t.remove(), ms);
 }
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-copy]');
@@ -185,30 +217,272 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); e.stopPropagation();
   navigator.clipboard?.writeText(c.dataset.copy).then(() => toast('복사했어요'), () => toast(c.dataset.copy));
 });
+const fail = (msg) => { $('view').innerHTML = `<div class="sec"><div style="color:var(--danger)">${esc(msg)}</div></div>`; };
+const loading = () => { $('view').innerHTML = '<div class="muted">불러오는 중…</div>'; };
 
-function fail(msg) { $('view').innerHTML = `<div class="panel" style="margin-top:16px"><div class="muted" style="color:var(--danger)">${esc(msg)}</div></div>`; $('dock').classList.add('hidden'); }
+// 표: cols = [{l: 머리, k: 정렬 키(선택), r: (row) => html, cls}], sort = {k, dir} → 머리를 누르면 onSort(k)
+function table(cols, rows, { sort, rowAttr } = {}) {
+  return `<div class="tw"><table class="t"><thead><tr>${cols.map((c) => `<th class="${c.k ? 's' : ''} ${sort?.k === c.k ? 'sorted' : ''} ${c.cls ?? ''}" ${c.k ? `data-sort="${c.k}"` : ''}>${c.l}${sort?.k === c.k ? (sort.dir === 'asc' ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map((r) => `<tr ${rowAttr ? rowAttr(r) : ''}>${cols.map((c) => `<td class="${c.cls ?? ''}" data-l="${c.l}">${c.r(r)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="muted">없음</td></tr>`}</tbody></table></div>`;
+}
+// 화면 안에서만 정렬하는 표(제재·덫)
+function clientSort(rows, sort, keyOf) {
+  if (!sort?.k) return rows;
+  const d = sort.dir === 'asc' ? 1 : -1;
+  return [...rows].sort((a, b) => { const x = keyOf(a, sort.k) ?? '', y = keyOf(b, sort.k) ?? ''; return (x > y ? 1 : x < y ? -1 : 0) * d; });
+}
+function bindSort(onSort) { for (const th of document.querySelectorAll('#view th[data-sort]')) th.addEventListener('click', () => onSort(th.dataset.sort)); }
+function bindRowLinks() { for (const tr of document.querySelectorAll('#view tr[data-href]')) tr.addEventListener('click', (e) => { if (!e.target.closest('a,[data-copy],button,input')) location.href = tr.dataset.href; }); }
+
+// ─── 결제 표(서버 페이지) ─────────────────────
+const payCols = (showUser = true) => [
+  { l: '시각', k: 'at', cls: 'when', r: (p) => p.group ? `${when(p.at, p.precision)}` : when(p.at, p.precision) },
+  { l: '상품', k: 'product', r: (p) => esc(p.product_id ?? '-') },
+  { l: '금액', cls: 'num', r: (p) => p.group ? esc(sumPrice(p.items)) : esc(CAT.prices?.[p.product_id] ?? '-') },
+  { l: '판정', k: 'verdict', r: (p) => verdictBadge(p.verdict) + (p.group ? ` <a class="link small" href="#" data-expand="${p.gid}">${p.items.length}건 ${p.open ? '접기' : '펼치기'}</a>` : '') },
+  { l: '출처', r: (p) => p.group ? '' : `<span class="small">${p.source === 'store' ? '스토어 알림' : '앱 확인'}</span>${p.error ? ` <span class="muted small">${esc(p.error)}</span>` : ''}` },
+  { l: '결제 번호', r: (p) => p.group ? `<span class="muted small">${p.items.length}건</span>` : idChip(p.ref, 14) },
+  ...(showUser ? [{ l: '계정', k: 'user', r: (p) => p.user_id ? `<a class="link" href="${link({ user: p.user_id })}">${esc(p.display_name ?? p.user_id.slice(0, 8) + '…')}</a>` : '<span class="muted small">모름</span>' }] : []),
+];
+function sumPrice(items) {
+  let won = 0;
+  for (const p of items) { const v = Number(String(CAT.prices?.[p.product_id] ?? '').replace(/[^0-9]/g, '')); if (!v) return '-'; won += v; }
+  return '₩' + won.toLocaleString('ko-KR');
+}
+// 같은 계정·같은 날 가짜는 한 줄로(펼치면 건별)
+const openGroups = new Set();
+function groupFakes(rows) {
+  const out = [];
+  for (const r of rows) {
+    const g = out[out.length - 1];
+    const key = r.verdict === 'fake' ? `${r.user_id ?? '?'}|${kstDay(r.at)}` : null;
+    if (key && g?.group && g.key === key) { g.items.push(r); continue; }
+    if (key && out.length && !out[out.length - 1].group && out[out.length - 1].verdict === 'fake' && `${out[out.length - 1].user_id ?? '?'}|${kstDay(out[out.length - 1].at)}` === key) {
+      const first = out.pop();
+      out.push({ ...first, group: true, key, gid: key, items: [first, r] });
+      continue;
+    }
+    out.push(r);
+  }
+  const flat = [];
+  for (const r of out) {
+    if (!r.group) { flat.push(r); continue; }
+    r.open = openGroups.has(r.gid);
+    flat.push(r);
+    if (r.open) flat.push(...r.items.map((x) => ({ ...x, child: true })));
+  }
+  return flat;
+}
+function payTable(rows, sort, showUser = true) {
+  return table(payCols(showUser), groupFakes(rows), { sort, rowAttr: (r) => r.child ? 'class="child"' : '' });
+}
+function bindExpand(rerender) {
+  for (const a of document.querySelectorAll('#view [data-expand]')) a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const g = a.dataset.expand;
+    openGroups.has(g) ? openGroups.delete(g) : openGroups.add(g);
+    rerender();
+  });
+}
+async function payments(args) {
+  const { data, error } = await supabase.rpc('common_admin_payments', { p_app_id: APP, ...args });
+  if (error) throw error;
+  return data;
+}
+
+// ─── 개요 ─────────────────────────────────────
+async function showOverview() {
+  loading();
+  const since = new Date(Date.now() - 30 * 86400000).toISOString();
+  const pkg = appRow()?.iap_notify_app ?? '-';
+  let pay;
+  try { pay = await payments({ p_days: null, p_limit: 10, p_offset: 0 }); } catch (e) { return fail(e.message); }
+  const [traces, fakes, fakeRcpt, sanc] = await Promise.all([
+    supabase.from('common_fraud_trace').select('*').eq('app_id', APP).gte('at', since).order('at', { ascending: false }).limit(200),
+    supabase.from('common_purchase_checks').select('*').eq('app', APP).eq('valid', false).gte('created_at', since).order('created_at', { ascending: false }).limit(200),
+    supabase.from('iap_notify_events').select('ref, product_id, received_at, detail').eq('app_id', pkg).eq('raw_type', 'fake_receipt').gte('received_at', since).order('received_at', { ascending: false }).limit(200),
+    supabase.from('common_sanctions').select('*').eq('app_id', APP).order('id', { ascending: false }).limit(100),
+  ]);
+  for (const r of [traces, fakes, fakeRcpt, sanc]) if (r.error) return fail(r.error.message);
+  const refUser = new Map();
+  for (const c of fakes.data) if (c.claimed_order_id && c.user_id) refUser.set(c.claimed_order_id, c.user_id);
+  for (const t of traces.data) if (t.user_id) for (const r of t.refs ?? []) refUser.set(r, t.user_id);
+  for (const x of sanc.data) for (const r of x.revoke_purchase_ids ?? []) refUser.set(r, x.user_id);
+  const names = await nameMap([...refUser.values(), ...traces.data.map((t) => t.user_id), ...fakes.data.map((c) => c.user_id), ...sanc.data.map((x) => x.user_id)]);
+  const who = (uid) => uid ? `<a class="link" href="${link({ user: uid })}">${esc(names.get(uid) ?? uid.slice(0, 8) + '…')}</a>` : '<span class="muted small">모름</span>';
+
+  // 확인할 것: 덫·가짜 판정·가짜 영수증 — 같은 날·같은 종류·같은 계정은 한 줄
+  const evs = [
+    ...traces.data.map((t) => ({ at: t.at, what: t.user_id ? '덫 접속(계정 연결)' : '덫 접속', uid: t.user_id, refs: t.refs ?? [], trace: t.id })),
+    ...fakes.data.map((c) => ({ at: c.created_at, what: '영수증 확인: 가짜', uid: c.user_id, refs: [c.claimed_order_id ?? `${c.platform}:${c.product_id}`] })),
+    ...fakeRcpt.data.map((e) => ({ at: e.detail?.occurred_at ?? e.received_at, precision: e.detail?.occurred_precision, what: '가짜 결제', uid: refUser.get(e.ref), refs: [e.ref] })),
+  ].sort((a, b) => new Date(b.at) - new Date(a.at));
+  const groups = [];
+  for (const e of evs) {
+    const g = groups[groups.length - 1];
+    if (g && g.what === e.what && g.uid === e.uid && kstDay(g.at) === kstDay(e.at)) { g.refs.push(...e.refs); g.n++; }
+    else groups.push({ ...e, refs: [...e.refs], n: 1 });
+  }
+  const live = sanc.data.filter((x) => isOn(x) || hasTake(x));
+  const nTodo = groups.length;
+  $('nav-cnt-traces') && ($('nav-cnt-traces').textContent = nTodo ? nTodo : '');
+
+  $('view').innerHTML = `
+    <h1>${esc(appName())} 개요</h1>
+    <div class="sec"><div class="sec-h"><b>확인할 것</b><span class="muted small">최근 30일 덫 기록·가짜 판정 · 같은 날 같은 계정은 한 줄</span></div>
+      ${groups.length ? table([
+        { l: '시각', cls: 'when', r: (g) => when(g.at, g.precision) },
+        { l: '무엇', r: (g) => `<span style="color:var(--danger)">${g.what}</span>${g.n > 1 ? ` <span class="muted small">${g.n}건</span>` : ''}` },
+        { l: '결제 번호', r: (g) => g.refs.slice(0, 2).map((r) => idChip(r, 14)).join(' ') + (g.refs.length > 2 ? ` <span class="muted small">외 ${g.refs.length - 2}</span>` : '') },
+        { l: '계정', r: (g) => who(g.uid) },
+        { l: '', r: (g) => g.trace ? `<a class="link small" href="${link({ trace: g.trace })}">덫 기록 ${g.trace}</a>` : '' },
+      ], groups) : '<div class="muted">최근 30일 의심 기록 없음</div>'}
+    </div>
+    <div class="sec"><div class="sec-h"><b>걸려 있는 제재</b><a class="link small" href="${link({ view: 'sanctions' })}">제재 전체 →</a></div>
+      ${sancTable(live, names)}
+    </div>
+    <div class="sec"><div class="sec-h"><b>최근 결제</b><span><span class="muted small">전체 ${num(pay.total)}건 · </span><a class="link" href="${link({ view: 'payments' })}">결제 전체 보기 →</a></span></div>
+      ${payTable(pay.rows, null)}
+    </div>`;
+  bindRowLinks();
+  bindExpand(showOverview);
+}
+
+async function nameMap(ids) {
+  const u = [...new Set(ids.filter(Boolean))];
+  const m = new Map();
+  if (!u.length) return m;
+  const { data } = await supabase.from('common_leaderboard_users').select('id, display_name').eq('app_id', APP).in('id', u.slice(0, 300));
+  for (const r of data ?? []) m.set(r.id, r.display_name);
+  return m;
+}
+
+// ─── 결제 전체 ────────────────────────────────
+async function showPayments() {
+  const st = { days: P.get('days') ?? '30', verdict: P.get('verdict') ?? '', product: P.get('product') ?? '', q: P.get('q') ?? '', order: P.get('order') ?? 'at_desc', page: Number(P.get('page') ?? 1) || 1 };
+  const go = (patch) => { const n = { ...st, ...patch }; const q = { view: 'payments' }; for (const k of ['days', 'verdict', 'product', 'q', 'order']) if (n[k]) q[k] = n[k]; if (n.page > 1) q.page = n.page; location.href = link(q); };
+  loading();
+  const PER = 50;
+  let d;
+  try {
+    d = await payments({ p_days: st.days === 'all' ? null : Number(st.days), p_verdict: st.verdict || null, p_product: st.product || null, p_user: st.q || null, p_order: st.order, p_limit: PER, p_offset: (st.page - 1) * PER });
+  } catch (e) { return fail(e.message); }
+  const pages = Math.max(1, Math.ceil(d.total / PER));
+  const sortKey = st.order === 'at_asc' || st.order === 'at_desc' ? 'at' : st.order;
+  const sort = { k: sortKey, dir: st.order === 'at_asc' ? 'asc' : sortKey === 'at' ? 'desc' : 'asc' };
+  const counts = Object.entries(d.counts ?? {}).map(([k, n]) => `${VERDICT[k]?.[0] ?? k} ${n}`).join(' · ');
+  const pageBtns = [];
+  for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - st.page) <= 2) pageBtns.push(i); else if (pageBtns[pageBtns.length - 1] !== '…') pageBtns.push('…');
+  const render = () => {
+    $('view').innerHTML = `
+    <h1>${esc(appName())} 결제</h1>
+    <div class="sec">
+      <div class="filters">
+        <div class="chips">${[['7', '7일'], ['30', '30일'], ['90', '90일'], ['all', '전체']].map(([k, n]) => `<button class="chip ${st.days === k ? 'on' : ''}" data-days="${k}">${n}</button>`).join('')}</div>
+        <select class="input" id="fVerdict"><option value="">판정 전체</option>${Object.entries(VERDICT).map(([k, [n]]) => `<option value="${k}" ${st.verdict === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <select class="input" id="fProduct"><option value="">상품 전체</option>${(d.products ?? []).map((p) => `<option ${st.product === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+        <input class="input" id="fUser" placeholder="계정(닉네임·번호)" value="${esc(st.q)}">
+        <span class="muted small">${num(d.total)}건${counts ? ' · ' + counts : ''}</span>
+      </div>
+    </div>
+    <div class="sec">${payTable(d.rows, sort)}
+      <div class="pager">
+        <button class="chip" data-page="${st.page - 1}" ${st.page <= 1 ? 'disabled' : ''}>이전</button>
+        ${pageBtns.map((i) => i === '…' ? '<span class="muted">…</span>' : `<button class="chip ${i === st.page ? 'on' : ''}" data-page="${i}">${i}</button>`).join('')}
+        <button class="chip" data-page="${st.page + 1}" ${st.page >= pages ? 'disabled' : ''}>다음</button>
+      </div>
+    </div>`;
+    for (const b of document.querySelectorAll('[data-days]')) b.addEventListener('click', () => go({ days: b.dataset.days, page: 1 }));
+    for (const b of document.querySelectorAll('[data-page]')) b.addEventListener('click', () => { const n = Number(b.dataset.page); if (n >= 1 && n <= pages) go({ page: n }); });
+    $('fVerdict').addEventListener('change', (e) => go({ verdict: e.target.value, page: 1 }));
+    $('fProduct').addEventListener('change', (e) => go({ product: e.target.value, page: 1 }));
+    $('fUser').addEventListener('keydown', (e) => { if (e.key === 'Enter') go({ q: e.target.value.trim(), page: 1 }); });
+    bindSort((k) => go({ order: k === 'at' ? (st.order === 'at_desc' ? 'at_asc' : 'at_desc') : k, page: 1 }));
+    bindExpand(render);
+  };
+  render();
+}
+
+// ─── 제재 전체 ────────────────────────────────
+function sancTable(rows, names, sort) {
+  return table([
+    { l: '계정', k: 'user', r: (x) => `<a class="link" href="${link({ user: x.user_id })}">${esc(names.get(x.user_id) ?? x.user_id.slice(0, 8) + '…')}</a>` },
+    { l: '상태', k: 'state', r: (x) => stopBadge(x) },
+    { l: '사유', k: 'reason', r: (x) => esc(reasonText(x.reason)) },
+    { l: '몰수', r: (x) => esc(takeText(x) || '없음') },
+    { l: '적용', r: (x) => x.applied ?? (hasTake(x) ? '<span class="muted small">-</span>' : '') },
+    { l: '등록', k: 'created', cls: 'when', r: (x) => kstShort(x.created_at) },
+  ], rows, { sort, rowAttr: (x) => `class="click" data-href="${link({ user: x.user_id })}"` });
+}
+async function showSanctions() {
+  loading();
+  const { data, error } = await supabase.from('common_sanctions').select('*').eq('app_id', APP).order('id', { ascending: false }).limit(500);
+  if (error) return fail(error.message);
+  const names = await nameMap(data.map((x) => x.user_id));
+  const { data: invs } = await supabase.from('common_inventory').select('user_id, snapshot, updated_at').eq('app_id', APP).in('user_id', [...new Set(data.map((x) => x.user_id))].slice(0, 300));
+  const inv = new Map((invs ?? []).map((r) => [r.user_id, r]));
+  for (const x of data) x.applied = appliedBadge(x, inv.get(x.user_id));
+  let sort = { k: 'created', dir: 'desc' };
+  const key = (x, k) => ({ user: names.get(x.user_id) ?? x.user_id, state: isOn(x) ? 1 : 0, reason: reasonText(x.reason), created: x.created_at }[k]);
+  const render = () => {
+    $('view').innerHTML = `<h1>${esc(appName())} 제재</h1><div class="sec">${sancTable(clientSort(data, sort, key), names, sort)}</div>`;
+    bindRowLinks();
+    bindSort((k) => { sort = { k, dir: sort.k === k && sort.dir === 'desc' ? 'asc' : 'desc' }; render(); });
+  };
+  render();
+}
+function appliedBadge(x, inv) {
+  if (!hasTake(x)) return '';
+  if (!inv || new Date(inv.updated_at) < new Date(x.created_at)) return '<span class="badge off">적용 전</span>';
+  const s = inv.snapshot ?? {}, owned = new Set(s.owned ?? []), revoked = new Set(s.revoked ?? []);
+  const ok = (x.take_items ?? []).every((i) => !owned.has(i)) && (x.revoke_purchase_ids ?? []).every((r) => revoked.has(r) || !(s.purchases ?? []).includes(r));
+  return ok ? '<span class="badge on">적용됨</span>' : '<span class="badge warn">확인 필요</span>';
+}
+
+// ─── 덫 기록 전체 ─────────────────────────────
+async function showTraces() {
+  loading();
+  const { data, error } = await supabase.from('common_fraud_trace').select('*').eq('app_id', APP).order('at', { ascending: false }).limit(500);
+  if (error) return fail(error.message);
+  const names = await nameMap(data.map((t) => t.user_id));
+  let sort = { k: 'at', dir: 'desc' };
+  const key = (t, k) => ({ at: t.at, ip: t.ip, user: names.get(t.user_id) ?? '' }[k]);
+  const render = () => {
+    $('view').innerHTML = `<h1>${esc(appName())} 덫 기록</h1><div class="sec"><div class="sec-h"><b>가짜 결제·덫에 걸린 접속</b><span class="muted small">행을 누르면 계정 후보</span></div>${table([
+      { l: '시각', k: 'at', cls: 'when', r: (t) => kstShort(t.at) },
+      { l: '번호', r: (t) => `<span class="muted">${t.id}</span>` },
+      { l: 'IP', k: 'ip', r: (t) => esc(t.ip ?? '?') },
+      { l: '결제 번호', r: (t) => (t.refs ?? []).slice(0, 2).map((r) => idChip(r, 14)).join(' ') + ((t.refs ?? []).length > 2 ? ` <span class="muted small">외 ${t.refs.length - 2}</span>` : '') },
+      { l: '계정', k: 'user', r: (t) => t.user_id ? `<a class="link" href="${link({ user: t.user_id })}">${esc(names.get(t.user_id) ?? t.user_id.slice(0, 8) + '…')}</a>` : '<span class="muted small">모름</span>' },
+      { l: '기기', r: (t) => `<span class="muted small">${esc((t.ua ?? '').slice(0, 40))}</span>` },
+    ], clientSort(data, sort, key), { sort, rowAttr: (t) => `class="click" data-href="${link({ trace: t.id })}"` })}</div>`;
+    bindRowLinks();
+    bindSort((k) => { sort = { k, dir: sort.k === k && sort.dir === 'desc' ? 'asc' : 'desc' }; render(); });
+  };
+  render();
+}
 
 // ─── 찾기 ─────────────────────────────────────
-async function search() {
-  const q = $('q').value.trim();
-  if (!q) return;
-  let req = supabase.from('common_leaderboard_users').select('id, display_name, provider, created_at').eq('app_id', APP).order('created_at', { ascending: false }).limit(30);
+async function showSearch(q) {
+  loading();
+  let req = supabase.from('common_leaderboard_users').select('id, display_name, provider, created_at, updated_at').eq('app_id', APP).order('created_at', { ascending: false }).limit(50);
   req = UUID_RE.test(q) ? req.eq('id', q) : req.ilike('display_name', `%${q}%`);
   const { data, error } = await req;
-  if (error) return ($('results').innerHTML = `<div class="muted">${esc(error.message)}</div>`);
-  $('results').innerHTML = data.length
-    ? data.map((u) => `<a class="result" href="${link({ user: u.id })}"><span><b>${esc(u.display_name ?? '이름 없음')}</b> <span class="muted small">${platform(u.provider)}</span></span><span class="muted small">가입 ${kst(u.created_at)}</span></a>`).join('')
-    : '<div class="muted">찾는 계정이 없어요</div>';
+  if (error) return fail(error.message);
+  $('view').innerHTML = `<h1>"${esc(q)}" 찾기</h1><div class="sec">${table([
+    { l: '닉네임', r: (u) => `<a class="link" href="${link({ user: u.id })}">${esc(u.display_name ?? '이름 없음')}</a>` },
+    { l: '플랫폼', r: (u) => `<span class="small">${platform(u.provider)}</span>` },
+    { l: '계정 번호', r: (u) => idChip(u.id, 8) },
+    { l: '가입', cls: 'when', r: (u) => kst(u.created_at) },
+    { l: '마지막', cls: 'when', r: (u) => kst(u.updated_at) },
+  ], data, { rowAttr: (u) => `class="click" data-href="${link({ user: u.id })}"` })}</div>`;
+  bindRowLinks();
 }
-$('searchBtn').addEventListener('click', search);
-$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); });
-const platform = (p) => ({ play_games: 'Android · Play 게임즈', game_center: 'iOS · Game Center', anonymous: '손님(게임 로그인 없음)' }[p] ?? p ?? '');
 
-// ─── 계정 상세 ─────────────────────────────────
-let pick; // 제재 등록에 담을 것
-
+// ─── 계정 상세(보기 전용 + 몰수하기·정지하기) ───────
+let U; // 지금 보는 계정 자료(단계 창이 쓴다)
 async function showUser(uid) {
-  $('view').innerHTML = '<div class="panel" style="margin-top:16px"><div class="muted">불러오는 중…</div></div>';
+  loading();
   const [user, inv, prof, score, sanc, checks, traces] = await Promise.all([
     supabase.from('common_leaderboard_users').select('*').eq('id', uid).eq('app_id', APP).maybeSingle(),
     supabase.from('common_inventory').select('*').eq('app_id', APP).eq('user_id', uid).maybeSingle(),
@@ -221,18 +495,15 @@ async function showUser(uid) {
   for (const r of [user, inv, prof, score, sanc, checks, traces]) if (r.error) return fail(r.error.message);
   if (!user.data) return fail(`그런 ${appName()} 계정이 없어요: ` + uid);
   const u = user.data, s = inv.data?.snapshot ?? null, sanctions = sanc.data;
-
-  // 이 계정에 이어진 결제 번호: 보유 현황 결제 · 검증 기록 · 덫 기록 · 제재에 적힌 결제
   const purchases = s?.purchases ?? [];
   const linked = new Set([...purchases, ...checks.data.map((c) => c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
   let notify = [];
   if (linked.size) {
-    const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
+    const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at, sandbox, detail').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
     if (error) return fail(error.message);
     notify = data;
   }
   const fakeRefs = new Set([...notify.filter((e) => e.raw_type === 'fake_receipt').map((e) => e.ref), ...checks.data.filter((c) => c.valid === false).map((c) => c.claimed_order_id)]);
-  // 같은 IP 다른 기록
   const ips = [...new Set(traces.data.map((t) => t.ip).filter(Boolean))];
   let sameIp = [];
   if (ips.length) {
@@ -240,291 +511,238 @@ async function showUser(uid) {
     if (error) return fail(error.message);
     sameIp = data;
   }
-
-  const now = Date.now();
-  const active = sanctions.filter((x) => x.until === null || new Date(x.until).getTime() > now);
-  const anyTake = sanctions.some((x) => (x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length));
-  const badge = active.length ? `<span class="badge bad">정지 중${active[0].until ? ' · ' + kstShort(active[0].until) + '까지' : ' · 영구'}</span>`
-    : '<span class="badge on">정상</span>';
-  const lastSeen = [u.updated_at, inv.data?.updated_at, prof.data?.updated_at, score.data?.submitted_at, checks.data[0]?.created_at].filter(Boolean).sort().pop();
-
-  // 아이템: 보유 현황이 있으면 그 소유, 없으면 구리로 파는 것 전체에서 고른다
-  const takenBefore = new Set(sanctions.flatMap((x) => x.take_items ?? []));
-  const owned = s ? (s.owned ?? []) : [];
-  const ownedCopper = s?.ownedCopper ?? {};
-  const itemRows = (ids, note) => ids.map((id) => {
-    const c = itemCopper(id, ownedCopper[id]);
-    const worn = s && (s.outfit === id || s.weaponSkin === id);
-    return `<label class="row pick"><input type="checkbox" data-item="${esc(id)}">${icon(id)}<div class="main"><div class="name">${esc(itemName(id))}${worn ? ' <span class="badge off">장착 중</span>' : ''}${takenBefore.has(id) ? ' <span class="badge warn">이미 몰수 지정</span>' : ''}</div><div class="id">${esc(id)}</div></div>${c ? `<span class="tag">${CUR.name} ${num(c)}</span>` : (note ?? '')}</label>`;
-  }).join('');
-  const copperOnly = Object.entries(ITEMS).filter(([, v]) => v[1] > 0 && v[2] !== 'weapon').map(([k]) => k);
-
-  // 결제 줄
+  const revokedSet = new Set([...(s?.revoked ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])]);
+  // 이 계정 결제 줄(결제 표와 같은 모양)
   const payRows = [...linked].map((id) => {
-    const g = s?.grants?.[id];
     const ck = checks.data.find((c) => c.claimed_order_id === id);
     const ev = notify.find((e) => e.ref === id);
-    const state = fakeRefs.has(id) ? '<span class="badge bad">가짜</span>' : ck?.valid ? `<span class="badge on">진짜${ck.test ? '·시험' : ''}</span>` : '<span class="badge off">확인 안 됨</span>';
-    const got = g ? `${CUR.name} ${num(g.c)}${g.p ? ' · 파스 ' + g.p : ''}${g.a?.length ? ' · ' + g.a.map(itemName).join(', ') : ''}` : (purchases.includes(id) ? '받음(내역 없음)' : '');
-    const revoked = (s?.revoked ?? []).includes(id) || sanctions.some((x) => (x.revoke_purchase_ids ?? []).includes(id));
-    return `<label class="row pick"><input type="checkbox" data-revoke="${esc(id)}" ${revoked ? 'disabled' : ''}><div class="main"><div class="name">${idChip(id, 14)} ${state}${revoked ? ' <span class="badge warn">회수 지정됨</span>' : ''}</div><div class="muted small">${esc([ck?.product_id ?? ev?.product_id, got, ev ? kst(ev.received_at) : ck ? kst(ck.created_at) : ''].filter(Boolean).join(' · '))}</div></div></label>`;
-  }).join('');
+    const verdict = fakeRefs.has(id) ? 'fake' : ev?.kind === 'refund' ? 'refund' : ck ? (ck.valid ? (ck.test ? 'test' : 'real') : 'fake') : ev ? (ev.sandbox ? 'test' : 'real') : 'unknown';
+    return { at: ev?.detail?.occurred_at ?? ev?.received_at ?? ck?.created_at ?? null, precision: ev?.detail?.occurred_precision, product_id: ck?.product_id ?? ev?.product_id, ref: id, verdict, source: ev ? 'store' : ck ? 'verify' : 'device', user_id: uid, display_name: u.display_name, grant: s?.grants?.[id], revoked: revokedSet.has(id) };
+  }).sort((a, b) => new Date(b.at ?? 0) - new Date(a.at ?? 0));
+  const ownedItems = s ? (s.owned ?? []).filter((i) => ITEMS[i]?.[2] !== 'weapon') : [];
+  const copperOnly = Object.entries(ITEMS).filter(([, v]) => v[1] > 0 && v[2] !== 'weapon').map(([k]) => k);
+  const takenBefore = new Set(sanctions.flatMap((x) => x.take_items ?? []));
+  U = { uid, u, s, sanctions, payRows, ownedItems, copperOnly, takenBefore, fakeRefs };
 
-  // 의심 근거 타임라인
+  const active = sanctions.filter(isOn);
+  const badge = active.length ? stopBadge(active[0]) : '<span class="badge on">정상</span>';
+  const lastSeen = [u.updated_at, inv.data?.updated_at, prof.data?.updated_at, score.data?.submitted_at, checks.data[0]?.created_at].filter(Boolean).sort().pop();
   const events = [
-    ...notify.filter((e) => e.raw_type === 'fake_receipt').map((e) => ({ at: e.received_at, bad: true, what: '가짜 결제로 확인', d: `${idChip(e.ref, 14)} ${esc(e.product_id ?? '')}` })),
-    ...checks.data.filter((c) => c.valid === false).map((c) => ({ at: c.created_at, bad: true, what: '영수증 검증: 가짜', d: `${idChip(c.claimed_order_id, 14)} ${esc(c.product_id)} · ${esc(c.error ?? '')}` })),
-    ...traces.data.map((t) => ({ at: t.at, bad: true, what: '덫에 걸린 접속', d: `IP ${esc(t.ip ?? '?')} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>${(t.refs ?? []).length ? ' · 결제 ' + t.refs.length + '건' : ''}` })),
-    ...sameIp.map((t) => ({ at: t.at, bad: false, what: '같은 IP의 다른 기록', d: `IP ${esc(t.ip)} · ${t.user_id ? `<a class="link" href="${link({ user: t.user_id })}">다른 계정</a>` : '계정 모름'} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>` })),
+    ...notify.filter((e) => e.raw_type === 'fake_receipt').map((e) => ({ at: e.detail?.occurred_at ?? e.received_at, precision: e.detail?.occurred_precision, what: '가짜 결제', d: `${idChip(e.ref, 14)} ${esc(e.product_id ?? '')}` })),
+    ...checks.data.filter((c) => c.valid === false).map((c) => ({ at: c.created_at, what: '영수증 확인: 가짜', d: `${idChip(c.claimed_order_id, 14)} ${esc(c.product_id)} · ${esc(c.error ?? '')}` })),
+    ...traces.data.map((t) => ({ at: t.at, what: '덫에 걸린 접속', d: `IP ${esc(t.ip ?? '?')} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>` })),
+    ...sameIp.map((t) => ({ at: t.at, what: '같은 IP의 다른 기록', d: `IP ${esc(t.ip)} · ${t.user_id ? `<a class="link" href="${link({ user: t.user_id })}">다른 계정</a>` : '계정 모름'} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>` })),
   ].sort((a, b) => new Date(b.at) - new Date(a.at));
-  // 같은 분·같은 종류는 한 줄로 묶는다(가짜 결제 34건이 한꺼번에 적힌 경우)
   const grouped = [];
   for (const e of events) {
-    const last = grouped[grouped.length - 1];
-    if (last && last.what === e.what && kstShort(last.at) === kstShort(e.at)) last.ds.push(e.d);
-    else grouped.push({ ...e, ds: [e.d] });
+    const g = grouped[grouped.length - 1];
+    if (g && g.what === e.what && kstDay(g.at) === kstDay(e.at)) g.ds.push(e.d); else grouped.push({ ...e, ds: [e.d] });
   }
-
-  const sancRow = (x) => {
-    const on = x.until === null || new Date(x.until).getTime() > now;
-    const stop = x.until === null ? '영구 정지' : on ? `정지 · ${kstShort(x.until)}까지` : (new Date(x.until).getTime() - new Date(x.created_at).getTime() < 120000 ? '정지 없음' : `정지 끝남(${kstShort(x.until)})`);
-    const parts = [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean);
-    return `<details class="sanc"><summary><span class="line"><span class="badge ${on ? 'bad' : 'off'}">${stop}</span> ${esc(reasonText(x.reason))}<div class="muted small" style="margin-top:4px">${parts.length ? '몰수 ' + parts.join(' · ') : '몰수 없음'} · 등록 ${kst(x.created_at)}</div></span>${on ? `<button class="btn small" data-release="${x.id}">정지 풀기</button>` : ''}</summary>
-      <div class="body">${x.take_items?.length ? '<b>물건</b> ' + x.take_items.map((i) => esc(itemName(i))).join(', ') + '<br>' : ''}${x.revoke_purchase_ids?.length ? '<b>결제</b> ' + x.revoke_purchase_ids.map((i) => idChip(i, 14)).join(' ') + '<br>' : ''}${Object.keys(x.take_consumables ?? {}).length ? '<b>소모품</b> ' + Object.entries(x.take_consumables).map(([k, v]) => `${GOODS[k] ?? k} ${v}`).join(', ') : ''}<div class="muted small">제재 번호 ${x.id}</div></div></details>`;
-  };
-
-  $('view').innerHTML = `
-  <div class="panel head" style="margin-top:16px">
-    <h1>${esc(u.display_name ?? '이름 없음')} ${badge}${anyTake ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
-    <div class="meta">${idChip(uid, 8)} · ${platform(u.provider)} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div>
-  </div>
-  <div class="cols">
-    <div class="panel">
-      <div class="panel-title">보유</div>
-      <div class="panel-desc">${s ? `앱이 올린 보유 현황 · ${kst(inv.data.updated_at)} 기준` : `이 계정은 아직 보유 현황을 올리지 않았어요${CAT.noInventoryNote ? '(' + esc(CAT.noInventoryNote) + ')' : ''}.${copperOnly.length ? ` 아래 물건은 ${esc(CUR.name)}로 파는 것 전체예요.` : ''}`}</div>
-      ${s ? `<div class="stats">${STATS.map(([k, n]) => `<div class="stat ${k === CUR.key ? 'copper' : ''}">${STAT_ICON[k] ? icon(STAT_ICON[k]) : ''}<div><div class="v">${num(s[k])}</div><div class="k">${n}</div></div></div>`).join('')}</div>` : ''}
-      <div class="sub"><span>물건 <span class="muted small">체크하면 몰수에 담겨요</span></span></div>
-      <div class="rows">${s ? (itemRows(owned.filter((i) => ITEMS[i]?.[2] !== 'weapon')) || '<div class="muted">없음</div>') : itemRows(copperOnly)}</div>
-      ${s?.copperLog?.length ? `<div class="sub"><span>${esc(CUR.name)} 사용 <span class="muted small">기기 최근 ${s.copperLog.length}건</span></span></div>
-      <details class="more"><summary>펼치기</summary><div class="rows" style="margin-top:8px">${s.copperLog.slice().reverse().map((e) => `<div class="row"><span class="muted small" style="width:92px;flex:none">${kstShort(e[0])}</span>${icon(e[1])}<span class="main">${esc(itemName(e[1]))}</span><span class="tag">${esc(CUR.name)} ${num(e[2])}</span></div>`).join('')}</div></details>` : ''}
+  const itemList = s ? ownedItems : [];
+  const render = () => {
+    $('view').innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+      <div><h1>${esc(u.display_name ?? '이름 없음')} ${badge}${sanctions.some(hasTake) ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
+        <div class="meta">${idChip(uid, 8)} · ${platform(u.provider)} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div></div>
+      <div class="actions"><button class="btn danger" id="takeBtn">몰수하기</button><button class="btn danger" id="banBtn">정지하기</button></div>
     </div>
-    <div class="panel">
-      <div class="panel-title">의심 근거</div>
-      <div class="panel-desc">가짜 결제·덫에 걸린 접속, 같은 IP의 다른 기록. 같은 IP는 우연일 수 있어요.</div>
-      <div class="tl">${grouped.map((e) => `<div class="ev ${e.bad ? 'bad' : ''}"><div class="t">${kstShort(e.at)}</div><div><div class="what">${e.what}${e.ds.length > 1 ? ` <span class="muted small">${e.ds.length}건</span>` : ''}</div>${e.ds.length > 1 ? `<details class="more"><summary>펼치기</summary>${e.ds.map((d) => `<div class="d">${d}</div>`).join('')}</details>` : `<div class="d">${e.d}</div>`}</div></div>`).join('') || '<div class="muted">없음</div>'}</div>
-      <div class="sub"><span>결제 <span class="muted small">체크하면 회수에 담겨요</span></span><span class="muted small">${linked.size}건 · 가짜 ${[...linked].filter((i) => fakeRefs.has(i)).length}</span></div>
-      <div class="rows">${payRows || '<div class="muted">없음</div>'}</div>
+    <div class="grid2">
+      <div class="sec"><div class="sec-h"><b>보유</b><span class="muted small">${s ? `앱이 올린 보유 현황 · ${kst(inv.data.updated_at)}` : `보유 현황 없음${CAT.noInventoryNote ? '(' + esc(CAT.noInventoryNote) + ')' : ''}`}</span></div>
+        ${s && CAT.stats.length ? `<div class="stats">${CAT.stats.map(([k, n]) => `<div class="stat ${k === CUR.key ? 'cur' : ''}">${CAT.statIcons[k] ? icon(CAT.statIcons[k]) : ''}<div><div class="v">${num(s[k])}</div><div class="k">${n}</div></div></div>`).join('')}</div>` : ''}
+        ${s ? `<div style="margin-top:14px">${table([
+          { l: '물건', r: (i) => `<span class="itm">${icon(i)}<span>${esc(itemName(i))}${s.outfit === i || s.weaponSkin === i ? ' <span class="badge off">장착</span>' : ''}${takenBefore.has(i) ? ' <span class="badge warn">몰수 지정</span>' : ''}</span></span>` },
+          { l: CUR.name, cls: 'num', r: (i) => { const c = itemCopper(i, s.ownedCopper?.[i]); return c ? `<span class="tag">${num(c)}</span>` : ''; } },
+        ], itemList)}</div>` : ''}
+        ${s?.copperLog?.length ? `<details class="more" style="margin-top:12px"><summary>${esc(CUR.name)} 사용 기록 ${s.copperLog.length}건</summary>${table([
+          { l: '시각', cls: 'when', r: (e) => kstShort(e[0]) }, { l: '물건', r: (e) => `<span class="itm">${icon(e[1])}${esc(itemName(e[1]))}</span>` }, { l: CUR.name, cls: 'num', r: (e) => `<span class="tag">${num(e[2])}</span>` },
+        ], s.copperLog.slice().reverse())}</details>` : ''}
+      </div>
+      <div class="sec"><div class="sec-h"><b>의심 근거</b><span class="muted small">같은 IP는 우연일 수 있어요</span></div>
+        ${grouped.length ? table([
+          { l: '시각', cls: 'when', r: (e) => when(e.at, e.precision) },
+          { l: '무엇', r: (e) => `<span style="color:${e.what.startsWith('같은') ? 'var(--text)' : 'var(--danger)'}">${e.what}</span>${e.ds.length > 1 ? ` <span class="muted small">${e.ds.length}건</span>` : ''}` },
+          { l: '자세히', r: (e) => e.ds.length > 1 ? `<details class="more"><summary>펼치기</summary>${e.ds.map((d) => `<div class="small">${d}</div>`).join('')}</details>` : `<span class="small">${e.ds[0]}</span>` },
+        ], grouped) : '<div class="muted">없음</div>'}
+      </div>
     </div>
-  </div>
-  <div class="panel">
-    <div class="panel-title">제재 이력</div>
-    ${sanctions.length ? sanctions.map(sancRow).join('') : '<div class="muted">없음</div>'}
-  </div>`;
-
-  for (const b of document.querySelectorAll('[data-release]')) {
-    b.addEventListener('click', async (e) => {
-      e.preventDefault();
+    <div class="sec"><div class="sec-h"><b>결제</b><span class="muted small">${payRows.length}건 · 가짜 ${payRows.filter((p) => p.verdict === 'fake').length} · 회수 지정 ${payRows.filter((p) => p.revoked).length}</span></div>${payTable(payRows, null, false)}</div>
+    <div class="sec"><div class="sec-h"><b>제재 이력</b></div>${table([
+      { l: '등록', cls: 'when', r: (x) => kst(x.created_at) },
+      { l: '상태', r: (x) => stopBadge(x) },
+      { l: '사유', r: (x) => esc(reasonText(x.reason)) },
+      { l: '몰수', r: (x) => x.take_items?.length || x.revoke_purchase_ids?.length ? `<details class="more"><summary>${esc(takeText(x))}</summary><div class="small" style="margin-top:6px;line-height:1.7">${x.take_items?.length ? '물건 ' + x.take_items.map((i) => esc(itemName(i))).join(', ') + '<br>' : ''}${x.revoke_purchase_ids?.length ? '결제 ' + x.revoke_purchase_ids.map((i) => idChip(i, 14)).join(' ') : ''}</div></details>` : esc(takeText(x) || '없음') },
+      { l: '', r: (x) => isOn(x) ? `<button class="btn small" data-release="${x.id}">정지 풀기</button>` : '' },
+    ], sanctions)}</div>`;
+    $('takeBtn').addEventListener('click', () => openWizard('take'));
+    $('banBtn').addEventListener('click', () => openWizard('ban'));
+    bindExpand(render);
+    for (const b of document.querySelectorAll('[data-release]')) b.addEventListener('click', async () => {
       if (!confirm('이 정지를 지금 풀까요? 이미 적용된 몰수는 되돌리지 않아요.')) return;
-      const { error } = await supabase.from('common_sanctions').update({ until: new Date().toISOString() }).eq('id', b.dataset.release);
+      const { error } = await supabase.from('common_sanctions').update({ until: new Date().toISOString() }).eq('id', b.dataset.release).eq('app_id', APP);
       if (error) return alert(error.message);
+      toast('정지를 풀었어요');
       showUser(uid);
     });
-  }
-  pick = { uid, period: 'none', reason: 'fraud_receipt', open: false }; // 좁은 화면은 접어 두고 요약·등록만
-  renderDock();
-  for (const c of document.querySelectorAll('#view input[type=checkbox]')) c.addEventListener('change', () => { c.closest('.row')?.classList.toggle('checked', c.checked); renderDock(); });
+  };
+  render();
 }
 
-// ─── 아래 고정: 제재 등록 ──────────────────────
-function chosen() {
-  const items = [...document.querySelectorAll('#view [data-item]:checked')].map((i) => i.dataset.item);
-  const revoke = [...document.querySelectorAll('#view [data-revoke]:checked')].map((i) => i.dataset.revoke);
-  const goods = {};
-  for (const i of document.querySelectorAll('#dock [data-goods]')) if (Number(i.value) > 0) goods[i.dataset.goods] = Math.floor(Number(i.value));
-  const copper = Number($('takeCopper')?.value) > 0 ? Math.floor(Number($('takeCopper').value)) : null;
-  return { items, revoke, goods, copper, minZero: $('minZero')?.checked ?? false };
+// ─── 단계 창: 1 고르기 → 2 사유·기간 → 3 미리보기·등록 ───
+let W;
+function openWizard(mode) {
+  W = { mode, step: mode === 'ban' ? 2 : 1, items: new Set(), revoke: new Set(), copper: '', minZero: false, goods: {}, period: mode === 'ban' ? '7' : 'none', reason: 'fraud_receipt', other: '' };
+  renderWizard();
 }
-function summary(c) {
-  const p = PERIODS.find(([k]) => k === pick.period)[1];
-  const t = [c.items.length && `물건 ${c.items.length}개`, c.revoke.length && `결제 ${c.revoke.length}건 회수`, c.copper && `${CUR.name} ${num(c.copper)} 빼기`, c.minZero && `${CUR.name}를 0 이하로`, Object.keys(c.goods).length && '소모품 ' + Object.entries(c.goods).map(([k, v]) => `${GOODS[k]} ${v}`).join(', ')].filter(Boolean);
-  return `${p} · ${t.length ? '몰수 ' + t.join(' · ') : '몰수 없음'}`;
+const closeWizard = () => { $('modal').innerHTML = ''; };
+function grantCopper(p) { return p.grant?.c ?? CAT.productCopper?.[p.product_id] ?? 0; }
+function picked() {
+  const itemsCopper = [...W.items].reduce((a, i) => a + itemCopper(i, U.s?.ownedCopper?.[i]), 0);
+  const payCopper = U.payRows.filter((p) => W.revoke.has(p.ref)).reduce((a, p) => a + grantCopper(p), 0);
+  const copper = Number(W.copper) > 0 ? Math.floor(Number(W.copper)) : null;
+  const goods = Object.fromEntries(Object.entries(W.goods).filter(([, v]) => Number(v) > 0).map(([k, v]) => [k, Math.floor(Number(v))]));
+  return { itemsCopper, payCopper, copper, goods, nGoods: Object.values(goods).reduce((a, b) => a + b, 0) };
 }
-function renderDock() {
-  const d = $('dock');
-  const keep = { copper: $('takeCopper')?.value ?? '', minZero: $('minZero')?.checked ?? false, other: $('otherReason')?.value ?? '', goods: Object.fromEntries([...document.querySelectorAll('#dock [data-goods]')].map((i) => [i.dataset.goods, i.value])), open: document.querySelector('#dock details')?.open ?? false };
-  d.classList.remove('hidden');
-  d.classList.toggle('folded', !pick.open);
-  d.innerHTML = `<div class="in">
-    <div class="opts twocol">
-      <div><div class="lbl">정지 기간</div><div class="chips">${PERIODS.map(([k, n]) => `<button class="chip ${pick.period === k ? 'selected' + (k === 'none' ? '' : ' red') : ''}" data-period="${k}">${n}</button>`).join('')}</div></div>
-      <div><div class="lbl">사유 <span class="small">(앱에는 그 사람 언어로 보여요, 기타는 적은 그대로)</span></div><div class="chips">${Object.entries(REASONS).map(([k, n]) => `<button class="chip ${pick.reason === k ? 'selected' : ''}" data-reason="${k}">${n}</button>`).join('')}<button class="chip ${pick.reason === 'other' ? 'selected' : ''}" data-reason="other">기타</button></div>
-        ${pick.reason === 'other' ? `<input class="input" id="otherReason" placeholder="사유 직접 쓰기" style="margin-top:8px" value="${esc(keep.other)}">` : ''}</div>
-    </div>
-    <details class="more opts" ${keep.open ? 'open' : ''}><summary>${esc(CUR.name)}${Object.keys(GOODS).length ? '·소모품' : ''}도 빼기</summary><div class="grid">
-      <label>${esc(CUR.name)} 빼기<input class="input" type="number" min="0" id="takeCopper" value="${esc(keep.copper)}"></label>
-      <label style="align-self:end;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--text)"><input type="checkbox" id="minZero" ${keep.minZero ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--danger)"> ${esc(CUR.name)}를 0 이하로</label>
-      ${Object.entries(GOODS).map(([k, n]) => `<label>${n} 빼기<input class="input" type="number" min="0" data-goods="${k}" value="${esc(keep.goods[k] ?? '')}"></label>`).join('')}
-    </div></details>
-    <div class="go"><span class="sum" id="sum"></span><span style="display:flex;gap:8px"><button class="btn toggle" id="toggleBtn">${pick.open ? '접기' : '기간·사유 고르기'}</button><button class="btn danger-fill" id="submitBtn">제재 등록</button></span></div>
-  </div>`;
-  $('sum').textContent = summary(chosen());
-  for (const b of d.querySelectorAll('[data-period]')) b.addEventListener('click', () => { pick.period = b.dataset.period; renderDock(); });
-  for (const b of d.querySelectorAll('[data-reason]')) b.addEventListener('click', () => { pick.reason = b.dataset.reason; renderDock(); });
-  for (const i of d.querySelectorAll('input')) i.addEventListener('input', () => ($('sum').textContent = summary(chosen())));
-  $('submitBtn').addEventListener('click', submit);
-  $('toggleBtn').addEventListener('click', () => { pick.open = !pick.open; renderDock(); });
+function wizardSummary() {
+  const c = picked();
+  const takes = [W.items.size && `물건 ${W.items.size}개(${CUR.name} ${num(c.itemsCopper)})`, W.revoke.size && `결제 ${W.revoke.size}건(${CUR.name} ${num(c.payCopper)})`, c.copper && `${CUR.name} ${num(c.copper)} 빼기`, W.minZero && `${CUR.name} 0 이하로`, c.nGoods && `소모품 ${c.nGoods}개`].filter(Boolean);
+  return `${PERIODS.find(([k]) => k === W.period)[1]} · ${takes.length ? '몰수 ' + takes.join(' · ') : '몰수 없음'}`;
 }
-async function submit() {
-  const c = chosen();
-  const reason = pick.reason === 'other' ? ($('otherReason')?.value ?? '').trim() : pick.reason;
-  if (!reason) return toast('사유를 적어 주세요');
-  if (pick.period === 'none' && !c.items.length && !c.revoke.length && !c.copper && !c.minZero && !Object.keys(c.goods).length) return toast('정지도 몰수도 고르지 않았어요');
-  const until = pick.period === 'perm' ? null : new Date(Date.now() + (pick.period === 'none' ? 0 : Number(pick.period) * 86400000)).toISOString();
-  if (!confirm(`이 계정에 제재를 등록할까요?\n\n${summary(c)}\n사유: ${reasonText(reason)}\n\n몰수는 그 사람이 다음에 앱을 켤 때 한 번 적용되고, 되돌리지 않아요.`)) return;
-  const { error } = await supabase.from('common_sanctions').insert({
-    app_id: APP, user_id: pick.uid, reason, until, take_items: c.items, take_copper: c.copper, set_copper_min_zero: c.minZero, take_consumables: c.goods, revoke_purchase_ids: c.revoke,
+function renderWizard() {
+  const sel = (on) => on ? 'class="on"' : '';
+  const pays = U.payRows.filter((p) => !p.revoked);
+  const itemIds = U.s ? U.ownedItems : U.copperOnly;
+  const step1 = `
+    <div class="sec-h" style="margin-top:4px"><b>물건</b><span class="actions"><button class="btn small" id="allCopper">${esc(CUR.name)}로만 사는 것 전부</button><button class="btn small" id="noneItems">물건 비우기</button></span></div>
+    <div class="muted small" style="margin-bottom:8px">${U.s ? '이 계정이 가진 물건' : `보유 현황이 없어 ${esc(CUR.name)}로 파는 물건 전체를 보여요`}</div>
+    <div class="pick">${itemIds.map((i) => `<label ${sel(W.items.has(i))}><input type="checkbox" data-wi="${esc(i)}" ${W.items.has(i) ? 'checked' : ''}>${icon(i)}<span class="main2">${esc(itemName(i))}${U.takenBefore.has(i) ? ' <span class="badge warn">이미 몰수 지정</span>' : ''}</span><span class="tag">${itemCopper(i, U.s?.ownedCopper?.[i]) ? num(itemCopper(i, U.s?.ownedCopper?.[i])) : ''}</span></label>`).join('') || '<div class="muted">없음</div>'}</div>
+    <div class="sec-h" style="margin-top:16px"><b>결제 회수</b><span class="actions"><button class="btn small" id="allFake">가짜 결제 전부</button><button class="btn small" id="nonePay">결제 비우기</button></span></div>
+    <div class="pick">${pays.map((p) => `<label ${sel(W.revoke.has(p.ref))}><input type="checkbox" data-wr="${esc(p.ref)}" ${W.revoke.has(p.ref) ? 'checked' : ''}>${verdictBadge(p.verdict)}<span class="main2"><span class="id">${esc(p.ref)}</span> <span class="muted small">${esc(p.product_id ?? '')} · ${when(p.at, p.precision)}</span></span><span class="tag">${grantCopper(p) ? num(grantCopper(p)) : ''}</span></label>`).join('') || '<div class="muted">회수할 결제 없음</div>'}</div>
+    <details class="more" style="margin-top:14px" ${W.copper || W.minZero || Object.keys(W.goods).length ? 'open' : ''}><summary>${esc(CUR.name)}${Object.keys(GOODS).length ? '·소모품' : ''}도 빼기</summary><div class="extra">
+      <label>${esc(CUR.name)} 빼기<input class="input" type="number" min="0" id="wCopper" value="${esc(W.copper)}"></label>
+      <label style="align-self:end;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--text)"><input type="checkbox" id="wMinZero" ${W.minZero ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--danger)"> ${esc(CUR.name)}를 0 이하로</label>
+      ${Object.entries(GOODS).map(([k, n]) => `<label>${esc(n)} 빼기<input class="input" type="number" min="0" data-wg="${k}" value="${esc(W.goods[k] ?? '')}"></label>`).join('')}
+    </div></details><div style="height:14px"></div>`;
+  const step2 = `
+    <div class="sec-h" style="margin-top:4px"><b>사유</b><span class="muted small">앱에는 그 사람 언어로 보여요, 기타는 적은 그대로</span></div>
+    <div class="chips">${Object.entries(REASONS).map(([k, n]) => `<button class="chip ${W.reason === k ? 'on' : ''}" data-wreason="${k}">${n}</button>`).join('')}<button class="chip ${W.reason === 'other' ? 'on' : ''}" data-wreason="other">기타</button></div>
+    ${W.reason === 'other' ? `<input class="input" id="wOther" placeholder="사유 직접 쓰기" style="margin-top:8px" value="${esc(W.other)}">` : ''}
+    <div class="sec-h" style="margin-top:18px"><b>정지 기간</b><span class="muted small">정지 없음 = 몰수만</span></div>
+    <div class="chips">${PERIODS.map(([k, n]) => `<button class="chip ${W.period === k ? 'on' + (k === 'none' ? '' : ' red') : ''}" data-wperiod="${k}">${n}</button>`).join('')}</div>
+    ${W.mode === 'ban' ? `<div class="muted small" style="margin-top:14px">몰수도 함께 하려면 <a class="link" href="#" id="toPick">물건·결제 고르기</a></div>` : ''}<div style="height:14px"></div>`;
+  const step3 = preview();
+  const body = W.step === 1 ? step1 : W.step === 2 ? step2 : step3;
+  const canNext = W.step === 1 ? true : W.step === 2 ? (W.reason !== 'other' || W.other.trim()) : true;
+  $('modal').innerHTML = `<div class="modal-bg" id="mbg"><div class="modal">
+    <div class="mh"><div><b style="color:var(--text-bright);font-size:16px">${W.mode === 'ban' ? '정지하기' : '몰수하기'} · ${esc(U.u.display_name ?? '')}</b>
+      <div class="steps"><span class="${W.step === 1 ? 'on' : ''}">1 고르기</span>›<span class="${W.step === 2 ? 'on' : ''}">2 사유·기간</span>›<span class="${W.step === 3 ? 'on' : ''}">3 미리보기</span></div></div>
+      <button class="btn small" id="wClose">닫기</button></div>
+    <div class="mb">${body}</div>
+    <div class="mf"><span class="small" style="color:var(--text-bright)">${esc(wizardSummary())}</span>
+      <span class="actions">${W.step > 1 && !(W.mode === 'ban' && W.step === 2) ? '<button class="btn" id="wPrev">이전</button>' : ''}${W.step < 3 ? `<button class="btn primary" id="wNext" ${canNext ? '' : 'disabled'}>다음</button>` : '<button class="btn danger" id="wSubmit">등록</button>'}</span></div>
+  </div></div>`;
+  $('wClose').addEventListener('click', closeWizard);
+  $('mbg').addEventListener('click', (e) => { if (e.target.id === 'mbg') closeWizard(); });
+  $('wPrev')?.addEventListener('click', () => { W.step--; renderWizard(); });
+  $('wNext')?.addEventListener('click', () => {
+    if (W.step === 2 && W.period === 'none' && !W.items.size && !W.revoke.size && !picked().copper && !W.minZero && !picked().nGoods) return toast('정지도 몰수도 고르지 않았어요');
+    W.step++; renderWizard();
   });
-  if (error) return alert(error.message);
-  toast('등록했어요');
-  showUser(pick.uid);
+  $('wSubmit')?.addEventListener('click', submitWizard);
+  $('toPick')?.addEventListener('click', (e) => { e.preventDefault(); W.step = 1; W.mode = 'take'; renderWizard(); });
+  const rerenderKeepScroll = () => { const y = document.querySelector('.modal .mb')?.scrollTop ?? 0; renderWizard(); document.querySelector('.modal .mb').scrollTop = y; };
+  for (const i of document.querySelectorAll('[data-wi]')) i.addEventListener('change', () => { i.checked ? W.items.add(i.dataset.wi) : W.items.delete(i.dataset.wi); rerenderKeepScroll(); });
+  for (const i of document.querySelectorAll('[data-wr]')) i.addEventListener('change', () => { i.checked ? W.revoke.add(i.dataset.wr) : W.revoke.delete(i.dataset.wr); rerenderKeepScroll(); });
+  $('allCopper')?.addEventListener('click', () => { for (const i of (U.s ? U.ownedItems : U.copperOnly)) if (itemCopper(i, U.s?.ownedCopper?.[i]) > 0) W.items.add(i); rerenderKeepScroll(); });
+  $('noneItems')?.addEventListener('click', () => { W.items.clear(); rerenderKeepScroll(); });
+  $('allFake')?.addEventListener('click', () => { for (const p of U.payRows) if (p.verdict === 'fake' && !p.revoked) W.revoke.add(p.ref); rerenderKeepScroll(); });
+  $('nonePay')?.addEventListener('click', () => { W.revoke.clear(); rerenderKeepScroll(); });
+  const upd = () => { document.querySelector('.modal .mf .small').textContent = wizardSummary(); };
+  $('wCopper')?.addEventListener('input', (e) => { W.copper = e.target.value; upd(); });
+  $('wMinZero')?.addEventListener('change', (e) => { W.minZero = e.target.checked; upd(); });
+  for (const i of document.querySelectorAll('[data-wg]')) i.addEventListener('input', () => { W.goods[i.dataset.wg] = i.value; upd(); });
+  for (const b of document.querySelectorAll('[data-wreason]')) b.addEventListener('click', () => { W.reason = b.dataset.wreason; renderWizard(); });
+  for (const b of document.querySelectorAll('[data-wperiod]')) b.addEventListener('click', () => { W.period = b.dataset.wperiod; renderWizard(); });
+  $('wOther')?.addEventListener('input', (e) => { W.other = e.target.value; const n = $('wNext'); if (n) n.disabled = !W.other.trim(); });
+}
+const untilOf = () => W.period === 'perm' ? null : new Date(Date.now() + (W.period === 'none' ? 0 : Number(W.period) * 86400000)).toISOString();
+const reasonOf = () => W.reason === 'other' ? W.other.trim() : W.reason;
+// 앱 안내 판 흉내 — 카탈로그 notice(앱 ko 문구)가 있으면 그 문구 그대로
+function preview() {
+  const N = CAT.notice;
+  const reason = reasonOf();
+  const reasonLine = (N?.codes?.[reason] ?? REASONS[reason] ?? reason);
+  const f = (t, k, v) => (t ?? '').replace(`{${k}}`, v);
+  const ban = W.period !== 'none';
+  const c = picked();
+  const anyTake = W.items.size || W.revoke.size || c.copper || W.minZero || c.nGoods;
+  const until = untilOf();
+  const two = (n) => String(n).padStart(2, '0');
+  const ud = until ? new Date(until) : null;
+  const untilText = ud ? `${ud.getFullYear()}-${two(ud.getMonth() + 1)}-${two(ud.getDate())} ${two(ud.getHours())}:${two(ud.getMinutes())}` : '';
+  const foot = N ? `<p>${esc(N.sanctionTerms)}</p><p class="bl">${esc(N.termsLink)}</p><p>${esc(N.sanctionContact)}  <span class="bl">${esc(N.contactMail)}</span></p>` : '';
+  const banBoard = N ? `<div class="board"><div class="bt">${esc(N.sanctionTitle)}</div><p>${esc(f(N.sanctionReason, 'reason', reasonLine))}</p><p>${esc(W.period === 'perm' ? N.sanctionPermanent : f(N.sanctionUntil, 'date', untilText))}</p>${foot}</div>`
+    : `<div class="board"><div class="bt">이용 정지</div><p>사유: ${esc(reasonLine)}</p><p>${W.period === 'perm' ? '기간: 영구' : '기간: ' + esc(untilText) + '까지'}</p></div>`;
+  const what = [W.items.size && f(N?.sanctionTakenItems ?? '물건 {n}개', 'n', W.items.size), W.revoke.size && f(N?.sanctionTakenPurchases ?? '결제 {n}건', 'n', W.revoke.size), (c.copper || c.payCopper) && f(N?.sanctionTakenCopper ?? `${CUR.name} {n}개`, 'n', num((c.copper ?? 0) + c.payCopper)), c.nGoods && f(N?.sanctionTakenGoods ?? '소모품 {n}개', 'n', c.nGoods)].filter(Boolean).join(' · ');
+  const takeBoard = `<div class="board"><div class="bt">${esc(N?.sanctionTakenTitle ?? '회수 안내')}</div><p>${esc(N?.sanctionTakenBody ?? '부정 이용으로 얻은 것을 회수했어요.')}</p>${what ? `<p>${esc(f(N?.sanctionTakenWhat ?? '회수한 것: {list}', 'list', what))}</p>` : ''}<p>${esc(f(N?.sanctionReason ?? '사유: {reason}', 'reason', reasonLine))}</p>${foot}<div class="ok"><span>${esc(N?.commonOk ?? '확인')}</span></div></div>`;
+  return `<div class="muted small" style="margin:4px 0 12px">그 사람이 다음에 앱을 켜면 이렇게 보여요(앱 한국어 문구${N ? '' : ' — 이 앱 문구가 카탈로그에 없어 일반 문구'}). 몰수는 그때 한 번 적용되고 되돌리지 않아요.${ban && anyTake ? ' 정지 중에는 정지 판만 보이고, 회수 안내는 정지가 끝난 뒤에 보여요.' : ''}${!ban && W.period === 'none' ? '' : ''}</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">${ban ? `<div><div class="muted small" style="margin-bottom:6px">정지 화면</div><div class="phone">${banBoard}</div></div>` : ''}${anyTake ? `<div><div class="muted small" style="margin-bottom:6px">회수 안내</div><div class="phone">${takeBoard}</div></div>` : ''}</div>
+    ${W.items.size ? `<div class="small" style="margin-top:14px;line-height:1.7"><b>물건</b> ${[...W.items].map((i) => esc(itemName(i))).join(', ')}</div>` : ''}
+    ${W.revoke.size ? `<div class="small" style="line-height:1.7"><b>결제</b> ${[...W.revoke].map((r) => idChip(r, 14)).join(' ')}</div>` : ''}<div style="height:14px"></div>`;
+}
+async function submitWizard() {
+  const c = picked();
+  const reason = reasonOf();
+  if (!reason) return toast('사유를 적어 주세요');
+  const btn = $('wSubmit'); btn.disabled = true;
+  const { error } = await supabase.from('common_sanctions').insert({
+    app_id: APP, user_id: U.uid, reason, until: untilOf(), take_items: [...W.items], take_copper: c.copper, set_copper_min_zero: W.minZero, take_consumables: c.goods, revoke_purchase_ids: [...W.revoke],
+  });
+  if (error) { btn.disabled = false; return alert(error.message); }
+  closeWizard();
+  toast(`등록했어요 — ${wizardSummary()}`, 3500);
+  showUser(U.uid);
 }
 
-// ─── 덫 기록 → 계정 후보 ────────────────────────
+// ─── 덫 기록 하나 → 계정 후보 ──────────────────
 async function showTrace(id) {
-  $('dock').classList.add('hidden');
-  $('view').innerHTML = '<div class="panel" style="margin-top:16px"><div class="muted">불러오는 중…</div></div>';
+  loading();
   const { data, error } = await supabase.rpc('common_admin_trace', { p_trace_id: Number(id) });
   if (error) return fail(error.message);
   const t = data?.trace;
   if (!t || t.app_id !== APP) return fail(`${appName()}에 그런 덫 기록이 없어요: ` + id);
-  const SRC = { same_ip: '같은 IP로 걸린 계정', profile: '프로필 올림', inventory: '보유 현황 올림', verify: '영수증 검증', score: '랭킹 점수', account: '계정 만듦·바뀜' };
+  const SRC = { same_ip: '같은 IP로 걸린 계정', profile: '프로필 올림', inventory: '보유 현황 올림', verify: '영수증 확인', score: '랭킹 점수', account: '계정 만듦·바뀜' };
   const seen = new Set();
   const cands = (data.candidates ?? []).filter((c) => !seen.has(c.user_id + c.source) && seen.add(c.user_id + c.source));
   $('view').innerHTML = `
-  <div class="panel head" style="margin-top:16px">
     <h1>덫 기록 ${t.id} <span class="badge bad">${kst(t.at)}</span></h1>
     <div class="meta">IP ${esc(t.ip ?? '?')} · ${(t.refs ?? []).length ? '결제 ' + t.refs.map((r) => idChip(r, 14)).join(' ') : '결제 번호 없음'}${t.user_id ? ` · <a class="link" href="${link({ user: t.user_id })}">걸린 계정 보기</a>` : ''}<br>${esc(t.ua ?? '')}</div>
-  </div>
-  <div class="panel">
-    <div class="panel-title">계정 후보</div>
-    <div class="panel-desc">같은 IP로 계정이 붙은 기록(7일)과, 덫 시각 앞뒤 30분에 서버에 흔적을 남긴 계정. 시각만 맞는 후보는 우연일 수 있어요.</div>
-    <div class="rows">${cands.map((c) => `<a class="row pick" href="${link({ user: c.user_id })}" style="text-decoration:none;color:inherit"><div class="main"><div class="name">${esc(c.display_name ?? '이름 없음')}</div><div class="muted small">${SRC[c.source] ?? esc(c.source)} · ${kst(c.at)}</div></div>${c.source === 'same_ip' ? '<span class="badge bad">같은 IP</span>' : ''}</a>`).join('') || '<div class="muted">없음</div>'}</div>
-  </div>`;
+    <div class="sec"><div class="sec-h"><b>계정 후보</b><span class="muted small">같은 IP로 계정이 붙은 기록(7일)과 덫 시각 앞뒤 30분에 흔적을 남긴 계정 — 시각만 맞는 후보는 우연일 수 있어요</span></div>
+    ${table([
+      { l: '계정', r: (c) => `<a class="link" href="${link({ user: c.user_id })}">${esc(c.display_name ?? '이름 없음')}</a>` },
+      { l: '근거', r: (c) => `${SRC[c.source] ?? esc(c.source)}${c.source === 'same_ip' ? ' <span class="badge bad">같은 IP</span>' : ''}` },
+      { l: '시각', cls: 'when', r: (c) => kst(c.at) },
+    ], cands, { rowAttr: (c) => `class="click" data-href="${link({ user: c.user_id })}"` })}</div>`;
+  bindRowLinks();
 }
 
-// ─── 첫 화면(검색 전): 확인할 것 · 걸려 있는 제재 · 최근 결제 ─────────
-async function showHome() {
-  $('dock').classList.add('hidden');
-  $('view').innerHTML = '<div class="panel" style="margin-top:16px"><div class="muted">불러오는 중…</div></div>';
-  const since = new Date(Date.now() - 30 * 86400000).toISOString();
-  const pkg = appRow()?.iap_notify_app ?? '-';
-  const [traces, fakes, fakeRcpt, sanc, notify, checks] = await Promise.all([
-    supabase.from('common_fraud_trace').select('*').eq('app_id', APP).gte('at', since).order('at', { ascending: false }).limit(200),
-    supabase.from('common_purchase_checks').select('*').eq('app', APP).eq('valid', false).gte('created_at', since).order('created_at', { ascending: false }).limit(200),
-    supabase.from('iap_notify_events').select('ref, product_id, received_at').eq('app_id', pkg).eq('raw_type', 'fake_receipt').gte('received_at', since).order('received_at', { ascending: false }).limit(200),
-    supabase.from('common_sanctions').select('*').eq('app_id', APP).order('id', { ascending: false }).limit(100),
-    supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at, sandbox').eq('app_id', pkg).in('kind', ['purchase', 'refund']).order('received_at', { ascending: false }).limit(20),
-    supabase.from('common_purchase_checks').select('*').eq('app', APP).order('created_at', { ascending: false }).limit(20),
-  ]);
-  for (const r of [traces, fakes, fakeRcpt, sanc, notify, checks]) if (r.error) return fail(r.error.message);
-  const sanctions = sanc.data;
-  // 결제 번호 → 계정: 검증 기록 · 덫 · 제재 회수 목록에서
-  const refUser = new Map();
-  for (const c of [...checks.data, ...fakes.data]) if (c.claimed_order_id && c.user_id) refUser.set(c.claimed_order_id, c.user_id);
-  for (const t of traces.data) if (t.user_id) for (const r of t.refs ?? []) refUser.set(r, t.user_id);
-  for (const x of sanctions) for (const r of x.revoke_purchase_ids ?? []) refUser.set(r, x.user_id);
-  const uids = [...new Set([...refUser.values(), ...traces.data.map((t) => t.user_id), ...fakes.data.map((c) => c.user_id), ...checks.data.map((c) => c.user_id), ...sanctions.map((x) => x.user_id)].filter(Boolean))];
-  const names = new Map(), invs = new Map();
-  if (uids.length) {
-    const [u, i] = await Promise.all([
-      supabase.from('common_leaderboard_users').select('id, display_name').eq('app_id', APP).in('id', uids.slice(0, 300)),
-      supabase.from('common_inventory').select('user_id, snapshot, updated_at').eq('app_id', APP).in('user_id', sanctions.map((x) => x.user_id).slice(0, 300)),
-    ]);
-    if (u.error) return fail(u.error.message);
-    if (i.error) return fail(i.error.message);
-    for (const r of u.data) names.set(r.id, r.display_name);
-    for (const r of i.data) invs.set(r.user_id, r);
-  }
-  const who = (uid) => uid ? `<a class="link" href="${link({ user: uid })}">${esc(names.get(uid) ?? uid.slice(0, 8) + '…')}</a>` : '<span class="muted small">계정 모름</span>';
-  const refs = (list) => list.length ? list.slice(0, 2).map((r) => idChip(r, 14)).join(' ') + (list.length > 2 ? ` <span class="muted small">외 ${list.length - 2}건</span>` : '') : '';
-
-  // 1) 확인할 것 — 같은 분·같은 종류·같은 계정은 한 줄
-  const evs = [
-    ...traces.data.map((t) => ({ at: t.at, what: t.user_id ? '덫 접속(계정 연결)' : '덫 접속', uid: t.user_id, refs: t.refs ?? [], extra: `IP ${esc(t.ip ?? '?')} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>` })),
-    ...fakes.data.map((c) => ({ at: c.created_at, what: '영수증 검증: 가짜', uid: c.user_id, refs: [c.claimed_order_id ?? `${c.platform}:${c.product_id}`], extra: esc(`${c.product_id} · ${c.error ?? ''}`) })),
-    ...fakeRcpt.data.map((e) => ({ at: e.received_at, what: '가짜 결제로 확인', uid: refUser.get(e.ref), refs: [e.ref], extra: esc(e.product_id ?? '') })),
-  ].sort((a, b) => new Date(b.at) - new Date(a.at));
-  const groups = [];
-  for (const e of evs) {
-    const g = groups[groups.length - 1];
-    if (g && g.what === e.what && g.uid === e.uid && kstShort(g.at) === kstShort(e.at)) { g.refs.push(...e.refs); g.n++; }
-    else groups.push({ ...e, refs: [...e.refs], n: 1 });
-  }
-
-  // 2) 제재 — 지금 정지 중이거나 몰수 지정된 것
-  const now = Date.now();
-  const hasTake = (x) => x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length;
-  const live = sanctions.filter((x) => x.until === null || new Date(x.until).getTime() > now || hasTake(x));
-  const applied = (x) => {
-    if (!hasTake(x)) return '';
-    const inv = invs.get(x.user_id);
-    if (!inv || new Date(inv.updated_at) < new Date(x.created_at)) return '<span class="badge off">몰수 적용 전</span>';
-    const s = inv.snapshot ?? {}, owned = new Set(s.owned ?? []), revoked = new Set(s.revoked ?? []);
-    const ok = (x.take_items ?? []).every((i) => !owned.has(i)) && (x.revoke_purchase_ids ?? []).every((r) => revoked.has(r) || !(s.purchases ?? []).includes(r));
-    return ok ? '<span class="badge on">몰수 적용됨</span>' : '<span class="badge warn">몰수 확인 필요</span>';
-  };
-  const sancLine = (x) => {
-    const on = x.until === null || new Date(x.until).getTime() > now;
-    const stop = x.until === null ? '영구 정지' : on ? `정지 · ${kstShort(x.until)}까지` : '정지 없음';
-    const parts = [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean);
-    return `<a class="row pick" href="${link({ user: x.user_id })}" style="text-decoration:none;color:inherit"><div class="main"><div class="name">${esc(names.get(x.user_id) ?? x.user_id.slice(0, 8) + '…')} <span class="badge ${on ? 'bad' : 'off'}">${stop}</span> ${applied(x)}</div><div class="muted small">${esc(reasonText(x.reason))} · ${parts.length ? '몰수 ' + parts.join(' · ') : '몰수 없음'} · 등록 ${kst(x.created_at)}</div></div></a>`;
-  };
-
-  // 3) 최근 결제 — 스토어 알림 + 검증 결과
-  const checkOf = new Map(checks.data.filter((c) => c.claimed_order_id).map((c) => [c.claimed_order_id, c]));
-  const verdict = (v, test) => v === false ? '<span class="badge bad">가짜</span>' : v === true ? (test ? '<span class="badge warn">시험</span>' : '<span class="badge on">진짜</span>') : '<span class="badge off">모름</span>';
-  const pays = [
-    ...notify.data.map((e) => {
-      const c = checkOf.get(e.ref);
-      const v = e.raw_type === 'fake_receipt' ? verdict(false) : e.kind === 'refund' ? '<span class="badge warn">환불</span>' : c ? verdict(c.valid, c.test) : verdict(true, e.sandbox);
-      return { at: e.received_at, html: `${v} <span class="muted small">스토어 알림</span>`, product: e.product_id, ref: e.ref, uid: refUser.get(e.ref) ?? c?.user_id };
-    }),
-    ...checks.data.filter((c) => !c.claimed_order_id || !notify.data.some((e) => e.ref === c.claimed_order_id)).map((c) => ({
-      at: c.created_at, html: `${verdict(c.valid, c.test)} <span class="muted small">앱 검증${c.error ? ' · ' + esc(c.error) : ''}</span>`, product: c.product_id, ref: c.claimed_order_id ?? c.order_id, uid: c.user_id,
-    })),
-  ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 30);
-
-  $('view').innerHTML = `
-  <div class="panel" style="margin-top:16px">
-    <div class="panel-title">확인할 것</div>
-    <div class="panel-desc">최근 30일 덫 기록·가짜 판정. 같은 분 같은 계정은 한 줄로 묶었어요.</div>
-    <div class="tl">${groups.map((g) => `<div class="ev bad"><div class="t">${kstShort(g.at)}</div><div><div class="what">${g.what}${g.n > 1 ? ` <span class="muted small">${g.n}건</span>` : ''}</div><div class="d">${who(g.uid)} · ${refs(g.refs)}${g.n === 1 && g.extra ? ' · ' + g.extra : ''}</div></div></div>`).join('') || '<div class="muted">최근 30일 의심 기록 없음</div>'}</div>
-  </div>
-  <div class="panel">
-    <div class="panel-title">걸려 있는 제재</div>
-    <div class="panel-desc">지금 정지 중이거나 몰수가 지정된 계정. 몰수 적용 여부는 그 계정이 올린 보유 현황으로 봐요.</div>
-    <div class="rows">${live.map(sancLine).join('') || '<div class="muted">없음</div>'}</div>
-  </div>
-  <div class="panel">
-    <div class="panel-title">최근 결제</div>
-    <div class="panel-desc">스토어 알림(구매·환불 최근 20건)과 앱 영수증 검증(최근 20건). 계정을 알면 이름을 눌러 볼 수 있어요.</div>
-    <div class="rows">${pays.map((p) => `<div class="row"><span class="muted small" style="width:92px;flex:none">${kstShort(p.at)}</span><div class="main"><div class="name">${esc(p.product ?? '-')} ${p.html}</div><div class="muted small">${p.ref ? idChip(p.ref, 14) + ' · ' : ''}${who(p.uid)}</div></div></div>`).join('') || '<div class="muted">없음</div>'}</div>
-  </div>`;
+// ─── 길 ──────────────────────────────────────
+function renderNav() {
+  const v = P.get('user') || P.get('trace') || P.get('search') ? '' : (P.get('view') ?? 'overview');
+  $('nav').innerHTML = [['overview', '개요', {}], ['payments', '결제', { view: 'payments' }], ['sanctions', '제재', { view: 'sanctions' }], ['traces', '덫 기록', { view: 'traces' }]]
+    .map(([k, n, q]) => `<a href="${link(q)}" class="${v === k ? 'on' : ''}"><span>${n}</span>${k === 'traces' ? '<span class="cnt" id="nav-cnt-traces"></span>' : ''}</a>`).join('');
 }
-
 function route() {
-  const p = new URLSearchParams(location.search);
-  if (p.get('user')) return showUser(p.get('user'));
-  if (p.get('trace')) return showTrace(p.get('trace'));
-  return showHome();
+  renderNav();
+  if (P.get('user')) return showUser(P.get('user'));
+  if (P.get('trace')) return showTrace(P.get('trace'));
+  if (P.get('search')) { $('q').value = P.get('search'); return showSearch(P.get('search')); }
+  return ({ payments: showPayments, sanctions: showSanctions, traces: showTraces }[P.get('view')] ?? showOverview)();
 }
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.value.trim()) location.href = link({ search: e.target.value.trim() }); });
 
-// ─── Auth (시작 팝업 관리와 같은 흐름 — 로그인 안 됐으면 관리 첫 화면에서 로그인한 뒤 이 주소로 돌아온다) ─
+// ─── 로그인(시작 팝업 관리와 같은 흐름) ─────────
 $('logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); });
-function goMain() {
-  sessionStorage.setItem('admin-return', location.href); // ?user= / ?trace= 링크를 로그인 뒤에도 그대로
-  window.location.href = '../';
-}
+function goMain() { sessionStorage.setItem('admin-return', location.href); window.location.href = '../'; }
 async function onLogin(session) {
   const username = session.user.user_metadata?.user_name || session.user.email;
   const { data: admin } = await supabase.from('admins').select('id').eq('github_username', username).single();
@@ -532,11 +750,11 @@ async function onLogin(session) {
   $('loading-screen').style.display = 'none';
   $('app').style.display = 'block';
   $('user-display').textContent = `@${username}`;
-  const { data: apps, error: appsErr } = await supabase.from('common_iap_apps').select('*').order('created_at').order('app_id');
-  if (appsErr) return fail(appsErr.message);
+  const { data: apps, error } = await supabase.from('common_iap_apps').select('*').order('created_at').order('app_id');
+  if (error) return fail(error.message);
   APPS = apps;
   $('appSel').innerHTML = APPS.map((a) => `<option value="${esc(a.app_id)}" ${a.app_id === APP ? 'selected' : ''}>${esc(a.display_name)}</option>`).join('');
-  $('appSel').addEventListener('change', () => { location.href = link({}).replace(/app=[^&]*/, 'app=' + encodeURIComponent($('appSel').value)); });
+  $('appSel').addEventListener('change', () => { location.href = '?' + new URLSearchParams({ app: $('appSel').value }).toString(); });
   document.title = `${appName()} 계정·제재 Admin`;
   $('q').placeholder = `${appName()} 닉네임이나 계정 번호`;
   await route();
