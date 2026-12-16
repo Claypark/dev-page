@@ -109,6 +109,8 @@
     @media (max-width: 860px) { .dock .twocol { grid-template-columns: 1fr; } .dock .in { padding: 12px; } }
     .dock .sum { font-size: 13px; color: var(--text-bright); }
     .dock .go { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .dock .toggle { display: none; }
+    @media (max-width: 860px) { .dock .toggle { display: inline-block; } .dock.folded .opts { display: none; } #app { padding-bottom: 90px; } }
     .more summary { cursor: pointer; font-size: 12px; color: var(--text-muted); }
     .more .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
     .more label { font-size: 12px; color: var(--text-muted); display: grid; gap: 4px; }
@@ -327,7 +329,7 @@ async function showUser(uid) {
       showUser(uid);
     });
   }
-  pick = { uid, period: 'none', reason: 'fraud_receipt' };
+  pick = { uid, period: 'none', reason: 'fraud_receipt', open: false }; // 좁은 화면은 접어 두고 요약·등록만
   renderDock();
   for (const c of document.querySelectorAll('#view input[type=checkbox]')) c.addEventListener('change', () => { c.closest('.row')?.classList.toggle('checked', c.checked); renderDock(); });
 }
@@ -350,24 +352,26 @@ function renderDock() {
   const d = $('dock');
   const keep = { copper: $('takeCopper')?.value ?? '', minZero: $('minZero')?.checked ?? false, other: $('otherReason')?.value ?? '', goods: Object.fromEntries([...document.querySelectorAll('#dock [data-goods]')].map((i) => [i.dataset.goods, i.value])), open: document.querySelector('#dock details')?.open ?? false };
   d.classList.remove('hidden');
+  d.classList.toggle('folded', !pick.open);
   d.innerHTML = `<div class="in">
-    <div class="twocol">
+    <div class="opts twocol">
       <div><div class="lbl">정지 기간</div><div class="chips">${PERIODS.map(([k, n]) => `<button class="chip ${pick.period === k ? 'selected' + (k === 'none' ? '' : ' red') : ''}" data-period="${k}">${n}</button>`).join('')}</div></div>
       <div><div class="lbl">사유 <span class="small">(앱에는 그 사람 언어로 보여요, 기타는 적은 그대로)</span></div><div class="chips">${Object.entries(REASONS).map(([k, n]) => `<button class="chip ${pick.reason === k ? 'selected' : ''}" data-reason="${k}">${n}</button>`).join('')}<button class="chip ${pick.reason === 'other' ? 'selected' : ''}" data-reason="other">기타</button></div>
         ${pick.reason === 'other' ? `<input class="input" id="otherReason" placeholder="사유 직접 쓰기" style="margin-top:8px" value="${esc(keep.other)}">` : ''}</div>
     </div>
-    <details class="more" ${keep.open ? 'open' : ''}><summary>구리·소모품도 빼기</summary><div class="grid">
+    <details class="more opts" ${keep.open ? 'open' : ''}><summary>구리·소모품도 빼기</summary><div class="grid">
       <label>구리 빼기<input class="input" type="number" min="0" id="takeCopper" value="${esc(keep.copper)}"></label>
       <label style="align-self:end;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--text)"><input type="checkbox" id="minZero" ${keep.minZero ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--danger)"> 구리를 0 이하로</label>
       ${Object.entries(GOODS).map(([k, n]) => `<label>${n} 빼기<input class="input" type="number" min="0" data-goods="${k}" value="${esc(keep.goods[k] ?? '')}"></label>`).join('')}
     </div></details>
-    <div class="go"><span class="sum" id="sum"></span><button class="btn danger-fill" id="submitBtn">제재 등록</button></div>
+    <div class="go"><span class="sum" id="sum"></span><span style="display:flex;gap:8px"><button class="btn toggle" id="toggleBtn">${pick.open ? '접기' : '기간·사유 고르기'}</button><button class="btn danger-fill" id="submitBtn">제재 등록</button></span></div>
   </div>`;
   $('sum').textContent = summary(chosen());
   for (const b of d.querySelectorAll('[data-period]')) b.addEventListener('click', () => { pick.period = b.dataset.period; renderDock(); });
   for (const b of d.querySelectorAll('[data-reason]')) b.addEventListener('click', () => { pick.reason = b.dataset.reason; renderDock(); });
   for (const i of d.querySelectorAll('input')) i.addEventListener('input', () => ($('sum').textContent = summary(chosen())));
   $('submitBtn').addEventListener('click', submit);
+  $('toggleBtn').addEventListener('click', () => { pick.open = !pick.open; renderDock(); });
 }
 async function submit() {
   const c = chosen();
