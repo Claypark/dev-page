@@ -63,6 +63,7 @@
     .head h1 { font-size: 24px; color: var(--text-bright); font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .head .meta { margin-top: 6px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
 
+    .cols > .panel { margin-top: 0 !important; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 0 12px; } .panel { padding: 16px; } .topbar { padding: 12px 14px; } }
 
@@ -273,6 +274,13 @@ async function showUser(uid) {
     ...traces.data.map((t) => ({ at: t.at, bad: true, what: '덫에 걸린 접속', d: `IP ${esc(t.ip ?? '?')} · <a class="link" href="?trace=${t.id}">기록 ${t.id}</a>${(t.refs ?? []).length ? ' · 결제 ' + t.refs.length + '건' : ''}` })),
     ...sameIp.map((t) => ({ at: t.at, bad: false, what: '같은 IP의 다른 기록', d: `IP ${esc(t.ip)} · ${t.user_id ? `<a class="link" href="?user=${t.user_id}">다른 계정</a>` : '계정 모름'} · <a class="link" href="?trace=${t.id}">기록 ${t.id}</a>` })),
   ].sort((a, b) => new Date(b.at) - new Date(a.at));
+  // 같은 분·같은 종류는 한 줄로 묶는다(가짜 결제 34건이 한꺼번에 적힌 경우)
+  const grouped = [];
+  for (const e of events) {
+    const last = grouped[grouped.length - 1];
+    if (last && last.what === e.what && kstShort(last.at) === kstShort(e.at)) last.ds.push(e.d);
+    else grouped.push({ ...e, ds: [e.d] });
+  }
 
   const sancRow = (x) => {
     const on = x.until === null || new Date(x.until).getTime() > now;
@@ -300,7 +308,7 @@ async function showUser(uid) {
     <div class="panel">
       <div class="panel-title">의심 근거</div>
       <div class="panel-desc">가짜 결제·덫에 걸린 접속, 같은 IP의 다른 기록. 같은 IP는 우연일 수 있어요.</div>
-      <div class="tl">${events.map((e) => `<div class="ev ${e.bad ? 'bad' : ''}"><div class="t">${kstShort(e.at)}</div><div><div class="what">${e.what}</div><div class="d">${e.d}</div></div></div>`).join('') || '<div class="muted">없음</div>'}</div>
+      <div class="tl">${grouped.map((e) => `<div class="ev ${e.bad ? 'bad' : ''}"><div class="t">${kstShort(e.at)}</div><div><div class="what">${e.what}${e.ds.length > 1 ? ` <span class="muted small">${e.ds.length}건</span>` : ''}</div>${e.ds.length > 1 ? `<details class="more"><summary>펼치기</summary>${e.ds.map((d) => `<div class="d">${d}</div>`).join('')}</details>` : `<div class="d">${e.d}</div>`}</div></div>`).join('') || '<div class="muted">없음</div>'}</div>
       <div class="sub"><span>결제 <span class="muted small">체크하면 회수에 담겨요</span></span><span class="muted small">${linked.size}건 · 가짜 ${[...linked].filter((i) => fakeRefs.has(i)).length}</span></div>
       <div class="rows">${payRows || '<div class="muted">없음</div>'}</div>
     </div>
