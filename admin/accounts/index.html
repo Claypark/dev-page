@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+  <title>앱 계정·제재 Admin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0e1117; --bg-card: #161b22; --bg-input: #0d1117; --bg-raised: #1c2129; --bg-hover: #222831;
+      --text: #c9d1d9; --text-muted: #8b949e; --text-bright: #f0f6fc;
+      --accent: #238636; --accent-hover: #2ea043; --danger: #f85149; --warn: #d29922; --ok: #3fb950; --link: #58a6ff;
+      --radius: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
+    #loading-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--text-muted); font-size: 14px; }
+    #app { display: none; padding-bottom: 220px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--bg-card); }
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+    .back-link { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--text-bright); }
+    .user-name { font-size: 13px; color: var(--text-muted); margin-right: 10px; }
+
+    .wrap { max-width: 1180px; margin: 20px auto 32px; padding: 0 20px; }
+    .panel { background: var(--bg-card); border-radius: var(--radius); padding: 20px; }
+    .panel + .panel, .cols + .panel, .panel + .cols, .head + .cols { margin-top: 16px; }
+    .panel-title { font-size: 15px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
+    .panel-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
+    .muted { font-size: 13px; color: var(--text-muted); }
+    .small { font-size: 12px; }
+
+    .input, select.input { width: 100%; background: var(--bg-input); border: none; border-radius: 8px; color: var(--text-bright); font-size: 14px; font-family: inherit; padding: 9px 12px; }
+    .input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .btn { background: var(--bg-raised); color: var(--text); border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+    .btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-bright); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.primary { background: var(--accent); color: #fff; font-weight: 600; }
+    .btn.danger-fill { background: var(--danger); color: #fff; font-weight: 600; }
+    .btn.small { padding: 5px 10px; font-size: 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { background: var(--bg-raised); color: var(--text-muted); border: none; border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .chip:hover { color: var(--text-bright); }
+    .chip.selected { background: #1f3a2a; color: var(--text-bright); font-weight: 600; }
+    .chip.selected.red { background: #3a1f22; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
+    .badge.on { background: #1f3a2a; color: var(--ok); }
+    .badge.bad { background: #3a1f22; color: var(--danger); }
+    .badge.warn { background: #2a2a1a; color: var(--warn); }
+    .badge.off { background: #2a2f37; color: var(--text-muted); }
+    .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--text-muted); cursor: copy; }
+    .id:hover { color: var(--text-bright); }
+    a.link { color: var(--link); text-decoration: none; }
+
+    .search { display: flex; gap: 8px; }
+    .results { display: grid; gap: 6px; margin-top: 12px; }
+    .result { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+    .result:hover { background: var(--bg-hover); }
+    .result b { color: var(--text-bright); }
+
+    .head h1 { font-size: 24px; color: var(--text-bright); font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .head .meta { margin-top: 6px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+    .cols > .panel { margin-top: 0 !important; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .wrap { padding: 0 12px; } .panel { padding: 16px; } .topbar { padding: 12px 14px; } }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .stat { background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; }
+    .stat .v { font-size: 18px; font-weight: 700; color: var(--text-bright); }
+    .stat .k { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .stat.copper .v { color: #e0915a; }
+
+    .sub { font-size: 13px; font-weight: 600; color: var(--text-bright); margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .sub:first-child { margin-top: 0; }
+    .rows { display: grid; gap: 4px; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-raised); }
+    .row.pick { cursor: pointer; }
+    .row.pick:hover { background: var(--bg-hover); }
+    .row.checked { background: #3a1f22; }
+    .row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--danger); flex: none; }
+    .row .main { flex: 1; min-width: 0; }
+    .row .name { color: var(--text-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row .tag { flex: none; font-size: 12px; color: #e0915a; }
+    .ico { width: 28px; height: 28px; flex: none; image-rendering: pixelated; display: inline-block; }
+    .stat { display: flex; gap: 8px; align-items: center; }
+    .stat .ico { width: 32px; height: 32px; }
+
+    .tl { display: grid; gap: 4px; }
+    .ev { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-raised); }
+    .ev .t { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .ev .what { color: var(--text-bright); }
+    .ev .d { font-size: 12px; color: var(--text-muted); margin-top: 2px; word-break: break-all; }
+    .ev.bad .what { color: var(--danger); }
+
+    details.sanc { background: var(--bg-raised); border-radius: 10px; padding: 10px 12px; }
+    details.sanc + details.sanc { margin-top: 6px; }
+    details.sanc summary { cursor: pointer; display: flex; gap: 10px; align-items: center; justify-content: space-between; list-style: none; }
+    details.sanc summary::-webkit-details-marker { display: none; }
+    details.sanc .line { flex: 1; min-width: 0; }
+    details.sanc .body { margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--text); word-break: break-all; }
+
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; background: #11161d; box-shadow: 0 -8px 24px rgba(0,0,0,.45); z-index: 5; }
+    .dock .in { max-width: 1180px; margin: 0 auto; padding: 14px 20px 16px; display: grid; gap: 10px; }
+    .dock .lbl { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .dock .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 860px) { .dock .twocol { grid-template-columns: 1fr; } .dock .in { padding: 12px; } }
+    .dock .sum { font-size: 13px; color: var(--text-bright); }
+    .dock .go { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .dock .toggle { display: none; }
+    @media (max-width: 860px) { .dock .toggle { display: inline-block; } .dock.folded .opts { display: none; } #app { padding-bottom: 90px; } }
+    .more summary { cursor: pointer; font-size: 12px; color: var(--text-muted); }
+    .more .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
+    .more label { font-size: 12px; color: var(--text-muted); display: grid; gap: 4px; }
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--bg-raised); color: var(--text-bright); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 9; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div id="loading-screen">불러오는 중…</div>
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left"><a class="back-link" href="../">← 관리</a><span class="topbar-title">계정·제재</span><select class="input" id="appSel" style="width:auto;padding:6px 10px"></select></div>
+    <div><span class="user-name" id="user-display"></span><button class="btn small" id="logoutBtn">로그아웃</button></div>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="search"><input class="input" id="q" placeholder="닉네임이나 계정 번호"><button class="btn primary" id="searchBtn">찾기</button></div>
+      <div class="results" id="results"></div>
+    </div>
+    <div id="view"></div>
+  </div>
+  <div class="dock hidden" id="dock"></div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ocm9sdW9reWp3ZGVjc21wYndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDYyMTAsImV4cCI6MjA4ODY4MjIxMH0.aj200jMjwdK3bHLDBVL0b22AJhWd3rDl9XVcWkAbcYc';
+const APP = new URLSearchParams(location.search).get('app') || 'muhanpalace';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// 사유 코드(앱이 4개 언어 문구로 바꿔 보인다 — app_gate.dart sanctionReasonText)
+const REASONS = { fraud_receipt: '부정 결제(위조 영수증)', cheat: '게임 조작', abuse: '다른 이용자에게 피해를 주는 행위' };
+// 앱별 카탈로그(catalog/<app>.json): 아이템 이름·재화 값·아이콘·소모품·보유 현황 숫자. 없는 앱은 빈 카탈로그(id 그대로 보인다).
+let CAT = { items: {}, icons: [], goods: {}, stats: [], statIcons: {}, currency: { key: 'copper', name: '재화' } };
+try { const r = await fetch(`catalog/${encodeURIComponent(APP)}.json`, { cache: 'no-cache' }); if (r.ok) CAT = { ...CAT, ...(await r.json()) }; } catch {}
+const ITEMS = CAT.items, GOODS = CAT.goods, STATS = CAT.stats, STAT_ICON = CAT.statIcons, CUR = CAT.currency;
+const ICONS = new Set(CAT.icons);
+const icon = (id) => ICONS.has(id) ? `<img class="ico" src="catalog/${encodeURIComponent(APP)}/${id}.webp" alt="">` : '<span class="ico"></span>';
+let APPS = []; // common_iap_apps
+const PERIODS = [['none', '정지 없음'], ['1', '1일'], ['3', '3일'], ['7', '7일'], ['30', '30일'], ['perm', '영구']];
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, storageKey: 'admin-auth' },
+});
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KST = 9 * 3600000;
+const kst = (v) => { if (v == null) return ''; const d = new Date(typeof v === 'number' ? v : v); return isNaN(d) ? '' : new Date(d.getTime() + KST).toISOString().slice(0, 16).replace('T', ' '); };
+const kstShort = (v) => kst(v).slice(5); // 12-16 13:05
+const num = (n) => (typeof n === 'number' ? n.toLocaleString('ko-KR') : (n ?? '-'));
+const itemName = (id) => ITEMS[id]?.[0] ?? id;
+const itemCopper = (id, fallback) => ITEMS[id]?.[1] || fallback || 0;
+// 긴 번호: 앞 8자만 보이고 누르면 전체 복사
+const idChip = (s, keep = 8) => s ? `<span class="id" data-copy="${esc(s)}" title="눌러서 복사">${esc(s.length > keep + 2 ? s.slice(0, keep) + '…' : s)}</span>` : '';
+const reasonText = (r) => REASONS[r] ?? r;
+const link = (q) => '?' + new URLSearchParams({ app: APP, ...q }).toString();
+const appRow = () => APPS.find((a) => a.app_id === APP);
+const appName = () => appRow()?.display_name ?? APP;
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1600);
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (!c) return;
+  e.preventDefault(); e.stopPropagation();
+  navigator.clipboard?.writeText(c.dataset.copy).then(() => toast('복사했어요'), () => toast(c.dataset.copy));
+});
+
+function fail(msg) { $('view').innerHTML = `<div class="panel" style="margin-top:16px"><div class="muted" style="color:var(--danger)">${esc(msg)}</div></div>`; $('dock').classList.add('hidden'); }
+
+// ─── 찾기 ─────────────────────────────────────
+async function search() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  let req = supabase.from('common_leaderboard_users').select('id, display_name, provider, created_at').eq('app_id', APP).order('created_at', { ascending: false }).limit(30);
+  req = UUID_RE.test(q) ? req.eq('id', q) : req.ilike('display_name', `%${q}%`);
+  const { data, error } = await req;
+  if (error) return ($('results').innerHTML = `<div class="muted">${esc(error.message)}</div>`);
+  $('results').innerHTML = data.length
+    ? data.map((u) => `<a class="result" href="${link({ user: u.id })}"><span><b>${esc(u.display_name ?? '이름 없음')}</b> <span class="muted small">${platform(u.provider)}</span></span><span class="muted small">가입 ${kst(u.created_at)}</span></a>`).join('')
+    : '<div class="muted">찾는 계정이 없어요</div>';
+}
+$('searchBtn').addEventListener('click', search);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); });
+const platform = (p) => ({ play_games: 'Android · Play 게임즈', game_center: 'iOS · Game Center', anonymous: '손님(게임 로그인 없음)' }[p] ?? p ?? '');
+
+// ─── 계정 상세 ─────────────────────────────────
+let pick; // 제재 등록에 담을 것
+
+async function showUser(uid) {
+  $('view').innerHTML = '<div class="panel" style="margin-top:16px"><div class="muted">불러오는 중…</div></div>';
+  const [user, inv, prof, score, sanc, checks, traces] = await Promise.all([
+    supabase.from('common_leaderboard_users').select('*').eq('id', uid).eq('app_id', APP).maybeSingle(),
+    supabase.from('common_inventory').select('*').eq('app_id', APP).eq('user_id', uid).maybeSingle(),
+    CAT.profiles ? supabase.from(CAT.profiles).select('updated_at, snapshot').eq('user_id', uid).maybeSingle() : Promise.resolve({ data: null }),
+    supabase.from('common_leaderboard_scores').select('value, submitted_at').eq('app_id', APP).eq('user_id', uid).eq('leaderboard_key', CAT.score?.key ?? '-').maybeSingle(),
+    supabase.from('common_sanctions').select('*').eq('app_id', APP).eq('user_id', uid).order('id', { ascending: false }),
+    supabase.from('common_purchase_checks').select('*').eq('app', APP).eq('user_id', uid).order('id', { ascending: false }).limit(300),
+    supabase.from('common_fraud_trace').select('*').eq('app_id', APP).eq('user_id', uid).order('id', { ascending: false }).limit(200),
+  ]);
+  for (const r of [user, inv, prof, score, sanc, checks, traces]) if (r.error) return fail(r.error.message);
+  if (!user.data) return fail(`그런 ${appName()} 계정이 없어요: ` + uid);
+  const u = user.data, s = inv.data?.snapshot ?? null, sanctions = sanc.data;
+
+  // 이 계정에 이어진 결제 번호: 보유 현황 결제 · 검증 기록 · 덫 기록 · 제재에 적힌 결제
+  const purchases = s?.purchases ?? [];
+  const linked = new Set([...purchases, ...checks.data.map((c) => c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
+  let notify = [];
+  if (linked.size) {
+    const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
+    if (error) return fail(error.message);
+    notify = data;
+  }
+  const fakeRefs = new Set([...notify.filter((e) => e.raw_type === 'fake_receipt').map((e) => e.ref), ...checks.data.filter((c) => c.valid === false).map((c) => c.claimed_order_id)]);
+  // 같은 IP 다른 기록
+  const ips = [...new Set(traces.data.map((t) => t.ip).filter(Boolean))];
+  let sameIp = [];
+  if (ips.length) {
+    const { data, error } = await supabase.from('common_fraud_trace').select('*').eq('app_id', APP).in('ip', ips).or(`user_id.is.null,user_id.neq.${uid}`).order('at', { ascending: false }).limit(100);
+    if (error) return fail(error.message);
+    sameIp = data;
+  }
+
+  const now = Date.now();
+  const active = sanctions.filter((x) => x.until === null || new Date(x.until).getTime() > now);
+  const anyTake = sanctions.some((x) => (x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length));
+  const badge = active.length ? `<span class="badge bad">정지 중${active[0].until ? ' · ' + kstShort(active[0].until) + '까지' : ' · 영구'}</span>`
+    : '<span class="badge on">정상</span>';
+  const lastSeen = [u.updated_at, inv.data?.updated_at, prof.data?.updated_at, score.data?.submitted_at, checks.data[0]?.created_at].filter(Boolean).sort().pop();
+
+  // 아이템: 보유 현황이 있으면 그 소유, 없으면 구리로 파는 것 전체에서 고른다
+  const takenBefore = new Set(sanctions.flatMap((x) => x.take_items ?? []));
+  const owned = s ? (s.owned ?? []) : [];
+  const ownedCopper = s?.ownedCopper ?? {};
+  const itemRows = (ids, note) => ids.map((id) => {
+    const c = itemCopper(id, ownedCopper[id]);
+    const worn = s && (s.outfit === id || s.weaponSkin === id);
+    return `<label class="row pick"><input type="checkbox" data-item="${esc(id)}">${icon(id)}<div class="main"><div class="name">${esc(itemName(id))}${worn ? ' <span class="badge off">장착 중</span>' : ''}${takenBefore.has(id) ? ' <span class="badge warn">이미 몰수 지정</span>' : ''}</div><div class="id">${esc(id)}</div></div>${c ? `<span class="tag">${CUR.name} ${num(c)}</span>` : (note ?? '')}</label>`;
+  }).join('');
+  const copperOnly = Object.entries(ITEMS).filter(([, v]) => v[1] > 0 && v[2] !== 'weapon').map(([k]) => k);
+
+  // 결제 줄
+  const payRows = [...linked].map((id) => {
+    const g = s?.grants?.[id];
+    const ck = checks.data.find((c) => c.claimed_order_id === id);
+    const ev = notify.find((e) => e.ref === id);
+    const state = fakeRefs.has(id) ? '<span class="badge bad">가짜</span>' : ck?.valid ? `<span class="badge on">진짜${ck.test ? '·시험' : ''}</span>` : '<span class="badge off">확인 안 됨</span>';
+    const got = g ? `${CUR.name} ${num(g.c)}${g.p ? ' · 파스 ' + g.p : ''}${g.a?.length ? ' · ' + g.a.map(itemName).join(', ') : ''}` : (purchases.includes(id) ? '받음(내역 없음)' : '');
+    const revoked = (s?.revoked ?? []).includes(id) || sanctions.some((x) => (x.revoke_purchase_ids ?? []).includes(id));
+    return `<label class="row pick"><input type="checkbox" data-revoke="${esc(id)}" ${revoked ? 'disabled' : ''}><div class="main"><div class="name">${idChip(id, 14)} ${state}${revoked ? ' <span class="badge warn">회수 지정됨</span>' : ''}</div><div class="muted small">${esc([ck?.product_id ?? ev?.product_id, got, ev ? kst(ev.received_at) : ck ? kst(ck.created_at) : ''].filter(Boolean).join(' · '))}</div></div></label>`;
+  }).join('');
+
+  // 의심 근거 타임라인
+  const events = [
+    ...notify.filter((e) => e.raw_type === 'fake_receipt').map((e) => ({ at: e.received_at, bad: true, what: '가짜 결제로 확인', d: `${idChip(e.ref, 14)} ${esc(e.product_id ?? '')}` })),
+    ...checks.data.filter((c) => c.valid === false).map((c) => ({ at: c.created_at, bad: true, what: '영수증 검증: 가짜', d: `${idChip(c.claimed_order_id, 14)} ${esc(c.product_id)} · ${esc(c.error ?? '')}` })),
+    ...traces.data.map((t) => ({ at: t.at, bad: true, what: '덫에 걸린 접속', d: `IP ${esc(t.ip ?? '?')} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>${(t.refs ?? []).length ? ' · 결제 ' + t.refs.length + '건' : ''}` })),
+    ...sameIp.map((t) => ({ at: t.at, bad: false, what: '같은 IP의 다른 기록', d: `IP ${esc(t.ip)} · ${t.user_id ? `<a class="link" href="${link({ user: t.user_id })}">다른 계정</a>` : '계정 모름'} · <a class="link" href="${link({ trace: t.id })}">기록 ${t.id}</a>` })),
+  ].sort((a, b) => new Date(b.at) - new Date(a.at));
+  // 같은 분·같은 종류는 한 줄로 묶는다(가짜 결제 34건이 한꺼번에 적힌 경우)
+  const grouped = [];
+  for (const e of events) {
+    const last = grouped[grouped.length - 1];
+    if (last && last.what === e.what && kstShort(last.at) === kstShort(e.at)) last.ds.push(e.d);
+    else grouped.push({ ...e, ds: [e.d] });
+  }
+
+  const sancRow = (x) => {
+    const on = x.until === null || new Date(x.until).getTime() > now;
+    const stop = x.until === null ? '영구 정지' : on ? `정지 · ${kstShort(x.until)}까지` : (new Date(x.until).getTime() - new Date(x.created_at).getTime() < 120000 ? '정지 없음' : `정지 끝남(${kstShort(x.until)})`);
+    const parts = [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean);
+    return `<details class="sanc"><summary><span class="line"><span class="badge ${on ? 'bad' : 'off'}">${stop}</span> ${esc(reasonText(x.reason))}<div class="muted small" style="margin-top:4px">${parts.length ? '몰수 ' + parts.join(' · ') : '몰수 없음'} · 등록 ${kst(x.created_at)}</div></span>${on ? `<button class="btn small" data-release="${x.id}">정지 풀기</button>` : ''}</summary>
+      <div class="body">${x.take_items?.length ? '<b>물건</b> ' + x.take_items.map((i) => esc(itemName(i))).join(', ') + '<br>' : ''}${x.revoke_purchase_ids?.length ? '<b>결제</b> ' + x.revoke_purchase_ids.map((i) => idChip(i, 14)).join(' ') + '<br>' : ''}${Object.keys(x.take_consumables ?? {}).length ? '<b>소모품</b> ' + Object.entries(x.take_consumables).map(([k, v]) => `${GOODS[k] ?? k} ${v}`).join(', ') : ''}<div class="muted small">제재 번호 ${x.id}</div></div></details>`;
+  };
+
+  $('view').innerHTML = `
+  <div class="panel head" style="margin-top:16px">
+    <h1>${esc(u.display_name ?? '이름 없음')} ${badge}${anyTake ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
+    <div class="meta">${idChip(uid, 8)} · ${platform(u.provider)} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <div class="panel-title">보유</div>
+      <div class="panel-desc">${s ? `앱이 올린 보유 현황 · ${kst(inv.data.updated_at)} 기준` : `이 계정은 아직 보유 현황을 올리지 않았어요${CAT.noInventoryNote ? '(' + esc(CAT.noInventoryNote) + ')' : ''}.${copperOnly.length ? ` 아래 물건은 ${esc(CUR.name)}로 파는 것 전체예요.` : ''}`}</div>
+      ${s ? `<div class="stats">${STATS.map(([k, n]) => `<div class="stat ${k === CUR.key ? 'copper' : ''}">${STAT_ICON[k] ? icon(STAT_ICON[k]) : ''}<div><div class="v">${num(s[k])}</div><div class="k">${n}</div></div></div>`).join('')}</div>` : ''}
+      <div class="sub"><span>물건 <span class="muted small">체크하면 몰수에 담겨요</span></span></div>
+      <div class="rows">${s ? (itemRows(owned.filter((i) => ITEMS[i]?.[2] !== 'weapon')) || '<div class="muted">없음</div>') : itemRows(copperOnly)}</div>
+      ${s?.copperLog?.length ? `<div class="sub"><span>${esc(CUR.name)} 사용 <span class="muted small">기기 최근 ${s.copperLog.length}건</span></span></div>
+      <details class="more"><summary>펼치기</summary><div class="rows" style="margin-top:8px">${s.copperLog.slice().reverse().map((e) => `<div class="row"><span class="muted small" style="width:92px;flex:none">${kstShort(e[0])}</span>${icon(e[1])}<span class="main">${esc(itemName(e[1]))}</span><span class="tag">${esc(CUR.name)} ${num(e[2])}</span></div>`).join('')}</div></details>` : ''}
+    </div>
+    <div class="panel">
+      <div class="panel-title">의심 근거</div>
+      <div class="panel-desc">가짜 결제·덫에 걸린 접속, 같은 IP의 다른 기록. 같은 IP는 우연일 수 있어요.</div>
+      <div class="tl">${grouped.map((e) => `<div class="ev ${e.bad ? 'bad' : ''}"><div class="t">${kstShort(e.at)}</div><div><div class="what">${e.what}${e.ds.length > 1 ? ` <span class="muted small">${e.ds.length}건</span>` : ''}</div>${e.ds.length > 1 ? `<details class="more"><summary>펼치기</summary>${e.ds.map((d) => `<div class="d">${d}</div>`).join('')}</details>` : `<div class="d">${e.d}</div>`}</div></div>`).join('') || '<div class="muted">없음</div>'}</div>
+      <div class="sub"><span>결제 <span class="muted small">체크하면 회수에 담겨요</span></span><span class="muted small">${linked.size}건 · 가짜 ${[...linked].filter((i) => fakeRefs.has(i)).length}</span></div>
+      <div class="rows">${payRows || '<div class="muted">없음</div>'}</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">제재 이력</div>
+    ${sanctions.length ? sanctions.map(sancRow).join('') : '<div class="muted">없음</div>'}
+  </div>`;
+
+  for (const b of document.querySelectorAll('[data-release]')) {
+    b.addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (!confirm('이 정지를 지금 풀까요? 이미 적용된 몰수는 되돌리지 않아요.')) return;
+      const { error } = await supabase.from('common_sanctions').update({ until: new Date().toISOString() }).eq('id', b.dataset.release);
+      if (error) return alert(error.message);
+      showUser(uid);
+    });
+  }
+  pick = { uid, period: 'none', reason: 'fraud_receipt', open: false }; // 좁은 화면은 접어 두고 요약·등록만
+  renderDock();
+  for (const c of document.querySelectorAll('#view input[type=checkbox]')) c.addEventListener('change', () => { c.closest('.row')?.classList.toggle('checked', c.checked); renderDock(); });
+}
+
+// ─── 아래 고정: 제재 등록 ──────────────────────
+function chosen() {
+  const items = [...document.querySelectorAll('#view [data-item]:checked')].map((i) => i.dataset.item);
+  const revoke = [...document.querySelectorAll('#view [data-revoke]:checked')].map((i) => i.dataset.revoke);
+  const goods = {};
+  for (const i of document.querySelectorAll('#dock [data-goods]')) if (Number(i.value) > 0) goods[i.dataset.goods] = Math.floor(Number(i.value));
+  const copper = Number($('takeCopper')?.value) > 0 ? Math.floor(Number($('takeCopper').value)) : null;
+  return { items, revoke, goods, copper, minZero: $('minZero')?.checked ?? false };
+}
+function summary(c) {
+  const p = PERIODS.find(([k]) => k === pick.period)[1];
+  const t = [c.items.length && `물건 ${c.items.length}개`, c.revoke.length && `결제 ${c.revoke.length}건 회수`, c.copper && `${CUR.name} ${num(c.copper)} 빼기`, c.minZero && `${CUR.name}를 0 이하로`, Object.keys(c.goods).length && '소모품 ' + Object.entries(c.goods).map(([k, v]) => `${GOODS[k]} ${v}`).join(', ')].filter(Boolean);
+  return `${p} · ${t.length ? '몰수 ' + t.join(' · ') : '몰수 없음'}`;
+}
+function renderDock() {
+  const d = $('dock');
+  const keep = { copper: $('takeCopper')?.value ?? '', minZero: $('minZero')?.checked ?? false, other: $('otherReason')?.value ?? '', goods: Object.fromEntries([...document.querySelectorAll('#dock [data-goods]')].map((i) => [i.dataset.goods, i.value])), open: document.querySelector('#dock details')?.open ?? false };
+  d.classList.remove('hidden');
+  d.classList.toggle('folded', !pick.open);
+  d.innerHTML = `<div class="in">
+    <div class="opts twocol">
+      <div><div class="lbl">정지 기간</div><div class="chips">${PERIODS.map(([k, n]) => `<button class="chip ${pick.period === k ? 'selected' + (k === 'none' ? '' : ' red') : ''}" data-period="${k}">${n}</button>`).join('')}</div></div>
+      <div><div class="lbl">사유 <span class="small">(앱에는 그 사람 언어로 보여요, 기타는 적은 그대로)</span></div><div class="chips">${Object.entries(REASONS).map(([k, n]) => `<button class="chip ${pick.reason === k ? 'selected' : ''}" data-reason="${k}">${n}</button>`).join('')}<button class="chip ${pick.reason === 'other' ? 'selected' : ''}" data-reason="other">기타</button></div>
+        ${pick.reason === 'other' ? `<input class="input" id="otherReason" placeholder="사유 직접 쓰기" style="margin-top:8px" value="${esc(keep.other)}">` : ''}</div>
+    </div>
+    <details class="more opts" ${keep.open ? 'open' : ''}><summary>${esc(CUR.name)}${Object.keys(GOODS).length ? '·소모품' : ''}도 빼기</summary><div class="grid">
+      <label>${esc(CUR.name)} 빼기<input class="input" type="number" min="0" id="takeCopper" value="${esc(keep.copper)}"></label>
+      <label style="align-self:end;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--text)"><input type="checkbox" id="minZero" ${keep.minZero ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--danger)"> ${esc(CUR.name)}를 0 이하로</label>
+      ${Object.entries(GOODS).map(([k, n]) => `<label>${n} 빼기<input class="input" type="number" min="0" data-goods="${k}" value="${esc(keep.goods[k] ?? '')}"></label>`).join('')}
+    </div></details>
+    <div class="go"><span class="sum" id="sum"></span><span style="display:flex;gap:8px"><button class="btn toggle" id="toggleBtn">${pick.open ? '접기' : '기간·사유 고르기'}</button><button class="btn danger-fill" id="submitBtn">제재 등록</button></span></div>
+  </div>`;
+  $('sum').textContent = summary(chosen());
+  for (const b of d.querySelectorAll('[data-period]')) b.addEventListener('click', () => { pick.period = b.dataset.period; renderDock(); });
+  for (const b of d.querySelectorAll('[data-reason]')) b.addEventListener('click', () => { pick.reason = b.dataset.reason; renderDock(); });
+  for (const i of d.querySelectorAll('input')) i.addEventListener('input', () => ($('sum').textContent = summary(chosen())));
+  $('submitBtn').addEventListener('click', submit);
+  $('toggleBtn').addEventListener('click', () => { pick.open = !pick.open; renderDock(); });
+}
+async function submit() {
+  const c = chosen();
+  const reason = pick.reason === 'other' ? ($('otherReason')?.value ?? '').trim() : pick.reason;
+  if (!reason) return toast('사유를 적어 주세요');
+  if (pick.period === 'none' && !c.items.length && !c.revoke.length && !c.copper && !c.minZero && !Object.keys(c.goods).length) return toast('정지도 몰수도 고르지 않았어요');
+  const until = pick.period === 'perm' ? null : new Date(Date.now() + (pick.period === 'none' ? 0 : Number(pick.period) * 86400000)).toISOString();
+  if (!confirm(`이 계정에 제재를 등록할까요?\n\n${summary(c)}\n사유: ${reasonText(reason)}\n\n몰수는 그 사람이 다음에 앱을 켤 때 한 번 적용되고, 되돌리지 않아요.`)) return;
+  const { error } = await supabase.from('common_sanctions').insert({
+    app_id: APP, user_id: pick.uid, reason, until, take_items: c.items, take_copper: c.copper, set_copper_min_zero: c.minZero, take_consumables: c.goods, revoke_purchase_ids: c.revoke,
+  });
+  if (error) return alert(error.message);
+  toast('등록했어요');
+  showUser(pick.uid);
+}
+
+// ─── 덫 기록 → 계정 후보 ────────────────────────
+async function showTrace(id) {
+  $('dock').classList.add('hidden');
+  $('view').innerHTML = '<div class="panel" style="margin-top:16px"><div class="muted">불러오는 중…</div></div>';
+  const { data, error } = await supabase.rpc('common_admin_trace', { p_trace_id: Number(id) });
+  if (error) return fail(error.message);
+  const t = data?.trace;
+  if (!t || t.app_id !== APP) return fail(`${appName()}에 그런 덫 기록이 없어요: ` + id);
+  const SRC = { same_ip: '같은 IP로 걸린 계정', profile: '프로필 올림', inventory: '보유 현황 올림', verify: '영수증 검증', score: '랭킹 점수', account: '계정 만듦·바뀜' };
+  const seen = new Set();
+  const cands = (data.candidates ?? []).filter((c) => !seen.has(c.user_id + c.source) && seen.add(c.user_id + c.source));
+  $('view').innerHTML = `
+  <div class="panel head" style="margin-top:16px">
+    <h1>덫 기록 ${t.id} <span class="badge bad">${kst(t.at)}</span></h1>
+    <div class="meta">IP ${esc(t.ip ?? '?')} · ${(t.refs ?? []).length ? '결제 ' + t.refs.map((r) => idChip(r, 14)).join(' ') : '결제 번호 없음'}${t.user_id ? ` · <a class="link" href="${link({ user: t.user_id })}">걸린 계정 보기</a>` : ''}<br>${esc(t.ua ?? '')}</div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">계정 후보</div>
+    <div class="panel-desc">같은 IP로 계정이 붙은 기록(7일)과, 덫 시각 앞뒤 30분에 서버에 흔적을 남긴 계정. 시각만 맞는 후보는 우연일 수 있어요.</div>
+    <div class="rows">${cands.map((c) => `<a class="row pick" href="${link({ user: c.user_id })}" style="text-decoration:none;color:inherit"><div class="main"><div class="name">${esc(c.display_name ?? '이름 없음')}</div><div class="muted small">${SRC[c.source] ?? esc(c.source)} · ${kst(c.at)}</div></div>${c.source === 'same_ip' ? '<span class="badge bad">같은 IP</span>' : ''}</a>`).join('') || '<div class="muted">없음</div>'}</div>
+  </div>`;
+}
+
+function route() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('user')) return showUser(p.get('user'));
+  if (p.get('trace')) return showTrace(p.get('trace'));
+  $('view').innerHTML = '';
+  $('dock').classList.add('hidden');
+}
+
+// ─── Auth (시작 팝업 관리와 같은 흐름 — 로그인 안 됐으면 관리 첫 화면에서 로그인한 뒤 이 주소로 돌아온다) ─
+$('logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); });
+function goMain() {
+  sessionStorage.setItem('admin-return', location.href); // ?user= / ?trace= 링크를 로그인 뒤에도 그대로
+  window.location.href = '../';
+}
+async function onLogin(session) {
+  const username = session.user.user_metadata?.user_name || session.user.email;
+  const { data: admin } = await supabase.from('admins').select('id').eq('github_username', username).single();
+  if (!admin) { await supabase.auth.signOut(); goMain(); return; }
+  $('loading-screen').style.display = 'none';
+  $('app').style.display = 'block';
+  $('user-display').textContent = `@${username}`;
+  const { data: apps, error: appsErr } = await supabase.from('common_iap_apps').select('*').order('created_at').order('app_id');
+  if (appsErr) return fail(appsErr.message);
+  APPS = apps;
+  $('appSel').innerHTML = APPS.map((a) => `<option value="${esc(a.app_id)}" ${a.app_id === APP ? 'selected' : ''}>${esc(a.display_name)}</option>`).join('');
+  $('appSel').addEventListener('change', () => { location.href = link({}).replace(/app=[^&]*/, 'app=' + encodeURIComponent($('appSel').value)); });
+  document.title = `${appName()} 계정·제재 Admin`;
+  $('q').placeholder = `${appName()} 닉네임이나 계정 번호`;
+  await route();
+}
+let authInitDone = false, loggedIn = false;
+async function handleSession(session) {
+  if (session) {
+    if (loggedIn) return;
+    loggedIn = true;
+    try { await onLogin(session); } catch (e) { console.error('onLogin error:', e); goMain(); }
+  } else goMain();
+}
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'INITIAL_SESSION') { authInitDone = true; setTimeout(() => handleSession(session), 0); return; }
+  if (event === 'SIGNED_IN' && session) { setTimeout(() => handleSession(session), 0); return; }
+  if (event === 'SIGNED_OUT') goMain();
+});
+setTimeout(async () => {
+  if (authInitDone) return;
+  authInitDone = true;
+  try { const { data: { session } } = await supabase.auth.getSession(); await handleSession(session); } catch (e) { console.error(e); goMain(); }
+}, 4000);
+</script>
+</body>
+</html>
