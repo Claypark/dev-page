@@ -222,7 +222,7 @@ const loading = () => { $('view').innerHTML = '<div class="muted">불러오는 �
 
 // 표: cols = [{l: 머리, k: 정렬 키(선택), r: (row) => html, cls}], sort = {k, dir} → 머리를 누르면 onSort(k)
 function table(cols, rows, { sort, rowAttr } = {}) {
-  return `<div class="tw"><table class="t"><thead><tr>${cols.map((c) => `<th class="${c.k ? 's' : ''} ${sort?.k === c.k ? 'sorted' : ''} ${c.cls ?? ''}" ${c.k ? `data-sort="${c.k}"` : ''}>${c.l}${sort?.k === c.k ? (sort.dir === 'asc' ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>
+  return `<div class="tw"><table class="t"><thead><tr>${cols.map((c) => { const on = c.k && sort?.k === c.k; return `<th class="${c.k ? 's' : ''} ${on ? 'sorted' : ''} ${c.cls ?? ''}" ${c.k ? `data-sort="${c.k}"` : ''}>${c.l}${on ? (sort.dir === 'asc' ? ' ↑' : ' ↓') : ''}</th>`; }).join('')}</tr></thead>
     <tbody>${rows.map((r) => `<tr ${rowAttr ? rowAttr(r) : ''}>${cols.map((c) => `<td class="${c.cls ?? ''}" data-l="${c.l}">${c.r(r)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="muted">없음</td></tr>`}</tbody></table></div>`;
 }
 // 화면 안에서만 정렬하는 표(제재·덫)
