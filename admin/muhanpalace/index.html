@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+  <title>무한팰리스 계정 Admin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #0e1117; --bg-card: #161b22; --bg-input: #0d1117; --bg-raised: #1c2129; --text: #c9d1d9; --text-muted: #8b949e; --text-bright: #f0f6fc; --accent: #238636; --danger: #f85149; --warn: #d29922; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+    #loading-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--text-muted); }
+    #app { display: none; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--bg-card); }
+    .topbar a { color: var(--text-muted); text-decoration: none; margin-right: 16px; }
+    .topbar b { color: var(--text-bright); }
+    .wrap { max-width: 1180px; margin: 20px auto; padding: 0 20px; }
+    .panel { background: var(--bg-card); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h2 { font-size: 15px; color: var(--text-bright); margin-bottom: 10px; }
+    h3 { font-size: 13px; color: var(--text-bright); margin: 14px 0 6px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    input, select, textarea { background: var(--bg-input); color: var(--text); border: 1px solid #30363d; border-radius: 6px; padding: 6px 8px; font: inherit; }
+    input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--danger); }
+    button { background: var(--bg-raised); color: var(--text); border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+    button.danger { background: var(--danger); color: #fff; font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { text-align: left; padding: 4px 8px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    th { color: var(--text-muted); font-weight: 500; }
+    .muted { color: var(--text-muted); }
+    .bad { color: var(--danger); font-weight: 600; }
+    .warn { color: var(--warn); }
+    .ok { color: #3fb950; }
+    a.link { color: #58a6ff; text-decoration: none; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+    .kv { background: var(--bg-raised); border-radius: 6px; padding: 6px 8px; }
+    .scroll { max-height: 280px; overflow: auto; }
+    #status { margin-left: 8px; }
+  </style>
+</head>
+<body>
+<div id="loading-screen">불러오는 중…</div>
+<div id="app">
+  <div class="topbar">
+    <div><a href="../">← 관리</a><b>무한팰리스 계정·제재</b></div>
+    <div><span id="user-display" class="muted"></span> <button id="logoutBtn">로그아웃</button></div>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="row">
+        <input id="q" placeholder="닉네임 또는 user_id" style="flex:1;min-width:240px">
+        <button id="searchBtn">찾기</button>
+      </div>
+      <div id="results"></div>
+    </div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://nhroluokyjwdecsmpbwh.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ocm9sdW9reWp3ZGVjc21wYndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMDYyMTAsImV4cCI6MjA4ODY4MjIxMH0.aj200jMjwdK3bHLDBVL0b22AJhWd3rDl9XVcWkAbcYc';
+const APP = 'muhanpalace';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// 몰수할 수 있는 소모품(앱 Progress.applySanctionTake가 아는 키)
+const CONSUMABLES = { pas: '파스', tickets: '층 이동권', respecs: '초기화권', flint: '부싯돌', meetPass: '회의실 출입증' };
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true, storageKey: 'admin-auth' },
+});
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const kst = (iso) => iso ? new Date(new Date(iso).getTime() + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ') : '';
+const kstMs = (ms) => kst(new Date(ms).toISOString());
+
+function fail(msg) { $('view').innerHTML = `<div class="panel bad">${esc(msg)}</div>`; }
+
+// ─── 찾기 ─────────────────────────────────────
+async function search() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  let req = supabase.from('common_leaderboard_users').select('id, display_name, provider, created_at').eq('app_id', APP).limit(30);
+  req = UUID_RE.test(q) ? req.eq('id', q) : req.ilike('display_name', `%${q}%`);
+  const { data, error } = await req;
+  if (error) return $('results').innerHTML = `<div class="bad">${esc(error.message)}</div>`;
+  $('results').innerHTML = data.length ? `<table>${data.map((u) => `<tr><td><a class="link" href="?user=${u.id}">${esc(u.display_name ?? '(이름 없음)')}</a></td><td class="muted">${u.id}</td><td class="muted">${esc(u.provider)}</td><td class="muted">${kst(u.created_at)}</td></tr>`).join('')}</table>` : '<div class="muted">없음</div>';
+}
+$('searchBtn').addEventListener('click', search);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); });
+
+// ─── 유저 상세 ─────────────────────────────────
+async function showUser(uid) {
+  $('view').innerHTML = '<div class="panel muted">불러오는 중…</div>';
+  const [user, inv, sanc, checks, traces] = await Promise.all([
+    supabase.from('common_leaderboard_users').select('*').eq('id', uid).eq('app_id', APP).maybeSingle(),
+    supabase.from('muhanpalace_inventory').select('*').eq('user_id', uid).maybeSingle(),
+    supabase.from('muhanpalace_sanctions').select('*').eq('user_id', uid).order('id', { ascending: false }),
+    supabase.from('muhanpalace_purchase_checks').select('*').eq('user_id', uid).order('id', { ascending: false }).limit(200),
+    supabase.from('muhanpalace_fraud_trace').select('*').eq('user_id', uid).order('id', { ascending: false }).limit(100),
+  ]);
+  for (const r of [user, inv, sanc, checks, traces]) if (r.error) return fail(r.error.message);
+  if (!user.data) return fail('그런 무한팰리스 계정이 없습니다: ' + uid);
+  const s = inv.data?.snapshot ?? {};
+  const purchases = s.purchases ?? [];
+  const claimed = [...new Set([...purchases, ...checks.data.map((c) => c.claimed_order_id).filter(Boolean)])];
+  // 가짜 표시: 운영자가 적은 가짜 영수증(iap_notify_events fake_receipt) · 검증 기록 valid=false
+  const fakes = new Set(checks.data.filter((c) => c.valid === false).map((c) => c.claimed_order_id));
+  if (claimed.length) {
+    const { data, error } = await supabase.from('iap_notify_events').select('ref, raw_type, kind').in('ref', claimed.slice(0, 300));
+    if (error) return fail(error.message);
+    for (const e of data) if (e.raw_type === 'fake_receipt') fakes.add(e.ref);
+  }
+  // 같은 IP의 다른 덫 기록(이 계정 기록의 IP로)
+  const ips = [...new Set(traces.data.map((t) => t.ip).filter(Boolean))];
+  let sameIp = [];
+  if (ips.length) {
+    const { data, error } = await supabase.from('muhanpalace_fraud_trace').select('*').in('ip', ips).order('at', { ascending: false }).limit(200);
+    if (error) return fail(error.message);
+    sameIp = data;
+  }
+  const owned = s.owned ?? [];
+  const ownedCopper = s.ownedCopper ?? {};
+  const grants = s.grants ?? {};
+  const revoked = new Set(s.revoked ?? []);
+  const now = Date.now();
+  const active = (x) => x.until === null || new Date(x.until).getTime() > now;
+
+  $('view').innerHTML = `
+  <div class="panel">
+    <h2>${esc(user.data.display_name ?? '(이름 없음)')} <span class="muted">${uid}</span></h2>
+    <div class="muted">${esc(user.data.provider)} · 가입 ${kst(user.data.created_at)} · 보유 현황 ${inv.data ? '올린 때 ' + kst(inv.data.updated_at) + ' · 앱 ' + esc(s.v ?? '?') : '<span class="warn">아직 안 올림(1.1.26+424 이전 앱이거나 허브에 안 들어옴)</span>'}</div>
+    <h3>제재</h3>
+    ${sanc.data.length ? `<table><tr><th>id</th><th>사유</th><th>정지</th><th>몰수</th><th>등록</th><th></th></tr>${sanc.data.map((x) => `<tr>
+      <td>${x.id}</td><td>${esc(x.reason)}</td>
+      <td class="${active(x) ? 'bad' : 'muted'}">${x.until === null ? '영구' : (active(x) ? '~ ' + kst(x.until) : '끝남 ' + kst(x.until))}</td>
+      <td class="muted">${esc([x.take_items?.length ? '아이템 ' + x.take_items.join(',') : '', x.take_copper ? '구리 -' + x.take_copper : '', x.set_copper_min_zero ? '구리 min 0' : '', Object.keys(x.take_consumables ?? {}).length ? JSON.stringify(x.take_consumables) : '', x.revoke_purchase_ids?.length ? '결제 ' + x.revoke_purchase_ids.join(',') : ''].filter(Boolean).join(' · ') || '없음')}</td>
+      <td class="muted">${kst(x.created_at)}</td>
+      <td>${active(x) ? `<button data-release="${x.id}">정지 해제</button>` : ''}</td></tr>`).join('')}</table>
+      <div class="muted">해제 = 정지 끝(until=지금). 이미 적용된 몰수는 되돌리지 않는다.</div>` : '<div class="muted">없음</div>'}
+  </div>
+
+  <div class="panel">
+    <h2>보유 현황</h2>
+    <div class="grid">${['copper', 'scrap', 'level', 'pas', 'tickets', 'respecs', 'flint', 'meetPass', 'bagStep', 'slotSet3', 'outfit', 'weaponSkin'].map((k) => `<div class="kv"><span class="muted">${k}</span> ${esc(s[k])}</div>`).join('')}</div>
+    <h3>소유 아이템 (체크 = 몰수, 구리 값이 붙은 것은 <span class="warn">구리 N</span>)</h3>
+    <div class="grid">${owned.map((id) => `<label class="kv"><input type="checkbox" data-item="${esc(id)}"> ${esc(id)} ${ownedCopper[id] ? `<span class="warn">구리 ${ownedCopper[id]}</span>` : ''}</label>`).join('') || '<span class="muted">없음</span>'}</div>
+    <h3>가방</h3><div class="muted">${esc((s.bag ?? []).join(', ')) || '없음'}</div>
+  </div>
+
+  <div class="panel">
+    <h2>구매 (체크 = 결제 회수)</h2>
+    <table><tr><th></th><th>결제 id</th><th>준 것</th><th>판정</th></tr>
+    ${claimed.map((id) => {
+      const g = grants[id];
+      const ck = checks.data.find((c) => c.claimed_order_id === id);
+      return `<tr><td>${purchases.includes(id) && !revoked.has(id) ? `<input type="checkbox" data-revoke="${esc(id)}">` : ''}</td>
+        <td>${esc(id)}</td>
+        <td class="muted">${g ? `구리 ${g.c} · 파스 ${g.p}${g.a?.length ? ' · ' + g.a.join(',') : ''}${g.b ? ' · 가방' : ''}` : (purchases.includes(id) ? '기록 없음(옛 결제)' : '안 받음')}${revoked.has(id) ? ' · <span class="warn">회수됨</span>' : ''}</td>
+        <td>${fakes.has(id) ? '<span class="bad">가짜</span>' : (ck ? (ck.valid ? `<span class="ok">진짜</span>${ck.test ? ' (테스트)' : ''}` : '') : '<span class="muted">검증 기록 없음</span>')}${ck ? ' <span class="muted">' + esc(ck.product_id) + ' ' + kst(ck.created_at) + '</span>' : ''}</td></tr>`;
+    }).join('') || '<tr><td colspan="4" class="muted">없음</td></tr>'}</table>
+  </div>
+
+  <div class="panel">
+    <h2>구리 사용 기록 (기기 최근 200건)</h2>
+    <div class="scroll"><table><tr><th>시각(KST)</th><th>아이템</th><th>구리</th></tr>
+    ${(s.copperLog ?? []).slice().reverse().map((e) => `<tr><td class="muted">${kstMs(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">없음</td></tr>'}</table></div>
+  </div>
+
+  <div class="panel">
+    <h2>접속 기록 (덫·검증 가짜 · 같은 IP)</h2>
+    <div class="scroll"><table><tr><th>id</th><th>시각(KST)</th><th>IP</th><th>결제</th><th>계정</th></tr>
+    ${(sameIp.length ? sameIp : traces.data).map((t) => `<tr><td><a class="link" href="?trace=${t.id}">${t.id}</a></td><td>${kst(t.at)}</td><td>${esc(t.ip)}</td><td class="muted">${esc((t.refs ?? []).join(', '))}</td><td>${t.user_id ? (t.user_id === uid ? '이 계정' : `<a class="link" href="?user=${t.user_id}">${t.user_id.slice(0, 8)}…</a>`) : '<span class="muted">-</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">없음</td></tr>'}</table></div>
+  </div>
+
+  <div class="panel">
+    <h2>제재 등록</h2>
+    <div class="row" style="margin-bottom:8px">
+      <label>정지 <select id="period"><option value="none">정지 없음(몰수만)</option><option value="1">1일</option><option value="3">3일</option><option value="7">7일</option><option value="30">30일</option><option value="perm">영구</option></select></label>
+      <label>구리 빼기 <input id="takeCopper" type="number" min="0" style="width:100px"></label>
+      <label><input type="checkbox" id="minZero"> 구리 = min(지금, 0)</label>
+    </div>
+    <div class="row" style="margin-bottom:8px">${Object.entries(CONSUMABLES).map(([k, n]) => `<label>${n} 빼기 <input type="number" min="0" data-cons="${k}" style="width:70px"></label>`).join('')}</div>
+    <div class="row"><input id="reason" placeholder="사유 (앱 정지 화면에 그대로 보임)" style="flex:1;min-width:280px"><button class="danger" id="submitBtn">제재 등록</button><span id="status"></span></div>
+    <div class="muted" style="margin-top:6px">몰수는 다음에 앱을 켤 때 기기에서 한 번만 적용된다. 위 표에서 체크한 아이템·결제가 함께 들어간다.</div>
+  </div>`;
+
+  for (const b of document.querySelectorAll('[data-release]')) {
+    b.addEventListener('click', async () => {
+      if (!confirm(`제재 ${b.dataset.release} 정지를 지금 끝낼까요?`)) return;
+      const { error } = await supabase.from('muhanpalace_sanctions').update({ until: new Date().toISOString() }).eq('id', b.dataset.release);
+      if (error) return alert(error.message);
+      showUser(uid);
+    });
+  }
+  $('submitBtn').addEventListener('click', async () => {
+    const reason = $('reason').value.trim();
+    if (!reason) return ($('status').textContent = '사유를 적어 주세요');
+    const p = $('period').value;
+    const until = p === 'perm' ? null : new Date(Date.now() + (p === 'none' ? 0 : Number(p) * 86400000)).toISOString();
+    const cons = {};
+    for (const i of document.querySelectorAll('[data-cons]')) if (Number(i.value) > 0) cons[i.dataset.cons] = Math.floor(Number(i.value));
+    const row = {
+      user_id: uid, reason, until,
+      take_items: [...document.querySelectorAll('[data-item]:checked')].map((i) => i.dataset.item),
+      take_copper: Number($('takeCopper').value) > 0 ? Math.floor(Number($('takeCopper').value)) : null,
+      set_copper_min_zero: $('minZero').checked,
+      take_consumables: cons,
+      revoke_purchase_ids: [...document.querySelectorAll('[data-revoke]:checked')].map((i) => i.dataset.revoke),
+    };
+    const summary = `정지: ${p === 'perm' ? '영구' : p === 'none' ? '없음' : p + '일'}\n아이템: ${row.take_items.join(', ') || '-'}\n구리 빼기: ${row.take_copper ?? '-'} / min0: ${row.set_copper_min_zero}\n소모품: ${JSON.stringify(cons)}\n결제 회수: ${row.revoke_purchase_ids.join(', ') || '-'}\n사유: ${reason}`;
+    if (!confirm('이대로 등록할까요?\n\n' + summary)) return;
+    const { error } = await supabase.from('muhanpalace_sanctions').insert(row);
+    if (error) return ($('status').textContent = error.message);
+    showUser(uid);
+  });
+}
+
+// ─── 덫 기록 → 계정 후보 ────────────────────────
+async function showTrace(id) {
+  $('view').innerHTML = '<div class="panel muted">불러오는 중…</div>';
+  const { data, error } = await supabase.rpc('muhanpalace_admin_trace', { p_trace_id: Number(id) });
+  if (error) return fail(error.message);
+  const t = data?.trace;
+  if (!t) return fail('그런 덫 기록이 없습니다: ' + id);
+  const seen = new Set();
+  const cands = (data.candidates ?? []).filter((c) => { const k = c.user_id + c.source; if (seen.has(k)) return false; seen.add(k); return true; });
+  const SRC = { same_ip: '같은 IP 기록', profile: '프로필 갱신', inventory: '보유 현황', verify: '영수증 검증', score: '랭킹 점수', account: '계정 생성·갱신' };
+  $('view').innerHTML = `
+  <div class="panel">
+    <h2>덫 기록 ${t.id}</h2>
+    <div>시각 ${kst(t.at)} KST · IP ${esc(t.ip)} · 결제 ${esc((t.refs ?? []).join(', ') || '-')} ${t.user_id ? `· 계정 <a class="link" href="?user=${t.user_id}">${t.user_id}</a>` : ''}</div>
+    <div class="muted">${esc(t.ua)}</div>
+    <h3>계정 후보 (같은 IP 7일 · 덫 시각 ±30분에 서버에 흔적)</h3>
+    <table><tr><th>계정</th><th>근거</th><th>시각(KST)</th></tr>
+    ${cands.map((c) => `<tr><td><a class="link" href="?user=${c.user_id}">${esc(c.display_name ?? '(이름 없음)')}</a> <span class="muted">${c.user_id.slice(0, 8)}…</span></td><td class="${c.source === 'same_ip' ? 'bad' : ''}">${SRC[c.source] ?? esc(c.source)}</td><td>${kst(c.at)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">없음</td></tr>'}</table>
+    <div class="muted" style="margin-top:6px">시각만 맞는 후보는 우연일 수 있다 — 같은 IP 기록과 구매 판정을 함께 보고 정한다.</div>
+  </div>`;
+}
+
+function route() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('user')) return showUser(p.get('user'));
+  if (p.get('trace')) return showTrace(p.get('trace'));
+  $('view').innerHTML = '';
+}
+
+// ─── Auth (시작 팝업 어드민과 같은 흐름 — 비로그인은 관리 첫 화면에서 로그인 후 이 주소로 돌아온다) ─
+$('logoutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); });
+
+function goMain() {
+  sessionStorage.setItem('admin-return', location.href); // ?user= / ?trace= 링크를 로그인 뒤에도 그대로
+  window.location.href = '../';
+}
+
+async function onLogin(session) {
+  const username = session.user.user_metadata?.user_name || session.user.email;
+  const { data: admin } = await supabase.from('admins').select('id').eq('github_username', username).single();
+  if (!admin) { await supabase.auth.signOut(); goMain(); return; }
+  $('loading-screen').style.display = 'none';
+  $('app').style.display = 'block';
+  $('user-display').textContent = `@${username}`;
+  await route();
+}
+
+let authInitDone = false, loggedIn = false;
+async function handleSession(session) {
+  if (session) {
+    if (loggedIn) return;
+    loggedIn = true;
+    try { await onLogin(session); } catch (e) { console.error('onLogin error:', e); goMain(); }
+  } else goMain();
+}
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'INITIAL_SESSION') { authInitDone = true; setTimeout(() => handleSession(session), 0); return; }
+  if (event === 'SIGNED_IN' && session) { setTimeout(() => handleSession(session), 0); return; }
+  if (event === 'SIGNED_OUT') goMain();
+});
+setTimeout(async () => {
+  if (authInitDone) return;
+  authInitDone = true;
+  try { const { data: { session } } = await supabase.auth.getSession(); await handleSession(session); } catch (e) { console.error(e); goMain(); }
+}, 4000);
+</script>
+</body>
+</html>
