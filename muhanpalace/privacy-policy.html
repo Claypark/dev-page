@@ -143,19 +143,20 @@
     <!-- ═══════════ 한국어 ═══════════ -->
     <article class="lang" id="lang-ko">
       <h1>개인정보처리방침</h1>
-      <p class="date">시행일: 2026년 10월 22일</p>
+      <p class="date">시행일: 2026년 12월 16일</p>
 
       <p>무한팰리스(이하 "본 앱", 패키지명 <code>com.clpak.muhanpalace</code>)는 이용자의 개인정보를 소중히 여기며, 관련 법령에 따라 보호하고 있어요. 이 방침은 본 앱이 어떤 정보를 다루고, 어떻게 이용하며, 이용자가 어떤 권리를 갖는지 알려드려요.</p>
-      <div class="highlight"><p><strong>요약</strong> — 게임 기록은 기기 안에만 저장되고, 개발자 서버로 보내지 않아요(설정 화면의 게임 소개 카드만 공용 서버에서 받아 와요, §6). 다만 Google·Apple의 게임 로그인(선택), Google AdMob 보상형 광고(이용자가 볼 때만), Google Analytics for Firebase 이용 통계, Firebase Crashlytics 크래시 보고를 통해 아래 정보가 Google·Apple에서 처리돼요.</p></div>
+      <div class="highlight"><p><strong>요약</strong> — 게임 진행은 기기 안에 저장돼요. 랭킹·결투장에 참여하면 계정 번호, 닉네임, 최고 층, 장착 모습, 결투 전적이 공용 서버(Supabase)에 저장되고 다른 이용자에게 보여요. 결제가 진짜인지 확인하고 부정 이용을 막기 위해 결제 기록 일부를 서버에서 처리해요. 그 밖에 Google·Apple의 게임 로그인(선택), Google AdMob 광고, Google Analytics for Firebase 이용 통계, Firebase Crashlytics 크래시 보고를 통해 아래 정보가 Google·Apple에서 처리돼요.</p></div>
 
-      <h2>1. 기기에만 저장되는 데이터</h2>
-      <p>최고 돌파 층과 깬 두목 층, 고른 캐릭터·옷·무기, 산 기술과 장착 상태, 게임 돈, 설정은 기기 안에만 저장돼요. 이 데이터는 개발자 서버로 전송되지 않으며, 앱을 삭제하면 함께 삭제돼요.</p>
+      <h2>1. 기기에 저장되는 데이터</h2>
+      <p>층 기록, 캐릭터·옷·무기, 기술과 장착 상태, 게임 돈·구리·아이템, 설정 같은 게임 진행은 기기 안에 저장돼요. 앱을 삭제하면 함께 삭제돼요.</p>
 
-      <h2>2. Google Play 게임즈 / Apple Game Center 로그인 (선택)</h2>
-      <p>로그인하지 않아도 게임은 정상적으로 즐길 수 있어요. 로그인은 게임 프로필 연결에만 쓰이며, 게임 기록은 어디에도 제출되지 않고 개발자 서버로도 아무것도 전송되지 않아요.</p>
+      <h2>2. 랭킹·결투장과 게임 로그인</h2>
       <ul>
-        <li><strong>플레이어 ID와 플랫폼 표시 이름</strong>(Play 게임즈 프로필 이름 / Game Center 별명) — Google 또는 Apple이 로그인을 위해 처리해요. 앱 안에서 따로 닉네임을 만들지 않아요.</li>
-        <li>로그인 정보는 Google Play 게임즈 또는 Game Center 설정에서 관리·삭제할 수 있어요.</li>
+        <li>랭킹에 참여하면 무작위 계정 번호가 만들어져요. Google Play 게임즈 / Apple Game Center로 로그인(선택)하면 그 플레이어 ID가 이 계정 번호와 연결돼요.</li>
+        <li>공용 서버에 저장하는 정보: 닉네임, 최고 층, 장착 모습(레벨·장비·기술·옷·무기 모양), 결투 전적과 등급, 쿠폰 사용 기록.</li>
+        <li>닉네임, 최고 층, 장착 모습, 결투 전적은 랭킹과 결투장에서 다른 이용자에게 보여요. 장착 모습은 결투장에서 상대 캐릭터로 쓰여요.</li>
+        <li>로그인하지 않아도 게임을 즐길 수 있어요. 로그인 정보는 Google Play 게임즈 또는 Game Center 설정에서 관리할 수 있어요.</li>
       </ul>
 
       <h2>3. 광고</h2>
@@ -199,8 +200,10 @@
 
       <h2>7. 인앱 결제</h2>
       <ul>
-        <li>구리 묶음과 후원 상품은 Google Play 결제 또는 Apple App Store 결제로 처리돼요. 후원 상품은 게임 안에서 아무것도 열지 않는 순수 후원이에요.</li>
-        <li>개발자는 카드 번호 같은 결제 정보를 받지 않으며, 구매 영수증을 개발자 서버로 보내지 않아요. 받은 구리와 후원 횟수는 기기 안에만 저장돼요.</li>
+        <li>구리 묶음, 시작 패키지, 후원 상품은 Google Play 결제 또는 Apple App Store 결제로 처리돼요. 개발자는 카드 번호 같은 결제 정보를 받지 않아요.</li>
+        <li><strong>결제 확인</strong>: 결제하면 영수증(결제 번호, 상품, 스토어 구매 증표)을 서버로 보내 스토어에 진짜 결제인지 확인한 뒤 구리를 줘요. 확인 결과는 계정 번호와 함께 기록돼요.</li>
+        <li><strong>환불 확인</strong>: 환불된 결제의 보상을 회수하기 위해 앱이 기기에 저장된 결제 번호의 환불 여부를 서버에 물어봐요.</li>
+        <li><strong>부정 이용 방지</strong>: 위조 영수증 같은 부정 결제가 확인되면, 관련 요청의 접속 IP 주소와 기기 정보(앱이 보내는 접속 정보)를 기록해 해당 계정을 확인하고 <a href="terms-of-service.html">이용약관</a>에 따른 조치에 써요.</li>
         <li>구매 내역, 환불, 결제 정보는 Google Play와 App Store의 정책을 따라요.</li>
       </ul>
 
@@ -256,7 +259,7 @@
           <tr>
             <td>Supabase</td>
             <td>싱가포르</td>
-            <td>게임 소개 카드 목록·노출·누름 기록(식별 정보 없음)</td>
+            <td>랭킹·결투장 정보, 결제 확인·환불·부정 이용 기록, 게임 소개 카드 기록</td>
             <td>삭제 요청 시까지</td>
           </tr>
           <tr>
@@ -277,7 +280,9 @@
       <h2>10. 보관 및 파기</h2>
       <ul>
         <li>기기 내 데이터는 앱을 삭제하면 함께 삭제돼요.</li>
-        <li>개발자는 별도 서버에 이용자 데이터를 보관하지 않아요.</li>
+        <li>랭킹·결투장 정보는 서비스를 제공하는 동안 보관하고, 삭제를 요청하면 지워요.</li>
+        <li>결제 확인·환불 기록은 결제 분쟁과 부정 이용에 대응하기 위해 최대 5년 보관해요.</li>
+        <li>부정 이용 확인을 위한 접속 기록은 1년 보관하고, 분쟁이나 조치가 진행 중이면 끝날 때까지 보관해요.</li>
         <li>이용 통계의 보관 기간은 Google의 정책과 Firebase 보존 설정을 따라요.</li>
         <li>크래시 보고는 90일 동안 보관된 뒤 삭제돼요.</li>
         <li>궁금한 점이나 삭제 요청은 아래 이메일로 보내 주세요.</li>
@@ -307,19 +312,20 @@
     <!-- ═══════════ English ═══════════ -->
     <article class="lang" id="lang-en" hidden>
       <h1>Privacy Policy</h1>
-      <p class="date">Effective: November 5, 2026</p>
+      <p class="date">Effective: December 16, 2026</p>
 
       <p>Muhan Palace ("the App", package <code>com.clpak.muhanpalace</code>) values your privacy and protects your personal information in accordance with applicable laws. This policy explains what data the App handles, how it is used, and what rights you have.</p>
-      <div class="highlight"><p><strong>Summary</strong> — Your game records are stored only on your device, and are not sent to the developer's server (only the game introduction cards on the settings screen are fetched from a shared server, see §6). However, the information below is processed by Google and Apple through optional game sign-in, Google AdMob rewarded ads (only when you choose to watch), Google Analytics for Firebase usage analytics, and Firebase Crashlytics crash reports.</p></div>
+      <div class="highlight"><p><strong>Summary</strong> — Your game progress is stored on your device. If you take part in the rankings and the Duel Arena, an account number, nickname, highest floor, equipped look, and duel record are stored on our shared server (Supabase) and shown to other players. To confirm that purchases are genuine and to prevent abuse, some purchase records are processed on our server. In addition, the information below is processed by Google and Apple through optional game sign-in, Google AdMob ads, Google Analytics for Firebase usage analytics, and Firebase Crashlytics crash reports.</p></div>
 
-      <h2>1. Data Stored Only on Your Device</h2>
-      <p>Your highest floor reached and boss floors cleared, chosen character, outfit, and weapon, skills bought with in-game money and your equipped loadout, in-game money balance, and settings are stored only on your device. This data is never sent to the developer's servers and is deleted when you uninstall the App.</p>
+      <h2>1. Data Stored on Your Device</h2>
+      <p>Your game progress, such as floor records, character, outfit and weapon, skills and loadout, in-game money, copper, items, and settings, is stored on your device and deleted when you uninstall the App.</p>
 
-      <h2>2. Google Play Games / Apple Game Center Sign-In (Optional)</h2>
-      <p>You can play without signing in. Sign-in is used only to link your game profile; no game records are submitted anywhere, and nothing is sent to the developer's servers.</p>
+      <h2>2. Rankings, Duel Arena, and Game Sign-In</h2>
       <ul>
-        <li><strong>Player ID and platform display name</strong> (Play Games profile name / Game Center nickname) — processed by Google or Apple for sign-in. The App does not ask you to create a nickname.</li>
-        <li>You can manage or delete your sign-in data in Google Play Games or Game Center settings.</li>
+        <li>When you join the rankings, a random account number is created. If you sign in with Google Play Games / Apple Game Center (optional), your player ID is linked to that account number.</li>
+        <li>Stored on our shared server: nickname, highest floor, equipped look (level, gear, skills, outfit, weapon look), duel record and rank, and coupon redemptions.</li>
+        <li>Your nickname, highest floor, equipped look, and duel record are visible to other players in the rankings and Duel Arena. Your equipped look is used as an opponent character in the Duel Arena.</li>
+        <li>You can play without signing in. You can manage sign-in data in Google Play Games or Game Center settings.</li>
       </ul>
 
       <h2>3. Advertising</h2>
@@ -363,8 +369,10 @@
 
       <h2>7. In-App Purchases</h2>
       <ul>
-        <li>Copper packs and support items are processed by Google Play Billing or the Apple App Store. Support items are pure donations and unlock nothing in the game.</li>
-        <li>The developer does not receive payment details such as card numbers, and the App does not send purchase receipts to the developer's server. Copper received and the number of support purchases are stored only on your device.</li>
+        <li>Copper packs, the starter pack, and support items are processed by Google Play Billing or the Apple App Store. The developer does not receive payment details such as card numbers.</li>
+        <li><strong>Purchase verification</strong>: When you buy something, the receipt (order number, product, and store purchase token) is sent to our server, which checks with the store that the purchase is genuine before granting copper. The result is recorded with your account number.</li>
+        <li><strong>Refund checks</strong>: To take back rewards from refunded purchases, the App asks our server whether purchase numbers stored on your device have been refunded.</li>
+        <li><strong>Abuse prevention</strong>: If a fraudulent purchase such as a forged receipt is detected, the IP address and device information (connection details sent by the App) of the related requests are recorded and used to identify the account and take action under the <a href="terms-of-service.html">Terms of Service</a>.</li>
         <li>Purchase history, refunds, and payment information follow the policies of Google Play and the App Store.</li>
       </ul>
 
@@ -420,7 +428,7 @@
           <tr>
             <td>Supabase</td>
             <td>Singapore</td>
-            <td>Game introduction card list and view/tap records (no identifying data)</td>
+            <td>Ranking and Duel Arena data, purchase verification, refund and abuse records, game introduction card records</td>
             <td>Until deletion is requested</td>
           </tr>
           <tr>
@@ -441,7 +449,9 @@
       <h2>10. Retention and Deletion</h2>
       <ul>
         <li>Data stored on your device is deleted when you uninstall the App.</li>
-        <li>The developer does not keep any user data on its own servers.</li>
+        <li>Ranking and Duel Arena data are kept while the service is provided and deleted on request.</li>
+        <li>Purchase verification and refund records are kept for up to 5 years to handle payment disputes and abuse.</li>
+        <li>Connection records used to investigate abuse are kept for 1 year, or until any related dispute or action is resolved.</li>
         <li>Usage analytics are retained according to Google's policy and the Firebase retention settings.</li>
         <li>Crash reports are deleted after 90 days.</li>
         <li>For questions or deletion requests, contact us at the email address below.</li>
@@ -471,19 +481,20 @@
     <!-- ═══════════ Español ═══════════ -->
     <article class="lang" id="lang-es" hidden>
       <h1>Política de Privacidad</h1>
-      <p class="date">Vigente desde: 5 de noviembre de 2026</p>
+      <p class="date">Vigente desde: 16 de diciembre de 2026</p>
 
       <p>Muhan Palace (en adelante "la App", paquete <code>com.clpak.muhanpalace</code>) valora tu privacidad y protege tus datos personales conforme a la legislación aplicable. Esta política explica qué información maneja la App, cómo se utiliza y qué derechos tienes.</p>
-      <div class="highlight"><p><strong>Resumen</strong>: tus registros de juego se guardan solo en tu dispositivo y no se envían al servidor del desarrollador (solo las tarjetas de presentación de juegos de la pantalla de ajustes se obtienen de un servidor compartido, ver §6). Sin embargo, Google y Apple procesan la información que se indica abajo a través del inicio de sesión de juegos (opcional), los anuncios con recompensa de Google AdMob (solo cuando eliges verlos), las estadísticas de uso de Google Analytics for Firebase y los informes de fallos de Firebase Crashlytics.</p></div>
+      <div class="highlight"><p><strong>Resumen</strong>: tu progreso se guarda en tu dispositivo. Si participas en las clasificaciones y la Arena de duelos, un número de cuenta, apodo, piso más alto, apariencia equipada e historial de duelos se guardan en nuestro servidor compartido (Supabase) y son visibles para otros jugadores. Para confirmar que las compras son reales y evitar abusos, parte de los registros de compra se procesa en nuestro servidor. Además, Google y Apple procesan la información indicada abajo a través del inicio de sesión de juegos (opcional), los anuncios de Google AdMob, las estadísticas de uso de Google Analytics for Firebase y los informes de fallos de Firebase Crashlytics.</p></div>
 
-      <h2>1. Datos almacenados únicamente en tu dispositivo</h2>
-      <p>El piso más alto superado y los pisos de jefe vencidos, el personaje, el atuendo y el arma elegidos, las habilidades adquiridas con el dinero del juego y las equipadas, el saldo de dinero del juego y los ajustes se guardan solo en tu dispositivo. Estos datos no se envían a los servidores del desarrollador y se eliminan al desinstalar la App.</p>
+      <h2>1. Datos guardados en tu dispositivo</h2>
+      <p>Tu progreso, como récords de pisos, personaje, ropa y arma, habilidades y equipo, dinero del juego, cobre, objetos y ajustes, se guarda en tu dispositivo y se elimina al desinstalar la App.</p>
 
-      <h2>2. Inicio de sesión con Google Play Juegos / Apple Game Center (opcional)</h2>
-      <p>Puedes jugar sin iniciar sesión. El inicio de sesión solo se usa para vincular tu perfil de juegos; no se envía ningún registro de juego a ningún sitio ni nada a los servidores del desarrollador.</p>
+      <h2>2. Clasificaciones, Arena de duelos e inicio de sesión</h2>
       <ul>
-        <li><strong>ID de jugador y nombre visible de la plataforma</strong> (nombre de perfil de Play Juegos / apodo de Game Center): Google o Apple los procesan para el inicio de sesión. La App no te pide crear un apodo.</li>
-        <li>Puedes gestionar o eliminar tus datos de inicio de sesión en los ajustes de Google Play Juegos o Game Center.</li>
+        <li>Al participar en las clasificaciones se crea un número de cuenta aleatorio. Si inicias sesión con Google Play Juegos / Apple Game Center (opcional), tu ID de jugador se vincula a ese número de cuenta.</li>
+        <li>Se guarda en nuestro servidor compartido: apodo, piso más alto, apariencia equipada (nivel, equipo, habilidades, ropa, aspecto del arma), historial y rango de duelos, y uso de cupones.</li>
+        <li>Tu apodo, piso más alto, apariencia equipada e historial de duelos son visibles para otros jugadores en las clasificaciones y la Arena de duelos. Tu apariencia equipada se usa como personaje rival en la Arena.</li>
+        <li>Puedes jugar sin iniciar sesión. Puedes gestionar el inicio de sesión en los ajustes de Google Play Juegos o Game Center.</li>
       </ul>
 
       <h2>3. Publicidad</h2>
@@ -527,9 +538,11 @@
 
       <h2>7. Compras dentro de la App</h2>
       <ul>
-        <li>Los paquetes de cobre y los artículos de apoyo se procesan mediante la facturación de Google Play o el Apple App Store. Los artículos de apoyo son donaciones y no desbloquean nada en el juego.</li>
-        <li>El desarrollador no recibe datos de pago como números de tarjeta, y la App no envía recibos de compra al servidor del desarrollador. El cobre recibido y el número de compras de apoyo se guardan solo en tu dispositivo.</li>
-        <li>El historial de compras, los reembolsos y los datos de pago se rigen por las políticas de Google Play y del App Store.</li>
+        <li>Los paquetes de cobre, el paquete inicial y los artículos de apoyo se procesan con la facturación de Google Play o el App Store de Apple. El desarrollador no recibe datos de pago como números de tarjeta.</li>
+        <li><strong>Verificación de compras</strong>: al comprar, el recibo (número de pedido, producto y token de compra de la tienda) se envía a nuestro servidor, que comprueba con la tienda que la compra es real antes de entregar el cobre. El resultado se registra junto con tu número de cuenta.</li>
+        <li><strong>Comprobación de reembolsos</strong>: para retirar las recompensas de compras reembolsadas, la App pregunta a nuestro servidor si los números de compra guardados en tu dispositivo fueron reembolsados.</li>
+        <li><strong>Prevención de abusos</strong>: si se detecta una compra fraudulenta, como un recibo falsificado, se registran la dirección IP y la información del dispositivo (datos de conexión que envía la App) de las solicitudes relacionadas, y se usan para identificar la cuenta y aplicar medidas según los <a href="terms-of-service.html">Términos de Servicio</a>.</li>
+        <li>El historial de compras, los reembolsos y la información de pago se rigen por las políticas de Google Play y el App Store.</li>
       </ul>
 
       <h2>8. Datos que no recopilamos</h2>
@@ -584,7 +597,7 @@
           <tr>
             <td>Supabase</td>
             <td>Singapur</td>
-            <td>Lista de tarjetas de presentación y registros de vistas y toques (sin datos identificativos)</td>
+            <td>Datos de clasificaciones y Arena de duelos, registros de verificación de compras, reembolsos y abusos, registros de tarjetas de presentación</td>
             <td>Hasta que se solicite la eliminación</td>
           </tr>
           <tr>
@@ -605,10 +618,12 @@
       <h2>10. Conservación y eliminación</h2>
       <ul>
         <li>Los datos del dispositivo se eliminan al desinstalar la App.</li>
-        <li>El desarrollador no guarda datos de usuarios en servidores propios.</li>
+        <li>Los datos de clasificaciones y de la Arena de duelos se conservan mientras se presta el servicio y se eliminan a petición.</li>
+        <li>Los registros de verificación de compras y reembolsos se conservan hasta 5 años para atender disputas de pago y abusos.</li>
+        <li>Los registros de conexión usados para investigar abusos se conservan 1 año, o hasta que se resuelva la disputa o medida relacionada.</li>
         <li>Las estadísticas de uso se conservan según la política de Google y la configuración de retención de Firebase.</li>
-        <li>Los informes de fallos se eliminan a los 90 días.</li>
-        <li>Envía tus preguntas o solicitudes de eliminación al correo electrónico indicado abajo.</li>
+        <li>Los informes de fallos se eliminan tras 90 días.</li>
+        <li>Para preguntas o solicitudes de eliminación, escríbenos al correo indicado abajo.</li>
       </ul>
 
       <h2>11. Privacidad de los menores</h2>
@@ -635,19 +650,20 @@
     <!-- ═══════════ 日本語 ═══════════ -->
     <article class="lang" id="lang-ja" hidden>
       <h1>プライバシーポリシー</h1>
-      <p class="date">施行日：2026年11月5日</p>
+      <p class="date">施行日：2026年12月16日</p>
 
       <p>無限パレス（以下「本アプリ」、パッケージ名 <code>com.clpak.muhanpalace</code>）は、ユーザーの個人情報を大切にし、関連法令に従って適切に保護します。本ポリシーでは、本アプリが扱う情報の種類・利用方法・ユーザーの権利についてご説明します。</p>
-      <div class="highlight"><p><strong>概要</strong> — ゲームの記録は端末内にのみ保存され、開発者のサーバーには送信されません（設定画面のゲーム紹介カードのみ共用サーバーから取得します。§6参照）。ただし、Google・Appleのゲームログイン（任意）、Google AdMobのリワード広告（ユーザーが視聴を選んだときのみ）、Google Analytics for Firebaseの利用統計、Firebase Crashlyticsのクラッシュレポートを通じて、以下の情報がGoogle・Appleで処理されます。</p></div>
+      <div class="highlight"><p><strong>概要</strong> — ゲームの進行状況は端末内に保存されます。ランキング・決闘場に参加すると、アカウント番号、ニックネーム、最高階、装備の見た目、決闘の戦績が共用サーバー（Supabase）に保存され、ほかのユーザーに表示されます。購入が本物かを確認し不正利用を防ぐため、購入記録の一部をサーバーで処理します。そのほか、Google・Appleのゲームログイン（任意）、Google AdMob広告、Google Analytics for Firebaseの利用統計、Firebase Crashlyticsのクラッシュレポートを通じて、以下の情報がGoogle・Appleで処理されます。</p></div>
 
-      <h2>1. 端末内にのみ保存されるデータ</h2>
-      <p>最高到達階と倒したボスの階、選んだキャラクター・衣装・武器、購入したスキルと装備状態、ゲーム内のお金、設定は端末内にのみ保存されます。これらのデータは開発者のサーバーに送信されず、アプリをアンインストールすると削除されます。</p>
+      <h2>1. 端末に保存されるデータ</h2>
+      <p>階の記録、キャラクター・服・武器、スキルと装備状態、ゲーム内のお金・銅・アイテム、設定などの進行状況は端末内に保存され、アプリを削除すると一緒に削除されます。</p>
 
-      <h2>2. Google Play ゲーム / Apple Game Center ログイン（任意）</h2>
-      <p>ログインしなくてもゲームをお楽しみいただけます。ログインはゲームプロフィールの連携にのみ使われ、ゲームの記録はどこにも送信されず、開発者のサーバーにも何も送信されません。</p>
+      <h2>2. ランキング・決闘場とゲームログイン</h2>
       <ul>
-        <li><strong>プレイヤーIDとプラットフォームの表示名</strong>（Play ゲームのプロフィール名 / Game Center のニックネーム）— ログインのためにGoogleまたはAppleが処理します。アプリ内でニックネームを作成することはありません。</li>
-        <li>ログイン情報は、Google Play ゲームまたは Game Center の設定で管理・削除できます。</li>
+        <li>ランキングに参加すると、ランダムなアカウント番号が作成されます。Google Play ゲーム / Apple Game Center でログイン（任意）すると、そのプレイヤーIDがこのアカウント番号と結び付けられます。</li>
+        <li>共用サーバーに保存する情報：ニックネーム、最高階、装備の見た目（レベル・装備・スキル・服・武器の見た目）、決闘の戦績とランク、クーポンの使用記録。</li>
+        <li>ニックネーム、最高階、装備の見た目、決闘の戦績は、ランキングと決闘場でほかのユーザーに表示されます。装備の見た目は決闘場で対戦相手のキャラクターとして使われます。</li>
+        <li>ログインしなくてもゲームを楽しめます。ログイン情報は Google Play ゲームまたは Game Center の設定で管理できます。</li>
       </ul>
 
       <h2>3. 広告</h2>
@@ -691,9 +707,11 @@
 
       <h2>7. アプリ内課金</h2>
       <ul>
-        <li>銅のパックと応援アイテムは、Google Play の課金または Apple App Store の決済で処理されます。応援アイテムはゲーム内で何も解放しない純粋な応援です。</li>
-        <li>開発者はカード番号などの決済情報を受け取らず、購入レシートを開発者のサーバーに送信しません。受け取った銅と応援の回数は端末内にのみ保存されます。</li>
-        <li>購入履歴・返金・決済情報は Google Play と App Store のポリシーに従います。</li>
+        <li>銅のパック、スターターパック、応援アイテムは Google Play の決済または Apple App Store の決済で処理されます。開発者はカード番号などの決済情報を受け取りません。</li>
+        <li><strong>購入の確認</strong>：購入するとレシート（注文番号・商品・ストアの購入トークン）をサーバーに送り、ストアに本物の購入か確認してから銅を付与します。確認結果はアカウント番号とともに記録されます。</li>
+        <li><strong>返金の確認</strong>：返金された購入の報酬を回収するため、アプリは端末に保存された注文番号が返金されたかをサーバーに問い合わせます。</li>
+        <li><strong>不正利用の防止</strong>：偽造レシートなどの不正な購入が確認された場合、関連するリクエストの接続IPアドレスと端末情報（アプリが送る接続情報）を記録し、該当アカウントの確認と<a href="terms-of-service.html">利用規約</a>に基づく措置に使います。</li>
+        <li>購入履歴、返金、決済情報は Google Play と App Store のポリシーに従います。</li>
       </ul>
 
       <h2>8. 収集しない情報</h2>
@@ -748,7 +766,7 @@
           <tr>
             <td>Supabase</td>
             <td>シンガポール</td>
-            <td>ゲーム紹介カードの一覧・表示・タップの記録（識別情報なし）</td>
+            <td>ランキング・決闘場の情報、購入の確認・返金・不正利用の記録、ゲーム紹介カードの記録</td>
             <td>削除の依頼があるまで</td>
           </tr>
           <tr>
@@ -768,11 +786,13 @@
 
       <h2>10. 保管・削除</h2>
       <ul>
-        <li>端末内のデータはアプリをアンインストールすると削除されます。</li>
-        <li>開発者は独自のサーバーにユーザーのデータを保管しません。</li>
-        <li>利用統計の保管期間はGoogleのポリシーおよびFirebaseの保持設定に従います。</li>
+        <li>端末内のデータはアプリを削除すると一緒に削除されます。</li>
+        <li>ランキング・決闘場の情報はサービス提供期間中保管し、削除の依頼があれば削除します。</li>
+        <li>購入の確認・返金の記録は、決済の紛争と不正利用に対応するため最長5年保管します。</li>
+        <li>不正利用の確認のための接続記録は1年保管し、紛争や措置が進行中の場合は終了まで保管します。</li>
+        <li>利用統計の保管期間は Google のポリシーと Firebase の保持設定に従います。</li>
         <li>クラッシュレポートは90日間保管された後に削除されます。</li>
-        <li>ご質問や削除のご請求は下記メールアドレスへお送りください。</li>
+        <li>ご質問や削除の依頼は下記のメールアドレスまでお送りください。</li>
       </ul>
 
       <h2>11. 子どものプライバシー</h2>
