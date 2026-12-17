@@ -203,7 +203,6 @@ const verdictBadge = (v) => { const [t, c] = VERDICT[v] ?? VERDICT.unknown; retu
 const link = (q) => '?' + new URLSearchParams({ app: APP, ...q }).toString();
 const appRow = () => APPS.find((a) => a.app_id === APP);
 const appName = () => appRow()?.display_name ?? APP;
-const platform = (p) => ({ play_games: 'Android · Play 게임즈', game_center: 'iOS · Game Center', anonymous: '손님(게임 로그인 없음)' }[p] ?? p ?? '');
 const hasTake = (x) => x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length;
 const isOn = (x) => x.until === null || new Date(x.until).getTime() > Date.now();
 const takeText = (x) => [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean).join(' · ');
@@ -214,7 +213,6 @@ const OS_SVG = {
 };
 const osBadge = (list) => [...new Set((Array.isArray(list) ? list : [list]).filter(Boolean))].sort((a, b) => (a === 'ios' ? -1 : 1))
   .map((p) => `<span class="os ${p}">${OS_SVG[p] ?? ''}${p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : esc(p)}</span>`).join(' ');
-const osOfProvider = (pv) => ({ play_games: 'android', game_center: 'ios' }[pv] ?? null);
 const stopBadge = (x) => x.until === null ? '<span class="badge bad">영구 정지</span>' : isOn(x) ? `<span class="badge bad">정지 · ${kstShort(x.until)}까지</span>` : '<span class="badge off">정지 없음</span>';
 
 function toast(msg, ms = 2200) {
@@ -368,13 +366,23 @@ async function showOverview() {
   bindExpand(showOverview);
 }
 
-const PROV = new Map(); // 계정 → 플랫폼(랭킹 로그인 종류로)
+// 계정 → 플랫폼: 서버 common_admin_user_os(결제 기록 플랫폼 → external_id 모양 순, provider는 안 믿는다 — 나루는 iOS도 play_games로 적는다)
+const PROV = new Map();
+async function loadOs(ids) {
+  const todo = [...new Set(ids.filter((i) => i && !PROV.has(i)))].slice(0, 300);
+  if (!todo.length) return;
+  const { data } = await supabase.rpc('common_admin_user_os', { p_app_id: APP, p_user_ids: todo });
+  for (const i of todo) PROV.set(i, data?.[i] ?? null);
+}
 async function nameMap(ids) {
   const u = [...new Set(ids.filter(Boolean))];
   const m = new Map();
   if (!u.length) return m;
-  const { data } = await supabase.from('common_leaderboard_users').select('id, display_name, provider').eq('app_id', APP).in('id', u.slice(0, 300));
-  for (const r of data ?? []) { m.set(r.id, r.display_name); PROV.set(r.id, osOfProvider(r.provider)); }
+  const [{ data }] = await Promise.all([
+    supabase.from('common_leaderboard_users').select('id, display_name').eq('app_id', APP).in('id', u.slice(0, 300)),
+    loadOs(u),
+  ]);
+  for (const r of data ?? []) m.set(r.id, r.display_name);
   return m;
 }
 
@@ -494,9 +502,10 @@ async function showSearch(q) {
   req = UUID_RE.test(q) ? req.eq('id', q) : req.ilike('display_name', `%${q}%`);
   const { data, error } = await req;
   if (error) return fail(error.message);
+  await loadOs(data.map((u) => u.id));
   $('view').innerHTML = `<h1>"${esc(q)}" 찾기</h1><div class="sec">${table([
     { l: '닉네임', r: (u) => `<a class="link" href="${link({ user: u.id })}">${esc(u.display_name ?? '이름 없음')}</a>` },
-    { l: '플랫폼', r: (u) => `<span class="small">${platform(u.provider)}</span>` },
+    { l: 'OS', r: (u) => osBadge(PROV.get(u.id)) || (u.provider === 'anonymous' ? '<span class="muted small">손님</span>' : '') },
     { l: '계정 번호', r: (u) => idChip(u.id, 8) },
     { l: '가입', cls: 'when', r: (u) => kst(u.created_at) },
     { l: '마지막', cls: 'when', r: (u) => kst(u.updated_at) },
@@ -519,6 +528,7 @@ async function showUser(uid) {
   ]);
   for (const r of [user, inv, prof, score, sanc, checks, traces]) if (r.error) return fail(r.error.message);
   if (!user.data) return fail(`그런 ${appName()} 계정이 없어요: ` + uid);
+  await loadOs([uid]);
   const u = user.data, s = inv.data?.snapshot ?? null, sanctions = sanc.data;
   const purchases = s?.purchases ?? [];
   const linked = new Set([...purchases, ...checks.data.map((c) => c.order_id ?? c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
@@ -567,8 +577,8 @@ async function showUser(uid) {
   const render = () => {
     $('view').innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
-      <div><h1>${esc(u.display_name ?? '이름 없음')} ${osBadge(osOfProvider(u.provider))} ${badge}${sanctions.some(hasTake) ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
-        <div class="meta">${idChip(uid, 8)} · ${platform(u.provider)} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div></div>
+      <div><h1>${esc(u.display_name ?? '이름 없음')} ${osBadge(PROV.get(uid))} ${badge}${sanctions.some(hasTake) ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
+        <div class="meta">${idChip(uid, 8)}${u.provider === 'anonymous' ? ' · 손님(게임 로그인 없음)' : ''} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div></div>
       <div class="actions"><button class="btn danger" id="takeBtn">몰수하기</button><button class="btn danger" id="banBtn">정지하기</button></div>
     </div>
     <div class="grid2">
