@@ -321,11 +321,22 @@ const spendCols = (showUser) => [
   ...(showUser ? [{ l: '계정', r: (x) => `<a class="link" href="${link({ user: x.user_id })}">${esc(x.display_name ?? x.user_id.slice(0, 8) + '…')}</a>` }] : []),
   { l: '출처', r: (x) => `<span class="muted small">${x.source === 'server' ? '서버 원장' : '기기 기록'}</span>` },
 ];
-const soldTable = (items) => items.length ? table([
+// 물건을 어떻게 얻었나: used(재화 사용 기록에 있음) · paid(결제 지급) · gift(이벤트 무료 선물) · guess(그 밖 — 재화로 샀을 가능성, 1.1.27 전은 추정)
+const SRC_LABEL = { used: ['구리 사용 확인', 'on'], guess: ['구리로 산 듯(추정)', 'warn'], paid: ['결제 지급', 'off'], gift: ['무료 선물', 'off'] };
+const srcBadge = (k) => { const [t, c] = SRC_LABEL[k]; return `<span class="badge ${c}">${APP === 'cannon' && k === 'used' ? '셀 사용' : t}</span>`; };
+const soldTable = (items) => !items.length ? '<div class="muted">아직 없어요</div>' : APP === 'cannon' ? table([
   { l: '물건', r: (i) => `<span class="itm">${icon(i.item)}<span>${esc(itemName(i.item))}</span></span>` },
-  { l: '산 사람', cls: 'num', r: (i) => `${num(i.buyers)}명` },
-  { l: `${CUR.name} 합계`, cls: 'num', r: (i) => `<span class="tag">${num(i.amount)}</span>` },
-], items) : '<div class="muted">아직 없어요</div>';
+  { l: '산 횟수', cls: 'num', r: (i) => `${num(i.used)}회` },
+  { l: '셀 합계', cls: 'num', r: (i) => `<span class="tag">${num(i.used_amount ?? 0)}</span>` },
+], items) : table([
+  { l: '물건', r: (i) => `<span class="itm">${icon(i.item)}<span>${esc(itemName(i.item))}</span></span>` },
+  { l: '가진 사람', cls: 'num', r: (i) => `${num(i.owners)}명` },
+  { l: '구리 사용 확인', cls: 'num', r: (i) => i.used ? `<b>${num(i.used)}</b>` : '<span class="muted">0</span>' },
+  { l: '구리로 산 듯', cls: 'num', r: (i) => i.guess ? num(i.guess) : '<span class="muted">0</span>' },
+  { l: '결제 지급', cls: 'num', r: (i) => i.paid ? num(i.paid) : '<span class="muted">0</span>' },
+  { l: '무료 선물', cls: 'num', r: (i) => i.gift ? num(i.gift) : '<span class="muted">0</span>' },
+  { l: '구리 값', cls: 'num', r: (i) => `<span class="tag">${num(i.value)}</span>` },
+], items);
 
 // 한 화면 안에서 50개씩 넘기는 재화 사용 표(계정 화면)
 async function renderSpendPage(el, args, page = 1) {
@@ -351,7 +362,7 @@ async function showOverview() {
     [pay, sp, soldItems] = await Promise.all([
       payments({ p_days: null, p_limit: 10, p_offset: 0 }),
       spends({ p_days: 30, p_limit: 10, p_offset: 0 }),
-      supabase.rpc('common_admin_currency_items', { p_app_id: APP }).then(({ data, error }) => { if (error) throw error; return data ?? []; }),
+      supabase.rpc('common_admin_currency_items', { p_app_id: APP }).then(({ data, error }) => { if (error) throw error; return data?.items ?? []; }),
     ]);
   } catch (e) { return fail(e.message); }
   const [traces, fakes, fakeRcpt, sanc] = await Promise.all([
@@ -402,8 +413,8 @@ async function showOverview() {
     <div class="sec"><div class="sec-h"><b>최근 결제</b><span><span class="muted small">전체 ${num(pay.total)}건 · </span><a class="link" href="${link({ view: 'payments' })}">결제 전체 보기 →</a></span></div>
       ${payTable(pay.rows, null)}
     </div>
-    <div class="sec"><div class="sec-h"><b>${esc(CUR.name)}로 많이 팔린 물건</b><a class="link small" href="#" id="soldMore">${soldItems.length > 10 ? '전부 보기' : ''}</a></div>
-      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 물건마다 산 사람 수와 쓴 셀 합계예요.' : `사람들이 올린 보유 현황에서, 물건마다 산 사람 수와 낸 ${esc(CUR.name)} 합계예요(업데이트 전 구매 포함).`}</div>
+    <div class="sec"><div class="sec-h"><b>${APP === 'cannon' ? '셀로 많이 팔린 물건' : `${esc(CUR.name)} 값 물건 보유`}</b><a class="link small" href="#" id="soldMore">${soldItems.length > 10 ? '전부 보기' : ''}</a></div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 물건마다 셀을 내고 산 횟수와 셀 합계예요.' : `보유 현황에서 ${esc(CUR.name)} 값이 붙은 물건을 가진 사람 수와, 어떻게 얻었는지예요. ${esc(CUR.name)} 사용 확인 = 사용 기록에 있음, 결제 지급 = 현금 결제로 받음, 무료 선물 = 이벤트 선물, ${esc(CUR.name)}로 산 듯 = 그 밖. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요.`}</div>
       <div id="soldBox">${soldTable(soldItems.slice(0, 10))}</div>
     </div>
     <div class="sec"><div class="sec-h"><b>최근 ${esc(CUR.name)} 사용</b><span class="muted small">최근 30일 ${num(sp.total)}건</span></div>
@@ -629,10 +640,18 @@ async function showUser(uid) {
   // 재화로 산 물건: 보유 현황 ownedCopper(업데이트 전 구매 포함) + 사용 기록 시각(copperLog). 캐논 등 ownedCopper가 없으면 원장 표(spendBox).
   const lastUse = new Map();
   for (const e of s?.copperLog ?? []) if (Array.isArray(e)) lastUse.set(e[1], e[0]);
+  let gifts = [];
+  if (s?.ownedCopper) { const { data } = await supabase.rpc('common_admin_currency_items', { p_app_id: APP }); gifts = data?.gifts ?? []; }
+  const paidItems = new Set([...Object.values(s?.grants ?? {}).flatMap((g) => g?.a ?? []), ...((s?.purchases ?? []).length ? ['selfie', 'hood'] : [])]);
+  const srcOf = (item) => lastUse.has(item) ? 'used' : paidItems.has(item) ? 'paid' : gifts.includes(item) ? 'gift' : 'guess';
+  const ORDER = { used: 0, guess: 1, paid: 2, gift: 3 };
   const bought = s?.ownedCopper && Object.keys(s.ownedCopper).length
-    ? Object.entries(s.ownedCopper).map(([item, amount]) => ({ item, amount, at: lastUse.get(item) ?? null })).sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || b.amount - a.amount)
+    ? Object.entries(s.ownedCopper).map(([item, amount]) => ({ item, amount, at: lastUse.get(item) ?? null, src: srcOf(item) }))
+        .sort((a, b) => ORDER[a.src] - ORDER[b.src] || (b.at ?? 0) - (a.at ?? 0) || b.amount - a.amount)
     : null;
-  const boughtSummary = bought ? `${bought.length}개 · 합계 ${CUR.name} ${num(bought.reduce((a, b) => a + b.amount, 0))}` : '';
+  const sumOf = (k) => (bought ?? []).filter((b) => b.src === k).reduce((a, b) => a + b.amount, 0);
+  const cntOf = (k) => (bought ?? []).filter((b) => b.src === k).length;
+  const boughtSummary = bought ? [cntOf('used') && `사용 확인 ${cntOf('used')}개(${CUR.name} ${num(sumOf('used'))})`, cntOf('guess') && `산 듯 ${cntOf('guess')}개(${CUR.name} ${num(sumOf('guess'))} 추정)`, cntOf('paid') && `결제 지급 ${cntOf('paid')}`, cntOf('gift') && `선물 ${cntOf('gift')}`].filter(Boolean).join(' · ') : '';
   const render = () => {
     $('view').innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
@@ -660,12 +679,13 @@ async function showUser(uid) {
       </div>
     </div>
     <div class="sec"><div class="sec-h"><b>결제</b><span class="muted small">${payRows.length}건 · 가짜 ${payRows.filter((p) => p.verdict === 'fake').length} · 회수 지정 ${payRows.filter((p) => p.revoked).length}</span></div>${payTable(payRows, null, false)}</div>
-    <div class="sec"><div class="sec-h"><b>${esc(CUR.name)}로 산 물건</b><span class="muted small">${boughtSummary}</span></div>
-      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 이 계정이 셀을 내고 산 것이에요.' : `이 계정이 ${esc(CUR.name)}를 내고 산 물건이에요(보유 현황 기준, 언제 샀는지는 1.1.27부터 기록).`}</div>
+    <div class="sec"><div class="sec-h"><b>${APP === 'cannon' ? '셀로 산 물건' : `${esc(CUR.name)} 값 물건`}</b><span class="muted small">${boughtSummary}</span></div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 이 계정이 셀을 내고 산 것이에요.' : `이 계정이 가진 물건 중 ${esc(CUR.name)} 값이 붙은 것과, 어떻게 얻었는지예요. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요.`}</div>
       ${bought ? table([
         { l: '물건', r: (b) => `<span class="itm">${icon(b.item)}<span>${esc(itemName(b.item))}</span></span>` },
-        { l: '낸 ' + CUR.name, cls: 'num', r: (b) => `<span class="tag">${num(b.amount)}</span>` },
-        { l: '언제', cls: 'when', r: (b) => b.at ? kst(b.at) : '<span class="muted small">1.1.27 전</span>' },
+        { l: '어떻게', r: (b) => srcBadge(b.src) },
+        { l: CUR.name + ' 값', cls: 'num', r: (b) => `<span class="tag">${num(b.amount)}</span>` },
+        { l: '언제', cls: 'when', r: (b) => b.at ? kst(b.at) : '<span class="muted small">기록 없음</span>' },
       ], bought) : ''}
       <div id="spendBox" ${bought ? 'class="hidden"' : ''}><div class="muted">불러오는 중…</div></div>
     </div>
