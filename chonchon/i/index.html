@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="촌촌 - 가족 초대">
+  <meta property="og:description" content="가족이 촌촌 가족도에 당신을 넣었어요. 눌러서 연결해 주세요.">
+  <meta property="og:type" content="website">
+  <title>촌촌 - 가족 초대</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: #FFFFFF; color: #2B2B2B; min-height: 100vh; padding: 56px 22px 32px; text-align: center; }
+    .wrap { max-width: 420px; margin: 0 auto; }
+    .logo { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .lead { font-size: 18px; line-height: 1.6; margin-bottom: 28px; }
+    .box { background: #F4F4F2; border-radius: 14px; padding: 16px; font-size: 16px; line-height: 1.6; text-align: left; margin-bottom: 28px; }
+    .btn { display: block; width: 100%; height: 56px; line-height: 56px; border-radius: 14px; background: #2E6F95; color: #FFFFFF;
+      font-size: 17px; font-weight: 700; text-decoration: none; margin-bottom: 10px; border: 0; }
+    .btn.sub { background: #F4F4F2; color: #2B2B2B; }
+    .hint { font-size: 15px; color: #8A8A8A; line-height: 1.6; margin-top: 14px; white-space: pre-line; display: none; }
+    .err { font-size: 17px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">촌촌</div>
+    <div id="ok">
+      <p class="lead">가족이 촌촌 가족도에<br>당신을 넣었어요</p>
+      <div class="box">앱에서 열고 <b>네, 저예요</b>를 누르면 서로의 가족도가 이어져요. 이름과 관계만 보이고, 연락처·메모는 보이지 않아요.</div>
+      <a class="btn" id="open" href="#">앱에서 열기</a>
+      <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.clpak.chonchon">앱 설치하기</a>
+      <p class="hint" id="hint"></p>
+    </div>
+    <p class="err" id="bad" style="display:none">초대 링크가 올바르지 않아요.<br>보낸 가족에게 다시 보내 달라고 해 주세요.</p>
+  </div>
+  <script>
+    // 코드: ?c=<코드> (앱이 보내는 모양) 또는 /chonchon/i/<코드>
+    var q = new URLSearchParams(location.search).get('c');
+    var seg = location.pathname.split('/').filter(Boolean);
+    var code = (q || (seg.length > 2 ? seg[2] : '') || '').trim().toLowerCase();
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua);
+    var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var hint = document.getElementById('hint');
+    function say(t) { hint.textContent = t; hint.style.display = 'block'; }
+
+    if (!/^[0-9a-f]{6,32}$/.test(code)) {
+      document.getElementById('ok').style.display = 'none';
+      document.getElementById('bad').style.display = 'block';
+    } else {
+      var scheme = 'chonchon://invite/' + code;
+      var play = 'https://play.google.com/store/apps/details?id=com.clpak.chonchon';
+      var open = document.getElementById('open');
+      if (isIOS) {
+        // iOS엔 intent fallback이 없다 — 1.5초 안에 앱이 안 열리면 안내만 한다(아이폰 앱은 아직 준비 중).
+        document.getElementById('store').style.display = 'none';
+        open.href = scheme;
+        open.addEventListener('click', function (e) {
+          e.preventDefault();
+          var gone = false;
+          var onHide = function () { if (document.hidden) gone = true; };
+          document.addEventListener('visibilitychange', onHide);
+          window.addEventListener('pagehide', function () { gone = true; });
+          location.href = scheme;
+          setTimeout(function () {
+            document.removeEventListener('visibilitychange', onHide);
+            if (!gone && !document.hidden) say('앱이 열리지 않았어요.\n아이폰 앱은 곧 나와요. 나오면 이 링크를 다시 눌러 주세요.');
+          }, 1500);
+        });
+      } else {
+        open.href = 'intent://invite/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+      }
+      if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.\n앱을 설치한 뒤 이 링크를 다시 누르면 돼요.');
+    }
+  </script>
+</body>
+</html>
