@@ -1,0 +1,6 @@
+{
+ "_note": "캐논은 셀이 서버 지갑(cannon_cell_txns) — 사용 기록은 그 원장을 읽는다. 아이템 이름표는 아직 없어 id(종류:아이템)가 그대로 보인다.",
+ "currency": {"key": "cell", "name": "셀"},
+ "items": {},
+ "icons": []
+}
