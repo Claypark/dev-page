@@ -531,7 +531,10 @@ async function showUser(uid) {
   await loadOs([uid]);
   const u = user.data, s = inv.data?.snapshot ?? null, sanctions = sanc.data;
   const purchases = s?.purchases ?? [];
-  const linked = new Set([...purchases, ...checks.data.map((c) => c.order_id ?? c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
+  // 서버가 계정에 잇는 결제(확인 기록·덫·제재·나루 지급 기록)도 함께
+  let serverPays = [];
+  try { serverPays = (await payments({ p_user: uid, p_days: null, p_limit: 200, p_offset: 0 })).rows.filter((r) => r.user_id === uid); } catch {}
+  const linked = new Set([...serverPays.map((r) => r.ref),...purchases, ...checks.data.map((c) => c.order_id ?? c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
   let notify = [];
   if (linked.size) {
     const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at, sandbox, detail, platform').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
