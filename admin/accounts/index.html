@@ -321,13 +321,19 @@ const spendCols = (showUser) => [
   ...(showUser ? [{ l: '계정', r: (x) => `<a class="link" href="${link({ user: x.user_id })}">${esc(x.display_name ?? x.user_id.slice(0, 8) + '…')}</a>` }] : []),
   { l: '출처', r: (x) => `<span class="muted small">${x.source === 'server' ? '서버 원장' : '기기 기록'}</span>` },
 ];
+const soldTable = (items) => items.length ? table([
+  { l: '물건', r: (i) => `<span class="itm">${icon(i.item)}<span>${esc(itemName(i.item))}</span></span>` },
+  { l: '산 사람', cls: 'num', r: (i) => `${num(i.buyers)}명` },
+  { l: `${CUR.name} 합계`, cls: 'num', r: (i) => `<span class="tag">${num(i.amount)}</span>` },
+], items) : '<div class="muted">아직 없어요</div>';
+
 // 한 화면 안에서 50개씩 넘기는 재화 사용 표(계정 화면)
 async function renderSpendPage(el, args, page = 1) {
   const PER = 50;
   let d;
   try { d = await spends({ ...args, p_limit: PER, p_offset: (page - 1) * PER }); } catch (e) { el.innerHTML = `<div class="muted">${esc(e.message)}</div>`; return; }
   const pages = Math.max(1, Math.ceil(d.total / PER));
-  el.innerHTML = (d.items.length ? `<div class="muted small" style="margin-bottom:8px">물건별 합계: ${d.items.slice(0, 8).map((i) => `${esc(itemName(i.item))} ${i.n}회 · ${esc(curName(i.currency))} ${num(i.amount)}`).join(' / ')}</div>` : '')
+  el.innerHTML = (d.items.length ? `<div class="muted small" style="margin-bottom:8px">합계 ${esc(curName(d.items[0].currency))} ${num(d.items.reduce((a, i) => a + i.amount, 0))} · 물건별: ${d.items.slice(0, 8).map((i) => `${esc(itemName(i.item))} ${i.n}회 · ${esc(curName(i.currency))} ${num(i.amount)}`).join(' / ')}</div>` : '')
     + table(spendCols(false), d.rows)
     + (pages > 1 ? `<div class="pager"><button class="chip" data-sp="${page - 1}" ${page <= 1 ? 'disabled' : ''}>이전</button><span class="muted small">${page} / ${pages}</span><button class="chip" data-sp="${page + 1}" ${page >= pages ? 'disabled' : ''}>다음</button></div>` : '');
   for (const b of el.querySelectorAll('[data-sp]')) b.addEventListener('click', () => { const n = Number(b.dataset.sp); if (n >= 1 && n <= pages) renderSpendPage(el, args, n); });
@@ -340,7 +346,14 @@ async function showOverview() {
   const pkg = appRow()?.iap_notify_app ?? '-';
   let pay;
   let sp;
-  try { [pay, sp] = await Promise.all([payments({ p_days: null, p_limit: 10, p_offset: 0 }), spends({ p_days: 30, p_limit: 10, p_offset: 0 })]); } catch (e) { return fail(e.message); }
+  let soldItems = [];
+  try {
+    [pay, sp, soldItems] = await Promise.all([
+      payments({ p_days: null, p_limit: 10, p_offset: 0 }),
+      spends({ p_days: 30, p_limit: 10, p_offset: 0 }),
+      supabase.rpc('common_admin_currency_items', { p_app_id: APP }).then(({ data, error }) => { if (error) throw error; return data ?? []; }),
+    ]);
+  } catch (e) { return fail(e.message); }
   const [traces, fakes, fakeRcpt, sanc] = await Promise.all([
     supabase.from('common_fraud_trace').select('*').eq('app_id', APP).gte('at', since).order('at', { ascending: false }).limit(200),
     supabase.from('common_purchase_checks').select('*').eq('app', APP).eq('valid', false).gte('created_at', since).order('created_at', { ascending: false }).limit(200),
@@ -389,18 +402,17 @@ async function showOverview() {
     <div class="sec"><div class="sec-h"><b>최근 결제</b><span><span class="muted small">전체 ${num(pay.total)}건 · </span><a class="link" href="${link({ view: 'payments' })}">결제 전체 보기 →</a></span></div>
       ${payTable(pay.rows, null)}
     </div>
-    <div class="sec"><div class="sec-h"><b>최근 재화 사용</b><span class="muted small">최근 30일 ${num(sp.total)}건 · 물건별 합계는 많이 쓴 순</span></div>
-      ${sp.total ? `<div class="grid2" style="gap:16px">
-        <div>${table([
-          { l: '물건', r: (i) => `<span class="itm">${icon(i.item)}<span>${esc(itemName(i.item))}</span></span>` },
-          { l: '횟수', cls: 'num', r: (i) => num(i.n) },
-          { l: '합계', cls: 'num', r: (i) => `<span class="tag">${esc(curName(i.currency))} ${num(i.amount)}</span>` },
-          { l: '마지막', cls: 'when', r: (i) => kstShort(i.last) },
-        ], sp.items.slice(0, 10))}</div>
-        <div>${table(spendCols(true), sp.rows)}</div></div>` : '<div class="muted">최근 30일 재화 사용 기록 없음</div>'}
+    <div class="sec"><div class="sec-h"><b>${esc(CUR.name)}로 많이 팔린 물건</b><a class="link small" href="#" id="soldMore">${soldItems.length > 10 ? '전부 보기' : ''}</a></div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 물건마다 산 사람 수와 쓴 셀 합계예요.' : `사람들이 올린 보유 현황에서, 물건마다 산 사람 수와 낸 ${esc(CUR.name)} 합계예요(업데이트 전 구매 포함).`}</div>
+      <div id="soldBox">${soldTable(soldItems.slice(0, 10))}</div>
+    </div>
+    <div class="sec"><div class="sec-h"><b>최근 ${esc(CUR.name)} 사용</b><span class="muted small">최근 30일 ${num(sp.total)}건</span></div>
+      <div class="muted small" style="margin:-6px 0 10px">누가 언제 무엇에 ${esc(CUR.name)}를 썼는지, 최근 것부터예요.</div>
+      ${sp.total ? table(spendCols(true), sp.rows) : `<div class="muted">${APP === 'muhanpalace' ? '아직 기록이 없어요 — 1.1.27로 업데이트한 사람부터 쌓여요.' : '최근 30일 기록 없음'}</div>`}
     </div>`;
   bindRowLinks();
   bindExpand(showOverview);
+  $('soldMore')?.addEventListener('click', (e) => { e.preventDefault(); $('soldBox').innerHTML = soldTable(soldItems); e.target.remove(); });
 }
 
 // 계정 → 플랫폼: 서버 common_admin_user_os(결제 기록 플랫폼 → external_id 모양 순, provider는 안 믿는다 — 나루는 iOS도 play_games로 적는다)
@@ -614,6 +626,13 @@ async function showUser(uid) {
     if (g && g.what === e.what && kstDay(g.at) === kstDay(e.at)) g.ds.push(e.d); else grouped.push({ ...e, ds: [e.d] });
   }
   const itemList = s ? ownedItems : [];
+  // 재화로 산 물건: 보유 현황 ownedCopper(업데이트 전 구매 포함) + 사용 기록 시각(copperLog). 캐논 등 ownedCopper가 없으면 원장 표(spendBox).
+  const lastUse = new Map();
+  for (const e of s?.copperLog ?? []) if (Array.isArray(e)) lastUse.set(e[1], e[0]);
+  const bought = s?.ownedCopper && Object.keys(s.ownedCopper).length
+    ? Object.entries(s.ownedCopper).map(([item, amount]) => ({ item, amount, at: lastUse.get(item) ?? null })).sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || b.amount - a.amount)
+    : null;
+  const boughtSummary = bought ? `${bought.length}개 · 합계 ${CUR.name} ${num(bought.reduce((a, b) => a + b.amount, 0))}` : '';
   const render = () => {
     $('view').innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
@@ -641,7 +660,15 @@ async function showUser(uid) {
       </div>
     </div>
     <div class="sec"><div class="sec-h"><b>결제</b><span class="muted small">${payRows.length}건 · 가짜 ${payRows.filter((p) => p.verdict === 'fake').length} · 회수 지정 ${payRows.filter((p) => p.revoked).length}</span></div>${payTable(payRows, null, false)}</div>
-    <div class="sec"><div class="sec-h"><b>${esc(CUR.name)} 사용 기록</b><span class="muted small">이 계정이 앱 안 재화로 산 것</span></div><div id="spendBox"><div class="muted">불러오는 중…</div></div></div>
+    <div class="sec"><div class="sec-h"><b>${esc(CUR.name)}로 산 물건</b><span class="muted small">${boughtSummary}</span></div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 이 계정이 셀을 내고 산 것이에요.' : `이 계정이 ${esc(CUR.name)}를 내고 산 물건이에요(보유 현황 기준, 언제 샀는지는 1.1.27부터 기록).`}</div>
+      ${bought ? table([
+        { l: '물건', r: (b) => `<span class="itm">${icon(b.item)}<span>${esc(itemName(b.item))}</span></span>` },
+        { l: '낸 ' + CUR.name, cls: 'num', r: (b) => `<span class="tag">${num(b.amount)}</span>` },
+        { l: '언제', cls: 'when', r: (b) => b.at ? kst(b.at) : '<span class="muted small">1.1.27 전</span>' },
+      ], bought) : ''}
+      <div id="spendBox" ${bought ? 'class="hidden"' : ''}><div class="muted">불러오는 중…</div></div>
+    </div>
     <div class="sec"><div class="sec-h"><b>제재 이력</b></div>${table([
       { l: '등록', cls: 'when', r: (x) => kst(x.created_at) },
       { l: '상태', r: (x) => stopBadge(x) },
@@ -649,7 +676,7 @@ async function showUser(uid) {
       { l: '몰수', r: (x) => x.take_items?.length || x.revoke_purchase_ids?.length ? `<details class="more"><summary>${esc(takeText(x))}</summary><div class="small" style="margin-top:6px;line-height:1.7">${x.take_items?.length ? '물건 ' + x.take_items.map((i) => esc(itemName(i))).join(', ') + '<br>' : ''}${x.revoke_purchase_ids?.length ? '결제 ' + x.revoke_purchase_ids.map((i) => idChip(i, 14)).join(' ') : ''}</div></details>` : esc(takeText(x) || '없음') },
       { l: '', r: (x) => isOn(x) ? `<button class="btn small" data-release="${x.id}">정지 풀기</button>` : '' },
     ], sanctions)}</div>`;
-    renderSpendPage($('spendBox'), { p_user_id: uid, p_days: null });
+    if (!bought) renderSpendPage($('spendBox'), { p_user_id: uid, p_days: null });
     $('takeBtn').addEventListener('click', () => openWizard('take'));
     $('banBtn').addEventListener('click', () => openWizard('ban'));
     bindExpand(render);
