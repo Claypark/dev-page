@@ -414,7 +414,7 @@ async function showOverview() {
       ${payTable(pay.rows, null)}
     </div>
     <div class="sec"><div class="sec-h"><b>${APP === 'cannon' ? '셀로 많이 팔린 물건' : `${esc(CUR.name)} 값 물건 보유`}</b><a class="link small" href="#" id="soldMore">${soldItems.length > 10 ? '전부 보기' : ''}</a></div>
-      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 물건마다 셀을 내고 산 횟수와 셀 합계예요.' : `보유 현황에서 ${esc(CUR.name)} 값이 붙은 물건을 가진 사람 수와, 어떻게 얻었는지예요. ${esc(CUR.name)} 사용 확인 = 사용 기록에 있음, 결제 지급 = 현금 결제로 받음, 무료 선물 = 이벤트 선물, ${esc(CUR.name)}로 산 듯 = 그 밖. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요.`}</div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 물건마다 셀을 내고 산 횟수와 셀 합계예요.' : `보유 현황에서 ${esc(CUR.name)} 값이 붙은 물건을 가진 사람 수와, 어떻게 얻었는지예요. ${esc(CUR.name)} 사용 확인 = 사용 기록에 있음, 결제 지급 = 현금 결제로 받음, 무료 선물 = 이벤트 선물, ${esc(CUR.name)}로 산 듯 = 그 밖. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요(1.1.27+425부터는 앱이 얻은 길을 남겨 그대로 써요).`}</div>
       <div id="soldBox">${soldTable(soldItems.slice(0, 10))}</div>
     </div>
     <div class="sec"><div class="sec-h"><b>최근 ${esc(CUR.name)} 사용</b><span class="muted small">최근 30일 ${num(sp.total)}건</span></div>
@@ -643,10 +643,13 @@ async function showUser(uid) {
   let gifts = [];
   if (s?.ownedCopper) { const { data } = await supabase.rpc('common_admin_currency_items', { p_app_id: APP }); gifts = data?.gifts ?? []; }
   const paidItems = new Set([...Object.values(s?.grants ?? {}).flatMap((g) => g?.a ?? []), ...((s?.purchases ?? []).length ? ['selfie', 'hood'] : [])]);
-  const srcOf = (item) => lastUse.has(item) ? 'used' : paidItems.has(item) ? 'paid' : gifts.includes(item) ? 'gift' : 'guess';
+  // 앱이 남긴 출처(무한팰리스 425 itemSrc)가 먼저, 없으면 추정
+  const appSrc = s?.itemSrc ?? {};
+  const SRC_V = { copper: 'used', paid: 'paid', gift: 'gift' };
+  const srcOf = (item) => SRC_V[appSrc[item]?.v] ?? (lastUse.has(item) ? 'used' : paidItems.has(item) ? 'paid' : gifts.includes(item) ? 'gift' : 'guess');
   const ORDER = { used: 0, guess: 1, paid: 2, gift: 3 };
   const bought = s?.ownedCopper && Object.keys(s.ownedCopper).length
-    ? Object.entries(s.ownedCopper).map(([item, amount]) => ({ item, amount, at: lastUse.get(item) ?? null, src: srcOf(item) }))
+    ? Object.entries(s.ownedCopper).map(([item, amount]) => ({ item, amount, at: appSrc[item]?.t ?? lastUse.get(item) ?? null, src: srcOf(item) }))
         .sort((a, b) => ORDER[a.src] - ORDER[b.src] || (b.at ?? 0) - (a.at ?? 0) || b.amount - a.amount)
     : null;
   const sumOf = (k) => (bought ?? []).filter((b) => b.src === k).reduce((a, b) => a + b.amount, 0);
@@ -680,7 +683,7 @@ async function showUser(uid) {
     </div>
     <div class="sec"><div class="sec-h"><b>결제</b><span class="muted small">${payRows.length}건 · 가짜 ${payRows.filter((p) => p.verdict === 'fake').length} · 회수 지정 ${payRows.filter((p) => p.revoked).length}</span></div>${payTable(payRows, null, false)}</div>
     <div class="sec"><div class="sec-h"><b>${APP === 'cannon' ? '셀로 산 물건' : `${esc(CUR.name)} 값 물건`}</b><span class="muted small">${boughtSummary}</span></div>
-      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 이 계정이 셀을 내고 산 것이에요.' : `이 계정이 가진 물건 중 ${esc(CUR.name)} 값이 붙은 것과, 어떻게 얻었는지예요. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요.`}</div>
+      <div class="muted small" style="margin:-6px 0 10px">${APP === 'cannon' ? '셀 원장에서, 이 계정이 셀을 내고 산 것이에요.' : `이 계정이 가진 물건 중 ${esc(CUR.name)} 값이 붙은 것과, 어떻게 얻었는지예요. 1.1.27 전 구매는 ${esc(CUR.name)}를 실제로 냈는지 기록이 없어 추정이에요(1.1.27+425부터는 앱이 얻은 길을 남겨 그대로 보여요).`}</div>
       ${bought ? table([
         { l: '물건', r: (b) => `<span class="itm">${icon(b.item)}<span>${esc(itemName(b.item))}</span></span>` },
         { l: '어떻게', r: (b) => srcBadge(b.src) },
