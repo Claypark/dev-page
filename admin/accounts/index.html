@@ -113,6 +113,9 @@
     .stat .k { font-size: 12px; color: var(--text-muted); }
     .stat.cur .v { color: var(--copper); }
     .stat .ico { width: 32px; height: 32px; }
+    .os { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px 2px 6px; border-radius: 999px; background: #232a33; color: var(--text); white-space: nowrap; vertical-align: middle; }
+    .os svg { width: 12px; height: 12px; fill: currentColor; }
+    .os.android { color: #8fd18f; }
     .tag { color: var(--copper); font-size: 12px; white-space: nowrap; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -204,6 +207,14 @@ const platform = (p) => ({ play_games: 'Android · Play 게임즈', game_center:
 const hasTake = (x) => x.take_items?.length || x.take_copper || x.set_copper_min_zero || Object.keys(x.take_consumables ?? {}).length || x.revoke_purchase_ids?.length;
 const isOn = (x) => x.until === null || new Date(x.until).getTime() > Date.now();
 const takeText = (x) => [x.take_items?.length && `물건 ${x.take_items.length}개`, x.revoke_purchase_ids?.length && `결제 ${x.revoke_purchase_ids.length}건`, x.take_copper && `${CUR.name} ${num(x.take_copper)} 빼기`, x.set_copper_min_zero && `${CUR.name} 0 이하로`, Object.keys(x.take_consumables ?? {}).length && '소모품'].filter(Boolean).join(' · ');
+// 플랫폼 배지(애플·안드로이드 모양 + 글자). 여러 개면 둘 다.
+const OS_SVG = {
+  ios: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.8 0 0-2.5-1-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>',
+  android: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.7-2.9c.1-.2 0-.4-.1-.5-.2-.1-.4 0-.5.1l-1.7 3c-1.4-.6-3-1-4.9-1s-3.5.4-4.9 1l-1.7-3c-.1-.2-.3-.2-.5-.1-.2.1-.2.3-.1.5l1.7 2.9C3.6 11 1.8 13.6 1.5 16.6h21c-.3-3-2.1-5.6-4.9-7.1zM7 14.1c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm10 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg>',
+};
+const osBadge = (list) => [...new Set((Array.isArray(list) ? list : [list]).filter(Boolean))].sort((a, b) => (a === 'ios' ? -1 : 1))
+  .map((p) => `<span class="os ${p}">${OS_SVG[p] ?? ''}${p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : esc(p)}</span>`).join(' ');
+const osOfProvider = (pv) => ({ play_games: 'android', game_center: 'ios' }[pv] ?? null);
 const stopBadge = (x) => x.until === null ? '<span class="badge bad">영구 정지</span>' : isOn(x) ? `<span class="badge bad">정지 · ${kstShort(x.until)}까지</span>` : '<span class="badge off">정지 없음</span>';
 
 function toast(msg, ms = 2200) {
@@ -238,13 +249,20 @@ function bindRowLinks() { for (const tr of document.querySelectorAll('#view tr[d
 // ─── 결제 표(서버 페이지) ─────────────────────
 const payCols = (showUser = true) => [
   { l: '시각', k: 'at', cls: 'when', r: (p) => p.group ? `${when(p.at, p.precision)}` : when(p.at, p.precision) },
+  { l: 'OS', r: (p) => osBadge(p.group ? p.items.flatMap((x) => x.platforms ?? []) : p.platforms) },
   { l: '상품', k: 'product', r: (p) => p.group ? esc(Object.entries(p.items.reduce((m, x) => (m[x.product_id ?? '-'] = (m[x.product_id ?? '-'] ?? 0) + 1, m), {})).map(([k, n]) => n > 1 ? `${k} ×${n}` : k).join(' · ')) : esc(p.product_id ?? '-') },
   { l: '금액', cls: 'num', r: (p) => p.group ? esc(sumPrice(p.items)) : esc(CAT.prices?.[p.product_id] ?? '-') },
   { l: '판정', k: 'verdict', r: (p) => verdictBadge(p.verdict) + (p.group ? ` <a class="link small" href="#" data-expand="${p.gid}">${p.items.length}건 ${p.open ? '접기' : '펼치기'}</a>` : '') },
-  { l: '출처', r: (p) => p.group ? '' : `<span class="small">${p.source === 'store' ? '스토어 알림' : '앱 확인'}</span>${p.error ? ` <span class="muted small">${esc(p.error)}</span>` : ''}` },
+  { l: '출처', r: (p) => p.group ? '' : `<span class="small">${srcText(p)}</span>${p.error ? ` <span class="muted small">${esc(p.error)}</span>` : ''}` },
   { l: '결제 번호', r: (p) => p.group ? `<span class="muted small">${p.items.length}건</span>` : idChip(p.ref, 14) },
   ...(showUser ? [{ l: '계정', k: 'user', r: (p) => p.user_id ? `<a class="link" href="${link({ user: p.user_id })}">${esc(p.display_name ?? p.user_id.slice(0, 8) + '…')}</a>` : '<span class="muted small">모름</span>' }] : []),
 ];
+// 출처: 스토어 알림·앱 확인(둘 다면 둘 다), 확인이 여러 번이면 "확인 n회·마지막 hh:mm"
+function srcText(p) {
+  const src = p.sources ?? [p.source];
+  const parts = [src.includes('store') && '스토어 알림', src.includes('verify') && (p.checks > 1 ? `앱 확인 ${p.checks}회 · 마지막 ${kstShort(p.last_check).slice(6)}` : '앱 확인'), src.includes('device') && '기기 기록'].filter(Boolean);
+  return parts.join(' + ');
+}
 function sumPrice(items) {
   let won = 0;
   for (const p of items) { const v = Number(String(CAT.prices?.[p.product_id] ?? '').replace(/[^0-9]/g, '')); if (!v) return '-'; won += v; }
@@ -336,6 +354,7 @@ async function showOverview() {
         { l: '무엇', r: (g) => `<span style="color:var(--danger)">${g.what}</span>${g.n > 1 ? ` <span class="muted small">${g.n}건</span>` : ''}` },
         { l: '결제 번호', r: (g) => g.refs.slice(0, 2).map((r) => idChip(r, 14)).join(' ') + (g.refs.length > 2 ? ` <span class="muted small">외 ${g.refs.length - 2}</span>` : '') },
         { l: '계정', r: (g) => who(g.uid) },
+        { l: 'OS', r: (g) => osBadge(PROV.get(g.uid)) },
         { l: '', r: (g) => g.trace ? `<a class="link small" href="${link({ trace: g.trace })}">덫 기록 ${g.trace}</a>` : '' },
       ], groups) : '<div class="muted">최근 30일 의심 기록 없음</div>'}
     </div>
@@ -349,24 +368,25 @@ async function showOverview() {
   bindExpand(showOverview);
 }
 
+const PROV = new Map(); // 계정 → 플랫폼(랭킹 로그인 종류로)
 async function nameMap(ids) {
   const u = [...new Set(ids.filter(Boolean))];
   const m = new Map();
   if (!u.length) return m;
-  const { data } = await supabase.from('common_leaderboard_users').select('id, display_name').eq('app_id', APP).in('id', u.slice(0, 300));
-  for (const r of data ?? []) m.set(r.id, r.display_name);
+  const { data } = await supabase.from('common_leaderboard_users').select('id, display_name, provider').eq('app_id', APP).in('id', u.slice(0, 300));
+  for (const r of data ?? []) { m.set(r.id, r.display_name); PROV.set(r.id, osOfProvider(r.provider)); }
   return m;
 }
 
 // ─── 결제 전체 ────────────────────────────────
 async function showPayments() {
-  const st = { days: P.get('days') ?? '30', verdict: P.get('verdict') ?? '', product: P.get('product') ?? '', q: P.get('q') ?? '', order: P.get('order') ?? 'at_desc', page: Number(P.get('page') ?? 1) || 1 };
-  const go = (patch) => { const n = { ...st, ...patch }; const q = { view: 'payments' }; for (const k of ['days', 'verdict', 'product', 'q', 'order']) if (n[k]) q[k] = n[k]; if (n.page > 1) q.page = n.page; location.href = link(q); };
+  const st = { os: P.get('os') ?? '', days: P.get('days') ?? '30', verdict: P.get('verdict') ?? '', product: P.get('product') ?? '', q: P.get('q') ?? '', order: P.get('order') ?? 'at_desc', page: Number(P.get('page') ?? 1) || 1 };
+  const go = (patch) => { const n = { ...st, ...patch }; const q = { view: 'payments' }; for (const k of ['days', 'verdict', 'product', 'q', 'order', 'os']) if (n[k]) q[k] = n[k]; if (n.page > 1) q.page = n.page; location.href = link(q); };
   loading();
   const PER = 50;
   let d;
   try {
-    d = await payments({ p_days: st.days === 'all' ? null : Number(st.days), p_verdict: st.verdict || null, p_product: st.product || null, p_user: st.q || null, p_order: st.order, p_limit: PER, p_offset: (st.page - 1) * PER });
+    d = await payments({ p_days: st.days === 'all' ? null : Number(st.days), p_verdict: st.verdict || null, p_product: st.product || null, p_user: st.q || null, p_platform: st.os || null, p_order: st.order, p_limit: PER, p_offset: (st.page - 1) * PER });
   } catch (e) { return fail(e.message); }
   const pages = Math.max(1, Math.ceil(d.total / PER));
   const sortKey = st.order === 'at_asc' || st.order === 'at_desc' ? 'at' : st.order;
@@ -380,6 +400,7 @@ async function showPayments() {
     <div class="sec">
       <div class="filters">
         <div class="chips">${[['7', '7일'], ['30', '30일'], ['90', '90일'], ['all', '전체']].map(([k, n]) => `<button class="chip ${st.days === k ? 'on' : ''}" data-days="${k}">${n}</button>`).join('')}</div>
+        <select class="input" id="fOs"><option value="">OS 전체</option><option value="ios" ${st.os === 'ios' ? 'selected' : ''}>iOS</option><option value="android" ${st.os === 'android' ? 'selected' : ''}>Android</option></select>
         <select class="input" id="fVerdict"><option value="">판정 전체</option>${Object.entries(VERDICT).map(([k, [n]]) => `<option value="${k}" ${st.verdict === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
         <select class="input" id="fProduct"><option value="">상품 전체</option>${(d.products ?? []).map((p) => `<option ${st.product === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
         <input class="input" id="fUser" placeholder="계정(닉네임·번호)" value="${esc(st.q)}">
@@ -395,6 +416,7 @@ async function showPayments() {
     </div>`;
     for (const b of document.querySelectorAll('[data-days]')) b.addEventListener('click', () => go({ days: b.dataset.days, page: 1 }));
     for (const b of document.querySelectorAll('[data-page]')) b.addEventListener('click', () => { const n = Number(b.dataset.page); if (n >= 1 && n <= pages) go({ page: n }); });
+    $('fOs').addEventListener('change', (e) => go({ os: e.target.value, page: 1 }));
     $('fVerdict').addEventListener('change', (e) => go({ verdict: e.target.value, page: 1 }));
     $('fProduct').addEventListener('change', (e) => go({ product: e.target.value, page: 1 }));
     $('fUser').addEventListener('keydown', (e) => { if (e.key === 'Enter') go({ q: e.target.value.trim(), page: 1 }); });
@@ -408,6 +430,7 @@ async function showPayments() {
 function sancTable(rows, names, sort) {
   return table([
     { l: '계정', k: 'user', r: (x) => `<a class="link" href="${link({ user: x.user_id })}">${esc(names.get(x.user_id) ?? x.user_id.slice(0, 8) + '…')}</a>` },
+    { l: 'OS', r: (x) => osBadge(PROV.get(x.user_id)) },
     { l: '상태', k: 'state', r: (x) => stopBadge(x) },
     { l: '사유', k: 'reason', r: (x) => esc(reasonText(x.reason)) },
     { l: '몰수', r: (x) => esc(takeText(x) || '없음') },
@@ -452,6 +475,7 @@ async function showTraces() {
     $('view').innerHTML = `<h1>${esc(appName())} 덫 기록</h1><div class="sec"><div class="sec-h"><b>가짜 결제·덫에 걸린 접속</b><span class="muted small">행을 누르면 계정 후보</span></div>${table([
       { l: '시각', k: 'at', cls: 'when', r: (t) => kstShort(t.at) },
       { l: '번호', r: (t) => `<span class="muted">${t.id}</span>` },
+      { l: 'OS', r: (t) => osBadge(PROV.get(t.user_id)) },
       { l: 'IP', k: 'ip', r: (t) => esc(t.ip ?? '?') },
       { l: '결제 번호', r: (t) => (t.refs ?? []).slice(0, 2).map((r) => idChip(r, 14)).join(' ') + ((t.refs ?? []).length > 2 ? ` <span class="muted small">외 ${t.refs.length - 2}</span>` : '') },
       { l: '계정', k: 'user', r: (t) => t.user_id ? `<a class="link" href="${link({ user: t.user_id })}">${esc(names.get(t.user_id) ?? t.user_id.slice(0, 8) + '…')}</a>` : '<span class="muted small">모름</span>' },
@@ -497,10 +521,10 @@ async function showUser(uid) {
   if (!user.data) return fail(`그런 ${appName()} 계정이 없어요: ` + uid);
   const u = user.data, s = inv.data?.snapshot ?? null, sanctions = sanc.data;
   const purchases = s?.purchases ?? [];
-  const linked = new Set([...purchases, ...checks.data.map((c) => c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
+  const linked = new Set([...purchases, ...checks.data.map((c) => c.order_id ?? c.claimed_order_id), ...traces.data.flatMap((t) => t.refs ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])].filter(Boolean));
   let notify = [];
   if (linked.size) {
-    const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at, sandbox, detail').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
+    const { data, error } = await supabase.from('iap_notify_events').select('ref, kind, raw_type, product_id, received_at, sandbox, detail, platform').eq('app_id', appRow()?.iap_notify_app ?? '-').in('ref', [...linked].slice(0, 300));
     if (error) return fail(error.message);
     notify = data;
   }
@@ -515,10 +539,10 @@ async function showUser(uid) {
   const revokedSet = new Set([...(s?.revoked ?? []), ...sanctions.flatMap((x) => x.revoke_purchase_ids ?? [])]);
   // 이 계정 결제 줄(결제 표와 같은 모양)
   const payRows = [...linked].map((id) => {
-    const ck = checks.data.find((c) => c.claimed_order_id === id);
+    const ck = checks.data.find((c) => c.claimed_order_id === id || c.order_id === id);
     const ev = notify.find((e) => e.ref === id);
     const verdict = fakeRefs.has(id) ? 'fake' : ev?.kind === 'refund' ? 'refund' : ck ? (ck.valid ? (ck.test ? 'test' : 'real') : 'fake') : ev ? (ev.sandbox ? 'test' : 'real') : 'unknown';
-    return { at: ev?.detail?.occurred_at ?? ev?.received_at ?? ck?.created_at ?? null, precision: ev?.detail?.occurred_precision, product_id: ck?.product_id ?? ev?.product_id, ref: id, verdict, source: ev ? 'store' : ck ? 'verify' : 'device', user_id: uid, display_name: u.display_name, grant: s?.grants?.[id], revoked: revokedSet.has(id) };
+    return { at: ev?.detail?.occurred_at ?? ev?.received_at ?? ck?.created_at ?? null, precision: ev?.detail?.occurred_precision, product_id: ck?.product_id ?? ev?.product_id, ref: id, verdict, source: ev ? 'store' : ck ? 'verify' : 'device', sources: [ev && 'store', ck && 'verify', !ev && !ck && 'device'].filter(Boolean), platforms: [ev?.platform, ck?.platform].filter(Boolean), checks: checks.data.filter((c) => (c.order_id ?? c.claimed_order_id) === id || c.claimed_order_id === id).length, last_check: ck?.created_at, user_id: uid, display_name: u.display_name, grant: s?.grants?.[id], revoked: revokedSet.has(id) };
   }).sort((a, b) => new Date(b.at ?? 0) - new Date(a.at ?? 0));
   const ownedItems = s ? (s.owned ?? []).filter((i) => ITEMS[i]?.[2] !== 'weapon') : [];
   const copperOnly = Object.entries(ITEMS).filter(([, v]) => v[1] > 0 && v[2] !== 'weapon').map(([k]) => k);
@@ -543,7 +567,7 @@ async function showUser(uid) {
   const render = () => {
     $('view').innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
-      <div><h1>${esc(u.display_name ?? '이름 없음')} ${badge}${sanctions.some(hasTake) ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
+      <div><h1>${esc(u.display_name ?? '이름 없음')} ${osBadge(osOfProvider(u.provider))} ${badge}${sanctions.some(hasTake) ? ' <span class="badge warn">몰수 지정됨</span>' : ''}</h1>
         <div class="meta">${idChip(uid, 8)} · ${platform(u.provider)} · 가입 ${kst(u.created_at)} · 마지막 흔적 ${kst(lastSeen) || '-'} · 앱 ${esc(s?.v ?? '모름')}${CAT.score ? ` · ${esc(CAT.score.label)} ${score.data?.value ?? '-'}${esc(CAT.score.unit)}` : ''}</div></div>
       <div class="actions"><button class="btn danger" id="takeBtn">몰수하기</button><button class="btn danger" id="banBtn">정지하기</button></div>
     </div>
