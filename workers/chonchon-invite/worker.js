@@ -1,11 +1,12 @@
 // 촌촌 짧은 초대 링크 — https://clpak.dev/c/<코드>
-// GitHub Pages의 초대 페이지(/chonchon/i/)를 받아, 미리보기(이름·관계·가족도 이름)를 서버에서 채워 200으로 돌려준다.
+// GitHub Pages의 초대 페이지(/chonchon/i/)를 받아, 미리보기(초대한 분 이름·관계)를 서버에서 채워 200으로 돌려준다.
+// 가족 이름은 수락 전에 내보내지 않는다 — 함수가 자리(role)만 주고, 페이지가 호칭(아버지·어머니 등)으로 그린다.
 // 카카오톡·문자 미리보기(og:title)에 "김민수 님이 나를 처남으로 넣었어요"가 뜨게 하려는 것.
 // 무효·만료·오류면 일반 초대 문구 그대로(페이지 JS가 코드 형식이 틀리면 안내 문구로 바꾼다).
 
 const PAGE = 'https://clpak.dev/chonchon/i/';
 const RPC = 'https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invite_preview';
-// 촌촌 앱과 같은 공개 anon 키 — 함수는 유효한 초대의 이름·관계만 돌려준다.
+// 촌촌 앱과 같은 공개 anon 키 — 함수는 유효한 초대의 초대한 분 이름·관계·자리만 돌려준다.
 const ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkdnl6YXV1Z3JwanF0dHNpY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MTQ5MjAsImV4cCI6MjA5MDA5MDkyMH0.GDLhEvb8Nsf4n0-rrB1dM-EIsdUOWPOXAmY7azko2Zc';
 

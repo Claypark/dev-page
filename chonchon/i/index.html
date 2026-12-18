@@ -146,14 +146,18 @@
         $('inviter-rel').textContent = rel + ro(rel);
         $('tag').textContent = '나 · ' + (rel.length > 10 ? rel.slice(0, 9) + '…' : rel) + ' 자리';
       }
-      var t = d.tree_names || [];
+      // 수락 전에는 가족 이름을 받지 않는다 — 자리(role)·성별로 나에게서 본 호칭만 그린다.
+      var CALL = { parent: ['아버지', '어머니', '부모님'], spouse: ['남편', '아내', '배우자'],
+                   sibling: ['형제', '자매', '형제'], child: ['아들', '딸', '자녀'] };
+      function call(x) { var c = CALL[x.role] || ['가족', '가족', '가족']; return c[x.gender === 'male' ? 0 : x.gender === 'female' ? 1 : 2]; }
+      var t = d.tree_roles || [];
       var par = t.filter(function (x) { return x.role === 'parent'; });
       var other = t.filter(function (x) { return x.role !== 'parent'; });
-      if (par[0]) $('t-p1').textContent = par[0].name;
-      if (par[1]) $('t-p2').textContent = par[1].name;
-      if (other[0]) $('t-s').textContent = other[0].name;
-      var who = t.map(function (x) { return x.name; }).join('·');
-      $('tree').setAttribute('aria-label', name + ' 님의 가족도' + (who ? '. ' + who + ' 곁에' : '. ') + ' 내 자리' + (rel ? '(' + rel + ')' : '') + '가 있어요');
+      if (par[0]) $('t-p1').textContent = call(par[0]);
+      if (par[1]) $('t-p2').textContent = call(par[1]);
+      if (other[0]) $('t-s').textContent = call(other[0]);
+      var who = t.map(call).join('·');
+      $('tree').setAttribute('aria-label', name + ' 님의 가족도' + (who ? '. 내 ' + who + ' 곁에' : '. ') + ' 내 자리' + (rel ? '(' + rel + ')' : '') + '가 있어요');
       document.title = name + ' 님이 나를 ' + (rel ? rel + ro(rel) : '가족도에') + ' 넣었어요 - 촌촌';
     }
 
