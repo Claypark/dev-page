@@ -10,10 +10,11 @@ const RPC = 'https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invit
 const ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkdnl6YXV1Z3JwanF0dHNpY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MTQ5MjAsImV4cCI6MjA5MDA5MDkyMH0.GDLhEvb8Nsf4n0-rrB1dM-EIsdUOWPOXAmY7azko2Zc';
 
-// 받침 있으면 '으로'(ㄹ 받침은 '로'), 한글이 아니면 '(으)로' — 페이지의 ro()와 같다.
+// 한글로 끝나면 받침 따라 '으로'(ㄹ 받침은 '로')/'로', 아니면 null — 페이지의 ro()와 같다.
+// null이면 문장은 '가족도에'로 쓰고 관계는 그림의 선 라벨에만 둔다.
 function ro(w) {
   const c = w.charCodeAt(w.length - 1) - 0xac00;
-  if (c < 0 || c > 11171) return '(으)로';
+  if (c < 0 || c > 11171) return null;
   const j = c % 28;
   return j === 0 || j === 8 ? '로' : '으로';
 }
@@ -54,8 +55,10 @@ export default {
 
     if (data) {
       const name = data.inviter_name;
-      const rel = data.relation_label;
-      const title = `${name} 님이 나를 ${rel ? rel + ro(rel) : '가족도에'} 넣었어요`;
+      const rel = data.relation_label || '';
+      const p = rel ? ro(rel) : null;
+      const place = p ? rel + p : '가족도에';
+      const title = `${name} 님이 나를 ${place} 넣었어요`;
       rw = rw
         .on('title', setText(`${title} - 촌촌`))
         .on('meta[property="og:title"]', setAttr('content', title))
@@ -63,7 +66,8 @@ export default {
         .on('#inviter-name', setText(name))
         .on('#nim', setText(' 님'))
         .on('#tree-inviter', setText(name));
-      if (rel) rw = rw.on('#inviter-rel', setText(rel + ro(rel)));
+      rw = rw.on('#inviter-rel', setText(place));
+      if (rel) rw = rw.on('#rel', { element: (e) => { e.setInnerContent(rel); e.removeAttribute('hidden'); } });
     }
 
     return new Response(rw.transform(page).body, {

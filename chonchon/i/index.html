@@ -32,6 +32,10 @@
     .tree { position:relative; margin:18px 12px 0; background:var(--sky); border-radius:28px; height:330px; overflow:hidden; }
     .tree svg { position:absolute; inset:0; width:100%; height:100%; }
     .tree .ln { stroke:#9DB6C6; stroke-width:2; fill:none; stroke-dasharray:240; stroke-dashoffset:240; animation:draw .9s .15s ease-out forwards; }
+    .tree .dim use { --bg:#C9D7E0; opacity:.55; }
+    .tree .ln { stroke-width:3; }
+    .rel { position:absolute; left:50%; top:50.3%; transform:translate(-50%, -50%); max-width:40%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      background:#fff; color:var(--indigo); font-size:14px; font-weight:800; padding:6px 12px; border-radius:999px; box-shadow:0 1px 0 #C9D7E0; animation:pop .4s cubic-bezier(.3,1.5,.6,1) both; }
     .tree text { font-family:inherit; font-size:12px; font-weight:600; fill:#5E7180; text-anchor:middle; }
     .tree text.k { font-size:13px; font-weight:800; fill:var(--ink); }
     .tree .pulse { fill:none; stroke:var(--yellow); stroke-width:3; transform-origin:center; transform-box:fill-box; animation:pulse 2s 1s ease-out infinite; opacity:0; }
@@ -83,21 +87,26 @@
 
       <div class="tree" id="tree" role="img" aria-label="가족도 안에 생긴 내 자리">
         <svg viewBox="0 0 366 330" preserveAspectRatio="xMidYMid meet">
-          <path class="ln" d="M150 92 H262 M206 92 V146 H150 V178 M206 146 H276 V178"/>
-          <path class="ln" d="M150 204 H82"/>
-          <use href="#face" x="126" y="68" width="48" height="48" style="--bg:#C9D7E0"/>
-          <use href="#face" x="238" y="68" width="48" height="48" style="--bg:#C9D7E0"/>
-          <text x="150" y="134" id="t-p1"></text><text x="262" y="134" id="t-p2"></text>
-          <use href="#face" x="126" y="180" width="48" height="48" style="--bg:#E6B3BE"/>
-          <text x="150" y="246" id="t-s"></text>
-          <circle cx="82" cy="204" r="28" fill="#fff"/>
-          <use href="#face" x="58" y="180" width="48" height="48" style="--bg:var(--indigo)"/>
-          <text class="k" x="82" y="254" id="tree-inviter">가족</text>
-          <circle class="pulse" cx="276" cy="204" r="31"/>
-          <circle cx="276" cy="204" r="31" fill="#F2C14E"/>
-          <use href="#face" x="252" y="180" width="48" height="48" style="--bg:#F2C14E"/>
+          <g class="dim" aria-hidden="true">
+            <use href="#face" x="38" y="42" width="40" height="40"/>
+            <use href="#face" x="132" y="28" width="36" height="36"/>
+            <use href="#face" x="222" y="34" width="40" height="40"/>
+            <use href="#face" x="302" y="62" width="34" height="34"/>
+            <use href="#face" x="22" y="246" width="34" height="34"/>
+            <use href="#face" x="112" y="268" width="38" height="38"/>
+            <use href="#face" x="222" y="266" width="36" height="36"/>
+            <use href="#face" x="306" y="236" width="40" height="40"/>
+          </g>
+          <path class="ln" d="M126 166 H240"/>
+          <circle cx="92" cy="166" r="36" fill="#fff"/>
+          <use href="#face" x="62" y="136" width="60" height="60" style="--bg:var(--indigo)"/>
+          <text class="k" x="92" y="226" id="tree-inviter">가족</text>
+          <circle class="pulse" cx="274" cy="166" r="36"/>
+          <circle cx="274" cy="166" r="36" fill="#F2C14E"/>
+          <use href="#face" x="244" y="136" width="60" height="60" style="--bg:#F2C14E"/>
         </svg>
-        <span class="tag" id="tag" style="left:75.4%;top:78%">나의 자리</span>
+        <span class="rel" id="rel" hidden></span>
+        <span class="tag" id="tag" style="left:74.9%;top:66%">나</span>
       </div>
 
       <p class="what"><b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>네, 저예요</b>를 누르면 두 가족도가 이어져요.</p>
@@ -127,10 +136,10 @@
     var hint = document.getElementById('hint');
     function say(t) { hint.textContent = t; hint.style.display = 'block'; }
     function $(id) { return document.getElementById(id); }
-    // 받침 있으면 '으로'(ㄹ 받침은 '로'), 한글이 아니면 '(으)로'
+    // 한글로 끝나면 받침 따라 '으로'(ㄹ 받침은 '로')/'로', 아니면 null — 문장엔 '가족도에'를 쓰고 관계는 선 라벨에만.
     function ro(w) {
       var c = w.charCodeAt(w.length - 1) - 0xAC00;
-      if (c < 0 || c > 11171) return '(으)로';
+      if (c < 0 || c > 11171) return null;
       var j = c % 28;
       return j === 0 || j === 8 ? '로' : '으로';
     }
@@ -138,27 +147,16 @@
     // 미리보기 채우기 — 이름은 모두 textContent로만 넣는다.
     function fill(d) {
       if (!d || !d.inviter_name) return;
-      var name = d.inviter_name, rel = d.relation_label;
+      var name = d.inviter_name, rel = d.relation_label || '';
+      var p = rel ? ro(rel) : null;
+      var place = p ? rel + p : '가족도에';
       $('inviter-name').textContent = name;
       $('nim').textContent = ' 님';
       $('tree-inviter').textContent = name;
-      if (rel) {
-        $('inviter-rel').textContent = rel + ro(rel);
-        $('tag').textContent = '나 · ' + (rel.length > 10 ? rel.slice(0, 9) + '…' : rel) + ' 자리';
-      }
-      // 수락 전에는 가족 이름을 받지 않는다 — 자리(role)·성별로 나에게서 본 호칭만 그린다.
-      var CALL = { parent: ['아버지', '어머니', '부모님'], spouse: ['남편', '아내', '배우자'],
-                   sibling: ['형제', '자매', '형제'], child: ['아들', '딸', '자녀'] };
-      function call(x) { var c = CALL[x.role] || ['가족', '가족', '가족']; return c[x.gender === 'male' ? 0 : x.gender === 'female' ? 1 : 2]; }
-      var t = d.tree_roles || [];
-      var par = t.filter(function (x) { return x.role === 'parent'; });
-      var other = t.filter(function (x) { return x.role !== 'parent'; });
-      if (par[0]) $('t-p1').textContent = call(par[0]);
-      if (par[1]) $('t-p2').textContent = call(par[1]);
-      if (other[0]) $('t-s').textContent = call(other[0]);
-      var who = t.map(call).join('·');
-      $('tree').setAttribute('aria-label', name + ' 님의 가족도' + (who ? '. 내 ' + who + ' 곁에' : '. ') + ' 내 자리' + (rel ? '(' + rel + ')' : '') + '가 있어요');
-      document.title = name + ' 님이 나를 ' + (rel ? rel + ro(rel) : '가족도에') + ' 넣었어요 - 촌촌';
+      $('inviter-rel').textContent = place;
+      if (rel) { $('rel').textContent = rel; $('rel').hidden = false; }
+      $('tree').setAttribute('aria-label', name + ' 님과 나를 잇는 가족도' + (rel ? '. 관계: ' + rel : ''));
+      document.title = name + ' 님이 나를 ' + place + ' 넣었어요 - 촌촌';
     }
 
     if (!/^[0-9a-f]{6,32}$/.test(code)) {
