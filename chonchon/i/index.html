@@ -82,7 +82,7 @@
     <div id="ok">
       <section class="who">
         <p class="from">가족 초대가 왔어요</p>
-        <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span>이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</h1>
+        <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span><span id="h-rest">이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</span></h1>
       </section>
 
       <div class="tree" id="tree" role="img" aria-label="가족도 안에 생긴 내 자리">
@@ -109,7 +109,7 @@
         <span class="tag" id="tag" style="left:74.9%;top:66%">나</span>
       </div>
 
-      <p class="what"><b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>네, 저예요</b>를 누르면 두 가족도가 이어져요.</p>
+      <p class="what" id="what"><b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>네, 저예요</b>를 누르면 두 가족도가 이어져요.</p>
 
       <div class="acts">
         <a class="btn main" id="open" href="#">앱에서 열기</a>
@@ -127,9 +127,13 @@
     // 코드: /c/<코드>(Worker) · ?c=<코드>(앱이 보내던 모양) · /chonchon/i/<코드>
     // Worker가 window.CC_PRE = {code, data}를 넣어 주면 그걸 쓰고, 아니면 미리보기 함수를 직접 부른다.
     var pre = window.CC_PRE;
+    var qs = new URLSearchParams(location.search);
     var seg = location.pathname.split('/').filter(Boolean);
-    var code = (pre ? pre.code : (new URLSearchParams(location.search).get('c') ||
-      (seg[0] === 'c' ? seg[1] : seg.length > 2 ? seg[2] : '') || '')).trim().toLowerCase();
+    // 가족 단톡방 링크: Worker가 group:true로 넣거나(/c/g<코드>) ?g=<코드>. 초대한 분 이름만 보이고 관계는 없다.
+    var short = seg[0] === 'c' ? (seg[1] || '') : '';
+    var group = pre ? !!pre.group : !!qs.get('g') || /^g/i.test(short);
+    var code = (pre ? pre.code : (qs.get('g') || qs.get('c') ||
+      (short ? short.replace(/^g/i, '') : seg.length > 2 ? seg[2] : '') || '')).trim().toLowerCase();
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
@@ -147,6 +151,14 @@
     // 미리보기 채우기 — 이름은 모두 textContent로만 넣는다.
     function fill(d) {
       if (!d || !d.inviter_name) return;
+      if (group) {
+        $('inviter-name').textContent = d.inviter_name;
+        $('nim').textContent = ' 님';
+        $('tree-inviter').textContent = d.inviter_name;
+        $('tree').setAttribute('aria-label', d.inviter_name + ' 님과 나를 잇는 가족도');
+        document.title = d.inviter_name + ' 님이 가족 단톡방에 촌촌 가족도를 열었어요 - 촌촌';
+        return;
+      }
       var name = d.inviter_name, rel = d.relation_label || '';
       var p = rel ? ro(rel) : null;
       var place = p ? rel + p : '가족도에';
@@ -159,6 +171,11 @@
       document.title = name + ' 님이 나를 ' + place + ' 넣었어요 - 촌촌';
     }
 
+    if (group) {
+      $('h-rest').innerHTML = '이 가족 단톡방에<br><mark>촌촌 가족도</mark>를 열었어요';
+      $('what').innerHTML = '<b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>어떤 사이인지</b> 고르면, 초대한 분이 확인한 뒤 가족도가 이어져요.';
+      $('tag').textContent = '나';
+    }
     if (!/^[0-9a-f]{6,32}$/.test(code)) {
       $('ok').style.display = 'none';
       $('bad').style.display = 'block';
@@ -167,13 +184,14 @@
       else {
         // 공개 anon 키(앱과 같은 값) — 함수가 유효한 초대의 이름·관계만 돌려준다.
         var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkdnl6YXV1Z3JwanF0dHNpY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MTQ5MjAsImV4cCI6MjA5MDA5MDkyMH0.GDLhEvb8Nsf4n0-rrB1dM-EIsdUOWPOXAmY7azko2Zc';
-        fetch('https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invite_preview', {
+        fetch('https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/' + (group ? 'chonchon_group_invite_preview' : 'chonchon_invite_preview'), {
           method: 'POST',
           headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_code: code })
         }).then(function (r) { return r.ok ? r.json() : null; }).then(fill).catch(function () {});
       }
-      var scheme = 'chonchon://invite/' + code;
+      var host = group ? 'group' : 'invite';
+      var scheme = 'chonchon://' + host + '/' + code;
       var play = 'https://play.google.com/store/apps/details?id=com.clpak.chonchon';
       var open = $('open');
       if (isIOS) {
@@ -194,7 +212,7 @@
         });
       } else {
         $('store').href = play;
-        open.href = 'intent://invite/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+        open.href = 'intent://' + host + '/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
       }
       if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.\n앱을 설치한 뒤 이 링크를 다시 누르면 돼요.');
     }

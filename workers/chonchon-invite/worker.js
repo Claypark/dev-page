@@ -67,7 +67,14 @@ export default {
         .on('meta[property="og:title"]', setAttr('content', title))
         .on('meta[property="og:description"]', setAttr('content', '눌러서 어떤 사이인지 고르면, 확인한 뒤 가족도가 이어져요.'))
         .on('#inviter-name', setText(data.inviter_name))
-        .on('#nim', setText(' 님'));
+        .on('#nim', setText(' 님'))
+        .on('#tree-inviter', setText(data.inviter_name));
+    }
+    if (group) {
+      // 단톡방 문구는 고정 HTML만(이름은 위에서 텍스트로) — 페이지 JS와 같은 문장.
+      rw = rw
+        .on('#h-rest', { element: (e) => e.setInnerContent('이 가족 단톡방에<br><mark>촌촌 가족도</mark>를 열었어요', { html: true }) })
+        .on('#what', { element: (e) => e.setInnerContent('<b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>어떤 사이인지</b> 고르면, 초대한 분이 확인한 뒤 가족도가 이어져요.', { html: true }) });
     } else if (data) {
       const name = data.inviter_name;
       const rel = data.relation_label || '';
