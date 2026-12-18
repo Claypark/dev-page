@@ -1,4 +1,5 @@
-// 촌촌 짧은 초대 링크 — https://clpak.dev/c/<코드>
+// 촌촌 짧은 초대 링크 — https://clpak.dev/c/<코드>, 가족 단톡방 링크는 https://clpak.dev/c/g<코드>
+// (코드는 16진수라 앞의 g로 갈린다. 단톡방은 초대한 분 이름만 — 가족 이름·관계·가족도는 승인 전 0.)
 // GitHub Pages의 초대 페이지(/chonchon/i/)를 받아, 미리보기(초대한 분 이름·관계)를 서버에서 채워 200으로 돌려준다.
 // 가족 이름은 수락 전에 내보내지 않는다 — 함수가 자리(role)만 주고, 페이지가 호칭(아버지·어머니 등)으로 그린다.
 // 카카오톡·문자 미리보기(og:title)에 "김민수 님이 나를 처남으로 넣었어요"가 뜨게 하려는 것.
@@ -6,6 +7,7 @@
 
 const PAGE = 'https://clpak.dev/chonchon/i/';
 const RPC = 'https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invite_preview';
+const GROUP_RPC = 'https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_group_invite_preview';
 // 촌촌 앱과 같은 공개 anon 키 — 함수는 유효한 초대의 초대한 분 이름·관계·자리만 돌려준다.
 const ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkdnl6YXV1Z3JwanF0dHNpY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MTQ5MjAsImV4cCI6MjA5MDA5MDkyMH0.GDLhEvb8Nsf4n0-rrB1dM-EIsdUOWPOXAmY7azko2Zc';
@@ -19,9 +21,9 @@ function ro(w) {
   return j === 0 || j === 8 ? '로' : '으로';
 }
 
-async function preview(code) {
+async function preview(code, rpc = RPC) {
   try {
-    const r = await fetch(RPC, {
+    const r = await fetch(rpc, {
       method: 'POST',
       headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_code: code }),
@@ -40,20 +42,33 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const raw = (url.pathname.split('/')[2] || '').trim().toLowerCase();
-    const code = /^[0-9a-f]{6,32}$/.test(raw) ? raw : '';
+    const group = /^g[0-9a-f]{6,32}$/.test(raw);
+    const code = group ? raw.slice(1) : /^[0-9a-f]{6,32}$/.test(raw) ? raw : '';
 
-    const [page, data] = await Promise.all([fetch(PAGE), code ? preview(code) : null]);
+    const [page, data] = await Promise.all([
+      fetch(PAGE),
+      code ? preview(code, group ? GROUP_RPC : RPC) : null,
+    ]);
     if (!page.ok) return new Response('잠시 뒤 다시 열어 주세요.', { status: 502 });
 
     // </script> 탈출 막기
-    const pre = JSON.stringify({ code: raw, data }).replace(/</g, '\\u003c');
+    // 단톡방이면 group: true, code는 g를 뗀 값 — 페이지가 ?g=와 같이 다룬다(chonchon://group/<코드>).
+    const pre = JSON.stringify(group ? { code, group: true, data } : { code: raw, data }).replace(/</g, '\\u003c');
     // code는 위 정규식을 통과한 값만 넣는다(요청 경로를 그대로 HTML에 넣지 않는다).
-    const ogUrl = code ? `<meta property="og:url" content="https://clpak.dev/c/${code}">` : '';
+    const ogUrl = code ? `<meta property="og:url" content="https://clpak.dev/c/${group ? 'g' : ''}${code}">` : '';
     let rw = new HTMLRewriter().on('head', {
       element: (e) => e.append(`<script>window.CC_PRE=${pre};</script>${ogUrl}`, { html: true }),
     });
 
-    if (data) {
+    if (data && group) {
+      const title = `${data.inviter_name} 님이 가족 단톡방에 촌촌 가족도를 열었어요`;
+      rw = rw
+        .on('title', setText(`${title} - 촌촌`))
+        .on('meta[property="og:title"]', setAttr('content', title))
+        .on('meta[property="og:description"]', setAttr('content', '눌러서 어떤 사이인지 고르면, 확인한 뒤 가족도가 이어져요.'))
+        .on('#inviter-name', setText(data.inviter_name))
+        .on('#nim', setText(' 님'));
+    } else if (data) {
       const name = data.inviter_name;
       const rel = data.relation_label || '';
       const p = rel ? ro(rel) : null;
