@@ -1,0 +1,9 @@
+# 촌촌 짧은 초대 링크 Worker — clpak.dev/c/<코드>
+# 배포: 이 폴더에서 `npx wrangler deploy` (clpak.dev 존이 Cloudflare에 있고 DNS가 프록시(주황 구름)여야 route가 걸린다)
+name = "chonchon-invite"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "clpak.dev/c/*", zone_name = "clpak.dev" }
+]

@@ -2,60 +2,181 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF7F2">
   <meta property="og:title" content="촌촌 - 가족 초대">
-  <meta property="og:description" content="가족이 촌촌 가족도에 당신을 넣었어요. 눌러서 연결해 주세요.">
+  <meta property="og:description" content="가족이 촌촌 가족도에 나를 넣었어요. 눌러서 이어 보세요.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://clpak.dev/chonchon/i/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/chonchon/i/icon.png">
   <title>촌촌 - 가족 초대</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-      background: #FFFFFF; color: #2B2B2B; min-height: 100vh; padding: 56px 22px 32px; text-align: center; }
-    .wrap { max-width: 420px; margin: 0 auto; }
-    .logo { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
-    .lead { font-size: 18px; line-height: 1.6; margin-bottom: 28px; }
-    .box { background: #F4F4F2; border-radius: 14px; padding: 16px; font-size: 16px; line-height: 1.6; text-align: left; margin-bottom: 28px; }
-    .btn { display: block; width: 100%; height: 56px; line-height: 56px; border-radius: 14px; background: #2E6F95; color: #FFFFFF;
-      font-size: 17px; font-weight: 700; text-decoration: none; margin-bottom: 10px; border: 0; }
-    .btn.sub { background: #F4F4F2; color: #2B2B2B; }
-    .hint { font-size: 15px; color: #8A8A8A; line-height: 1.6; margin-top: 14px; white-space: pre-line; display: none; }
-    .err { font-size: 17px; line-height: 1.6; }
+    :root { --ink:#22313B; --sub:#6B7680; --indigo:#2E6F95; --indigo-d:#245A7A; --paper:#FAF7F2; --paper-2:#F0EBE2; --yellow:#F2C14E; --sky:#E4EEF4; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; background:var(--paper); color:var(--ink);
+      word-break:keep-all; -webkit-font-smoothing:antialiased; letter-spacing:-0.02em; }
+    .wrap { max-width:440px; margin:0 auto; padding:18px 0 28px; }
+    .brand { display:flex; align-items:center; gap:8px; padding:0 22px; }
+    .brand img { width:28px; height:28px; border-radius:8px; }
+    .brand b { font-size:16px; font-weight:800; color:var(--indigo); }
+    .who { padding:22px 22px 0; }
+    .who .from { font-size:15px; font-weight:600; color:var(--sub); }
+    .who h1 { font-size:28px; line-height:1.32; font-weight:800; margin-top:6px; }
+    .who h1 em { font-style:normal; color:var(--indigo); }
+    .who h1 mark { background:none; color:var(--ink); box-shadow:inset 0 -0.34em 0 var(--yellow); }
+    .tree { position:relative; margin:18px 12px 0; background:var(--sky); border-radius:28px; height:330px; overflow:hidden; }
+    .tree svg { position:absolute; inset:0; width:100%; height:100%; }
+    .tree .ln { stroke:#9DB6C6; stroke-width:2; fill:none; stroke-dasharray:240; stroke-dashoffset:240; animation:draw .9s .15s ease-out forwards; }
+    .tree text { font-family:inherit; font-size:12px; font-weight:600; fill:#5E7180; text-anchor:middle; }
+    .tree text.k { font-size:13px; font-weight:800; fill:var(--ink); }
+    .tree .pulse { fill:none; stroke:var(--yellow); stroke-width:3; transform-origin:center; transform-box:fill-box; animation:pulse 2s 1s ease-out infinite; opacity:0; }
+    .tag { position:absolute; left:0; top:0; transform:translate(-50%, 0); background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+      padding:7px 11px; border-radius:10px; white-space:nowrap; animation:pop .5s .9s cubic-bezier(.3,1.5,.6,1) both; }
+    .tag::after { content:""; position:absolute; left:50%; top:-5px; width:10px; height:10px; background:var(--ink); transform:translateX(-50%) rotate(45deg); border-radius:2px; }
+    .what { padding:18px 22px 0; font-size:15px; line-height:1.55; color:var(--sub); }
+    .what b { color:var(--ink); font-weight:700; }
+    .acts { padding:18px 22px 0; display:grid; gap:10px; }
+    .btn { display:flex; align-items:center; justify-content:center; height:56px; border-radius:16px; font-size:17px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .btn.main { background:var(--indigo); color:#fff; }
+    .btn.main:active { background:var(--indigo-d); }
+    .btn.sub { background:var(--paper-2); color:var(--ink); }
+    .safe { display:flex; gap:10px; align-items:flex-start; margin:18px 22px 0; font-size:14px; line-height:1.5; color:var(--sub); }
+    .safe svg { flex:none; width:18px; height:18px; margin-top:1px; }
+    .hint { margin:14px 22px 0; padding:12px 14px; border-radius:12px; background:#FFF3D6; font-size:14px; line-height:1.55; color:#5C4A1A; white-space:pre-line; display:none; }
+    .err { padding:60px 22px; font-size:20px; font-weight:700; line-height:1.5; }
+    .err span { display:block; margin-top:8px; font-size:15px; font-weight:500; color:var(--sub); }
+    a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes pulse { 0% { opacity:.9; transform:scale(1); } 100% { opacity:0; transform:scale(1.5); } }
+    @keyframes pop { from { opacity:0; transform:translate(-50%, 10%) scale(.8); } }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } }
+    .who, .what, .acts { animation:rise .5s ease-out both; }
+    .what { animation-delay:.1s; } .acts { animation-delay:.15s; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } .tree .ln { stroke-dashoffset:0; } }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="cc"><circle cx="20" cy="20" r="20"/></clipPath>
+      <symbol id="face" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="20" style="fill:var(--bg,#D9D9D6)"/>
+        <g clip-path="url(#cc)" style="fill:var(--fg,#fff)">
+          <circle cx="20" cy="16" r="7.2"/>
+          <path d="M5 42c.8-9.5 6.6-14.5 15-14.5S34.2 32.5 35 42z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
   <div class="wrap">
-    <div class="logo">촌촌</div>
+    <div class="brand"><img src="/chonchon/i/icon.png" alt=""><b>촌촌</b></div>
     <div id="ok">
-      <p class="lead">가족이 촌촌 가족도에<br>당신을 넣었어요</p>
-      <div class="box">앱에서 열고 <b>네, 저예요</b>를 누르면 서로의 가족도가 이어져요. 이름과 관계만 보이고, 연락처·메모는 보이지 않아요.</div>
-      <a class="btn" id="open" href="#">앱에서 열기</a>
-      <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.clpak.chonchon">앱 설치하기</a>
+      <section class="who">
+        <p class="from">가족 초대가 왔어요</p>
+        <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span>이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</h1>
+      </section>
+
+      <div class="tree" id="tree" role="img" aria-label="가족도 안에 생긴 내 자리">
+        <svg viewBox="0 0 366 330" preserveAspectRatio="xMidYMid meet">
+          <path class="ln" d="M150 92 H262 M206 92 V146 H150 V178 M206 146 H276 V178"/>
+          <path class="ln" d="M150 204 H82"/>
+          <use href="#face" x="126" y="68" width="48" height="48" style="--bg:#C9D7E0"/>
+          <use href="#face" x="238" y="68" width="48" height="48" style="--bg:#C9D7E0"/>
+          <text x="150" y="134" id="t-p1"></text><text x="262" y="134" id="t-p2"></text>
+          <use href="#face" x="126" y="180" width="48" height="48" style="--bg:#E6B3BE"/>
+          <text x="150" y="246" id="t-s"></text>
+          <circle cx="82" cy="204" r="28" fill="#fff"/>
+          <use href="#face" x="58" y="180" width="48" height="48" style="--bg:var(--indigo)"/>
+          <text class="k" x="82" y="254" id="tree-inviter">가족</text>
+          <circle class="pulse" cx="276" cy="204" r="31"/>
+          <circle cx="276" cy="204" r="31" fill="#F2C14E"/>
+          <use href="#face" x="252" y="180" width="48" height="48" style="--bg:#F2C14E"/>
+        </svg>
+        <span class="tag" id="tag" style="left:75.4%;top:78%">나의 자리</span>
+      </div>
+
+      <p class="what"><b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>네, 저예요</b>를 누르면 두 가족도가 이어져요.</p>
+
+      <div class="acts">
+        <a class="btn main" id="open" href="#">앱에서 열기</a>
+        <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.clpak.chonchon">앱 설치하기</a>
+      </div>
       <p class="hint" id="hint"></p>
+      <p class="safe">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#6B7680"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="#6B7680" stroke-width="2" fill="none"/></svg>
+        <span>서로 이름과 관계만 보여요. 연락처와 메모는 보이지 않아요.</span>
+      </p>
     </div>
-    <p class="err" id="bad" style="display:none">초대 링크가 올바르지 않아요.<br>보낸 가족에게 다시 보내 달라고 해 주세요.</p>
+    <p class="err" id="bad" style="display:none">초대 링크가 올바르지 않아요.<span>보낸 가족에게 다시 보내 달라고 해 주세요.</span></p>
   </div>
   <script>
-    // 코드: ?c=<코드> (앱이 보내는 모양) 또는 /chonchon/i/<코드>
-    var q = new URLSearchParams(location.search).get('c');
+    // 코드: /c/<코드>(Worker) · ?c=<코드>(앱이 보내던 모양) · /chonchon/i/<코드>
+    // Worker가 window.CC_PRE = {code, data}를 넣어 주면 그걸 쓰고, 아니면 미리보기 함수를 직접 부른다.
+    var pre = window.CC_PRE;
     var seg = location.pathname.split('/').filter(Boolean);
-    var code = (q || (seg.length > 2 ? seg[2] : '') || '').trim().toLowerCase();
+    var code = (pre ? pre.code : (new URLSearchParams(location.search).get('c') ||
+      (seg[0] === 'c' ? seg[1] : seg.length > 2 ? seg[2] : '') || '')).trim().toLowerCase();
     var ua = navigator.userAgent || '';
-    var isIOS = /iPad|iPhone|iPod/.test(ua);
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
     var hint = document.getElementById('hint');
     function say(t) { hint.textContent = t; hint.style.display = 'block'; }
+    function $(id) { return document.getElementById(id); }
+    // 받침 있으면 '으로'(ㄹ 받침은 '로'), 한글이 아니면 '(으)로'
+    function ro(w) {
+      var c = w.charCodeAt(w.length - 1) - 0xAC00;
+      if (c < 0 || c > 11171) return '(으)로';
+      var j = c % 28;
+      return j === 0 || j === 8 ? '로' : '으로';
+    }
+
+    // 미리보기 채우기 — 이름은 모두 textContent로만 넣는다.
+    function fill(d) {
+      if (!d || !d.inviter_name) return;
+      var name = d.inviter_name, rel = d.relation_label;
+      $('inviter-name').textContent = name;
+      $('nim').textContent = ' 님';
+      $('tree-inviter').textContent = name;
+      if (rel) {
+        $('inviter-rel').textContent = rel + ro(rel);
+        $('tag').textContent = '나 · ' + (rel.length > 10 ? rel.slice(0, 9) + '…' : rel) + ' 자리';
+      }
+      var t = d.tree_names || [];
+      var par = t.filter(function (x) { return x.role === 'parent'; });
+      var other = t.filter(function (x) { return x.role !== 'parent'; });
+      if (par[0]) $('t-p1').textContent = par[0].name;
+      if (par[1]) $('t-p2').textContent = par[1].name;
+      if (other[0]) $('t-s').textContent = other[0].name;
+      var who = t.map(function (x) { return x.name; }).join('·');
+      $('tree').setAttribute('aria-label', name + ' 님의 가족도' + (who ? '. ' + who + ' 곁에' : '. ') + ' 내 자리' + (rel ? '(' + rel + ')' : '') + '가 있어요');
+      document.title = name + ' 님이 나를 ' + (rel ? rel + ro(rel) : '가족도에') + ' 넣었어요 - 촌촌';
+    }
 
     if (!/^[0-9a-f]{6,32}$/.test(code)) {
-      document.getElementById('ok').style.display = 'none';
-      document.getElementById('bad').style.display = 'block';
+      $('ok').style.display = 'none';
+      $('bad').style.display = 'block';
     } else {
+      if (pre) fill(pre.data);
+      else {
+        // 공개 anon 키(앱과 같은 값) — 함수가 유효한 초대의 이름·관계만 돌려준다.
+        var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkdnl6YXV1Z3JwanF0dHNpY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MTQ5MjAsImV4cCI6MjA5MDA5MDkyMH0.GDLhEvb8Nsf4n0-rrB1dM-EIsdUOWPOXAmY7azko2Zc';
+        fetch('https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invite_preview', {
+          method: 'POST',
+          headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_code: code })
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(fill).catch(function () {});
+      }
       var scheme = 'chonchon://invite/' + code;
       var play = 'https://play.google.com/store/apps/details?id=com.clpak.chonchon';
-      var open = document.getElementById('open');
+      var open = $('open');
       if (isIOS) {
-        // iOS엔 intent fallback이 없다 — 1.5초 안에 앱이 안 열리면 안내만 한다(아이폰 앱은 아직 준비 중).
-        document.getElementById('store').style.display = 'none';
+        // 아이폰 앱은 아직 공개 전 — 설치 버튼을 숨기고, 1.5초 안에 앱이 안 열리면 안내만 한다.
+        $('store').style.display = 'none';
         open.href = scheme;
         open.addEventListener('click', function (e) {
           e.preventDefault();
@@ -66,10 +187,11 @@
           location.href = scheme;
           setTimeout(function () {
             document.removeEventListener('visibilitychange', onHide);
-            if (!gone && !document.hidden) say('앱이 열리지 않았어요.\n아이폰 앱은 곧 나와요. 나오면 이 링크를 다시 눌러 주세요.');
+            if (!gone && !document.hidden) say('앱이 열리지 않았어요.\n촌촌 앱이 있는 휴대폰에서 이 링크를 다시 눌러 주세요.');
           }, 1500);
         });
       } else {
+        $('store').href = play;
         open.href = 'intent://invite/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
       }
       if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.\n앱을 설치한 뒤 이 링크를 다시 누르면 돼요.');
