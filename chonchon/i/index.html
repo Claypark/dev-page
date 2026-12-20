@@ -25,7 +25,6 @@
     .brand img { width:28px; height:28px; border-radius:8px; }
     .brand b { font-size:16px; font-weight:800; color:var(--indigo); }
     .who { padding:22px 22px 0; }
-    .who .from { font-size:15px; font-weight:600; color:var(--sub); }
     .who h1 { font-size:28px; line-height:1.32; font-weight:800; margin-top:6px; }
     .who h1 em { font-style:normal; color:var(--indigo); }
     .who h1 mark { background:none; color:var(--ink); box-shadow:inset 0 -0.34em 0 var(--yellow); }
@@ -49,8 +48,6 @@
     .btn.main { background:var(--indigo); color:#fff; }
     .btn.main:active { background:var(--indigo-d); }
     .btn.sub { background:var(--paper-2); color:var(--ink); }
-    .safe { display:flex; gap:10px; align-items:flex-start; margin:18px 22px 0; font-size:14px; line-height:1.5; color:var(--sub); }
-    .safe svg { flex:none; width:18px; height:18px; margin-top:1px; }
     .hint { margin:14px 22px 0; padding:12px 14px; border-radius:12px; background:#FFF3D6; font-size:14px; line-height:1.55; color:#5C4A1A; white-space:pre-line; display:none; }
     .err { padding:60px 22px; font-size:20px; font-weight:700; line-height:1.5; }
     .err span { display:block; margin-top:8px; font-size:15px; font-weight:500; color:var(--sub); }
@@ -81,7 +78,6 @@
     <div class="brand"><img src="/chonchon/i/icon.png" alt=""><b>촌촌</b></div>
     <div id="ok">
       <section class="who">
-        <p class="from">가족 초대가 왔어요</p>
         <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span><span id="h-rest">이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</span></h1>
       </section>
 
@@ -109,17 +105,13 @@
         <span class="tag" id="tag" style="left:74.9%;top:66%">나</span>
       </div>
 
-      <p class="what" id="what"><b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>네, 저예요</b>를 누르면 두 가족도가 이어져요.</p>
+      <p class="what" id="what">앱에서 <b>네, 저예요</b>를 누르면 가족도가 이어져요.</p>
 
       <div class="acts">
         <a class="btn main" id="open" href="#">앱에서 열기</a>
         <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.clpak.chonchon">앱 설치하기</a>
       </div>
       <p class="hint" id="hint"></p>
-      <p class="safe">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2.5" fill="#6B7680"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="#6B7680" stroke-width="2" fill="none"/></svg>
-        <span>서로 이름과 관계만 보여요. 연락처와 메모는 보이지 않아요.</span>
-      </p>
     </div>
     <p class="err" id="bad" style="display:none">초대 링크가 올바르지 않아요.<span>보낸 가족에게 다시 보내 달라고 해 주세요.</span></p>
   </div>
@@ -173,7 +165,7 @@
 
     if (group) {
       $('h-rest').innerHTML = '이 가족 단톡방에<br><mark>촌촌 가족도</mark>를 열었어요';
-      $('what').innerHTML = '<b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>어떤 사이인지</b> 고르면, 초대한 분이 확인한 뒤 가족도가 이어져요.';
+      $('what').innerHTML = '앱에서 <b>어떤 사이인지</b> 고르면, 확인 뒤 가족도가 이어져요.';
       $('tag').textContent = '나';
     }
     if (!/^[0-9a-f]{6,32}$/.test(code)) {
@@ -214,7 +206,7 @@
         $('store').href = play;
         open.href = 'intent://' + host + '/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
       }
-      if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.\n앱을 설치한 뒤 이 링크를 다시 누르면 돼요.');
+      if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.');
     }
   </script>
 </body>

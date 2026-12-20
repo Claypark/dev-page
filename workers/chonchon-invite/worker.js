@@ -84,7 +84,7 @@ export default {
       rw = rw
         .on('title', setText(`${title} - 촌촌`))
         .on('meta[property="og:title"]', setAttr('content', title))
-        .on('meta[property="og:description"]', setAttr('content', '촌촌 가족도에 내 자리가 생겼어요. 눌러서 두 가족도를 이어 보세요.'))
+        .on('meta[property="og:description"]', setAttr('content', '눌러서 가족도를 이어 보세요.'))
         .on('#inviter-name', setText(name))
         .on('#nim', setText(' 님'))
         .on('#tree-inviter', setText(name));
