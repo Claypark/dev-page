@@ -848,7 +848,8 @@
                 <span class="langs-list">한국어<span class="separator">·</span>English<span class="separator">·</span>Español<span class="separator">·</span>日本語</span>
             </div>
             <div class="app-links">
-                <span class="link-badge-dev" data-i18n="dev_coming">스토어 심사 중 · 곧 나와요</span>
+                <a href="https://play.google.com/store/apps/details?id=com.clpak.chonchon" class="link-badge" target="_blank" rel="noopener" data-app-id="chonchon"><img src="google-play-badge.svg" alt="Get it on Google Play"></a>
+                <span class="link-badge-dev" data-i18n="dev_coming">iPhone은 심사 중</span>
             </div>
             <div class="app-meta-links">
                 <a href="https://clpak.dev/chonchon/privacy-policy.html" data-i18n="privacy">개인정보처리방침</a>
@@ -993,7 +994,7 @@
                 more_apps: 'CLPAK의 다른 앱 보기',
                 langs_label: '지원 언어',
                 facts: { category: '분류', first: '처음 출시', latest: '최근 업데이트', this_week: '이번 주', updates: '업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
-                dev_coming: '스토어 심사 중 · 곧 나와요',
+                dev_coming: 'iPhone은 심사 중',
                 featured_title: '추천',
                 catalog_title: '이런 걸 만들고 있어요',
                 apps_count: '앱 {n}개',
@@ -1145,7 +1146,7 @@
                 more_apps: 'More apps by CLPAK',
                 langs_label: 'Languages',
                 facts: { category: 'Category', first: 'First released', latest: 'Last update', this_week: 'This week', updates: 'Updates', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
-                dev_coming: 'In store review · Coming soon',
+                dev_coming: 'iPhone coming soon',
                 featured_title: 'Featured',
                 catalog_title: 'What I\'m building',
                 apps_count: '{n} apps',
@@ -1297,7 +1298,7 @@
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
                 facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Actualizado', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
-                dev_coming: 'En revisión · Próximamente',
+                dev_coming: 'iPhone: próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
                 apps_count: '{n} apps',
@@ -1449,7 +1450,7 @@
                 more_apps: 'CLPAKのほかのアプリ',
                 langs_label: '対応言語',
                 facts: { category: 'カテゴリ', first: '初リリース', latest: '最新アップデート', this_week: '今週', updates: '更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
-                dev_coming: 'ストア審査中・近日公開',
+                dev_coming: 'iPhoneは審査中',
                 featured_title: 'おすすめ',
                 catalog_title: 'こんなアプリを作っています',
                 apps_count: '{n}本のアプリ',
@@ -1685,7 +1686,7 @@
         // ---------- 앱 목록 (카드·섹션·검색·칩·개수의 단일 출처) ----------
         // cat = App Store Connect primaryCategory 실측값. kw = 한국어 검색어. accent = 배너 없는 앱의 상세 머리 색.
         const APPS = [
-            { id: 'chonchon', cat: 'social', ios: true, android: true, dev: true, banner: true, kw: '가족 가족도 호칭 촌수 족보 회비 제사', accent: '#2E6F95' },
+            { id: 'chonchon', cat: 'social', android: true, isNew: true, banner: true, kw: '가족 가족도 호칭 촌수 족보 회비 제사', accent: '#2E6F95' },
             { id: 'sheaf', cat: 'productivity', mac: true, isNew: true, kw: '맥 상황판 에이전트 클로드 코덱스 대시보드', accent: '#e2aa50' },
             { id: 'muhanpalace', cat: 'games', ios: true, android: true, isNew: true, banner: true, kw: '아파트 게임', accent: '#b91c1c' },
             { id: 'hoegwan', cat: 'business', ios: true, android: true, isNew: true, kw: '테니스 레슨 회원 코치' },
@@ -1709,7 +1710,7 @@
             return 'banners/' + id + ((BANNER_LANGS[id] || []).includes(l) ? '_' + l : '') + '.jpg';
         }
         const BANNERS = [
-            ['chonchon', 'badge_dev', '#8cc3e6'],
+            ['chonchon', 'banner_new', '#8cc3e6'],
             ['muhanpalace', 'banner_new', '#f87171'],
             ['sheaf', 'banner_new', '#e2aa50'],
             ['hoegwan', 'banner_new', '#8fa8ff'],
