@@ -65,7 +65,7 @@ for (const [name, link, pre, code, kind, mark] of cases) {
 
 test('모양이 틀린 코드는 주소에 싣지 않는다', () => {
   const els = open('/chonchon/i/?c=ab12%26btn%3Dx');
-  assert.equal(els.bad.style.display, 'block');
+  assert.equal(els.page.className, 'off');
   assert.equal(els.store, undefined);
 });
 
@@ -81,8 +81,8 @@ test('기한이 끝난 초대 — 설치 버튼 대신 안내, 따로 센다', a
   const viaFetch = open(`/chonchon/i/?g=${grp}`, { fetch: async () => ({ ok: true, json: async () => data }) });
   await new Promise(setImmediate);
   for (const [els, kind] of [[viaWorker, 'one'], [viaFetch, 'group']]) {
-    assert.equal(els.ok.style.display, 'none');
-    assert.equal(els.expired.style.display, 'block');
+    assert.equal(els.page.className, 'off expired');
+    assert.match(els.title.innerHTML, /초대 기간이 지났어요/);
     assert.deepEqual(els.counted(), [['invite_page_open', { kind, kakao: 0, expired: 1 }]]);
   }
 });
@@ -90,7 +90,7 @@ test('기한이 끝난 초대 — 설치 버튼 대신 안내, 따로 센다', a
 test('미리보기를 못 받으면 기한 안내 없이 그대로 열린다', async () => {
   const els = open(`/chonchon/i/?c=${one}`, { fetch: async () => { throw new Error('offline'); } });
   await new Promise(setImmediate);
-  assert.equal(els.expired, undefined);
+  assert.equal(els.page, undefined);
   assert.deepEqual(els.counted(), [['invite_page_open', { kind: 'one', kakao: 0 }]]);
 });
 
@@ -110,7 +110,14 @@ test('설치 누름 — 버튼별·카카오톡 안과 밖, 코드와 이름은 
   assert.ok(!els.sent().includes(one) && !els.sent().includes('김민수'));
 });
 
-test('설치 버튼 아래 다시 누르라는 안내 — 아이폰에는 없다', () => {
-  assert.match(html, /id="store"[\s\S]*?<p class="again" id="again">설치한 뒤 초대가 안 보이면 이 링크를 다시 눌러 주세요<\/p>/);
-  assert.equal(open(`/c/${one}`, { pre: { code: one, data: null }, ua: IPHONE }).again.style.display, 'none');
+test('앱의 색·크기 값만 쓴다 — 새 숫자·그라데이션·캡슐·넓은 자간·회색 설명 줄이 없다', () => {
+  const css = html.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+  const only = (re, ok) => { for (const [, v] of css.matchAll(re)) for (const n of v.match(/[\d.]+(?=px)/g) ?? []) assert.ok(ok.includes(+n), v); };
+  only(/font-size:([^;]+)/g, [13, 14, 15, 16, 17, 18, 22, 27, 34]);
+  only(/(?:padding|margin|gap)[a-z-]*:([^;]+)/g, [2, 4, 8, 12, 16, 20, 24, 32, 40, 48]);
+  only(/border-radius:([^;]+)/g, [4, 8, 14, 18, 20]);
+  const app = ['#2B2B2B', '#FFFFFF', '#F4F9FC', '#E8F2F8', '#8DB6CF', '#2E6F95', '#22587A', '#E2B13C'];
+  for (const [c] of css.matchAll(/#[0-9a-f]{3,8}\b/gi)) assert.ok(app.includes(c), c);
+  assert.doesNotMatch(css, /gradient|999px|letter-spacing|border:/);
+  assert.doesNotMatch(html, /class="(what|again)"/);
 });
