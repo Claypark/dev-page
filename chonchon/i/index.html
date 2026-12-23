@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FAF7F2">
   <meta property="og:title" content="촌촌 - 가족 초대">
   <meta property="og:description" content="가족이 촌촌 가족도에 나를 넣었어요. 눌러서 이어 보세요.">
   <meta property="og:type" content="website">
@@ -16,48 +16,48 @@
   <title>촌촌 - 가족 초대</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
-    /* 앱과 같은 값 — CcColors·CcSpacing·CcFont(sp-20 "간격·글자 토큰"·"물든 면"). 새 숫자·새 색을 만들지 않는다.
-       글자 14·16·17·27, 간격 4·8·12·16·20·24·32, 모서리 4·8·14·18, 버튼 52. */
-    :root { --ink:#2B2B2B; --surface:#FFFFFF; --a50:#F4F9FC; --a100:#E8F2F8; --a300:#8DB6CF; --a600:#2E6F95; --a700:#22587A; --yellow:#E2B13C; }
+    :root { --ink:#22313B; --sub:#6B7680; --indigo:#2E6F95; --indigo-d:#245A7A; --paper:#FAF7F2; --paper-2:#F0EBE2; --yellow:#F2C14E; --sky:#E4EEF4; }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; background:var(--surface); color:var(--ink);
-      word-break:keep-all; -webkit-font-smoothing:antialiased; }
-    .wrap { max-width:440px; margin:0 auto; padding:16px 20px 32px; }
-    .brand { display:flex; align-items:center; gap:8px; }
-    .brand img { width:24px; height:24px; border-radius:4px; }
-    .brand b { font-size:16px; font-weight:800; color:var(--a600); }
-    h1 { padding-top:24px; font-size:27px; line-height:1.4; font-weight:800; }
-    h1 em { font-style:normal; color:var(--a600); }
-    h1 mark { background:none; color:var(--ink); box-shadow:inset 0 -0.34em 0 var(--yellow); }
-    .tree { position:relative; margin-top:24px; background:var(--a100); border-radius:18px; aspect-ratio:366 / 330; overflow:hidden; }
+    body { font-family:Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; background:var(--paper); color:var(--ink);
+      word-break:keep-all; -webkit-font-smoothing:antialiased; letter-spacing:-0.02em; }
+    .wrap { max-width:440px; margin:0 auto; padding:18px 0 28px; }
+    .brand { display:flex; align-items:center; gap:8px; padding:0 22px; }
+    .brand img { width:28px; height:28px; border-radius:8px; }
+    .brand b { font-size:16px; font-weight:800; color:var(--indigo); }
+    .who { padding:22px 22px 0; }
+    .who h1 { font-size:28px; line-height:1.32; font-weight:800; margin-top:6px; }
+    .who h1 em { font-style:normal; color:var(--indigo); }
+    .who h1 mark { background:none; color:var(--ink); box-shadow:inset 0 -0.34em 0 var(--yellow); }
+    .tree { position:relative; margin:18px 12px 0; background:var(--sky); border-radius:28px; height:330px; overflow:hidden; }
     .tree svg { position:absolute; inset:0; width:100%; height:100%; }
-    .tree .ln { stroke:var(--a300); stroke-width:3; fill:none; stroke-dasharray:240; stroke-dashoffset:240; animation:draw .9s .15s ease-out forwards; }
-    .tree .dim use { --bg:var(--a300); opacity:.35; }
-    .rel, .name { position:absolute; transform:translate(-50%, -50%); max-width:30%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-      background:var(--surface); font-size:14px; line-height:20px; font-weight:700; padding:2px 8px; border-radius:4px; }
-    .rel { left:50%; top:50.3%; max-width:26%; color:var(--a700); animation:fade .4s .5s ease-out both; }
-    .name { top:66%; }
-    .name.me { background:var(--ink); color:var(--surface); }
+    .tree .ln { stroke:#9DB6C6; stroke-width:2; fill:none; stroke-dasharray:240; stroke-dashoffset:240; animation:draw .9s .15s ease-out forwards; }
+    .tree .dim use { --bg:#C9D7E0; opacity:.55; }
+    .tree .ln { stroke-width:3; }
+    .rel { position:absolute; left:50%; top:50.3%; transform:translate(-50%, -50%); max-width:40%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      background:#fff; color:var(--indigo); font-size:14px; font-weight:800; padding:6px 12px; border-radius:999px; box-shadow:0 1px 0 #C9D7E0; animation:pop .4s cubic-bezier(.3,1.5,.6,1) both; }
+    .tree text { font-family:inherit; font-size:12px; font-weight:600; fill:#5E7180; text-anchor:middle; }
+    .tree text.k { font-size:13px; font-weight:800; fill:var(--ink); }
     .tree .pulse { fill:none; stroke:var(--yellow); stroke-width:3; transform-origin:center; transform-box:fill-box; animation:pulse 2s 1s ease-out infinite; opacity:0; }
-    .tree .clock { display:none; color:var(--a600); }
-    /* 이을 수 없는 초대(기한 끝남·틀린 링크) — 같은 그림에서 선이 끊기고 내 자리가 흐려진다. */
-    .off .tree .ln, .off .tree .pulse, .off .rel { display:none; }
-    .off .tree .pair { opacity:.35; }
-    .expired .tree .clock { display:block; }
-    .off .acts { display:none; }
-    .acts { padding-top:24px; display:grid; gap:8px; }
-    .btn { display:flex; align-items:center; justify-content:center; height:52px; border-radius:14px; font-size:17px; font-weight:700; text-decoration:none; white-space:nowrap; }
-    .btn.main { background:var(--a600); color:var(--surface); }
-    .btn.main:active { background:var(--a700); }
-    .btn.sub { background:var(--a50); color:var(--ink); }
-    .hint { margin-top:8px; padding:12px 16px; border-radius:14px; background:var(--a100); font-size:14px; line-height:1.5; white-space:pre-line; display:none; }
-    a:focus-visible { outline:3px solid var(--a300); outline-offset:2px; }
+    .tag { position:absolute; left:0; top:0; transform:translate(-50%, 0); background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+      padding:7px 11px; border-radius:10px; white-space:nowrap; animation:pop .5s .9s cubic-bezier(.3,1.5,.6,1) both; }
+    .tag::after { content:""; position:absolute; left:50%; top:-5px; width:10px; height:10px; background:var(--ink); transform:translateX(-50%) rotate(45deg); border-radius:2px; }
+    .what { padding:18px 22px 0; font-size:15px; line-height:1.55; color:var(--sub); }
+    .what b { color:var(--ink); font-weight:700; }
+    .acts { padding:18px 22px 0; display:grid; gap:10px; }
+    .btn { display:flex; align-items:center; justify-content:center; height:56px; border-radius:16px; font-size:17px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .btn.main { background:var(--indigo); color:#fff; }
+    .btn.main:active { background:var(--indigo-d); }
+    .btn.sub { background:var(--paper-2); color:var(--ink); }
+    .hint { margin:14px 22px 0; padding:12px 14px; border-radius:12px; background:#FFF3D6; font-size:14px; line-height:1.55; color:#5C4A1A; white-space:pre-line; display:none; }
+    .err { padding:60px 22px; font-size:20px; font-weight:700; line-height:1.5; }
+    .err span { display:block; margin-top:8px; font-size:15px; font-weight:500; color:var(--sub); }
+    a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
     @keyframes draw { to { stroke-dashoffset:0; } }
     @keyframes pulse { 0% { opacity:.9; transform:scale(1); } 100% { opacity:0; transform:scale(1.5); } }
-    @keyframes fade { from { opacity:0; } }
+    @keyframes pop { from { opacity:0; transform:translate(-50%, 10%) scale(.8); } }
     @keyframes rise { from { opacity:0; transform:translateY(8px); } }
-    h1, .acts { animation:rise .5s ease-out both; }
-    .acts { animation-delay:.15s; }
+    .who, .what, .acts { animation:rise .5s ease-out both; }
+    .what { animation-delay:.1s; } .acts { animation-delay:.15s; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } .tree .ln { stroke-dashoffset:0; } }
   </style>
 </head>
@@ -76,11 +76,13 @@
   </svg>
   <div class="wrap">
     <div class="brand"><img src="/chonchon/i/icon.png" alt=""><b>촌촌</b></div>
-    <main id="page">
-      <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span><span id="h-rest">이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</span></h1>
+    <div id="ok">
+      <section class="who">
+        <h1 id="title"><em id="inviter-name">가족</em><span id="nim"></span><span id="h-rest">이 나를<br><mark id="inviter-rel">가족도에</mark> 넣었어요</span></h1>
+      </section>
 
       <div class="tree" id="tree" role="img" aria-label="가족도 안에 생긴 내 자리">
-        <svg viewBox="0 0 366 330" aria-hidden="true">
+        <svg viewBox="0 0 366 330" preserveAspectRatio="xMidYMid meet">
           <g class="dim" aria-hidden="true">
             <use href="#face" x="38" y="42" width="40" height="40"/>
             <use href="#face" x="132" y="28" width="36" height="36"/>
@@ -92,25 +94,26 @@
             <use href="#face" x="306" y="236" width="40" height="40"/>
           </g>
           <path class="ln" d="M126 166 H240"/>
+          <circle cx="92" cy="166" r="36" fill="#fff"/>
+          <use href="#face" x="62" y="136" width="60" height="60" style="--bg:var(--indigo)"/>
+          <text class="k" x="92" y="226" id="tree-inviter">가족</text>
           <circle class="pulse" cx="274" cy="166" r="36"/>
-          <g class="pair">
-            <circle cx="92" cy="166" r="36" fill="#fff"/>
-            <use href="#face" x="62" y="136" width="60" height="60" style="--bg:var(--a600)"/>
-            <use href="#face" x="238" y="130" width="72" height="72" style="--bg:var(--yellow)"/>
-          </g>
-          <svg class="clock" x="163" y="146" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.1c5.8-.1 9.8 4 9.9 9.7.1 5.8-3.9 9.9-9.7 10.1-5.7.2-10-3.9-10.1-9.6C2 6.6 6.1 2.2 12 2.1Zm0 1.6c-4.8.1-8.4 3.8-8.3 8.6.1 4.7 3.7 8.2 8.5 8 4.7-.2 8.2-3.6 8.1-8.4-.1-4.9-3.5-8.3-8.3-8.2Z"/><path d="M12 6.300c.500 0 .800.300.800.800l.100 4.700 3 2c.4.300.5.700.300 1.100-.3.400-.7.400-1.100.200l-3.400-2.200c-.300-.2-.500-.5-.500-.9V7.100c0-.5.3-.8.8-.8Z"/></svg>
+          <circle cx="274" cy="166" r="36" fill="#F2C14E"/>
+          <use href="#face" x="244" y="136" width="60" height="60" style="--bg:#F2C14E"/>
         </svg>
-        <span class="name" id="tree-inviter" style="left:25.1%">가족</span>
         <span class="rel" id="rel" hidden></span>
-        <span class="name me" style="left:74.9%">나</span>
+        <span class="tag" id="tag" style="left:74.9%;top:66%">나</span>
       </div>
+
+      <p class="what" id="what">앱에서 <b>네, 저예요</b>를 누르면 가족도가 이어져요.</p>
 
       <div class="acts">
         <a class="btn main" id="open" href="#">앱에서 열기</a>
         <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.clpak.chonchon">앱 설치하기</a>
-        <p class="hint" id="hint"></p>
       </div>
-    </main>
+      <p class="hint" id="hint"></p>
+    </div>
+    <p class="err" id="bad" style="display:none">초대 링크가 올바르지 않아요.<span>보낸 가족에게 다시 보내 달라고 해 주세요.</span></p>
   </div>
   <script>
     // 코드: /c/<코드>(Worker) · ?c=<코드>(앱이 보내던 모양) · /chonchon/i/<코드>
@@ -155,18 +158,12 @@
     }
     function count(name, more) { gtag('event', name, Object.assign({ transport_type: 'beacon' }, from, more)); }
 
-    // 이을 수 없는 초대 — 제목과 그림만 바꾸고 버튼은 없앤다.
-    function closed(cls, why) {
-      $('page').className = cls;
-      $('title').innerHTML = why + '<br>다시 보내 달라고 해 주세요';
-      $('tree').setAttribute('aria-label', '아직 이어지지 않은 가족도');
-    }
-
-    // 미리보기를 받은 뒤(못 받았으면 null) — 기한이 끝났으면 설치하기 전에 알린다.
+    // 미리보기를 받은 뒤(못 받았으면 null) — 기한이 끝났으면 틀린 링크와 같은 안내를 그대로 쓴다.
     function ready(d) {
       if (d && d.status === 'expired') {
         from.expired = 1;
-        closed('off expired', '초대 기간이 지났어요');
+        $('ok').style.display = 'none';
+        $('bad').style.display = 'block';
       } else fill(d);
       count('invite_page_open');
     }
@@ -196,9 +193,12 @@
 
     if (group) {
       $('h-rest').innerHTML = '이 가족 단톡방에<br><mark>촌촌 가족도</mark>를 열었어요';
+      $('what').innerHTML = '앱에서 <b>어떤 사이인지</b> 고르면, 확인 뒤 가족도가 이어져요.';
+      $('tag').textContent = '나';
     }
     if (!/^[0-9a-f]{6,32}$/.test(code)) {
-      closed('off', '초대 링크가 올바르지 않아요');
+      $('ok').style.display = 'none';
+      $('bad').style.display = 'block';
     } else {
       startCount();
       if (pre) ready(pre.data);
