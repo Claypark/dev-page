@@ -3,7 +3,7 @@
 // GitHub Pages의 초대 페이지(/chonchon/i/)를 받아, 미리보기(초대한 분 이름·관계)를 서버에서 채워 200으로 돌려준다.
 // 가족 이름은 수락 전에 내보내지 않는다 — 함수가 자리(role)만 주고, 페이지가 호칭(아버지·어머니 등)으로 그린다.
 // 카카오톡·문자 미리보기(og:title)에 "김민수 님이 나를 처남으로 넣었어요"가 뜨게 하려는 것.
-// 무효·만료·오류면 일반 초대 문구 그대로(페이지 JS가 코드 형식이 틀리면 안내 문구로 바꾼다).
+// 무효·만료·오류면 일반 초대 문구 그대로(페이지 JS가 코드 형식이 틀리거나 기한이 끝났으면 안내 문구로 바꾼다).
 
 const PAGE = 'https://clpak.dev/chonchon/i/';
 const RPC = 'https://zdvyzauugrpjqttsicve.supabase.co/rest/v1/rpc/chonchon_invite_preview';
@@ -29,7 +29,7 @@ async function preview(code, rpc = RPC) {
       body: JSON.stringify({ p_code: code }),
     });
     const d = r.ok ? await r.json() : null;
-    return d && d.inviter_name ? d : null;
+    return d && (d.inviter_name || d.status === 'expired') ? d : null;
   } catch {
     return null;
   }
@@ -60,7 +60,8 @@ export default {
       element: (e) => e.append(`<script>window.CC_PRE=${pre};</script>${ogUrl}`, { html: true }),
     });
 
-    if (data && group) {
+    const named = data && data.inviter_name;
+    if (named && group) {
       const title = `${data.inviter_name} 님이 가족 단톡방에 촌촌 가족도를 열었어요`;
       rw = rw
         .on('title', setText(`${title} - 촌촌`))
@@ -75,7 +76,7 @@ export default {
       rw = rw
         .on('#h-rest', { element: (e) => e.setInnerContent('이 가족 단톡방에<br><mark>촌촌 가족도</mark>를 열었어요', { html: true }) })
         .on('#what', { element: (e) => e.setInnerContent('<b>촌촌</b>은 가족이 함께 그리는 가족도예요.<br>앱에서 <b>어떤 사이인지</b> 고르면, 초대한 분이 확인한 뒤 가족도가 이어져요.', { html: true }) });
-    } else if (data) {
+    } else if (named) {
       const name = data.inviter_name;
       const rel = data.relation_label || '';
       const p = rel ? ro(rel) : null;
