@@ -362,6 +362,7 @@
         .app-links .link-badge:hover { opacity: 0.85; }
         .app-links .link-badge img { height: 44px; width: auto; display: block; }
         .app-links .web-badge { line-height: 1; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 10px; background: #e2aa50; color: #2b2117; font-weight: 700; font-size: 15px; text-decoration: none; }
+        html:not([lang="ko"]) .app-links .ko-only { display: none; } /* 한국어로만 된 페이지 */
         .link-badge-dev {
             display: flex; align-items: center;
             height: 44px; padding: 0 16px;
@@ -629,6 +630,7 @@
             </div>
             <div class="app-links">
                 <a href="https://play.google.com/store/apps/details?id=com.myfortune.my_fortune_app" class="link-badge" target="_blank" rel="noopener" data-app-id="ounwan"><img src="google-play-badge.svg" alt="Get it on Google Play"></a>
+                <a href="https://ounwan.day/ilgan?from=clpak" class="web-badge ko-only" target="_blank" rel="noopener">생일로 내 카드 찾기</a>
             </div>
             <div class="app-meta-links">
                 <a href="https://claypark.github.io/ounwan-pages/privacy.html" data-i18n="privacy">개인정보처리방침</a>

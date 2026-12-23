@@ -159,6 +159,7 @@ for i in made:
     game = 'games' in re.search(r"\{ id: '%s'[^}]*" % i, src).group()
     for l in langs_here:
         d = I18N[l]; A = d['apps'][i]
+        links_l = links if l == 'ko' else re.sub(r'\s*<a [^>]*ko-only[^>]*>.*?</a>', '', links)  # 한국어로만 된 페이지로 가는 버튼
         name, tag, desc = A['name'], A['detail_tagline'], A['detail_desc']
         url = BASE + path(i, l)
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': name, 'description': desc, 'inLanguage': l,
@@ -175,12 +176,15 @@ for i in made:
                           image=f'{BASE}/go/{i}.png?v=20261116', icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav,
                           more=html.escape(d['more_apps']),
                           banner=f'<img class="banner" src="{BASE}/banners/{bfile}" alt="">' if has_banner else '',
-                          links=localize(links, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'),
+                          links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'),
                           meta=localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta'))
         x = EXTRA.get(i, {}).get(l)
         extra = (f'<h2>{EXTRA["_heading"][l]}</h2><ul class="feat">' + ''.join(f'<li>{html.escape(f)}</li>' for f in x['features']) + '</ul>'
                  + '<ul class="tags">' + ''.join(f'<li>#{html.escape(t)}</li>' for t in x['tags']) + '</ul>') if x else ''
         out = out.replace('{extra}', extra)
+        if 'ko-only' in links_l:
+            css = re.search(r'^ *(\.app-links \.web-badge \{.*\})$', src, re.M).group(1)
+            out = out.replace('</style>', css + '\n</style>', 1)
         os.makedirs(os.path.join(ROOT, path(i, l).strip('/')), exist_ok=True)
         open(os.path.join(ROOT, path(i, l).strip('/'), 'index.html'), 'w', encoding='utf-8').write(out)
         urls.append(url)
