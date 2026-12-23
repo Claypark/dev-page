@@ -1,5 +1,15 @@
 {
   "_heading": { "ko": "주요 기능", "en": "Features", "es": "Funciones", "ja": "主な機能" },
+  "chonchon": {
+    "ko": { "tags": ["가족앱", "가족도", "호칭", "촌수", "가족사진", "제사", "형제회비"],
+      "features": ["사람을 누르면 내가 부르는 말과 나를 부르는 말이 바로 나와요", "글·사진·영상은 볼 사람을 골라 가족끼리만 봐요", "음력 생신과 제사를 달력에 넣어 두면 미리 알려 드려요", "회비를 누가 냈는지, 어디에 썼는지 장부로 남아요"] },
+    "en": { "tags": ["family app", "family tree", "relationship terms", "family photos", "family calendar"],
+      "features": ["Tap anyone to see how you call each other", "Choose who sees each post, photo and video", "Reminders for birthdays and memorial days, lunar dates included", "A shared record of family dues and spending"] },
+    "es": { "tags": ["app familiar", "árbol genealógico", "parentesco", "fotos familiares", "calendario familiar"],
+      "features": ["Toca a alguien para ver cómo se llaman entre ustedes", "Elige quién ve cada publicación, foto y video", "Avisos de cumpleaños y aniversarios, también en calendario lunar", "Registro compartido de cuotas y gastos familiares"] },
+    "ja": { "tags": ["家族アプリ", "家系図", "続柄", "家族写真", "家族カレンダー"],
+      "features": ["タップするだけで互いの呼び方がわかります", "投稿・写真・動画は見せる家族を選べます", "誕生日や法事を旧暦でもお知らせ", "家族の会費と支出を帳簿で共有"] }
+  },
   "muhanpalace": {
     "ko": { "tags": ["벨트스크롤", "횡스크롤액션", "오락실게임", "도트게임", "콤보액션", "보스전"],
       "features": ["좌우·안팎으로 움직이며 적을 띄우고 이어 치는 오락실식 벨트스크롤 액션", "헬스장에서 배운 기술을 버튼에 끼워 나만의 콤보를 만들어요", "층마다 다른 풍경과 함정, 저마다 다른 두목", "짓다 만 아파트 꼭대기 펜트하우스까지 올라가는 이야기"] },

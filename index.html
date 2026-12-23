@@ -833,6 +833,30 @@
             </div>
         </div>
 
+        <div class="app-detail" id="detail-chonchon" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeDetail('chonchon')" aria-label="닫기" data-i18n-aria-label="close_aria"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <div class="detail-header">
+                <img src="chonchon-icon.png" alt="" class="detail-icon">
+                <div class="detail-info">
+                    <h2 data-i18n="apps.chonchon.name">촌촌</h2>
+                    <div class="tagline" data-i18n="apps.chonchon.detail_tagline">우리 가족 일, 여기 다 모여요</div>
+                </div>
+            </div>
+            <div class="description" data-i18n="apps.chonchon.detail_desc">명절마다 헷갈리던 호칭, 단톡방에 묻히던 가족사진, 누가 냈는지 가물가물한 회비를 한곳에 모은 가족 앱이에요. 가족도에서 사람을 누르면 내가 부르는 말과 나를 부르는 말이 바로 나와요. 소식과 사진은 볼 사람을 골라 가족끼리만 나누고, 음력 생신과 제사는 미리 알려 드려요. 형제 회비는 누가 냈고 어디에 썼는지 장부로 남아요.</div>
+            <div class="app-langs">
+                <span class="langs-label" data-i18n="langs_label">지원 언어</span>
+                <span class="langs-list">한국어<span class="separator">·</span>English<span class="separator">·</span>Español<span class="separator">·</span>日本語</span>
+            </div>
+            <div class="app-links">
+                <span class="link-badge-dev" data-i18n="dev_coming">스토어 심사 중 · 곧 나와요</span>
+            </div>
+            <div class="app-meta-links">
+                <a href="https://clpak.dev/chonchon/privacy-policy.html" data-i18n="privacy">개인정보처리방침</a>
+                <span class="separator">·</span>
+                <a href="https://clpak.dev/chonchon/terms-of-service.html" data-i18n="terms">이용약관</a>
+            </div>
+        </div>
+
         <div class="app-detail" id="detail-muhanpalace" onclick="event.stopPropagation()">
             <button type="button" class="close-btn" onclick="closeDetail('muhanpalace')" aria-label="닫기" data-i18n-aria-label="close_aria"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
             <div class="detail-header">
@@ -955,7 +979,7 @@
                 contact_title: 'Contact',
                 email_label: '문의:',
                 badge_live: '출시',
-                badge_dev: '개발중',
+                badge_dev: '곧 출시',
                 card_new: '신규',
                 status_live: '출시',
                 close_aria: '닫기',
@@ -969,7 +993,7 @@
                 more_apps: 'CLPAK의 다른 앱 보기',
                 langs_label: '지원 언어',
                 facts: { category: '분류', first: '처음 출시', latest: '최근 업데이트', this_week: '이번 주', updates: '업데이트', updates_n: '{n}번', devices: '지원 기기', langs: '지원 언어', video: '영상', shot: '스크린샷 {n}', prev: '이전', next: '다음' },
-                dev_coming: '개발중 · 곧 출시 예정',
+                dev_coming: '스토어 심사 중 · 곧 나와요',
                 featured_title: '추천',
                 catalog_title: '이런 걸 만들고 있어요',
                 apps_count: '앱 {n}개',
@@ -1084,6 +1108,13 @@
                         detail_tagline: '고철 캐논 하나로 벌레 떼를 버텨라',
                         detail_desc: '사방에서 몰려오는 벌레 떼를 캐논 하나로 버티는 뱀서류 게임입니다. 다양한 파츠를 골라 붙이고 속성을 맞춰 시너지를 만들어 보세요. 모은 보상으로 격납고에서 캐논을 강화하고, 지역마다 이어지는 스테이지를 하나씩 뚫어 나가세요.',
                     },
+                    chonchon: {
+                        name: '촌촌',
+                        tagline: '우리 가족 일, 여기 다 모여요',
+                        detail_name: '촌촌 — 가족도와 가족 소식',
+                        detail_tagline: '우리 가족 일, 여기 다 모여요',
+                        detail_desc: '명절마다 헷갈리던 호칭, 단톡방에 묻히던 가족사진, 누가 냈는지 가물가물한 회비를 한곳에 모은 가족 앱이에요. 가족도에서 사람을 누르면 내가 부르는 말과 나를 부르는 말이 바로 나와요. 소식과 사진은 볼 사람을 골라 가족끼리만 나누고, 음력 생신과 제사는 미리 알려 드려요. 형제 회비는 누가 냈고 어디에 썼는지 장부로 남아요.',
+                    },
                     muhanpalace: {
                         name: '무한팰리스',
                         tagline: '내 집 찾아 꼭대기까지',
@@ -1100,7 +1131,7 @@
                 contact_title: 'Contact',
                 email_label: 'Email:',
                 badge_live: 'Live',
-                badge_dev: 'Soon',
+                badge_dev: 'Coming soon',
                 card_new: 'New',
                 status_live: 'Available',
                 close_aria: 'Close',
@@ -1114,7 +1145,7 @@
                 more_apps: 'More apps by CLPAK',
                 langs_label: 'Languages',
                 facts: { category: 'Category', first: 'First released', latest: 'Last update', this_week: 'This week', updates: 'Updates', updates_n: '{n}', devices: 'Devices', langs: 'Languages', video: 'Video', shot: 'Screenshot {n}', prev: 'Previous', next: 'Next' },
-                dev_coming: 'In development · Launching soon',
+                dev_coming: 'In store review · Coming soon',
                 featured_title: 'Featured',
                 catalog_title: 'What I\'m building',
                 apps_count: '{n} apps',
@@ -1229,6 +1260,13 @@
                         detail_tagline: 'One scrap cannon against the swarm',
                         detail_desc: 'A survivors-style game where a single cannon holds off bug swarms closing in from every side. Pick from a wide range of parts and match their elements to build synergies. Spend your rewards on cannon upgrades in the hangar and push through stage after stage, region by region.',
                     },
+                    chonchon: {
+                        name: 'Chonchon',
+                        tagline: 'Your whole family, all in one place',
+                        detail_name: 'Chonchon — family tree and news',
+                        detail_tagline: 'Your whole family, all in one place',
+                        detail_desc: 'A private app for the whole family. Tap anyone on the family tree to see how you\'re related and what you call each other. Share news and photos only with the family members you choose, get reminders for birthdays and memorial days (lunar dates included), and keep a clear record of who paid the family dues and where the money went.',
+                    },
                     muhanpalace: {
                         name: 'Infinite Palace',
                         tagline: 'Climb to the top to claim your home',
@@ -1245,7 +1283,7 @@
                 contact_title: 'Contacto',
                 email_label: 'Correo:',
                 badge_live: 'Disponible',
-                badge_dev: 'En desarrollo',
+                badge_dev: 'Próximamente',
                 card_new: 'Nuevo',
                 status_live: 'Disponible',
                 close_aria: 'Cerrar',
@@ -1259,7 +1297,7 @@
                 more_apps: 'Más apps de CLPAK',
                 langs_label: 'Idiomas',
                 facts: { category: 'Categoría', first: 'Lanzamiento', latest: 'Actualizado', this_week: 'Esta semana', updates: 'Actualizaciones', updates_n: '{n}', devices: 'Dispositivos', langs: 'Idiomas', video: 'Vídeo', shot: 'Captura {n}', prev: 'Anterior', next: 'Siguiente' },
-                dev_coming: 'En desarrollo · Próximamente',
+                dev_coming: 'En revisión · Próximamente',
                 featured_title: 'Destacados',
                 catalog_title: 'Lo que estoy creando',
                 apps_count: '{n} apps',
@@ -1374,6 +1412,13 @@
                         detail_tagline: 'Un cañón de chatarra contra el enjambre',
                         detail_desc: 'Un juego estilo survivors en el que un solo cañón resiste enjambres de insectos que llegan desde todos lados. Elige entre una gran variedad de piezas y combina sus elementos para crear sinergias. Usa tus recompensas para mejorar el cañón en el hangar y supera las fases de cada región una a una.',
                     },
+                    chonchon: {
+                        name: 'Chonchon',
+                        tagline: 'Todo lo de tu familia, en un solo lugar',
+                        detail_name: 'Chonchon — árbol y noticias de la familia',
+                        detail_tagline: 'Todo lo de tu familia, en un solo lugar',
+                        detail_desc: 'Una app privada para toda la familia. Toca a cualquier persona del árbol para ver su parentesco y cómo se llaman entre ustedes. Comparte noticias y fotos solo con quien elijas, recibe avisos de cumpleaños y aniversarios (también en calendario lunar) y lleva un registro claro de quién pagó las cuotas familiares y en qué se usaron.',
+                    },
                     muhanpalace: {
                         name: 'Infinite Palace',
                         tagline: 'Sube hasta la cima para recuperar tu hogar',
@@ -1390,7 +1435,7 @@
                 contact_title: 'Contact',
                 email_label: 'お問い合わせ:',
                 badge_live: 'リリース',
-                badge_dev: '開発中',
+                badge_dev: '近日公開',
                 card_new: '新作',
                 status_live: '配信中',
                 close_aria: '閉じる',
@@ -1404,7 +1449,7 @@
                 more_apps: 'CLPAKのほかのアプリ',
                 langs_label: '対応言語',
                 facts: { category: 'カテゴリ', first: '初リリース', latest: '最新アップデート', this_week: '今週', updates: '更新', updates_n: '{n}回', devices: '対応端末', langs: '対応言語', video: '動画', shot: 'スクリーンショット {n}', prev: '前へ', next: '次へ' },
-                dev_coming: '開発中 · 近日リリース予定',
+                dev_coming: 'ストア審査中・近日公開',
                 featured_title: 'おすすめ',
                 catalog_title: 'こんなアプリを作っています',
                 apps_count: '{n}本のアプリ',
@@ -1518,6 +1563,13 @@
                         detail_name: 'Cannon Holdout — ピクセルキャノン・ディフェンス',
                         detail_tagline: '鉄くずキャノン一門で虫の大群を耐え抜け',
                         detail_desc: '四方から押し寄せる虫の大群を、キャノン一門で耐え抜くヴァンサバ系ゲーム。多彩なパーツを選んで属性をそろえ、シナジーを生み出そう。報酬で格納庫のキャノンを強化し、地域ごとに続くステージを一つずつ突破していこう。',
+                    },
+                    chonchon: {
+                        name: 'チョンチョン',
+                        tagline: '家族のことが、ぜんぶここに',
+                        detail_name: 'チョンチョン — 家系図と家族の近況',
+                        detail_tagline: '家族のことが、ぜんぶここに',
+                        detail_desc: '家族だけで使うアプリです。家系図で人をタップすると、続柄と互いの呼び方がすぐわかります。近況や写真は見せたい家族だけに共有でき、誕生日や法事は旧暦でもお知らせします。家族の会費は、誰が払って何に使ったかを帳簿に残せます。',
                     },
                     muhanpalace: {
                         name: '無限パレス',
@@ -1633,6 +1685,7 @@
         // ---------- 앱 목록 (카드·섹션·검색·칩·개수의 단일 출처) ----------
         // cat = App Store Connect primaryCategory 실측값. kw = 한국어 검색어. accent = 배너 없는 앱의 상세 머리 색.
         const APPS = [
+            { id: 'chonchon', cat: 'social', ios: true, android: true, dev: true, banner: true, kw: '가족 가족도 호칭 촌수 족보 회비 제사', accent: '#2E6F95' },
             { id: 'sheaf', cat: 'productivity', mac: true, isNew: true, kw: '맥 상황판 에이전트 클로드 코덱스 대시보드', accent: '#e2aa50' },
             { id: 'muhanpalace', cat: 'games', ios: true, android: true, isNew: true, banner: true, kw: '아파트 게임', accent: '#b91c1c' },
             { id: 'hoegwan', cat: 'business', ios: true, android: true, isNew: true, kw: '테니스 레슨 회원 코치' },
@@ -1650,12 +1703,13 @@
         ];
         // [앱, 라벨 키, 라벨 색]
         // 언어별 배너(Play 그 언어 등록정보의 피처 그래픽) — 없으면 ko(banners/<id>.jpg). ja는 en을 쓴다.
-        const BANNER_LANGS = { sheaf: ['en', 'es'], amen: ['en', 'es'], bagshot: ['en', 'es'], doughlab: ['en', 'es'], dustler: ['en', 'es'], jukforest: ['en', 'es'], ounwan: ['en', 'es'], sogak: ['en', 'es'], muhanpalace: ['en', 'es'] };
+        const BANNER_LANGS = { sheaf: ['en', 'es'], amen: ['en', 'es'], bagshot: ['en', 'es'], doughlab: ['en', 'es'], dustler: ['en', 'es'], jukforest: ['en', 'es'], ounwan: ['en', 'es'], sogak: ['en', 'es'], muhanpalace: ['en', 'es'], chonchon: ['en', 'es'] };
         function bannerSrc(id) {
             const l = currentLang === 'ja' ? 'en' : currentLang;
             return 'banners/' + id + ((BANNER_LANGS[id] || []).includes(l) ? '_' + l : '') + '.jpg';
         }
         const BANNERS = [
+            ['chonchon', 'badge_dev', '#8cc3e6'],
             ['muhanpalace', 'banner_new', '#f87171'],
             ['sheaf', 'banner_new', '#e2aa50'],
             ['hoegwan', 'banner_new', '#8fa8ff'],
@@ -1785,6 +1839,7 @@
         // 스크린샷·영상(앱스토어식 상세). shots = media/<id>/<lang>/NN.webp, 없는 언어는 langs[0]을 쓴다.
         // gh/ghm = PC/휴대폰 줄 높이(px), ar = 스크린샷 비율
         const MEDIA = {
+            chonchon: { langs: ['ko', 'en', 'es', 'ja'], n: 7, ar: '1290 / 2796', gh: 420 },
             muhanpalace: { langs: ['ko', 'en', 'es', 'ja'], n: 8, ar: '2796 / 1290', gh: 300, video: true },
             sheaf: { langs: ['ko', 'en', 'ja'], n: 5, ar: '1567 / 1028', gh: 300, video: true, silent: true },
             naru: { langs: ['ko', 'en', 'es', 'ja'], n: 6, ar: '1290 / 2796', gh: 420 },
