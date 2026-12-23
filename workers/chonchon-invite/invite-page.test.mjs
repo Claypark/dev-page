@@ -1,0 +1,66 @@
+// 초대 페이지가 스토어 주소에 초대 코드를 싣는지 — node --test workers/chonchon-invite/invite-page.test.mjs
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const html = readFileSync(new URL('../../chonchon/i/index.html', import.meta.url), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const ANDROID = 'Mozilla/5.0 (Linux; Android 15) Chrome/143.0 Mobile Safari/537.36';
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1';
+
+function open(link, { pre, ua = ANDROID } = {}) {
+  const els = {};
+  const el = (id) => (els[id] ??= { style: {}, setAttribute() {}, addEventListener() {} });
+  const { pathname, search } = new URL(link, 'https://clpak.dev');
+  vm.runInNewContext(script, {
+    window: { CC_PRE: pre },
+    location: { pathname, search },
+    navigator: { userAgent: ua },
+    document: { getElementById: el },
+    fetch: () => new Promise(() => {}),
+    URLSearchParams,
+  });
+  return els;
+}
+
+// Play가 앱에 넘겨주는 referrer 값
+function referrer(playUrl) {
+  const u = new URL(playUrl);
+  assert.equal(u.origin + u.pathname, 'https://play.google.com/store/apps/details');
+  assert.equal(u.searchParams.get('id'), 'com.clpak.chonchon');
+  assert.deepEqual([...u.searchParams.keys()], ['id', 'referrer']);
+  return u.searchParams.get('referrer');
+}
+const fallback = (intent) => decodeURIComponent(intent.match(/;S\.browser_fallback_url=([^;]*);end$/)[1]);
+
+const one = 'ab12cd34ef56';
+const grp = 'ab12cd34ef56ab78';
+const cases = [
+  ['한 사람 짧은 주소(Worker)', `/c/${one}`, { code: one, data: null }, one, 'invite', ''],
+  ['단톡방 짧은 주소(Worker)', `/c/g${grp}`, { code: grp, group: true, data: null }, grp, 'group', ''],
+  ['시험용 짧은 주소(Worker)', `/c/g${grp}?test=1`, { code: grp, group: true, data: null }, grp, 'group', '&test=1'],
+  ['한 사람 옛 주소', `/chonchon/i/?c=${one}`, undefined, one, 'invite', ''],
+  ['단톡방 긴 주소, 시험용', `/chonchon/i/?g=${grp}&test=1`, undefined, grp, 'group', '&test=1'],
+  ['test=1이 아니면 시험용이 아니다', `/c/${one}?test=0`, { code: one, data: null }, one, 'invite', ''],
+];
+for (const [name, link, pre, code, kind, mark] of cases) {
+  test(name, () => {
+    const { store, open: main } = open(link, { pre });
+    assert.equal(referrer(store.href), `invite_code=${code}&kind=${kind}&btn=install${mark}`);
+    assert.ok(main.href.startsWith(`intent://${kind}/${code}#Intent;scheme=chonchon;package=com.clpak.chonchon;`));
+    assert.equal(referrer(fallback(main.href)), `invite_code=${code}&kind=${kind}&btn=open${mark}`);
+  });
+}
+
+test('모양이 틀린 코드는 주소에 싣지 않는다', () => {
+  const els = open('/chonchon/i/?c=ab12%26btn%3Dx');
+  assert.equal(els.bad.style.display, 'block');
+  assert.equal(els.store, undefined);
+});
+
+test('아이폰은 그대로다', () => {
+  const els = open(`/c/${one}`, { pre: { code: one, data: null }, ua: IPHONE });
+  assert.equal(els.store.style.display, 'none');
+  assert.equal(els.open.href, `chonchon://invite/${one}`);
+});

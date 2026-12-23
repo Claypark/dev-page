@@ -184,7 +184,13 @@
       }
       var host = group ? 'group' : 'invite';
       var scheme = 'chonchon://' + host + '/' + code;
-      var play = 'https://play.google.com/store/apps/details?id=com.clpak.chonchon';
+      // 설치한 뒤 앱이 초대를 이어받게 스토어 주소에 싣는다(Play install referrer).
+      // kind: group 단톡방 / invite 한 사람, btn: 누른 버튼(install / open), test=1: 링크 끝에 ?test=1을 붙인 시험용 초대.
+      // 코드는 utm_* 자리에 넣지 않는다 — GA가 유입 경로로 기록한다.
+      function play(btn) {
+        var ref = 'invite_code=' + code + '&kind=' + host + '&btn=' + btn + (qs.get('test') === '1' ? '&test=1' : '');
+        return 'https://play.google.com/store/apps/details?id=com.clpak.chonchon&referrer=' + encodeURIComponent(ref);
+      }
       var open = $('open');
       if (isIOS) {
         // 아이폰 앱은 아직 공개 전 — 설치 버튼을 숨기고, 1.5초 안에 앱이 안 열리면 안내만 한다.
@@ -203,8 +209,8 @@
           }, 1500);
         });
       } else {
-        $('store').href = play;
-        open.href = 'intent://' + host + '/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+        $('store').href = play('install');
+        open.href = 'intent://' + host + '/' + code + '#Intent;scheme=chonchon;package=com.clpak.chonchon;S.browser_fallback_url=' + encodeURIComponent(play('open')) + ';end';
       }
       if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.');
     }
