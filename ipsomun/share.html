@@ -188,6 +188,7 @@
     <div class="loading">불러오는 중...</div>
   </div>
 
+  <script src="food_picture.js"></script>
   <script>
     const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.clpak.ipsomun';
     const SUPABASE_URL = 'https://zdvyzauugrpjqttsicve.supabase.co';
@@ -228,7 +229,7 @@
       const title = item.food_name || item.headline || '입소문';
       const headline = item.headline || title;
       const desc = item.body_text || item.card_description || item.subtitle || '';
-      const img = item.image_url || '';
+      const img = item.image_url || foodPicture(item.category, item.food_name);
       const cat = CATEGORIES[item.category] || '푸드 트렌드';
       const score = item.trend_score || 0;
       const tags = item.tags || [];
@@ -267,7 +268,7 @@
 
       document.getElementById('app').innerHTML = `
         <div class="hero">
-          ${img ? `<img src="${img}" alt="${title}">` : ''}
+          <img src="${img}" alt="${title}">
           <div class="hero-overlay">
             <div class="category-badge">${cat}</div>
             <h1 class="hero-title">${headline}</h1>
