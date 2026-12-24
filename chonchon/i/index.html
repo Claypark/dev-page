@@ -223,8 +223,12 @@
       }
       var open = $('open');
       if (isIOS) {
-        // 아이폰 앱은 아직 공개 전 — 설치 버튼을 숨기고, 1.5초 안에 앱이 안 열리면 안내만 한다.
-        $('store').style.display = 'none';
+        // App Store는 초대 코드를 앱에 넘겨주지 않는다 — 설치한 뒤 이 링크를 다시 눌러야 이어진다.
+        $('store').href = 'https://apps.apple.com/app/id6848908238';
+        $('store').addEventListener('click', function (e) {
+          e.stopPropagation();
+          count('invite_install_tap', { btn: 'install' });
+        });
         open.href = scheme;
         open.addEventListener('click', function (e) {
           e.preventDefault();

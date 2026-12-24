@@ -70,10 +70,14 @@ test('모양이 틀린 코드는 주소에 싣지 않는다', () => {
   assert.equal(els.store, undefined);
 });
 
-test('아이폰은 그대로다', () => {
+test('아이폰은 설치 버튼이 App Store로 가고, 코드는 싣지 않는다', () => {
   const els = open(`/c/${one}`, { pre: { code: one, data: null }, ua: IPHONE });
-  assert.equal(els.store.style.display, 'none');
+  assert.equal(els.store.style.display, undefined);
+  assert.equal(els.store.href, 'https://apps.apple.com/app/id6848908238');
   assert.equal(els.open.href, `chonchon://invite/${one}`);
+  els.store.click();
+  assert.deepEqual(els.counted().at(-1), ['invite_install_tap', { kind: 'one', kakao: 0, btn: 'install' }]);
+  assert.ok(!els.sent().includes(one));
 });
 
 test('기한이 끝난 초대 — 설치 버튼 대신 안내, 따로 센다', async () => {
