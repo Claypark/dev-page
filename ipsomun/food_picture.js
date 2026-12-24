@@ -95,12 +95,17 @@ const BY_NAME = [
 
 const COFFEE_SHOPS = /(메가(MGC)?|백억|매머드|컴포즈|이디야|하삼동)커피/g;
 
+// iOS 16.3 이하는 (?<!…)를 몰라 오류를 낸다. 그 줄만 건너뛰어 화면은 열리게 한다.
+function matches(pattern, food) {
+  try { return new RegExp(pattern).test(food); } catch (e) { return false; }
+}
+
 function foodPicture(category, foodName) {
   const name = foodName || '';
   let pool = BY_CATEGORY[category] || PLACES;
   if (BY_NAME_CATEGORIES.includes(category)) {
     const food = name.replace(COFFEE_SHOPS, '').trim();
-    const hit = BY_NAME.find(([pattern]) => new RegExp(pattern).test(food));
+    const hit = BY_NAME.find(([pattern]) => matches(pattern, food));
     if (hit && hit[1].length) pool = hit[1];
   }
   let seed = 0;

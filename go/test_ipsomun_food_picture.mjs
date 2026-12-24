@@ -19,6 +19,12 @@ for (const [category, name, want] of [
 ]) assert.equal(foodPicture(category, name), `food_art/${want}.webp`, name);
 assert(foodPicture('처음 보는 갈래', null).startsWith('food_art/'));
 
+// (?<!…)를 모르는 옛 아이폰에서도 오류 없이 그림이 나온다
+const oldPicture = new Function('RegExp', readFileSync(new URL('food_picture.js', dir), 'utf8') + '; return foodPicture;')(
+  function (pattern) { if (pattern.includes('(?<')) throw new SyntaxError('invalid group specifier name'); return new RegExp(pattern); });
+assert(oldPicture('trending', '부여 쌀밥애찌개담다').startsWith('food_art/'));
+assert.equal(oldPicture('new_menu', '초코 케이크'), foodPicture('new_menu', '초코 케이크'));
+
 // 페이지가 사진 없는 글에 이 그림을 쓴다
 assert.match(readFileSync(new URL('share.html', dir), 'utf8'), /item\.image_url \|\| foodPicture\(/);
 console.log('통과');
