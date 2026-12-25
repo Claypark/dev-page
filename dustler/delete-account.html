@@ -138,59 +138,262 @@
       color: var(--text-muted);
       font-size: 0.8rem;
     }
+
+    .lang-switch {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .lang-btn {
+      min-height: 44px;
+      padding: 0 0.6rem;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    p, li { overflow-wrap: anywhere; }
+
+    .email-link[hidden] { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>계정 및 데이터 삭제 요청</h1>
-    <p class="subtitle">Account & Data Deletion Request</p>
+    <div class="lang-switch">
+      <button class="lang-btn" type="button" data-lang="ko" lang="ko">한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
+      <button class="lang-btn" type="button" data-lang="es" lang="es">Español</button>
+      <button class="lang-btn" type="button" data-lang="ja" lang="ja">日本語</button>
+    </div>
 
-    <p>Dustler(더슬러) 앱에서 사용 중인 계정과 관련 데이터의 삭제를 요청할 수 있습니다.</p>
-
-    <h2>삭제되는 데이터</h2>
-    <p>계정을 삭제하면 아래 데이터가 삭제됩니다.</p>
-    <div class="highlight">
+    <article id="lang-ko" lang="ko">
+      <h1>계정 및 데이터 삭제 요청</h1>
+      <p>Dustler(더슬러) 앱에서 사용 중인 계정과 관련 데이터의 삭제를 요청할 수 있습니다.</p>
+      <p><strong>앱을 지우는 것만으로는 계정이 삭제되지 않습니다.</strong> 아래 방법으로 삭제해 주세요.</p>
+      <h2>삭제되는 데이터</h2>
+      <p>계정을 삭제하면 아래 데이터가 삭제됩니다.</p>
+      <div class="highlight">
       <ul>
         <li><strong>계정 정보</strong> — 이메일 주소, 표시 이름, 프로필 사진</li>
         <li><strong>혼자 쓰던 집의 기록</strong> — 집, 공간, 청소 작업, 완료 기록</li>
         <li><strong>가족 연결</strong> — 가족 구성원 목록의 내 이름과 연결, 가족과 주고받은 알림</li>
         <li><strong>디바이스 정보</strong> — 푸시 알림용 FCM 토큰</li>
       </ul>
-    </div>
-    <p>가족과 함께 쓰던 집은 삭제되지 않고 남습니다. 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 그 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 남습니다.</p>
-    <p>같은 계정으로 저희의 다른 앱을 쓰고 있다면 더슬러 기록만 지워지고 로그인 계정은 남아요.</p>
+      </div>
+      <h2>남는 데이터</h2>
+      <p>가족과 함께 쓰던 집은 삭제되지 않고 남습니다. 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 그 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 남습니다.</p>
+      <p>같은 계정으로 저희의 다른 앱을 쓰고 있다면 더슬러 기록만 지워지고 로그인 계정은 남아요.</p>
+      <p>앱 사용 기록(2개월, 이용자를 구분하는 자료는 앱을 마지막으로 쓴 때부터 14개월), 오류 기록(90일), 보낸 푸시 알림 기록(30일), 인앱 구매 기록(5년)은 계정과 따로 보관되어 이 기간이 지나야 삭제됩니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a> 5항에 있습니다.</p>
+      <div class="warning">
+        <p><strong>삭제된 데이터는 복구할 수 없습니다.</strong> 삭제 요청 전 신중하게 결정해 주세요.</p>
+      </div>
+      <p>구독은 계정을 삭제해도 해지되지 않습니다. 구독 중이면 App Store나 Google Play에서 따로 해지해 주세요.</p>
+      <h2>삭제 요청 방법</h2>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">방법 1. 앱 내에서 삭제</h3>
+      <ol class="steps">
+        <li>Dustler 앱을 실행합니다.</li>
+        <li>설정(Settings) 메뉴로 이동합니다.</li>
+        <li>"계정"에서 "계정 삭제"를 탭합니다.</li>
+        <li>안내에 따라 삭제를 확인합니다.</li>
+      </ol>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">방법 2. 이메일로 요청</h3>
+      <p>clpak@clpak.dev로 삭제 요청을 보내 주세요. 가입할 때 쓴 Google 또는 Apple 계정의 이메일에서 보내 주시면 빠르게 처리됩니다.</p>
+      <a class="email-link" href="mailto:clpak@clpak.dev?subject=%5BDustler%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%0D%0A%0D%0ADustler%20%EC%95%B1%20%EA%B3%84%EC%A0%95%20%EB%B0%8F%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EA%B0%80%EC%9E%85%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%20">계정 삭제 요청 이메일 보내기</a>
+      <h2>처리 기간</h2>
+      <div class="highlight">
+        <p>앱에서 직접 삭제하면 바로 삭제됩니다. 이메일로 요청하면 <strong>30일 이내</strong>에 처리하고, 끝나면 이메일로 안내드립니다. 앱에서 삭제한 뒤 처리가 안 돼 남은 것도 이메일로 요청하면 30일 이내에 삭제합니다.</p>
+      </div>
+      <h2>문의</h2>
+      <p>삭제 관련 문의사항은 아래로 연락해 주세요.</p>
+      <ul>
+        <li>이메일: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <div class="warning">
-      <p><strong>삭제된 데이터는 복구할 수 없습니다.</strong> 삭제 요청 전 신중하게 결정해 주세요.</p>
-    </div>
+    <article id="lang-en" lang="en">
+      <h1>Deleting your account and data</h1>
+      <p>You can delete the account you use in the Dustler app and the data that goes with it.</p>
+      <p><strong>Uninstalling the app does not delete your account.</strong> Please delete it using one of the methods below.</p>
+      <h2>What is deleted</h2>
+      <p>When you delete your account, the following data is deleted.</p>
+      <div class="highlight">
+      <ul>
+        <li><strong>Account information</strong>: email address, display name, profile photo</li>
+        <li><strong>Records of a home you used alone</strong>: the home, its rooms, chores and completion records</li>
+        <li><strong>Family connection</strong>: your name and link in the family member list, and notifications exchanged with family</li>
+        <li><strong>Device information</strong>: the FCM token used for push notifications</li>
+      </ul>
+      </div>
+      <h2>What stays</h2>
+      <p>A home you shared with family is not deleted. If you created it, it passes to the remaining member who joined first. The chores you added there and the completion records also stay, without showing who did them.</p>
+      <p>If you use another of our apps with the same account, only your Dustler records are deleted and the sign-in account stays.</p>
+      <p>App usage records (2 months; data that tells users apart, 14 months from the last time you used the app), crash records (90 days), records of push notifications sent (30 days) and in-app purchase records (5 years) are kept separately from your account and are deleted only after these periods. Details are in section 5 of the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      <div class="warning">
+        <p><strong>Deleted data cannot be recovered.</strong> Please think it over before you delete.</p>
+      </div>
+      <p>Deleting your account does not cancel your subscription. If you are subscribed, please cancel it separately in the App Store or Google Play.</p>
+      <h2>How to delete</h2>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Option 1. In the app</h3>
+      <ol class="steps">
+        <li>Open the Dustler app.</li>
+        <li>Go to "Settings".</li>
+        <li>In "Account", tap "Delete Account".</li>
+        <li>Follow the instructions to confirm.</li>
+      </ol>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Option 2. By email</h3>
+      <p>Send your request to clpak@clpak.dev. We can handle it faster if you write from the email of the Google or Apple account you signed up with.</p>
+      <a class="email-link" href="mailto:clpak@clpak.dev?subject=%5BDustler%5D%20Account%20deletion%20request&amp;body=Hello%2C%0D%0A%0D%0APlease%20delete%20my%20Dustler%20account%20and%20data.%0D%0A%0D%0AEmail%20I%20signed%20up%20with%3A%20">Email a deletion request</a>
+      <h2>How long it takes</h2>
+      <div class="highlight">
+        <p>If you delete your account in the app, it is deleted right away. If you ask by email, we handle it <strong>within 30 days</strong> and email you when it is done. If anything is left over after you delete in the app, email us and we will delete it within 30 days.</p>
+      </div>
+      <h2>Contact</h2>
+      <p>For questions about deletion, contact us at:</p>
+      <ul>
+        <li>Email: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <h2>삭제 요청 방법</h2>
+    <article id="lang-es" lang="es">
+      <h1>Eliminar tu cuenta y tus datos</h1>
+      <p>Puedes eliminar la cuenta que usas en la app Dustler y los datos asociados.</p>
+      <p><strong>Desinstalar la app no elimina tu cuenta.</strong> Elimínala con uno de los métodos siguientes.</p>
+      <h2>Qué se elimina</h2>
+      <p>Al eliminar tu cuenta se borran los datos siguientes.</p>
+      <div class="highlight">
+      <ul>
+        <li><strong>Información de la cuenta</strong>: correo electrónico, nombre visible y foto de perfil</li>
+        <li><strong>Registros de un hogar que usabas solo tú</strong>: el hogar, sus habitaciones, las tareas y los registros de tareas completadas</li>
+        <li><strong>Vínculo familiar</strong>: tu nombre y tu vínculo en la lista de miembros de la familia, y los avisos que intercambiaste con ella</li>
+        <li><strong>Información del dispositivo</strong>: el token FCM para las notificaciones push</li>
+      </ul>
+      </div>
+      <h2>Qué se conserva</h2>
+      <p>Un hogar que compartías con tu familia no se elimina. Si lo creaste tú, pasa a la persona que se unió primero entre las que quedan. Las tareas que añadiste allí y los registros de tareas completadas también se conservan, sin indicar quién las hizo.</p>
+      <p>Si usas otra de nuestras apps con la misma cuenta, solo se borran tus registros de Dustler y la cuenta de inicio de sesión se conserva.</p>
+      <p>Los registros de uso de la app (2 meses; los datos que distinguen a los usuarios, 14 meses desde la última vez que usaste la app), los registros de errores (90 días), los de las notificaciones push enviadas (30 días) y los de compras dentro de la app (5 años) se guardan aparte de tu cuenta y solo se borran pasados estos plazos. Los detalles están en el apartado 5 de la <a href="privacy-policy.html">Política de privacidad</a>.</p>
+      <div class="warning">
+        <p><strong>Los datos eliminados no se pueden recuperar.</strong> Piénsalo bien antes de eliminarlos.</p>
+      </div>
+      <p>Eliminar tu cuenta no cancela la suscripción. Si tienes una activa, cancélala aparte en App Store o Google Play.</p>
+      <h2>Cómo eliminarla</h2>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Opción 1. En la app</h3>
+      <ol class="steps">
+        <li>Abre la app Dustler.</li>
+        <li>Ve a "Ajustes".</li>
+        <li>En "Cuenta", toca "Eliminar cuenta".</li>
+        <li>Sigue las indicaciones para confirmar.</li>
+      </ol>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Opción 2. Por correo</h3>
+      <p>Envía tu solicitud a clpak@clpak.dev. Podremos tramitarla antes si escribes desde el correo de la cuenta de Google o Apple con la que te registraste.</p>
+      <a class="email-link" href="mailto:clpak@clpak.dev?subject=%5BDustler%5D%20Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta&amp;body=Hola%3A%0D%0A%0D%0ASolicito%20la%20eliminaci%C3%B3n%20de%20mi%20cuenta%20y%20mis%20datos%20de%20Dustler.%0D%0A%0D%0ACorreo%20con%20el%20que%20me%20registr%C3%A9%3A%20">Enviar solicitud por correo</a>
+      <h2>Cuánto tarda</h2>
+      <div class="highlight">
+        <p>Si eliminas la cuenta en la app, se borra al momento. Si lo pides por correo, lo tramitamos <strong>en un plazo de 30 días</strong> y te avisamos por correo al terminar. Si después de eliminarla en la app queda algo sin procesar, escríbenos y lo borraremos en un plazo de 30 días.</p>
+      </div>
+      <h2>Contacto</h2>
+      <p>Si tienes preguntas sobre la eliminación, escríbenos a:</p>
+      <ul>
+        <li>Correo: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">방법 1. 앱 내에서 삭제</h3>
-    <ol class="steps">
-      <li>Dustler 앱을 실행합니다.</li>
-      <li>설정(Settings) 메뉴로 이동합니다.</li>
-      <li>"계정"에서 "계정 삭제"를 탭합니다.</li>
-      <li>안내에 따라 삭제를 확인합니다.</li>
-    </ol>
-
-    <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">방법 2. 이메일로 요청</h3>
-    <p>아래 이메일로 삭제 요청을 보내주세요. 가입할 때 쓴 Google 또는 Apple 계정의 이메일에서 보내 주시면 빠르게 처리됩니다.</p>
-
-    <a class="email-link" href="mailto:clpak@clpak.dev?subject=%5BDustler%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%0A%0ADustler%20%EC%95%B1%20%EA%B3%84%EC%A0%95%20%EB%B0%8F%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A%EA%B0%80%EC%9E%85%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%20">계정 삭제 요청 이메일 보내기</a>
-
-    <h2>처리 기간</h2>
-    <div class="highlight">
-      <p>앱에서 직접 삭제하면 바로 삭제됩니다. 이메일로 요청하면 <strong>30일 이내</strong>에 처리하고, 끝나면 이메일로 안내드립니다. 앱에서 삭제한 뒤 처리가 안 돼 남은 것도 이메일로 요청하면 30일 이내에 삭제합니다.</p>
-    </div>
-
-    <h2>문의</h2>
-    <p>삭제 관련 문의사항은 아래로 연락해 주세요.</p>
-    <ul>
-      <li>이메일: clpak@clpak.dev</li>
-    </ul>
+    <article id="lang-ja" lang="ja">
+      <h1>アカウントとデータの削除</h1>
+      <p>Dustlerアプリで使用しているアカウントと関連データを削除できます。</p>
+      <p><strong>アプリを端末から削除するだけでは、アカウントは削除されません。</strong>以下の方法で削除してください。</p>
+      <h2>削除されるデータ</h2>
+      <p>アカウントを削除すると、以下のデータが削除されます。</p>
+      <div class="highlight">
+      <ul>
+        <li><strong>アカウント情報</strong>：メールアドレス、表示名、プロフィール写真</li>
+        <li><strong>一人で使っていたおうちの記録</strong>：おうち、部屋、掃除の項目、完了の記録</li>
+        <li><strong>家族とのつながり</strong>：家族メンバー一覧の自分の名前とつながり、家族とやり取りした通知</li>
+        <li><strong>端末情報</strong>：プッシュ通知用のFCMトークン</li>
+      </ul>
+      </div>
+      <h2>残るデータ</h2>
+      <p>家族と一緒に使っていたおうちは削除されずに残ります。自分が作ったおうちの場合は、残った家族のうち最初に参加した人に引き継がれます。そのおうちに追加した掃除と完了の記録も、誰がしたかを除いた形で残ります。</p>
+      <p>同じアカウントで当方の別のアプリを使っている場合は、Dustlerの記録だけが削除され、ログイン用のアカウントは残ります。</p>
+      <p>アプリの利用記録（2か月。利用者を区別するデータは、アプリを最後に使った時から14か月）、エラーの記録（90日）、送信したプッシュ通知の記録（30日）、アプリ内購入の記録（5年）は、アカウントとは別に保管され、この期間が過ぎてから削除されます。詳しくは<a href="privacy-policy.html">プライバシーポリシー</a>の第5項をご覧ください。</p>
+      <div class="warning">
+        <p><strong>削除したデータは復元できません。</strong>削除する前に、よくお考えください。</p>
+      </div>
+      <p>アカウントを削除しても、サブスクリプションは解約されません。ご利用中の場合は、App StoreまたはGoogle Playで別途解約してください。</p>
+      <h2>削除の方法</h2>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">方法1. アプリ内で削除</h3>
+      <ol class="steps">
+        <li>Dustlerアプリを開きます。</li>
+        <li>「設定」に進みます。</li>
+        <li>「アカウント」で「アカウント削除」をタップします。</li>
+        <li>案内に従って削除を確定します。</li>
+      </ol>
+      <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">方法2. メールで依頼</h3>
+      <p>clpak@clpak.devまで削除のご依頼をお送りください。登録時に使ったGoogleまたはAppleアカウントのメールアドレスからお送りいただくと、早く処理できます。</p>
+      <a class="email-link" href="mailto:clpak@clpak.dev?subject=%5BDustler%5D%20%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E3%81%AE%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%82%0D%0A%0D%0ADustler%E3%81%AE%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%89%8A%E9%99%A4%E3%82%92%E4%BE%9D%E9%A0%BC%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0D%0A%0D%0A%E7%99%BB%E9%8C%B2%E3%81%97%E3%81%9F%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%EF%BC%9A">削除依頼メールを送る</a>
+      <h2>処理にかかる期間</h2>
+      <div class="highlight">
+        <p>アプリで直接削除すると、すぐに削除されます。メールでご依頼の場合は<strong>30日以内</strong>に処理し、完了したらメールでお知らせします。アプリで削除した後に処理できず残ったものも、メールでご依頼いただければ30日以内に削除します。</p>
+      </div>
+      <h2>お問い合わせ</h2>
+      <p>削除に関するお問い合わせは、以下までご連絡ください。</p>
+      <ul>
+        <li>メール：clpak@clpak.dev</li>
+      </ul>
+    </article>
 
     <footer>&copy; 2026 CLPAK. All rights reserved.</footer>
   </div>
+  <script>
+    (function () {
+      var SUPPORTED = ['ko', 'en', 'es', 'ja'];
+      var TITLES = {"ko": "계정 삭제 요청 - Dustler", "en": "Deleting your account and data - Dustler", "es": "Eliminar tu cuenta y tus datos - Dustler", "ja": "アカウントとデータの削除 - Dustler"};
+      var saved = null;
+      try { saved = localStorage.getItem('clpak_lang'); } catch (e) {}
+      // 주소의 언어 → 전에 고른 언어 → 휴대폰 언어 순서. 넷 다 아니면 영어.
+      var lang = [new URLSearchParams(location.search).get('lang'), saved]
+        .concat(navigator.languages || [navigator.language])
+        .map(function (l) { return (l || '').slice(0, 2).toLowerCase(); })
+        .filter(function (l) { return SUPPORTED.indexOf(l) !== -1; })[0] || 'en';
+
+      function setLang(l) {
+        SUPPORTED.forEach(function (s) { document.getElementById('lang-' + s).hidden = s !== l; });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.lang === l);
+        });
+        // 다음 글도 같은 언어로 열리게 한다.
+        document.querySelectorAll('article a[href*=".html"]').forEach(function (a) {
+          a.search = '?lang=' + l;
+        });
+        document.documentElement.lang = l;
+        document.title = TITLES[l];
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('clpak_lang', b.dataset.lang); } catch (e) {}
+          history.replaceState(null, '', '?lang=' + b.dataset.lang);
+          setLang(b.dataset.lang);
+        });
+      });
+      setLang(lang);
+
+      // 앱 안에서 연 화면은 메일 앱을 못 연다. 바로 위 글에 메일 주소가 있다.
+      var ua = navigator.userAgent;
+      if (/; wv\)/.test(ua) || (/iP(hone|ad|od)/.test(ua) && !/Safari\//.test(ua))) {
+        document.querySelectorAll('.email-link').forEach(function (a) { a.hidden = true; });
+      }
+    })();
+  </script>
 </body>
 </html>

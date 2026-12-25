@@ -1,0 +1,61 @@
+# 제목에서 앱 색으로 칠할 부분. 앱 언어 | 큰 제목 | 기능 제목 순서대로. 글은 app_pages.json에 있는 그대로여야 한다(다르면 build.py가 멈춘다)
+chonchon ko|한곳에|나를 가운데|호칭이 바로|가족끼리만|미리|장부로|사람별로
+chonchon en|family app|you in the middle|see the relation|stay in the family|on time|shared dues|by person
+chonchon es|para la familia|contigo en el centro|parentesco|en familia|a tiempo|en un registro|por persona
+chonchon ja|ひとつに|自分を中心|続柄がすぐに|家族だけ|前もって|帳簿で
+hoegwan ko|회원 관리와 시간표|한눈에|앱이 찾아요|남은 횟수까지|한 번에|링크로|계산해 둬요
+hoegwan en|lesson schedules|at a glance|for you|counts itself|together|by link|worked out
+hoegwan es|alumnos y horarios|de un vistazo|por ti|sola|de una vez|un enlace|calculados
+hoegwan ja|会員管理とレッスン時間割|ひと目で|アプリが探します|残り回数も|まとめて|リンクで|計算
+dandori ko|알바 월급|체크로|한 장에|버튼 하나로|저절로|앱에서|혼자서도
+dandori en|pay|checklists|on one page|one button|itself up|cover requests|on your own
+dandori es|sueldos|apertura y cierre|en una pantalla|un botón|solo|sustituciones|uno solo
+dandori ja|まとめる|チェックで|1枚で|ボタンひとつ|自動で|アプリで|1人でも
+naru ko|물멍하는|낚는 법도|계절과 날씨|아마존|도감|카드로|업적
+naru en|doing nothing|differently|Seasons and weather|the Amazon|more than 300 fish|as a card|at your pace
+naru es|relajarse|distinto|las estaciones|el Amazonas|más de 300 peces|en una tarjeta|sin prisa
+naru ja|ぼんやり|釣り方も|季節と天気|アマゾン|図鑑|カードに|実績
+muhanpalace ko|꼭대기 집까지|때리는 맛|네 갈래로|다른 사람들|사연이|뭘 입고|결투장
+muhanpalace en|fight up a tower|feel right|Four branches|every floor|a reason|wear today|duel hall
+muhanpalace es|sube la torre|se sienten|Cuatro ramas|cada piso|su motivo|ponerse hoy|duelos
+muhanpalace ja|最上階のわが家|殴る手ごたえ|4つの系統|違う相手|事情|何を着て|決闘場
+cannon ko|벌레 떼|셋 중 하나|시너지|보스|싸움이 바뀌어요|스킬 한 방|더 오래
+cannon en|against the swarm|one of three|synergy|A boss|change the fight|One skill|Last longer
+cannon es|contra el enjambre|una de tres|Combina|Un jefe|cambia la batalla|Una habilidad|más lejos
+cannon ja|虫の群れ|3つから1つ|シナジー|ボス|戦い方も変わる|スキルで逆転|もっと長く
+bagshot ko|때리는|사진 한 장|구겨져요|세 가지|49개|제일 많이
+bagshot en|punch the stress out|One photo|crumples|Three|49|the most
+bagshot es|suelta el estrés|una foto|Se arruga|Tres|49|más
+bagshot ja|叩く|写真1枚|くしゃくしゃ|3種類|49個|いちばん
+doughlab ko|베이커스 퍼센트|알아서|한 장에|밀가루가 묻어도|비교하는|시간표로|떨어지기 전에|레시피도
+doughlab en|baker’s percentages|get percentages|together|floury hands|every round|around the oven|before you run out|other bakers
+doughlab es|porcentaje de panadero|obtén porcentajes|juntas|llenas de harina|cada intento|el día|sin harina|otros panaderos
+doughlab ja|ベーカーズパーセント|入れるだけ|1枚に|粉だらけの手|比べる|時間割に|なくなる前に|レシピも
+sogak ko|남은 시간|숫자 하나로|한 주|남은 횟수|돌아봐요|오늘의 문장
+sogak en|time you have left|time left|one week|Times left|look back|A line a day
+sogak es|tiempo que te queda|Un número|una semana|Las veces que quedan|repasa|Una frase al día
+sogak ja|残り時間|ひとつの数字|1週間|残り回数|振り返る|今日の言葉
+dustler ko|평면도로|오늘 할 방|모양 그대로|알려 줘요|부탁으로|어두운 화면
+dustler en|your own floor plan|next|your home|on time|Ask|at night
+dustler es|plano de tu casa|toca|tu casa|a su tiempo|Pide|por la noche
+dustler ja|間取り図|今日の部屋|形のままに|お知らせ|お願いを|ダークモード
+amen ko|기도문으로|적기만|말씀을|잊지 않게|성경도|한 구절|기도한 날
+amen en|receive a prayer|write it down|a verse|every request|The Bible|one verse|week of prayer
+amen es|recibe una oración|escribir|un versículo|Ninguna petición|La Biblia|un versículo|semana de oración
+amen ja|祈りの言葉|書くだけ|聖書の言葉|忘れない|聖書も|ひとつの聖句|祈った日
+ounwan ko|카드 한 장|엎어 둔 카드|오늘 한 줄|한 장씩|궁합|네 장의 뜻|달력에
+ounwan en|one card|face down|today|each side of life|Compatibility|four birth cards|on a calendar
+ounwan es|una carta|boca abajo|lee|cada tema|Compatibilidad|cuatro cartas|en el calendario
+ounwan ja|1枚のカード|伏せたカード|今日の一言|1枚ずつ|相性|4枚の意味|カレンダーに
+ipsomun ko|오늘 뜨는 음식|한 권씩|한눈에|숫자로|바로 찾아가기|한 주를
+ipsomun en|eating|One issue|quick|hot|straight there|The week
+ipsomun es|se come|Un número|rápida|se habla|directo|La semana
+ipsomun ja|今話題の食べ物|1冊ずつ|ひと目で|数字で|すぐ探せる|1週間を
+jukforest ko|하루 뒤 사라지는|외치기|엿듣기|땅에|떡잎|바람처럼
+jukforest en|gone in a day|Shout|Overhear|Bury it|sprout|Gone
+jukforest es|Mañana ya no estará|Grita|Escucha|Entiérralo|brote|Se va
+jukforest ja|1日で消える|叫ぶ|耳を傾ける|土に|双葉|風のように
+sheaf ko|한 화면에서|맨 위에|달력에|같이|서버는 없어요|골라
+sheaf en|Claude Code and Codex|on top|calendar|alongside|No server|Pick
+sheaf es|Claude Code y Codex|arriba|calendario|al lado|Sin servidor|Elige
+sheaf ja|1画面で|いちばん上に|カレンダーに|一緒に|ありません|好みで

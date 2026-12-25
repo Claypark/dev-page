@@ -77,80 +77,622 @@
       color: var(--text-muted);
       font-size: 0.8rem;
     }
+
+    .lang-switch {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .lang-btn {
+      min-height: 44px;
+      padding: 0 0.6rem;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    p, li { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>개인정보처리방침과 이용약관이 바뀌어요</h1>
-    <p>탈퇴하면 지워지는 것과 남는 것을 사실에 맞게 고쳤어요. 처리방침은 12월 25일, 이용약관은 1월 25일부터 적용돼요.</p>
-
-    <h2>개인정보처리방침</h2>
-    <p>시행일: 2026년 12월 25일</p>
-    <div class="highlight">
-      <p><strong>5항</strong></p>
-      <p><strong>전</strong><br>계정 삭제를 요청하면 모든 관련 데이터가 30일 이내에 완전히 삭제됩니다.</p>
-      <p><strong>후</strong><br>앱에서 직접 계정을 삭제하면 더슬러 기록이 바로 삭제되고, 이메일로 요청하면 30일 이내에 처리됩니다. 혼자 쓰던 집은 삭제됩니다. 가족과 함께 쓰던 집은 남고, 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 함께 쓰던 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 그 집에 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 알림용 기기 등록도 함께 삭제합니다. 처리가 안 돼 남은 것은 이메일로 요청하면 30일 이내에 삭제합니다.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>6항</strong></p>
-      <p><strong>전</strong><br>언제든지 계정을 삭제하고 모든 데이터를 제거할 수 있습니다.</p>
-      <p><strong>후</strong><br>언제든지 앱 안에서 직접 계정을 삭제할 수 있습니다. 삭제 후에도 남는 데이터는 위 5항을 참고해 주세요.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>1항 계정</strong></p>
-      <p><strong>전</strong><br>계정 정보 (Google 로그인) 본 앱은 Google OAuth를 통해 로그인하며, 아래 정보를 수집합니다.</p>
-      <p><strong>후</strong><br>계정 정보 (Google · Apple 로그인)<br>본 앱은 Google 또는 Apple 계정으로 로그인하며, 아래 정보를 수집합니다.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>1항 계정</strong></p>
-      <p><strong>전</strong><br>표시 이름 (Google 계정 이름)</p>
-      <p><strong>후</strong><br>표시 이름 (Google 또는 Apple 계정 이름)</p>
-    </div>
-    <div class="highlight">
-      <p><strong>1항 청소</strong></p>
-      <p><strong>전</strong><br>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록이 서버에 저장됩니다.</p>
-      <p><strong>후</strong><br>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록, 소모품, 공간에서 쓰는 이름, 가족과 주고받은 알림, 구독 결제 확인 정보가 서버에 저장됩니다.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>1항 기기</strong></p>
-      <p><strong>전</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.</p>
-      <p><strong>후</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.<br>앱 사용 분석: 서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자, 앱 사용 이벤트, 오류 기록이 수집됩니다.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>4항</strong></p>
-      <p><strong>전</strong><br>Google (인증): Google OAuth 로그인</p>
-      <p><strong>후</strong><br>Google (인증): Google OAuth 로그인<br>Apple (인증): Apple Sign In 로그인</p>
-    </div>
-    <div class="highlight">
-      <p><strong>4항</strong></p>
-      <p><strong>전</strong><br>Firebase (푸시 알림): FCM을 통한 알림 발송</p>
-      <p><strong>후</strong><br>Firebase (푸시 알림 및 분석): FCM을 통한 알림 발송, 앱 사용 통계, 오류 기록</p>
-    </div>
-    <div class="highlight">
-      <p><strong>8항</strong></p>
-      <p><strong>전</strong><br>변경 사항은 이 페이지를 통해 안내합니다.</p>
-      <p><strong>후</strong><br>변경 사항은 이 페이지를 통해 안내합니다. 이 방침은 2026년 12월 25일부터 적용됩니다. 이전 방침(2026년 10월 14일 ~ 2026년 12월 24일 적용)은 <a href="privacy-policy-2026-10-14.html">여기</a>에서 볼 수 있습니다.</p>
+    <div class="lang-switch">
+      <button class="lang-btn" type="button" data-lang="ko" lang="ko">한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
+      <button class="lang-btn" type="button" data-lang="es" lang="es">Español</button>
+      <button class="lang-btn" type="button" data-lang="ja" lang="ja">日本語</button>
     </div>
 
-    <h2>이용약관</h2>
-    <p>시행일: 2027년 1월 25일</p>
-    <div class="highlight">
-      <p><strong>8조</strong></p>
-      <p><strong>전</strong><br>이용자는 언제든지 앱 내 설정에서 로그아웃하거나, 이메일로 계정 삭제를 요청할 수 있습니다. 계정 삭제 시 모든 데이터가 삭제되며 복구할 수 없습니다.</p>
-      <p><strong>후</strong><br>이용자는 언제든지 앱의 설정에서 직접 계정을 삭제하거나 이메일로 삭제를 요청할 수 있습니다. 삭제한 데이터는 복구할 수 없습니다. 혼자 쓰던 집은 삭제되고, 가족과 함께 쓰던 집과 그 집의 청소, 완료 기록은 남은 가족에게 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 자세한 내용은 개인정보처리방침 5항을 따릅니다.</p>
-    </div>
-    <div class="highlight">
-      <p><strong>4조</strong></p>
-      <p><strong>전</strong><br>이용자가 Google 계정으로 로그인하면</p>
-      <p><strong>후</strong><br>이용자가 Google 또는 Apple 계정으로 로그인하면</p>
-    </div>
-    <div class="highlight">
-      <p><strong>7조</strong></p>
-      <p><strong>전</strong><br>본 앱은 무료로 제공되며, 서비스 이용으로 인한 직접적·간접적 손해에 대해 책임지지 않습니다.</p>
-      <p><strong>후</strong><br>본 앱의 기본 기능은 무료이고 일부 기능은 유료 구독입니다. 서비스 이용으로 인한 직접적·간접적 손해에 대해 책임지지 않습니다.</p>
-    </div>
+    <article id="lang-ko" lang="ko">
+      <h1>개인정보처리방침과 이용약관이 바뀌어요</h1>
+      <p>탈퇴하면 지워지는 것과 남는 것, 기록을 두는 기간을 사실에 맞게 고쳤어요. 앱 사용 통계가 Google에 제공된다는 것도 적었어요. 새 이용약관은 2027년 1월 25일부터 적용돼요.</p>
+      <ul>
+        <li><a href="privacy-policy.html">개인정보처리방침</a></li>
+        <li><a href="terms-of-service.html">이용약관</a></li>
+        <li><a href="delete-account.html">계정 및 데이터 삭제 안내</a></li>
+      </ul>
+      <h2>개인정보처리방침</h2>
+      <p>시행일: 2026년 12월 26일</p>
+      <div class="highlight">
+        <p><strong>5항 앱만 지웠을 때</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>앱을 지우는 것만으로는 계정과 서버에 저장된 데이터가 삭제되지 않습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>5항 알림</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>가족과 주고받은 알림은 30일이 지나면 삭제됩니다. 꺼진 알림용 기기 등록은 마지막으로 쓴 때부터 90일이 지나면 삭제됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>5항 따로 보관되는 기록</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>아래 기록은 계정과 따로 보관되어, 계정을 삭제해도 정해진 기간이 지나야 삭제됩니다.<br>앱 사용 기록(Google Analytics): 2개월. 앱 설치 번호처럼 이용자를 구분하는 자료는 앱을 마지막으로 쓴 때부터 14개월. 기간이 지난 자료는 한 달에 한 번 삭제됩니다.<br>이용자를 구분할 수 없게 합친 통계: 이 기간과 관계없이 남습니다.<br>오류 기록(Crashlytics): 90일이 지나면 삭제를 시작합니다.<br>보낸 푸시 알림 기록(알림에 적힌 글 포함): 30일.<br>인앱 구매 기록(주문 번호, 상품, 날짜): 관련 법령에 따라 5년. 이름과 이메일은 들어 있지 않습니다.<br>알림을 전하는 데 쓰는 Firebase 설치 번호: 저희가 삭제를 요청할 때까지 Google에 남습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>5항 삭제 안내</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>계정을 삭제하는 방법과 지워지는 것, 남는 것은 <a href="delete-account.html">계정 및 데이터 삭제 안내</a>에서 볼 수 있습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 기기</strong></p>
+        <p><strong>전</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.</p>
+        <p><strong>후</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 기기 종류(Android/iOS), 휴대폰 언어, 시간대, 계정 번호와 함께 서버에 등록됩니다. 알림을 받을 시각도 저장됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 앱 사용 분석</strong></p>
+        <p><strong>전</strong><br>서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자, 앱 사용 이벤트, 오류 기록이 수집됩니다.</p>
+        <p><strong>후</strong><br>서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자(Android에서는 광고 ID 포함), 기기 모델과 운영체제, IP 주소로 짐작한 대략적인 지역, 앱 사용 이벤트(연 화면, 쓴 기능, 인앱 구매), 오류 기록이 수집됩니다. 이 기록은 이름, 이메일, 더슬러 계정과 연결하지 않습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>2항</strong></p>
+        <p><strong>전</strong><br>수집된 정보는 아래 목적으로만 사용됩니다.</p>
+        <p><strong>후</strong><br>저희는 수집한 정보를 아래 목적으로만 사용합니다. Google에 제공되는 앱 사용 통계는 4항에 적은 대로 Google도 쓸 수 있습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>4항</strong></p>
+        <p><strong>전</strong><br>본 앱은 수집한 정보를 제3자에게 판매하거나 제공하지 않습니다. 단, 아래 서비스를 통해 데이터가 처리됩니다.</p>
+        <p><strong>후</strong><br>본 앱은 수집한 정보를 판매하지 않습니다. 앱 사용 통계(연 화면과 쓴 기능, 인앱 구매, 대략적인 지역, 기기 모델과 운영체제, 앱 설치 번호, Android 광고 ID)는 Google에 제공되며, Google이 자사 제품과 서비스를 개선하는 데에도 쓸 수 있습니다. 그 밖의 정보는 아래 서비스를 통해 처리됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>4항</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>Google Play · App Store (결제): 인앱 구매 처리와 구매 확인</p>
+      </div>
+      <div class="highlight">
+        <p><strong>6항</strong></p>
+        <p><strong>전</strong><br>푸시 알림은 앱 설정에서 언제든 비활성화할 수 있습니다.</p>
+        <p><strong>후</strong><br>푸시 알림은 앱 설정에서 언제든 비활성화할 수 있습니다. 1.8.6까지의 버전에서는 앱에서 꺼도 다시 켜질 수 있으니 휴대폰 설정에서 꺼 주세요.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>6항</strong></p>
+        <p><strong>전</strong><br>없음</p>
+        <p><strong>후</strong><br>Android에서는 휴대폰 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>8항</strong></p>
+        <p><strong>전</strong><br>이전 방침(2026년 10월 14일 ~ 2026년 12월 24일 적용)은 <a href="privacy-policy-2026-10-14.html">여기</a>에서 볼 수 있습니다.</p>
+        <p><strong>후</strong><br>바뀐 문장은 <a href="changes.html">전후 비교</a>에서 볼 수 있습니다.<br>이전 방침: <a href="privacy-policy-2026-12-25.html">2026년 12월 25일 ~ 2026년 12월 25일 적용</a><br>이전 방침: <a href="privacy-policy-2026-10-14.html">2026년 10월 14일 ~ 2026년 12월 24일 적용</a></p>
+      </div>
+      <h2>개인정보처리방침</h2>
+      <p>시행일: 2026년 12월 25일</p>
+      <div class="highlight">
+        <p><strong>5항</strong></p>
+        <p><strong>전</strong><br>계정 삭제를 요청하면 모든 관련 데이터가 30일 이내에 완전히 삭제됩니다.</p>
+        <p><strong>후</strong><br>앱에서 직접 계정을 삭제하면 더슬러 기록이 바로 삭제되고, 이메일로 요청하면 30일 이내에 처리됩니다. 혼자 쓰던 집은 삭제됩니다. 가족과 함께 쓰던 집은 남고, 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 함께 쓰던 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 그 집에 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 알림용 기기 등록도 함께 삭제합니다. 처리가 안 돼 남은 것은 이메일로 요청하면 30일 이내에 삭제합니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>6항</strong></p>
+        <p><strong>전</strong><br>언제든지 계정을 삭제하고 모든 데이터를 제거할 수 있습니다.</p>
+        <p><strong>후</strong><br>언제든지 앱 안에서 직접 계정을 삭제할 수 있습니다. 삭제 후에도 남는 데이터는 위 5항을 참고해 주세요.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 계정</strong></p>
+        <p><strong>전</strong><br>계정 정보 (Google 로그인) 본 앱은 Google OAuth를 통해 로그인하며, 아래 정보를 수집합니다.</p>
+        <p><strong>후</strong><br>계정 정보 (Google · Apple 로그인)<br>본 앱은 Google 또는 Apple 계정으로 로그인하며, 아래 정보를 수집합니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 계정</strong></p>
+        <p><strong>전</strong><br>표시 이름 (Google 계정 이름)</p>
+        <p><strong>후</strong><br>표시 이름 (Google 또는 Apple 계정 이름)</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 청소</strong></p>
+        <p><strong>전</strong><br>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록이 서버에 저장됩니다.</p>
+        <p><strong>후</strong><br>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록, 소모품, 공간에서 쓰는 이름, 가족과 주고받은 알림, 구독 결제 확인 정보가 서버에 저장됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>1항 기기</strong></p>
+        <p><strong>전</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.</p>
+        <p><strong>후</strong><br>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.<br>앱 사용 분석: 서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자, 앱 사용 이벤트, 오류 기록이 수집됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>4항</strong></p>
+        <p><strong>전</strong><br>Google (인증): Google OAuth 로그인</p>
+        <p><strong>후</strong><br>Google (인증): Google OAuth 로그인<br>Apple (인증): Apple Sign In 로그인</p>
+      </div>
+      <div class="highlight">
+        <p><strong>4항</strong></p>
+        <p><strong>전</strong><br>Firebase (푸시 알림): FCM을 통한 알림 발송</p>
+        <p><strong>후</strong><br>Firebase (푸시 알림 및 분석): FCM을 통한 알림 발송, 앱 사용 통계, 오류 기록</p>
+      </div>
+      <div class="highlight">
+        <p><strong>8항</strong></p>
+        <p><strong>전</strong><br>변경 사항은 이 페이지를 통해 안내합니다.</p>
+        <p><strong>후</strong><br>변경 사항은 이 페이지를 통해 안내합니다. 이 방침은 2026년 12월 25일부터 적용됩니다. 이전 방침(2026년 10월 14일 ~ 2026년 12월 24일 적용)은 <a href="privacy-policy-2026-10-14.html">여기</a>에서 볼 수 있습니다.</p>
+      </div>
+      <h2>이용약관</h2>
+      <p>시행일: 2027년 1월 25일</p>
+      <div class="highlight">
+        <p><strong>8조</strong></p>
+        <p><strong>전</strong><br>이용자는 언제든지 앱 내 설정에서 로그아웃하거나, 이메일로 계정 삭제를 요청할 수 있습니다. 계정 삭제 시 모든 데이터가 삭제되며 복구할 수 없습니다.</p>
+        <p><strong>후</strong><br>이용자는 언제든지 앱의 설정에서 직접 계정을 삭제하거나 이메일로 삭제를 요청할 수 있습니다. 삭제한 데이터는 복구할 수 없습니다. 혼자 쓰던 집은 삭제되고, 가족과 함께 쓰던 집과 그 집의 청소, 완료 기록은 남은 가족에게 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 자세한 내용은 개인정보처리방침 5항을 따릅니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>4조</strong></p>
+        <p><strong>전</strong><br>이용자가 Google 계정으로 로그인하면 본 약관에 동의한 것으로 간주하며, 이용 계약이 성립됩니다.</p>
+        <p><strong>후</strong><br>이용자가 Google 또는 Apple 계정으로 로그인하면 본 약관에 동의한 것으로 간주하며, 이용 계약이 성립됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>7조</strong></p>
+        <p><strong>전</strong><br>본 앱은 무료로 제공되며, 서비스 이용으로 인한 직접적·간접적 손해에 대해 책임지지 않습니다.</p>
+        <p><strong>후</strong><br>본 앱의 기본 기능은 무료이고 일부 기능은 유료 구독입니다. 서비스 이용으로 인한 직접적·간접적 손해에 대해 책임지지 않습니다.</p>
+      </div>
+    </article>
+
+    <article id="lang-en" lang="en">
+      <h1>Our Privacy Policy and Terms of Service are changing</h1>
+      <p>We corrected what is deleted and what stays when you delete your account, and how long records are kept, so that they match what actually happens. We also added that app usage statistics are provided to Google. The new Terms of Service apply from January 25, 2027.</p>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="delete-account.html">Deleting your account and data</a></li>
+      </ul>
+      <h2>Privacy Policy</h2>
+      <p>Effective: December 26, 2026</p>
+      <div class="highlight">
+        <p><strong>Section 5, uninstalling the app</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>Uninstalling the app does not delete your account or the data stored on the server.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 5, notifications</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>Notifications exchanged with family are deleted after 30 days. A device registration for notifications that has been turned off is deleted 90 days after it was last used.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 5, records kept separately</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>The records below are kept separately from your account, so even if you delete your account they are only deleted after the period shown.<br>App usage records (Google Analytics): 2 months. Data that tells users apart, such as the app installation ID: 14 months from the last time you used the app. Data past its period is deleted once a month.<br>Statistics combined so that individual users cannot be told apart: kept regardless of these periods.<br>Crash records (Crashlytics): deletion starts after 90 days.<br>Records of push notifications sent (including the text of the notification): 30 days.<br>In-app purchase records (order number, product, date): 5 years, as required by Korean law. They do not contain your name or email.<br>The Firebase installation ID used to deliver notifications: stays with Google until we ask for it to be deleted.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 5, deletion guide</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>See <a href="delete-account.html">Deleting your account and data</a> for how to delete your account, what is deleted and what stays.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, device</strong></p>
+        <p><strong>Before</strong><br>An FCM device token is registered on the server so that push notifications can be sent.</p>
+        <p><strong>After</strong><br>An FCM device token is registered on the server, together with the device type (Android/iOS), phone language, time zone and account ID, so that push notifications can be sent. The times you want to be notified are stored too.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, app usage analytics</strong></p>
+        <p><strong>Before</strong><br>To improve the service, device identifiers, app usage events and crash records are collected through Firebase Analytics and Crashlytics.</p>
+        <p><strong>After</strong><br>To improve the service, the following are collected through Firebase Analytics and Crashlytics: device identifiers (including the advertising ID on Android), device model and operating system, approximate region estimated from the IP address, app usage events (screens opened, features used, in-app purchases) and crash records. We do not link these records to your name, email or Dustler account.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 2</strong></p>
+        <p><strong>Before</strong><br>The information collected is used only for the purposes below.</p>
+        <p><strong>After</strong><br>We use the information we collect only for the purposes below. Google may also use the app usage statistics provided to it, as described in section 4.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 4</strong></p>
+        <p><strong>Before</strong><br>The app does not sell or provide the information it collects to third parties. However, data is processed through the services below.</p>
+        <p><strong>After</strong><br>The app does not sell the information it collects. App usage statistics (screens opened and features used, in-app purchases, approximate region, device model and operating system, app installation ID, and advertising ID on Android) are provided to Google, which may also use them to improve its own products and services. Other information is processed through the services below.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 4</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>Google Play and App Store (payments): processing and confirming in-app purchases</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 6</strong></p>
+        <p><strong>Before</strong><br>You can turn off push notifications in the app settings at any time.</p>
+        <p><strong>After</strong><br>You can turn off push notifications in the app settings at any time. In versions up to 1.8.6 they may turn back on after you turn them off in the app, so please turn them off in your phone's settings.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 6</strong></p>
+        <p><strong>Before</strong><br>None</p>
+        <p><strong>After</strong><br>On Android, you can reset or delete your advertising ID in your phone's settings.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 8</strong></p>
+        <p><strong>Before</strong><br>The earlier policy (October 14, 2026 to December 24, 2026) is available <a href="privacy-policy-2026-10-14.html">here</a> (in Korean).</p>
+        <p><strong>After</strong><br>You can see the changed sentences in <a href="changes.html">Before and after</a>.<br>Earlier policy: <a href="privacy-policy-2026-12-25.html">December 25, 2026 to December 25, 2026</a> (in Korean)<br>Earlier policy: <a href="privacy-policy-2026-10-14.html">October 14, 2026 to December 24, 2026</a> (in Korean)</p>
+      </div>
+      <h2>Privacy Policy</h2>
+      <p>Effective: December 25, 2026</p>
+      <div class="highlight">
+        <p><strong>Section 5</strong></p>
+        <p><strong>Before</strong><br>When you request account deletion, all related data is completely deleted within 30 days.</p>
+        <p><strong>After</strong><br>If you delete your account in the app, your Dustler records are deleted right away. If you ask by email, we handle it within 30 days. A home you used alone is deleted. A home you shared with family stays, and if you created it, it passes to the remaining member who joined first. Chores you added to a shared home and completion records also stay in that home, without showing who did them. If you use another of our apps with the same account, the sign-in account stays. Your device's registration for notifications is deleted as well. If anything is left over because it could not be processed, email us and we will delete it within 30 days.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 6</strong></p>
+        <p><strong>Before</strong><br>You can delete your account and remove all data at any time.</p>
+        <p><strong>After</strong><br>You can delete your account in the app at any time. See section 5 above for the data that remains afterwards.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, account</strong></p>
+        <p><strong>Before</strong><br>Account information (sign-in with Google) You sign in to the app through Google OAuth, and the app collects the following:</p>
+        <p><strong>After</strong><br>Account information (sign-in with Google or Apple)<br>You sign in to the app with a Google or Apple account, and the app collects the following:</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, account</strong></p>
+        <p><strong>Before</strong><br>Display name (the name on your Google account)</p>
+        <p><strong>After</strong><br>Display name (the name on your Google or Apple account)</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, cleaning</strong></p>
+        <p><strong>Before</strong><br>The homes, rooms and chores you add and completion records are stored on the server.</p>
+        <p><strong>After</strong><br>The homes, rooms and chores you add, completion records, supplies, the nickname you use in a home, notifications exchanged with family, and information that confirms your subscription payment are stored on the server.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 1, device</strong></p>
+        <p><strong>Before</strong><br>An FCM device token is registered on the server so that push notifications can be sent.</p>
+        <p><strong>After</strong><br>An FCM device token is registered on the server so that push notifications can be sent.<br>App usage analytics: To improve the service, device identifiers, app usage events and crash records are collected through Firebase Analytics and Crashlytics.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 4</strong></p>
+        <p><strong>Before</strong><br>Google (authentication): sign-in with Google OAuth</p>
+        <p><strong>After</strong><br>Google (authentication): sign-in with Google OAuth<br>Apple (authentication): Sign in with Apple</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 4</strong></p>
+        <p><strong>Before</strong><br>Firebase (push notifications): sending notifications through FCM</p>
+        <p><strong>After</strong><br>Firebase (push notifications and analytics): sending notifications through FCM, app usage statistics, crash records</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Section 8</strong></p>
+        <p><strong>Before</strong><br>Changes are announced on this page.</p>
+        <p><strong>After</strong><br>Changes are announced on this page. This policy applies from December 25, 2026. The earlier policy (October 14, 2026 to December 24, 2026) is available <a href="privacy-policy-2026-10-14.html">here</a> (in Korean).</p>
+      </div>
+      <h2>Terms of Service</h2>
+      <p>Effective: January 25, 2027</p>
+      <div class="highlight">
+        <p><strong>Article 8</strong></p>
+        <p><strong>Before</strong><br>You can sign out in the app settings or request account deletion by email at any time. When an account is deleted, all data is deleted and cannot be recovered.</p>
+        <p><strong>After</strong><br>You can delete your account yourself in the app settings or request deletion by email at any time. Deleted data cannot be recovered. A home you used alone is deleted, while a home you shared with family, along with its chores and completion records, stays with the remaining family members. If you use another of our apps with the same account, the sign-in account stays. For details, section 5 of the Privacy Policy applies.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Article 4</strong></p>
+        <p><strong>Before</strong><br>By signing in with a Google account, you are deemed to have agreed to these terms, and a service agreement is formed.</p>
+        <p><strong>After</strong><br>By signing in with a Google or Apple account, you are deemed to have agreed to these terms, and a service agreement is formed.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Article 7</strong></p>
+        <p><strong>Before</strong><br>The app is provided free of charge, and we are not liable for direct or indirect damages arising from use of the service.</p>
+        <p><strong>After</strong><br>The basic features of the app are free, and some features require a paid subscription. We are not liable for direct or indirect damages arising from use of the service.</p>
+      </div>
+    </article>
+
+    <article id="lang-es" lang="es">
+      <h1>Cambian la Política de privacidad y los Términos de servicio</h1>
+      <p>Hemos corregido qué se borra y qué se conserva al eliminar tu cuenta, y cuánto tiempo se guardan los registros, para que coincida con lo que ocurre de verdad. También añadimos que las estadísticas de uso de la app se facilitan a Google. Los nuevos Términos de servicio se aplican desde el 25 de enero de 2027.</p>
+      <ul>
+        <li><a href="privacy-policy.html">Política de privacidad</a></li>
+        <li><a href="terms-of-service.html">Términos de servicio</a></li>
+        <li><a href="delete-account.html">Eliminar tu cuenta y tus datos</a></li>
+      </ul>
+      <h2>Política de privacidad</h2>
+      <p>En vigor desde: 26 de diciembre de 2026</p>
+      <div class="highlight">
+        <p><strong>Apartado 5, desinstalar la app</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>Desinstalar la app no elimina tu cuenta ni los datos guardados en el servidor.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 5, avisos</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>Los avisos que intercambias con tu familia se borran pasados 30 días. El registro de un dispositivo con las notificaciones desactivadas se borra 90 días después de su último uso.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 5, registros que se guardan aparte</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>Los registros siguientes se guardan aparte de tu cuenta, así que, aunque elimines la cuenta, solo se borran cuando pasa el plazo indicado.<br>Registros de uso de la app (Google Analytics): 2 meses. Los datos que distinguen a los usuarios, como el identificador de instalación de la app: 14 meses desde la última vez que usaste la app. Los datos cuyo plazo ha vencido se borran una vez al mes.<br>Estadísticas agregadas en las que no se distingue a cada usuario: se conservan sin sujetarse a estos plazos.<br>Registros de errores (Crashlytics): el borrado empieza pasados 90 días.<br>Registros de las notificaciones push enviadas (incluido su texto): 30 días.<br>Registros de compras dentro de la app (número de pedido, producto y fecha): 5 años, según exige la ley coreana. No incluyen tu nombre ni tu correo.<br>El identificador de instalación de Firebase que se usa para entregar las notificaciones: Google lo conserva hasta que solicitemos su eliminación.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 5, guía de eliminación</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>En <a href="delete-account.html">Eliminar tu cuenta y tus datos</a> puedes ver cómo eliminar tu cuenta, qué se borra y qué se conserva.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, dispositivo</strong></p>
+        <p><strong>Antes</strong><br>Para enviar notificaciones push, se registra en el servidor un token FCM del dispositivo.</p>
+        <p><strong>Después</strong><br>Para enviar notificaciones push, se registra en el servidor un token FCM del dispositivo junto con el tipo de dispositivo (Android/iOS), el idioma del teléfono, la zona horaria y el identificador de la cuenta. También se guardan las horas a las que quieres recibir los avisos.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, análisis de uso</strong></p>
+        <p><strong>Antes</strong><br>Para mejorar el servicio, se recopilan identificadores del dispositivo, eventos de uso de la app y registros de errores mediante Firebase Analytics y Crashlytics.</p>
+        <p><strong>Después</strong><br>Para mejorar el servicio, mediante Firebase Analytics y Crashlytics se recopilan identificadores del dispositivo (incluido el ID de publicidad en Android), el modelo y el sistema operativo del dispositivo, la zona aproximada estimada a partir de la dirección IP, eventos de uso de la app (pantallas abiertas, funciones usadas y compras dentro de la app) y registros de errores. No vinculamos estos registros con tu nombre, tu correo ni tu cuenta de Dustler.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 2</strong></p>
+        <p><strong>Antes</strong><br>La información recopilada se usa solo para los fines siguientes.</p>
+        <p><strong>Después</strong><br>Usamos la información que recopilamos solo para los fines siguientes. Google también puede usar las estadísticas de uso de la app que se le facilitan, como se explica en el apartado 4.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 4</strong></p>
+        <p><strong>Antes</strong><br>La app no vende ni facilita a terceros la información que recopila. No obstante, los datos se tratan a través de los siguientes servicios.</p>
+        <p><strong>Después</strong><br>La app no vende la información que recopila. Las estadísticas de uso de la app (pantallas abiertas y funciones usadas, compras dentro de la app, zona aproximada, modelo y sistema operativo del dispositivo, identificador de instalación de la app e ID de publicidad en Android) se facilitan a Google, que también puede usarlas para mejorar sus propios productos y servicios. El resto de la información se trata a través de los siguientes servicios.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 4</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>Google Play y App Store (pagos): procesamiento y confirmación de las compras dentro de la app</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 6</strong></p>
+        <p><strong>Antes</strong><br>Puedes desactivar las notificaciones push en los ajustes de la app en cualquier momento.</p>
+        <p><strong>Después</strong><br>Puedes desactivar las notificaciones push en los ajustes de la app en cualquier momento. En las versiones hasta la 1.8.6 pueden volver a activarse aunque las desactives en la app, así que desactívalas en los ajustes del teléfono.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 6</strong></p>
+        <p><strong>Antes</strong><br>Nada</p>
+        <p><strong>Después</strong><br>En Android puedes restablecer o eliminar tu ID de publicidad en los ajustes del teléfono.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 8</strong></p>
+        <p><strong>Antes</strong><br>La política anterior (del 14 de octubre de 2026 al 24 de diciembre de 2026) está disponible <a href="privacy-policy-2026-10-14.html">aquí</a> (en coreano).</p>
+        <p><strong>Después</strong><br>Puedes ver las frases que cambian en <a href="changes.html">Antes y después</a>.<br>Política anterior: <a href="privacy-policy-2026-12-25.html">del 25 de diciembre de 2026 al 25 de diciembre de 2026</a> (en coreano)<br>Política anterior: <a href="privacy-policy-2026-10-14.html">del 14 de octubre de 2026 al 24 de diciembre de 2026</a> (en coreano)</p>
+      </div>
+      <h2>Política de privacidad</h2>
+      <p>En vigor desde: 25 de diciembre de 2026</p>
+      <div class="highlight">
+        <p><strong>Apartado 5</strong></p>
+        <p><strong>Antes</strong><br>Si solicitas la eliminación de la cuenta, todos los datos relacionados se borran por completo en un plazo de 30 días.</p>
+        <p><strong>Después</strong><br>Si eliminas tu cuenta en la app, tus registros de Dustler se borran al momento. Si lo pides por correo, lo tramitamos en un plazo de 30 días. Un hogar que usabas solo tú se elimina. Un hogar que compartías con tu familia se conserva y, si lo creaste tú, pasa a la persona que se unió primero entre las que quedan. Las tareas que añadiste a un hogar compartido y los registros de tareas completadas también se quedan en ese hogar, sin indicar quién las hizo. Si usas otra de nuestras apps con la misma cuenta, la cuenta de inicio de sesión se conserva. También se borra el registro de tu dispositivo para las notificaciones. Si queda algo que no se pudo procesar, escríbenos por correo y lo borraremos en un plazo de 30 días.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 6</strong></p>
+        <p><strong>Antes</strong><br>Puedes eliminar tu cuenta y borrar todos los datos en cualquier momento.</p>
+        <p><strong>Después</strong><br>Puedes eliminar tu cuenta en la app en cualquier momento. Consulta en el apartado 5 qué datos se conservan después.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, cuenta</strong></p>
+        <p><strong>Antes</strong><br>Información de la cuenta (inicio de sesión con Google) Inicias sesión en la app mediante Google OAuth, y la app recopila lo siguiente:</p>
+        <p><strong>Después</strong><br>Información de la cuenta (inicio de sesión con Google o Apple)<br>Inicias sesión en la app con una cuenta de Google o Apple, y la app recopila lo siguiente:</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, cuenta</strong></p>
+        <p><strong>Antes</strong><br>Nombre visible (el nombre de tu cuenta de Google)</p>
+        <p><strong>Después</strong><br>Nombre visible (el nombre de tu cuenta de Google o Apple)</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, limpieza</strong></p>
+        <p><strong>Antes</strong><br>En el servidor se guardan los hogares, las habitaciones y las tareas que añades y los registros de tareas completadas.</p>
+        <p><strong>Después</strong><br>En el servidor se guardan los hogares, las habitaciones y las tareas que añades, los registros de tareas completadas, los suministros, el apodo que usas en un hogar, los avisos que intercambias con tu familia y la información que confirma el pago de tu suscripción.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 1, dispositivo</strong></p>
+        <p><strong>Antes</strong><br>Para enviar notificaciones push, se registra en el servidor un token FCM del dispositivo.</p>
+        <p><strong>Después</strong><br>Para enviar notificaciones push, se registra en el servidor un token FCM del dispositivo.<br>Análisis de uso de la app: Para mejorar el servicio, se recopilan identificadores del dispositivo, eventos de uso de la app y registros de errores mediante Firebase Analytics y Crashlytics.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 4</strong></p>
+        <p><strong>Antes</strong><br>Google (autenticación): inicio de sesión con Google OAuth</p>
+        <p><strong>Después</strong><br>Google (autenticación): inicio de sesión con Google OAuth<br>Apple (autenticación): inicio de sesión con Apple</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 4</strong></p>
+        <p><strong>Antes</strong><br>Firebase (notificaciones push): envío de notificaciones mediante FCM</p>
+        <p><strong>Después</strong><br>Firebase (notificaciones push y análisis): envío de notificaciones mediante FCM, estadísticas de uso de la app y registros de errores</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Apartado 8</strong></p>
+        <p><strong>Antes</strong><br>Los cambios se comunican en esta página.</p>
+        <p><strong>Después</strong><br>Los cambios se comunican en esta página. Esta política se aplica desde el 25 de diciembre de 2026. La política anterior (del 14 de octubre de 2026 al 24 de diciembre de 2026) está disponible <a href="privacy-policy-2026-10-14.html">aquí</a> (en coreano).</p>
+      </div>
+      <h2>Términos de servicio</h2>
+      <p>En vigor desde: 25 de enero de 2027</p>
+      <div class="highlight">
+        <p><strong>Artículo 8</strong></p>
+        <p><strong>Antes</strong><br>Puedes cerrar sesión en los ajustes de la app o solicitar por correo la eliminación de la cuenta en cualquier momento. Al eliminar la cuenta se borran todos los datos y no se pueden recuperar.</p>
+        <p><strong>Después</strong><br>Puedes eliminar tu cuenta tú mismo en los ajustes de la app o solicitar su eliminación por correo en cualquier momento. Los datos eliminados no se pueden recuperar. Un hogar que usabas solo tú se elimina; un hogar que compartías con tu familia, con sus tareas y registros de tareas completadas, se conserva para los familiares que quedan. Si usas otra de nuestras apps con la misma cuenta, la cuenta de inicio de sesión se conserva. Para más detalles se aplica el apartado 5 de la Política de privacidad.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Artículo 4</strong></p>
+        <p><strong>Antes</strong><br>Al iniciar sesión con una cuenta de Google, se entiende que aceptas estos términos y queda formalizado el contrato de uso.</p>
+        <p><strong>Después</strong><br>Al iniciar sesión con una cuenta de Google o Apple, se entiende que aceptas estos términos y queda formalizado el contrato de uso.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Artículo 7</strong></p>
+        <p><strong>Antes</strong><br>La app se ofrece de forma gratuita y no nos hacemos responsables de los daños directos o indirectos derivados del uso del servicio.</p>
+        <p><strong>Después</strong><br>Las funciones básicas de la app son gratuitas y algunas requieren una suscripción de pago. No nos hacemos responsables de los daños directos o indirectos derivados del uso del servicio.</p>
+      </div>
+    </article>
+
+    <article id="lang-ja" lang="ja">
+      <h1>プライバシーポリシーと利用規約が変わります</h1>
+      <p>アカウントを削除したときに消えるものと残るもの、記録を保管する期間を、実際の動きに合わせて直しました。アプリの利用統計がGoogleに提供されることも書き加えました。新しい利用規約は2027年1月25日から適用されます。</p>
+      <ul>
+        <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+        <li><a href="terms-of-service.html">利用規約</a></li>
+        <li><a href="delete-account.html">アカウントとデータの削除</a></li>
+      </ul>
+      <h2>プライバシーポリシー</h2>
+      <p>施行日：2026年12月26日</p>
+      <div class="highlight">
+        <p><strong>第5項 アプリだけを削除した場合</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>アプリを端末から削除するだけでは、アカウントとサーバーに保存されたデータは削除されません。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第5項 通知</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>家族とやり取りした通知は、30日が過ぎると削除されます。オフになった通知用の端末登録は、最後に使った時から90日が過ぎると削除されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第5項 別に保管される記録</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>以下の記録はアカウントとは別に保管されるため、アカウントを削除しても、決められた期間が過ぎてから削除されます。<br>アプリの利用記録（Google Analytics）：2か月。アプリのインストール番号のように利用者を区別するデータは、アプリを最後に使った時から14か月。期間が過ぎたデータは月に1回削除されます。<br>利用者を区別できない形でまとめた統計：この期間に関係なく残ります。<br>エラーの記録（Crashlytics）：90日が過ぎると削除を始めます。<br>送信したプッシュ通知の記録（通知の文面を含む）：30日。<br>アプリ内購入の記録（注文番号、商品、日付）：韓国の法令に基づき5年。名前とメールアドレスは含まれません。<br>通知を届けるために使うFirebaseのインストール番号：当方が削除を依頼するまでGoogleに残ります。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第5項 削除の案内</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>アカウントの削除方法と、消えるもの・残るものは<a href="delete-account.html">アカウントとデータの削除</a>で確認できます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 端末</strong></p>
+        <p><strong>変更前</strong><br>プッシュ通知のため、FCMデバイストークンがサーバーに登録されます。</p>
+        <p><strong>変更後</strong><br>プッシュ通知のため、FCMデバイストークンが、端末の種類（Android/iOS）、スマートフォンの言語、タイムゾーン、アカウント番号とともにサーバーに登録されます。通知を受け取る時刻も保存されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 アプリの利用分析</strong></p>
+        <p><strong>変更前</strong><br>サービス改善のため、Firebase AnalyticsとCrashlyticsを通じて、端末識別子、アプリの利用イベント、エラーの記録が収集されます。</p>
+        <p><strong>変更後</strong><br>サービス改善のため、Firebase AnalyticsとCrashlyticsを通じて、端末識別子（Androidでは広告IDを含む）、端末のモデルとOS、IPアドレスから推定したおおよその地域、アプリの利用イベント（開いた画面、使った機能、アプリ内購入）、エラーの記録が収集されます。これらの記録を、名前、メールアドレス、Dustlerのアカウントと結び付けることはありません。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第2項</strong></p>
+        <p><strong>変更前</strong><br>収集した情報は、以下の目的にのみ使用します。</p>
+        <p><strong>変更後</strong><br>当方は、収集した情報を以下の目的にのみ使用します。Googleに提供されるアプリの利用統計は、第4項のとおりGoogleも使うことがあります。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第4項</strong></p>
+        <p><strong>変更前</strong><br>本アプリは、収集した情報を第三者に販売・提供しません。ただし、以下のサービスを通じてデータが処理されます。</p>
+        <p><strong>変更後</strong><br>本アプリは、収集した情報を販売しません。アプリの利用統計（開いた画面と使った機能、アプリ内購入、おおよその地域、端末のモデルとOS、アプリのインストール番号、Androidの広告ID）はGoogleに提供され、Googleが自社の製品やサービスを改善するためにも使うことがあります。その他の情報は、以下のサービスを通じて処理されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第4項</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>Google Play・App Store（支払い）：アプリ内購入の処理と購入の確認</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第6項</strong></p>
+        <p><strong>変更前</strong><br>プッシュ通知は、アプリの設定からいつでもオフにできます。</p>
+        <p><strong>変更後</strong><br>プッシュ通知は、アプリの設定からいつでもオフにできます。バージョン1.8.6までは、アプリでオフにしても再びオンになることがあるため、スマートフォンの設定でオフにしてください。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第6項</strong></p>
+        <p><strong>変更前</strong><br>なし</p>
+        <p><strong>変更後</strong><br>Androidでは、スマートフォンの設定で広告IDをリセットまたは削除できます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第8項</strong></p>
+        <p><strong>変更前</strong><br>以前のポリシー（2026年10月14日～2026年12月24日適用）は<a href="privacy-policy-2026-10-14.html">こちら</a>（韓国語）で確認できます。</p>
+        <p><strong>変更後</strong><br>変わった文は<a href="changes.html">変更前と変更後</a>で確認できます。<br>以前のポリシー：<a href="privacy-policy-2026-12-25.html">2026年12月25日～2026年12月25日適用</a>（韓国語）<br>以前のポリシー：<a href="privacy-policy-2026-10-14.html">2026年10月14日～2026年12月24日適用</a>（韓国語）</p>
+      </div>
+      <h2>プライバシーポリシー</h2>
+      <p>施行日：2026年12月25日</p>
+      <div class="highlight">
+        <p><strong>第5項</strong></p>
+        <p><strong>変更前</strong><br>アカウントの削除を依頼すると、関連するすべてのデータが30日以内に完全に削除されます。</p>
+        <p><strong>変更後</strong><br>アプリで直接アカウントを削除すると、Dustlerの記録はすぐに削除されます。メールで依頼した場合は30日以内に処理します。一人で使っていたおうちは削除されます。家族と一緒に使っていたおうちは残り、自分が作ったおうちの場合は、残った家族のうち最初に参加した人に引き継がれます。一緒に使っていたおうちに追加した掃除と完了の記録も、誰がしたかを除いた形でそのおうちに残ります。同じアカウントで当方の別のアプリを使っている場合、ログイン用のアカウントは残ります。通知用の端末登録も一緒に削除します。処理できずに残ったものは、メールでご依頼いただければ30日以内に削除します。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第6項</strong></p>
+        <p><strong>変更前</strong><br>いつでもアカウントを削除し、すべてのデータを消去できます。</p>
+        <p><strong>変更後</strong><br>いつでもアプリ内で直接アカウントを削除できます。削除後も残るデータについては、上の第5項をご覧ください。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 アカウント</strong></p>
+        <p><strong>変更前</strong><br>アカウント情報（Googleでのログイン） 本アプリにはGoogle OAuthでログインし、以下の情報を収集します。</p>
+        <p><strong>変更後</strong><br>アカウント情報（Google・Appleでのログイン）<br>本アプリにはGoogleまたはAppleのアカウントでログインし、以下の情報を収集します。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 アカウント</strong></p>
+        <p><strong>変更前</strong><br>表示名（Googleアカウントの名前）</p>
+        <p><strong>変更後</strong><br>表示名（GoogleまたはAppleアカウントの名前）</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 掃除</strong></p>
+        <p><strong>変更前</strong><br>登録したおうち、部屋、掃除の項目、完了の記録がサーバーに保存されます。</p>
+        <p><strong>変更後</strong><br>登録したおうち、部屋、掃除の項目、完了の記録、消耗品、おうちで使うニックネーム、家族とやり取りした通知、サブスクリプションの支払い確認情報がサーバーに保存されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第1項 端末</strong></p>
+        <p><strong>変更前</strong><br>プッシュ通知のため、FCMデバイストークンがサーバーに登録されます。</p>
+        <p><strong>変更後</strong><br>プッシュ通知のため、FCMデバイストークンがサーバーに登録されます。<br>アプリの利用分析：サービス改善のため、Firebase AnalyticsとCrashlyticsを通じて、端末識別子、アプリの利用イベント、エラーの記録が収集されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第4項</strong></p>
+        <p><strong>変更前</strong><br>Google（認証）：Google OAuthでのログイン</p>
+        <p><strong>変更後</strong><br>Google（認証）：Google OAuthでのログイン<br>Apple（認証）：Appleでサインイン</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第4項</strong></p>
+        <p><strong>変更前</strong><br>Firebase（プッシュ通知）：FCMによる通知の送信</p>
+        <p><strong>変更後</strong><br>Firebase（プッシュ通知と分析）：FCMによる通知の送信、アプリの利用統計、エラーの記録</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第8項</strong></p>
+        <p><strong>変更前</strong><br>変更内容はこのページでお知らせします。</p>
+        <p><strong>変更後</strong><br>変更内容はこのページでお知らせします。このポリシーは2026年12月25日から適用されます。以前のポリシー（2026年10月14日～2026年12月24日適用）は<a href="privacy-policy-2026-10-14.html">こちら</a>（韓国語）で確認できます。</p>
+      </div>
+      <h2>利用規約</h2>
+      <p>施行日：2027年1月25日</p>
+      <div class="highlight">
+        <p><strong>第8条</strong></p>
+        <p><strong>変更前</strong><br>利用者は、いつでもアプリ内の設定でログアウトするか、メールでアカウントの削除を依頼できます。アカウントを削除すると、すべてのデータが削除され、復元できません。</p>
+        <p><strong>変更後</strong><br>利用者は、いつでもアプリの設定で直接アカウントを削除するか、メールで削除を依頼できます。削除したデータは復元できません。一人で使っていたおうちは削除され、家族と一緒に使っていたおうちと、そのおうちの掃除、完了の記録は、残った家族のもとに残ります。同じアカウントで当方の別のアプリを使っている場合、ログイン用のアカウントは残ります。詳しくはプライバシーポリシーの第5項に従います。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第4条</strong></p>
+        <p><strong>変更前</strong><br>利用者がGoogleアカウントでログインすると、本規約に同意したものとみなし、利用契約が成立します。</p>
+        <p><strong>変更後</strong><br>利用者がGoogleまたはAppleのアカウントでログインすると、本規約に同意したものとみなし、利用契約が成立します。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>第7条</strong></p>
+        <p><strong>変更前</strong><br>本アプリは無料で提供され、サービスの利用によって生じた直接的・間接的な損害について責任を負いません。</p>
+        <p><strong>変更後</strong><br>本アプリの基本機能は無料で、一部の機能は有料のサブスクリプションです。サービスの利用によって生じた直接的・間接的な損害について責任を負いません。</p>
+      </div>
+    </article>
 
     <footer>&copy; 2026 CLPAK. All rights reserved.</footer>
   </div>
+  <script>
+    (function () {
+      var SUPPORTED = ['ko', 'en', 'es', 'ja'];
+      var TITLES = {"ko": "개인정보처리방침과 이용약관이 바뀌어요 - Dustler", "en": "Our Privacy Policy and Terms of Service are changing - Dustler", "es": "Cambian la Política de privacidad y los Términos de servicio - Dustler", "ja": "プライバシーポリシーと利用規約が変わります - Dustler"};
+      var saved = null;
+      try { saved = localStorage.getItem('clpak_lang'); } catch (e) {}
+      // 주소의 언어 → 전에 고른 언어 → 휴대폰 언어 순서. 넷 다 아니면 영어.
+      var lang = [new URLSearchParams(location.search).get('lang'), saved]
+        .concat(navigator.languages || [navigator.language])
+        .map(function (l) { return (l || '').slice(0, 2).toLowerCase(); })
+        .filter(function (l) { return SUPPORTED.indexOf(l) !== -1; })[0] || 'en';
+
+      function setLang(l) {
+        SUPPORTED.forEach(function (s) { document.getElementById('lang-' + s).hidden = s !== l; });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.lang === l);
+        });
+        // 다음 글도 같은 언어로 열리게 한다.
+        document.querySelectorAll('article a[href*=".html"]').forEach(function (a) {
+          a.search = '?lang=' + l;
+        });
+        document.documentElement.lang = l;
+        document.title = TITLES[l];
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('clpak_lang', b.dataset.lang); } catch (e) {}
+          history.replaceState(null, '', '?lang=' + b.dataset.lang);
+          setLang(b.dataset.lang);
+        });
+      });
+      setLang(lang);
+    })();
+  </script>
 </body>
 </html>
