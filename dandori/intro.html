@@ -302,8 +302,8 @@ body{background:#EDEEF0;margin:0;}
         <li><b>시간대</b> — 오픈·미들·마감 중 언제 할 일인지</li>
         <li><b>파트</b> — 주방·홀처럼 담당이 나뉘면 지정. 안 정하면 전원에게</li>
         <li><b>요일</b> — 매일이 아닌 일은 그 요일만</li>
-        <li><b>사진 인증</b> — 켜면 찍어야 완료됩니다</li>
-        <li><b>더블체크</b> — 켜면 관리자가 한 번 더 확인</li>
+        <li><b>사진 인증</b> — 필수로 두면 찍어야 완료됩니다</li>
+        <li><b>더블체크</b> — 끝난 일을 관리자가 한 번 더 확인</li>
       </ul>
     </div>
     <div class="right">
@@ -376,10 +376,9 @@ body{background:#EDEEF0;margin:0;}
       <span class="kicker">근무표</span>
       <h2>한 번 짜두면<br><span class="ac">매주 반복</span>됩니다</h2>
       <ul>
-        <li>요일 × 시간대 격자에 체크하면 패턴 완성</li>
+        <li>칸을 눌러 시간과 사람을 고르면 매주 근무 완성</li>
         <li><b>2주 교대</b>도 1주차·2주차로 나눠 관리</li>
         <li>바뀌는 날만 눌러 그날만 예외 처리 — 다음 주는 원래대로</li>
-        <li>영업시간을 바꾸면 근무 시간대도 함께 따라옵니다</li>
       </ul>
     </div>
     <div class="right">
@@ -399,7 +398,7 @@ body{background:#EDEEF0;margin:0;}
       <span class="kicker">한 달</span>
       <h2>이번 달 배치를<br><span class="ac">한 화면에서</span></h2>
       <ul>
-        <li>날짜마다 <b>그날 근무자 이름</b>이 최대 네 명까지</li>
+        <li>날짜마다 <b>그날 근무자와 근무 시간</b>이 한 줄씩</li>
         <li>내 근무일은 배경이 옅게 칠해져 훑기만 해도 잡힙니다</li>
         <li>날짜를 누르면 그날 전체 근무자와 시간대를 확인</li>
         <li>사람이 빈 날을 미리 찾아 메울 수 있습니다</li>
@@ -469,7 +468,7 @@ body{background:#EDEEF0;margin:0;}
       <h2>밖에서 찍혀도<br><span class="ac">막지 않고 알립니다</span></h2>
       <ul>
         <li>직원은 <b>사유를 적고</b> 그대로 출퇴근합니다 — 외근·대타를 막지 않습니다</li>
-        <li>사장님·매니저에게 <b>알림</b>이 가고 요청 목록에 잡힙니다</li>
+        <li>사장님·점장님에게 <b>알림</b>이 가고 요청함에 들어옵니다</li>
         <li><b>확인</b>을 누르면 목록에서 내려갑니다</li>
         <li>승인이 아니라 “봤다”는 표시 — 근무는 이미 유효합니다</li>
       </ul>
@@ -492,11 +491,11 @@ body{background:#EDEEF0;margin:0;}
   </div>
   <div class="grid g3">
     <div class="card"><b>출퇴근이 모두 찍힌 날</b><p>실제로 찍힌 시간으로 계산합니다.</p></div>
-    <div class="card"><b>안 찍었거나 퇴근을 빠뜨린 날</b><p>근무표에 배정된 시간으로 채웁니다.</p></div>
+    <div class="card"><b>안 찍었거나 퇴근을 빠뜨린 날</b><p>0시간으로 두고, 빠진 날이 며칠인지 따로 알려 드립니다.</p></div>
     <div class="card"><b>아직 오지 않은 날</b><p>계산에 넣지 않습니다.</p></div>
-    <div class="card"><b>연장·주휴</b><p>주 40시간을 넘는 연장과 주휴 발생 여부를 자동으로 잡습니다.</p></div>
+    <div class="card"><b>주휴·가산수당</b><p>매장 설정에서 켜면 근로기준법에 맞춰 더합니다.</p></div>
     <div class="card"><b>분 단위 반올림</b><p>10분 단위로 두면 54분은 50분, 55분은 1시간으로. 기본은 기록된 그대로.</p></div>
-    <div class="card"><b>CSV 내보내기</b><p>이번 달 직원별 정산표를 파일로 받아 바로 보냅니다.</p></div>
+    <div class="card"><b>엑셀 내보내기</b><p>이번 달 직원별 정산표를 엑셀로 받아 바로 보냅니다.</p></div>
   </div>
 </div>
 
@@ -509,9 +508,9 @@ body{background:#EDEEF0;margin:0;}
       <h2>“이번 달 얼마예요?”에<br><span class="ac">화면으로 답합니다</span></h2>
       <ul>
         <li>날짜별로 <b>몇 시간 · 얼마</b>가 한 줄씩</li>
-        <li>맨 아래 이 달 합계</li>
-        <li>출퇴근으로 계산된 날과 근무표로 채운 날이 구분됩니다</li>
-        <li>시급은 <b>사장님과 본인만</b> 볼 수 있습니다</li>
+        <li>맨 위에 이 달 합계</li>
+        <li>기록이 빠진 날은 따로 모아 보여 줍니다</li>
+        <li>직원은 <b>자기 시급만</b> 볼 수 있습니다</li>
       </ul>
     </div>
     <div class="right">
@@ -531,8 +530,8 @@ body{background:#EDEEF0;margin:0;}
       <span class="kicker">권한</span>
       <h2>맡길 건 맡기고,<br><span class="ac">중요한 건 사장님만</span></h2>
       <ul>
-        <li><b>사장</b> — 모든 권한. 직급 변경·구독·매장 설정은 사장님만</li>
-        <li><b>매니저</b> — 체크리스트·직원·근무표 관리 (설정에서 켤 때)</li>
+        <li><b>사장</b> — 모든 권한. 직책 변경·구독·매장 설정은 사장님만</li>
+        <li><b>점장</b> — 체크리스트·직원·근무표 관리 (사장님이 열어 준 만큼)</li>
         <li><b>직원</b> — 본인 근무와 할 일 중심</li>
         <li>발주 기입, 재고 실사, 근무표 편집은 <b>직원별로 따로</b> 열어줍니다</li>
         <li>보건증은 본인이 등록하고, 만료가 다가오면 홈에 알림</li>
@@ -589,7 +588,7 @@ body{background:#EDEEF0;margin:0;}
       <h2>세는 순서대로<br><span class="ac">품목을 늘어놓습니다</span></h2>
       <ul>
         <li><b>리스트</b> — 일일 재고, 주간 발주처럼 세는 묶음</li>
-        <li><b>섹션</b> — 셀프바·주방·조미료를 <b>매장 동선 순서</b>로</li>
+        <li><b>구분</b> — 냉장고·창고를 <b>매장 동선 순서</b>로</li>
         <li><b>품목</b> — 이름과 단위(kg·팩·박스)</li>
         <li><b>나눠 세기</b> — 족발을 삶은 것·중탕으로 따로 세고 <b>재고는 합계</b>로</li>
         <li>마지막 실사 이후의 발주는 <b>입고 예정</b>으로 잡힙니다</li>
@@ -598,7 +597,7 @@ body{background:#EDEEF0;margin:0;}
     <div class="right">
       <div class="shot">
         <div class="phone lg"><div class="scr" style="background-image:url('deck-img/guide_inventory_manage.png')"></div></div>
-        <div class="cap">품목 관리</div>
+        <div class="cap">재고 리스트 관리</div>
       </div>
     </div>
   </div>
@@ -612,7 +611,7 @@ body{background:#EDEEF0;margin:0;}
       <span class="kicker">공지</span>
       <h2>공지는 묻히지 않게<br><span class="ac">직원 홈까지</span></h2>
       <ul>
-        <li>올리면 <b>알림</b>이 가고 직원 홈 맨 위에 카드로 뜹니다</li>
+        <li>올리면 <b>알림</b>이 가고 직원 홈에 카드로 뜹니다</li>
         <li>중요한 글은 위로 고정</li>
         <li>쓴 사람과 날짜가 남고, <b>수정은 쓴 사람만</b></li>
         <li>직원이 <b>댓글</b>로 답합니다 — 회식 참석 여부가 매장 기록으로</li>
@@ -636,7 +635,7 @@ body{background:#EDEEF0;margin:0;}
       <span class="kicker">알림</span>
       <h2>받고 싶은 것만<br><span class="ac">골라 받습니다</span></h2>
       <ul>
-        <li>소식·출퇴근·재고·발주·유통기한·매장 밖 출퇴근</li>
+        <li>소식·매장 밖 출퇴근·근태 요청·출근·퇴근 깜빡</li>
         <li><b>매장마다 따로</b> 설정 — 여러 매장을 봐도 섞이지 않습니다</li>
         <li>휴대폰 알림이 꺼져 있으면 설정 화면으로 안내</li>
       </ul>
@@ -704,7 +703,7 @@ body{background:#EDEEF0;margin:0;}
   <div class="brand"><img src="deck-img/icon.png" alt=""><b>단도리</b></div>
   <h1>오늘 우리 매장,<br><span class="ac">단도리</span> 됐습니다</h1>
   <div class="tag">사용설명서 · 문의 clpak@clpak.dev</div>
-  <div class="meta">CLPAK<br>clpak.dev</div>
+  <div class="meta">CLPAK<br><a href="https://dandori.me" style="color:inherit">앱 받기 dandori.me</a></div>
 </div>
 </div></div>
 <div class="foot">문의 <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></div>
