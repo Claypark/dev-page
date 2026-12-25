@@ -10,7 +10,7 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15) Chrome/143.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1';
 
-function open(link, { pre, ua = ANDROID, fetch = () => new Promise(() => {}) } = {}) {
+function open(link, { pre, ua = ANDROID, nav, fetch = () => new Promise(() => {}) } = {}) {
   const els = {};
   const el = (id) =>
     (els[id] ??= {
@@ -24,7 +24,7 @@ function open(link, { pre, ua = ANDROID, fetch = () => new Promise(() => {}) } =
   vm.runInNewContext(script, {
     window,
     location: { pathname, search },
-    navigator: { userAgent: ua },
+    navigator: { userAgent: ua, ...nav },
     document: { getElementById: el },
     fetch,
     URLSearchParams,
@@ -80,7 +80,7 @@ test('아이폰은 설치 버튼이 App Store로 가고, 코드는 싣지 않는
   els.store.click();
   assert.match(els.hint.textContent, /한 번 더 눌러/);
   assert.ok(els.hint.shown);
-  assert.deepEqual(els.counted().at(-1), ['invite_install_tap', { kind: 'one', kakao: 0, btn: 'install' }]);
+  assert.deepEqual(els.counted().at(-1), ['invite_install_tap', { kind: 'one', kakao: 0, btn: 'install', action: 'install.ios.outside.real.unexpired' }]);
   assert.ok(!els.sent().includes(one));
 });
 
@@ -106,7 +106,7 @@ test('기한이 끝난 초대 — 설치 버튼 대신 안내, 따로 센다', a
   for (const [els, kind] of [[viaWorker, 'one'], [viaFetch, 'group']]) {
     assert.equal(els.ok.style.display, 'none');
     assert.equal(els.bad.style.display, 'block');
-    assert.deepEqual(els.counted(), [['invite_page_open', { kind, kakao: 0, expired: 1 }]]);
+    assert.deepEqual(els.counted(), [['invite_page_open', { kind, kakao: 0, expired: 1, action: 'view.android.outside.real.expired' }]]);
   }
 });
 
@@ -114,7 +114,7 @@ test('미리보기를 못 받으면 기한 안내 없이 그대로 열린다', a
   const els = open(`/chonchon/i/?c=${one}`, { fetch: async () => { throw new Error('offline'); } });
   await new Promise(setImmediate);
   assert.equal(els.bad, undefined);
-  assert.deepEqual(els.counted(), [['invite_page_open', { kind: 'one', kakao: 0 }]]);
+  assert.deepEqual(els.counted(), [['invite_page_open', { kind: 'one', kakao: 0, action: 'view.android.outside.real.unexpired' }]]);
 });
 
 test('설치 누름 — 버튼별·카카오톡 안과 밖, 코드와 이름은 보내지 않는다', () => {
@@ -126,11 +126,27 @@ test('설치 누름 — 버튼별·카카오톡 안과 밖, 코드와 이름은 
   els.open.click();
   const from = { kind: 'one', kakao: 1, test: 1 };
   assert.deepEqual(els.counted(), [
-    ['invite_page_open', from],
-    ['invite_install_tap', { ...from, btn: 'install' }],
-    ['invite_install_tap', { ...from, btn: 'open' }],
+    ['invite_page_open', { ...from, action: 'view.android.kakao.test.unexpired' }],
+    ['invite_install_tap', { ...from, btn: 'install', action: 'install.android.kakao.test.unexpired' }],
+    ['invite_install_tap', { ...from, btn: 'open', action: 'open.android.kakao.test.unexpired' }],
   ]);
   assert.ok(!els.sent().includes(one) && !els.sent().includes('김민수'));
+});
+
+test('action 한 값 — 긴 주소와 짧은 주소, 한 사람과 단톡방, 기기, 카카오톡, 시험이 모두 갈린다', async () => {
+  const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15'; // 아이패드는 맥이라고 말한다
+  const devices = [['android', ANDROID, {}], ['ios', IPHONE, {}], ['ios', IPAD, { platform: 'MacIntel', maxTouchPoints: 5 }], ['other', IPAD, { platform: 'MacIntel', maxTouchPoints: 0 }]];
+  const links = [[`/c/${one}?`, { code: one, data: null }, 'one'], [`/c/g${grp}?`, { code: grp, group: true, data: null }, 'group'], [`/chonchon/i/?c=${one}&`, undefined, 'one'], [`/chonchon/i/?g=${grp}&`, undefined, 'group']];
+  for (const [device, ua, nav] of devices)
+    for (const [link, pre, kind] of links)
+      for (const kakao of ['outside', 'kakao'])
+        for (const mark of ['real', 'test']) {
+          const els = open(link + (mark === 'test' ? 'test=1' : ''), { pre, nav, ua: ua + (kakao === 'kakao' ? ' KAKAOTALK 25.1' : ''), fetch: async () => ({ ok: true, json: async () => null }) });
+          await new Promise(setImmediate);
+          els.store.click();
+          const rest = `${device}.${kakao}.${mark}.unexpired`;
+          assert.deepEqual(els.counted().map(([n, v]) => [n, v.kind, v.action]), [['invite_page_open', kind, `view.${rest}`], ['invite_install_tap', kind, `install.${rest}`]]);
+        }
 });
 
 test('보이는 것은 12월 20일에 고른 화면 그대로다 — 모양이나 글을 바꾸려면 사용자에게 먼저 묻는다', () => {
