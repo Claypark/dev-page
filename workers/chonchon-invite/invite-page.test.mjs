@@ -16,6 +16,7 @@ function open(link, { pre, ua = ANDROID, fetch = () => new Promise(() => {}) } =
     (els[id] ??= {
       style: {},
       setAttribute() {},
+      scrollIntoView() { this.shown = true; },
       addEventListener(_, f) { this.click = () => f({ stopPropagation() {}, preventDefault() {} }); },
     });
   const window = { CC_PRE: pre };
@@ -75,9 +76,26 @@ test('아이폰은 설치 버튼이 App Store로 가고, 코드는 싣지 않는
   assert.equal(els.store.style.display, undefined);
   assert.equal(els.store.href, 'https://apps.apple.com/app/id6848908238');
   assert.equal(els.open.href, `chonchon://invite/${one}`);
+  assert.equal(els.hint.textContent, undefined);
   els.store.click();
+  assert.match(els.hint.textContent, /한 번 더 눌러/);
+  assert.ok(els.hint.shown);
   assert.deepEqual(els.counted().at(-1), ['invite_install_tap', { kind: 'one', kakao: 0, btn: 'install' }]);
   assert.ok(!els.sent().includes(one));
+});
+
+test('카카오톡 안의 아이폰 — 설치를 눌러도 다른 브라우저 안내가 남고 그 아래에 새 안내가 붙는다', () => {
+  const els = open(`/c/${one}`, { pre: { code: one, data: null }, ua: `${IPHONE} KAKAOTALK 25.1` });
+  const before = els.hint.textContent;
+  assert.match(before, /다른 브라우저로 열어 주세요\.$/);
+  els.store.click();
+  assert.equal(els.hint.textContent, before + '\n\n앱을 받은 뒤 이 초대 링크를 한 번 더 눌러 주세요.');
+});
+
+test('안드로이드는 설치를 눌러도 새 안내가 없다', () => {
+  const els = open(`/c/${one}`, { pre: { code: one, data: null } });
+  els.store.click();
+  assert.equal(els.hint.textContent, undefined);
 });
 
 test('기한이 끝난 초대 — 설치 버튼 대신 안내, 따로 센다', async () => {

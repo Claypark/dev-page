@@ -211,6 +211,7 @@
           body: JSON.stringify({ p_code: code })
         }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(ready);
       }
+      var outside = '카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.';
       var host = group ? 'group' : 'invite';
       var mark = qs.get('test') === '1' ? '?test=1' : '';
       var scheme = 'chonchon://' + host + '/' + code + mark;
@@ -228,6 +229,8 @@
         $('store').addEventListener('click', function (e) {
           e.stopPropagation();
           count('invite_install_tap', { btn: 'install' });
+          say((inApp ? outside + '\n\n' : '') + '앱을 받은 뒤 이 초대 링크를 한 번 더 눌러 주세요.');
+          hint.scrollIntoView({ block: 'center' }); // 작은 화면은 사파리 아래 막대에 가린다
         });
         open.href = scheme;
         open.addEventListener('click', function (e) {
@@ -252,7 +255,7 @@
           });
         });
       }
-      if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.');
+      if (inApp) say(outside);
     }
   </script>
 </body>
