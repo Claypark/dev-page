@@ -11,6 +11,9 @@ LOOK[앱]
   when          (면, 모양, 그림 셋). 모양: tiles 그림 카드 · fan 기운 카드 · talk 말풍선 · big 큰 글씨 · mid 가운데 글씨
   f             기능마다 (면, 놓는 법, 설정). 놓는 법: card 그림 그대로 · stage 면 위에 아래가 잘린 휴대폰 · hang 위가 잘린 휴대폰
                 zoom 한 부분 크게(ar 비율, y 자리, z 배율, x) · bleed 화면 끝까지 · tilt 기운 휴대폰(hide 아래로 숨는 높이 ÷ 휴대폰 폭) · phone 휴대폰
+                stage와 hang은 show(보이는 높이 ÷ 휴대폰 폭)를 적으면 어느 폭에서나 그림의 같은 줄에서 끊긴다. ar만 쓰면 휴대폰과 PC가 다른 줄에서 끊겨 글자가 반 잘릴 수 있다
+                card와 받기 칸의 win에 ar을 적으면 창의 위쪽만 그 비율로 보인다
+  css           그 앱 페이지에만 붙는 꾸밈(폭에 따라 글자가 끝에 걸리는 곳을 옮길 때)
                 'y:es'처럼 적으면 그 언어만 그 값. 설정 d = 곁들이는 그림 [(파일, 자리)], bg = 구간 바탕 그림
                 곁들이는 그림은 화면 속 글을 가리지 않는 자리에만 둔다(글이 없는 가장자리나 화면 밖). 재는 프로그램은 그림 속 글을 못 본다
   get           (면, 그림, 모양) 마지막 받기 칸. 모양: foot 아래에 놓기 · pxl 아래에 작게(점 그림) · full 화면 끝까지 · shot 그림 자리에 화면 번호(그 언어 화면) · win 화면 번호, 가로 창 전체
@@ -82,6 +85,13 @@ HIDE = """.tilt .pic{margin-bottom:calc(-60px - var(--hide)*250px)}
 @media (min-width:820px){.tilt .pic{margin-bottom:calc(-104px - var(--hide)*330px)}}
 """
 
+# show를 적은 앱에만 붙는다(높이 = 위나 아래 여백 34px + 휴대폰 폭 70% x show)
+SHOW = '''[style*="--show"] .cut{aspect-ratio:auto;height:0;padding-bottom:calc(34px + var(--show)*70%)}
+'''
+# 가로 창을 글 없는 줄에서 끊는 앱에만 붙는다
+WINDOW = '''.card[style*="--ar"] .s{aspect-ratio:var(--ar);object-fit:cover;object-position:0 0}
+'''
+
 LOOK = {
  'hoegwan': dict(font='Pretendard', r=24, back=('court.webp', '--bw:clamp(560px,118vw,700px);--bx:-70px;--bb:-70px;--pw:760px;--pb:-330px'),
   light=dict(c0='#f2f4f8', c1='#ffffff', c2='#2450d6', c3='#d8f34a', i3='#14213d', h3='#2450d6', ink='#14213d', dim='#5d6680', acc='#2e5bff', pop='#d8f34a', panel='#dde5fb'),
@@ -98,11 +108,11 @@ LOOK = {
   light=dict(c0='#fcfcfd', c1='#eef4f0', c2='#0e6b45', c3='#ffd54a', i3='#16181b', h3='#0b5a39', ink='#16181b', dim='#5c636b', acc='#12874a', pop='#ffd54a', panel='#d5eadd'),
   dark=dict(c0='#101312', c1='#18211d', c2='#0e6b45', c3='#ffd54a', i3='#16181b', h3='#0b5a39', ink='#f2f4f3', dim='#a7b0ab', acc='#3fd08a', pop='#ffd54a', panel='#1f4633'),
   when=('b1', 'tiles', ['tasks.webp', 'past_entry.webp', 'history.webp']),
-  f=[('b0', 'stage', {}),
+  f=[('b0', 'stage', dict(show='1.397')),
      ('b2', 'zoom', dict(ar='1.16', y='28.1%')),
      ('b0', 'zoom', dict(ar='1.18', y='7%', d=[('staff.webp', 'width:76px;right:4px;bottom:-62px')])),
-     ('b1', 'tilt', {}),
-     ('b3', 'hang', dict(ar='.95')),
+     ('b1', 'tilt', dict(hide='.44')),
+     ('b3', 'hang', dict(show='1.289')),
      ('b0', 'phone', dict(left=1, d=[('alba.webp', 'width:min(130px,100% - 222px);right:-14px;bottom:-60px')]))],
   price='b1', faq='b0', get=('b3', 'owner.webp', 'foot')),
  'naru': dict(font='Galmuri11', r=10, back=None,
@@ -113,12 +123,12 @@ LOOK = {
      ('b3', 'bleed', dict(ar='.72', y='100%', d=[('macaw.webp', 'width:60px;right:22px;top:26px', 'px')])),
      ('b0', 'tilt', dict(d=[('fish1.webp', 'width:88px;left:-8px;top:-40px', 'px'), ('fish2.webp', 'width:88px;right:-20px;top:-16px', 'px')])),
      ('b2', 'card', dict(sm=1)),
-     ('b1', 'stage', {})],
-  price='b0', faq='b1', get=('b2', 'aitutaki.webp', 'full')),
+     ('b1', 'stage', {'show': '1.399', 'show:ko': '1.331', 'show:ja': '1.352'})],
+  price='b0', faq='b1', get=('b2', 'aitutaki.webp', 'full'), css='@media (min-width:820px) and (max-width:1023px){.bleed .s{object-position:50% 100%}}\n'),
  'muhanpalace': dict(font='Black Han Sans', r=8, back=None,
   dark=dict(c0='#17110f', c1='#251914', c2='#8a2318', c3='#f0a52c', i3='#23140a', h3='#7d1c10', ink='#f6ece0', dim='#c5b3a4', acc='#ffb02e', pop='#ffcf5c', panel='#3a261c'),
   when=('b1', 'tiles', ['fist.webp', 'room.webp', 'knuckle.webp'], dict(cls='px')),
-  f=[('b0', 'bleed', dict(ar='1.4', x='46%')), ('b1', 'card', {}), ('b2', 'zoom', dict(ar='1.45', x='58%', y='100%', z='1.2')), ('b0', 'bleed', dict(ar='1.7', x='48%')), ('b3', 'card', {}), ('b1', 'card', {})],
+  f=[('b0', 'bleed', {'ar': '1.4', 'x': '46%', 'x:es': '44%'}), ('b1', 'card', {}), ('b2', 'zoom', dict(ar='1.45', x='58%', y='100%', z='1.2')), ('b0', 'bleed', dict(ar='1.7', x='48%')), ('b3', 'card', {}), ('b1', 'card', {})],
   price='b0', faq='b1', get=('b2', 'palace.webp', 'full')),
  'cannon': dict(font='Noto Sans CJK Black', r=6, back=None,
   dark=dict(c0='#15191b', c1='#20282b', c2='#8f3f1b', c3='#3a4a26', i3='#f1f4e4', h3='#c5f04e', ink='#eef2f2', dim='#aab6b9', acc='#55d6e4', pop='#ffd05a', panel='#2e393d'),
@@ -128,19 +138,19 @@ LOOK = {
  'bagshot': dict(r=14, back=('bag.webp', '--bw:620px;--bb:-20px'),
   dark=dict(c0='#16162a', c1='#21213d', c2='#b3261e', c3='#f4eee2', i3='#20182a', h3='#b3261e', ink='#f4f1f7', dim='#b1adc4', acc='#ff6a5c', pop='#ffd75e', panel='#34345c'),
   when=('b0', 'fan', ['fox.webp', 'cats.webp', 'badger.webp']),
-  f=[('b1', 'stage', dict(ar='.86')), ('b2', 'zoom', dict(ar='.95', y='34%')), ('b0', 'hang', {}), ('b1', 'tilt', dict(r=1)), ('b3', 'zoom', dict(ar='.98', y='11%'))],
+  f=[('b1', 'stage', dict(show='1.498')), ('b2', 'zoom', dict(ar='.95', y='34%')), ('b0', 'hang', {}), ('b1', 'tilt', dict(r=1, hide='.4')), ('b3', 'zoom', dict(ar='.98', y='11%'))],
   price='b0', faq='b1', get=('b2', 'panda.webp', 'full')),
  'doughlab': dict(font='DoughLab Head', r=22, back='campagne.webp',
   light=dict(c0='#f6f1e6', c1='#fffaf0', c2='#96502f', c3='#efc99c', i3='#33211a', h3='#8a3f1f', ink='#2e211b', dim='#6f5d52', acc='#a4512f', pop='#ffd9a0', panel='#ecd9bf'),
   dark=dict(c0='#1b1512', c1='#28201b', c2='#96502f', c3='#efc99c', i3='#33211a', h3='#8a3f1f', ink='#f6eee3', dim='#c0ae9f', acc='#eba57d', pop='#ffd9a0', panel='#4a3527'),
   when=('b1', 'tiles', ['brioche.webp', 'crumb.webp', 'baguette.webp'], dict(photo=1)),
-  f=[('b0', 'stage', {}), ('b1', 'zoom', {'ar': '.76', 'ar:ko': '.8', 'y': '0%'}), ('b2', 'tilt', {}), ('b0', 'zoom', dict(ar='1.02', y='0%')), ('b3', 'stage', dict(ar='.86')), ('b1', 'zoom', dict(ar='1', y='0%')), ('b0', 'phone', {})],
+  f=[('b0', 'stage', {'show': '1.424', 'show:ko': '1.388'}), ('b1', 'zoom', {'ar': '.76', 'ar:ko': '.8', 'y': '0%'}), ('b2', 'tilt', {}), ('b0', 'zoom', dict(ar='1.02', y='0%')), ('b3', 'stage', dict(ar='.86')), ('b1', 'zoom', dict(ar='1', y='0%')), ('b0', 'phone', {})],
   price='b1', faq='b0', get=('b2', 'loaves.webp', 'full')),
  'sogak': dict(font='Gowun Dodum', r=16, back=('flame.webp', '--bw:990px;--bb:-198px'),
   dark=dict(c0='#0b0908', c1='#1a1310', c2='#b03b0c', c3='#efe4d6', i3='#2a1a12', h3='#b23c0c', ink='#f5ece4', dim='#b5a69b', acc='#ff7a3d', pop='#ffd9a8', panel='#33221a'),
   when=('b0', 'big', []),
-  f=[('b2', 'zoom', dict(ar='1.08', y='9%')), ('b0', 'zoom', dict(ar='.878', y='13.7%')), ('b3', 'tilt', {}), ('b1', 'stage', dict(ar='.8')), ('b0', 'hang', dict(ar='.82'))],
-  price='b1', faq='b0', get=('b2', 2, 'shot')),
+  f=[('b2', 'zoom', dict(ar='1.08', y='9%')), ('b0', 'zoom', dict(ar='.878', y='13.7%')), ('b3', 'tilt', dict(hide='.276')), ('b1', 'stage', dict(ar='.8')), ('b0', 'hang', {'show': '1.585', 'show:ko': '1.599'})],
+  price='b1', faq='b0', get=('b2', 2, 'shot'), css='.get .fr{margin-bottom:-206px}\n@media (min-width:820px){.get .fr{margin-bottom:-240px}}\n'),
  'amen': dict(font='Nanum Myeongjo', r=20, back=('hands.webp', '--bw:580px;--bb:54px', '#3a2e26', '#85530f'),
   light=dict(c0='#faf6ee', c1='#f0e8da', c2='#5a4a3f', c3='#d3dcc8', i3='#2f3527', h3='#5b4a1d', ink='#3a2e26', dim='#6d5f54', acc='#94692a', pop='#f0cf8a', panel='#dfd2bd'),
   dark=dict(c0='#1b1613', c1='#28211c', c2='#5a4a3f', c3='#d3dcc8', i3='#2f3527', h3='#5b4a1d', ink='#f4ecdf', dim='#bfb0a2', acc='#e6c07a', pop='#f0cf8a', panel='#4a3d33'),
@@ -161,8 +171,8 @@ LOOK = {
   light=dict(c0='#f7f3e9', c1='#fffdf6', c2='#4a3a22', c3='#e9bd6c', i3='#2b2117', h3='#6e3d08', ink='#2b2117', dim='#6e604f', acc='#9a5f10', pop='#f0c473', panel='#e8dcc4'),
   dark=dict(c0='#17130e', c1='#241d15', c2='#4a3a22', c3='#e9bd6c', i3='#2b2117', h3='#6e3d08', ink='#f5eddf', dim='#bcae9b', acc='#eab65c', pop='#f0c473', panel='#453623'),
   when=('b1', 'big', []),
-  f=[('b0', 'zoom', dict(ar='1.524', x='18.4%', y='74.1%', z='1.66')), ('b2', 'card', {}), ('b1', 'zoom', dict(ar='1.423', x='100%')), ('b3', 'card', {}), ('b0', 'bleed', {})],
-  price='b1', faq='b0', get=('b2', 3, 'win')),
+  f=[('b0', 'zoom', dict(ar='1.524', x='18.4%', y='74.1%', z='1.66')), ('b2', 'card', {}), ('b1', 'zoom', {'ar': '1.552', 'ar:ko': '1.715', 'ar:ja': '1.541', 'x': '100%', 'y': '0%', 'z': '1.071'}), ('b3', 'card', {'ar': '1.830', 'ar:ko': '1.669'}), ('b0', 'bleed', {'ar': '1.573', 'ar:ko': '1.649', 'ar:ja': '1.649', 'y': '0%'})],
+  price='b1', faq='b0', get=('b2', 3, 'win'), win_ar={'ar': '1.662', 'ar:ko': '1.836', 'ar:ja': '1.649'}),
  'dustler': dict(font='SUIT', r=20, back=None,
   light=dict(c0='#f3f6fb', c1='#ffffff', c2='#2a5cb0', c3='#c4ead3', i3='#152033', h3='#17633a', ink='#152033', dim='#5a667a', acc='#2a62c4', pop='#bdeccd', panel='#d5e2f8'),
   dark=dict(c0='#0d131d', c1='#182131', c2='#2a5cb0', c3='#c4ead3', i3='#152033', h3='#17633a', ink='#eef2f9', dim='#a5b0c2', acc='#82acf5', pop='#bdeccd', panel='#273a5c'),
