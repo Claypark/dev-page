@@ -460,7 +460,7 @@
     ],
     [
      "급여는 저절로 모여요",
-     "시급에 주휴수당과 연장, 야간 가산까지 더해 직원별 예상 급여를 보여 드려요. 급여표는 CSV 파일로 내려받아요."
+     "시급에 주휴수당과 연장, 야간 가산까지 더해 직원별 예상 급여를 보여 드려요. 급여표는 엑셀로 내려받아요."
     ],
     [
      "대타와 근무 변경도 앱에서",
@@ -514,7 +514,7 @@
     ],
     [
      "Pay adds itself up",
-     "Hourly pay plus weekly holiday, overtime and night rates under Korean rules, estimated per employee, with CSV export."
+     "Hourly pay plus weekly holiday, overtime and night rates under Korean rules, estimated per employee, with Excel export."
     ],
     [
      "Swaps and cover requests",
@@ -568,7 +568,7 @@
     ],
     [
      "El sueldo se calcula solo",
-     "Suma pago por hora, descanso semanal, horas extra y nocturnas según las reglas de Corea. Se exporta en CSV."
+     "Suma pago por hora, descanso semanal, horas extra y nocturnas según las reglas de Corea. Se exporta a Excel."
     ],
     [
      "Cambios y sustituciones",
@@ -622,7 +622,7 @@
     ],
     [
      "給与は自動で集計",
-     "時給に週休手当、残業、深夜の加算を韓国の決まりで足し、従業員ごとの見込みを出します。CSVでも保存できます。"
+     "時給に週休手当、残業、深夜の加算を韓国の決まりで足し、従業員ごとの見込みを出します。Excelでも保存できます。"
     ],
     [
      "交代の相談もアプリで",

@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """앱 소개 페이지 검사 — python3 go/build.py 뒤에 돌린다: python3 go/test_app_pages.py"""
 import os, re, sys
+from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bad, n = [], 0
+def text_at(f, way, show):
+    """똑바로 선 휴대폰이 끊기는 줄에 글자가 걸리나. 휴대폰 폭 320·390·PC 세 가지. 기운 휴대폰과 zoom은 못 보니 눈으로 본다"""
+    im = Image.open(ROOT + f).convert('L'); W, H = im.size
+    for w in (196, 245, 322):
+        c = (show * w - 5) / (w - 10) * W; y = round(c if way == 'stage' else H - c)
+        r = list(im.crop((W // 12, y, W - W // 12, y + 1)).getdata())
+        if max(abs(a - b) for a, b in zip(r, r[1:])) >= 40: return True
 HOLD = re.findall(r"'(\w+)'", re.search(r'^HOLD = (.*?)#', open(f'{ROOT}/go/build.py', encoding='utf-8').read(), re.M).group(1))
 for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', open(f'{ROOT}/sitemap.xml', encoding='utf-8').read()):
     n += 1; t = open(f'{ROOT}{u}index.html', encoding='utf-8').read(); i = u.split('/')[1]
@@ -21,6 +29,8 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     want = ['sheafapp.dev'] if i == 'sheaf' else ['play.google.com'] if i == 'ounwan' else ['play.google.com', 'apps.apple.com']
     for w in want: need(body.count(f'href="https://{w}') >= 2, f'{w} 버튼 빠짐')
     need(('ounwan.day' in body) == (u == '/ounwan/'), '오운완 웹 버튼은 한국어에만')
+    for way, show, f in re.findall(r'<div class="in feat (stage|hang)[^"]*" style="[^"]*--show:([\d.]+).*?<img class="s fr" src="([^"]+)"', body): need(not text_at(f, way, float(show)), f'화면 글자가 끝에 걸림 {f}')
+    need(i != 'dandori' or 'CSV' not in t, '급여표는 엑셀로 내보낸다')
     need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
     need(i != 'dandori' or not re.search(r'직원 3명|three employees|tres empleados|従業員3人', t), '단도리 무료는 사장까지 3명')
     need(not u.endswith('/ja/') or '<wbr>' in body.split('</h1>')[0], '일본어 큰 제목에 끊을 자리가 없음')
