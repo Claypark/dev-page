@@ -2773,7 +2773,7 @@
    "when": [
     "누구에게도 말 못 한 일이 있을 때",
     "잠이 안 와서 마음이 복잡할 때",
-    "다른 사람은 어떻게 버티는지 궁금할 때"
+    "하루 뒤엔 사라졌으면 하는 말이 있을 때"
    ],
    "f": [
     [
@@ -2781,7 +2781,7 @@
      "하고 싶은 말을 적고 외치면 글자가 바람에 흩어져요. 누가 썼는지 표시되지 않아요."
     ],
     [
-     "누군가의 외침을 엿듣기",
+     "외침 엿듣기",
      "한 장씩 넘기며 읽어요. 댓글은 없고, 안아 줄게요나 나도 그래요 같은 짧은 공감만 남겨요."
     ],
     [
@@ -2790,7 +2790,7 @@
     ],
     [
      "공감만큼 자라는 떡잎",
-     "내 외침이 받은 공감만큼 떡잎이 자라요. 누군가 들었다는 뜻이에요."
+     "내 외침이 받은 공감만큼 떡잎이 자라요."
     ],
     [
      "하루 뒤엔 바람처럼",
@@ -2818,12 +2818,12 @@
   },
   "en": {
    "tag": "Say it anonymously. It is gone in a day.",
-   "d": "Bamboo Forest is an anonymous app for things you can’t say out loud. No sign-up. Shouts disappear after 24 hours, buried notes are never stored, and people answer with reactions, not comments.",
+   "d": "Bamboo Forest is an anonymous app for things you can’t say out loud. No sign-up. Shouts disappear after 24 hours, buried notes are never stored, and there are reactions, not comments.",
    "lead": "Some things can’t be told to people you know. Shout them into the forest or bury them, and feel a little lighter.",
    "when": [
     "When there is something you have told no one",
     "When your mind won’t let you sleep",
-    "When you wonder how others get through it"
+    "When you want your words gone by tomorrow"
    ],
    "f": [
     [
@@ -2831,7 +2831,7 @@
      "Write it, shout it, and watch the words scatter in the wind. No name is attached."
     ],
     [
-     "Overhear someone else",
+     "Overhear a shout",
      "Read one shout at a time. There are no comments, only short reactions such as a hug or me too."
     ],
     [
@@ -2839,8 +2839,8 @@
      "Write what you don’t want anyone to see and bury it. It is not saved in the app or on a server."
     ],
     [
-     "A sprout that grows with kindness",
-     "Your sprout grows with every reaction you receive. It means someone heard you."
+     "A sprout that grows with reactions",
+     "Your sprout grows with every reaction you receive."
     ],
     [
      "Gone like the wind",
@@ -2873,7 +2873,7 @@
    "when": [
     "Cuando hay algo que no has contado a nadie",
     "Cuando la cabeza no te deja dormir",
-    "Cuando te preguntas cómo lo llevan los demás"
+    "Cuando quieres que mañana tus palabras ya no estén"
    ],
    "f": [
     [
@@ -2881,7 +2881,7 @@
      "Escríbelo, grítalo y mira cómo las palabras se van con el viento. No aparece ningún nombre."
     ],
     [
-     "Escucha a otra persona",
+     "Escucha un grito",
      "Lee los gritos de uno en uno. No hay comentarios, solo reacciones cortas como un abrazo."
     ],
     [
@@ -2890,7 +2890,7 @@
     ],
     [
      "Un brote que crece",
-     "Tu brote crece con cada reacción que recibes. Alguien te escuchó."
+     "Tu brote crece con cada reacción que recibes."
     ],
     [
      "Se va con el viento",
@@ -2923,7 +2923,7 @@
    "when": [
     "誰にも言えなかったことがあるときに",
     "眠れず考えごとが止まらないときに",
-    "ほかの人はどうしているのか知りたいときに"
+    "明日には消えてほしい言葉があるときに"
    ],
    "f": [
     [
@@ -2931,7 +2931,7 @@
      "書いて叫ぶと、文字が風に散っていきます。誰が書いたかは表示されません。"
     ],
     [
-     "誰かの叫びに耳を傾ける",
+     "叫びに耳を傾ける",
      "1枚ずつめくって読みます。コメントはなく、短い共感だけを残せます。"
     ],
     [
@@ -2940,7 +2940,7 @@
     ],
     [
      "共感で育つ双葉",
-     "もらった共感の分だけ双葉が育ちます。誰かが聞いてくれたしるしです。"
+     "もらった共感の分だけ双葉が育ちます。"
     ],
     [
      "1日たてば風のように",

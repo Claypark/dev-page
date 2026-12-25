@@ -11,6 +11,7 @@ def text_at(f, way, show):
         c = (show * w - 5) / (w - 10) * W; y = round(c if way == 'stage' else H - c)
         r = list(im.crop((W // 12, y, W - W // 12, y + 1)).getdata())
         if max(abs(a - b) for a, b in zip(r, r[1:])) >= 40: return True
+HEARD = re.compile(r'누군가 들었|누군가의 외침|누군가 엿듣|heard you|people answer|someone may overhear|te escuchó|a otra persona|alguien podrá escuch|誰かが聞いて|誰かの叫び')
 HOLD = re.findall(r"'(\w+)'", re.search(r'^HOLD = (.*?)#', open(f'{ROOT}/go/build.py', encoding='utf-8').read(), re.M).group(1))
 for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', open(f'{ROOT}/sitemap.xml', encoding='utf-8').read()):
     n += 1; t = open(f'{ROOT}{u}index.html', encoding='utf-8').read(); i = u.split('/')[1]
@@ -34,7 +35,9 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
     need(i != 'dandori' or not re.search(r'직원 3명|three employees|tres empleados|従業員3人', t), '단도리 무료는 사장까지 3명')
     need(i != 'sogak' or not re.search(r'휴대폰에만|only on your phone|stays on your phone|solo en el teléfono|se quedan en tu teléfono|端末だけに', t), '소각은 사용 기록과 알림 주소를 보낸다')
+    need(i != 'jukforest' or not HEARD.search(re.sub('<wbr>', '', t)), '대나무숲 공감에는 자동도 있어 누가 들어 줬다고 쓰지 않는다')
     need(not u.endswith('/ja/') or '<wbr>' in body.split('</h1>')[0], '일본어 큰 제목에 끊을 자리가 없음')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
+if HEARD.search(open(f'{ROOT}/index.html', encoding='utf-8').read()): bad.append('앱 목록의 대나무숲 글이 누가 들어 줬다고 말함')
 if n != 60: bad.append(f'쪽수 {n}')
 print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))
