@@ -86,7 +86,7 @@ LOOK = {
   when=('b1', 'tiles', ['tasks.webp', 'past_entry.webp', 'history.webp']),
   f=[('b0', 'stage', {}),
      ('b2', 'zoom', dict(ar='.98', y='32%')),
-     ('b0', 'zoom', dict(ar='1.18', y='7%', d=[('staff.webp', 'width:84px;right:-10px;bottom:-46px')])),
+     ('b0', 'zoom', dict(ar='1.18', y='7%', d=[('staff.webp', 'width:76px;right:4px;bottom:-62px')])),
      ('b1', 'tilt', {}),
      ('b3', 'hang', dict(ar='.95')),
      ('b0', 'phone', dict(left=1, d=[('alba.webp', 'width:130px;right:-14px;bottom:-60px')]))],
