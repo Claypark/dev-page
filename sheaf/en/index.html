@@ -27,7 +27,7 @@
 :root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
 @media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
+body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja){word-break:keep-all} h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
 .art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}

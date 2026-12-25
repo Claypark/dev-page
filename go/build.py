@@ -118,7 +118,7 @@ PAGE = """<!doctype html>
 <header{art_cls} style="--h:{hue}">{art}
 <nav><a class="home" href="{home}"><img src="{logo}" alt="" width="24" height="24">CLPAK</a><span class="lng">{lnav}</span></nav>
 <section class="hero {kind}">
-<div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{tagline}</h1>
+<div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{title}</h1>
 <p class="lead">{lead}</p>
 {links}</div>
 <div class="show"><video muted loop playsinline preload="none" width="{vw}" height="{vh}" poster="{poster}" src="{video}" aria-label="{name}"></video><button type="button" class="pp" aria-label="{pause}"></button></div>
@@ -143,7 +143,7 @@ CSS = """
 :root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
 @media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
+body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja){word-break:keep-all} h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
 .art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
@@ -203,6 +203,9 @@ HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru'
        'sogak': '#1b1412', 'dustler': '#2a5cb0', 'amen': '#5a4a3f', 'ounwan': '#2b1846', 'ipsomun': '#7a2f14', 'jukforest': '#12382a', 'sheaf': '#4a3a22'}
 WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
 ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
+
+# 사파리는 일본어를 낱말 가운데서 끊는다(auto-phrase 없음). 큰 제목만 조사 뒤와 긴 가타카나 앞에서 끊게 한다
+JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
 
 HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
@@ -278,7 +281,7 @@ for i in made:
             meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
         art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
-        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), desc=esc(desc), url=url, alts=alts, css=CSS, logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/icon.webp', 112), js=JS % {'id': i, 'lang': l, 'more': more},
+        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=JA_BREAK.sub("<wbr>", esc(tag)) if l == "ja" else esc(tag), desc=esc(desc), url=url, alts=alts, css=CSS, logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/icon.webp', 112), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
                           hue=HUE[i], art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
                           h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{esc(w)}</li>' for w in x['when']), feats=feats,
