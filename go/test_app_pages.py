@@ -3,8 +3,12 @@
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bad, n = [], 0
+HOLD = re.findall(r"'(\w+)'", re.search(r'^HOLD = (.*?)#', open(f'{ROOT}/go/build.py', encoding='utf-8').read(), re.M).group(1))
 for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', open(f'{ROOT}/sitemap.xml', encoding='utf-8').read()):
     n += 1; t = open(f'{ROOT}{u}index.html', encoding='utf-8').read(); i = u.split('/')[1]
+    if i in HOLD:
+        if '/pages/' in t: bad.append(f'{u} 미루기로 한 앱인데 새 쪽이 들어 있음')
+        continue
     body = t.split('<body>')[1]
     shots = re.findall(r'<div class="feat">.*?<img src="(/[^"]+)"', body, re.S)
     files = shots + re.findall(r'(?:poster|src)="(/[^"]+\.(?:mp4|webp))"', body)
@@ -16,6 +20,7 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     want = ['sheafapp.dev'] if i == 'sheaf' else ['play.google.com'] if i == 'ounwan' else ['play.google.com', 'apps.apple.com']
     for w in want: need(body.count(f'href="https://{w}') >= 2, f'{w} 버튼 빠짐')
     need(('ounwan.day' in body) == (u == '/ounwan/'), '오운완 웹 버튼은 한국어에만')
+    need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if n != 60: bad.append(f'쪽수 {n}')
-print('\n'.join(bad) or f'{n}쪽 모두 통과'); sys.exit(bool(bad))
+print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))

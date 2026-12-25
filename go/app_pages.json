@@ -1310,7 +1310,7 @@
  "bagshot": {
   "ko": {
    "tag": "미운 사진을 붙이고 때리는 샌드백 게임",
-   "d": "사진 한 장을 샌드백에 붙이고 글러브, 방망이, 몽둥이로 때리는 스트레스 해소 게임 백샷이에요. 때릴수록 사진이 구겨지고 콤보가 쌓여요. 사진은 휴대폰 밖으로 나가지 않아요.",
+   "d": "사진 한 장을 샌드백에 붙이고 글러브, 방망이, 몽둥이로 때리는 스트레스 해소 게임 백샷이에요. 때릴수록 사진이 구겨지고 콤보가 쌓여요. 고른 사진은 우리 서버로 보내지 않아요.",
    "lead": "오늘 유난히 얄미웠던 그 얼굴. 샌드백에 붙이고 속이 풀릴 때까지 두들겨요.",
    "when": [
     "퇴근길에 화가 안 가라앉을 때",
@@ -1344,8 +1344,8 @@
    ],
    "faq": [
     [
-     "올린 사진은 어디에 저장되나요?",
-     "저장하지 않아요. 사진은 휴대폰 안에서만 쓰이고 앱을 끄면 사라져요."
+     "고른 사진은 어디로 가나요?",
+     "우리 서버로는 보내지 않아요. 때린 결과를 저장하면 사진이 든 그림이 사진첩에 남고, 공유하면 받는 사람도 그 사진을 봐요."
     ],
     [
      "순위에 사진이 보이나요?",
@@ -1359,7 +1359,7 @@
   },
   "en": {
    "tag": "Put a photo on the bag and punch the stress out",
-   "d": "Bagshot is a stress relief punching game. Stick a photo on the bag and hit it with a glove, a bat or a club as it crumples and combos build. Your photo never leaves your phone.",
+   "d": "Bagshot is a stress relief punching game. Stick a photo on the bag and hit it with a glove, a bat or a stick as it crumples and combos build. We never upload your photo to our servers.",
    "lead": "That face that ruined your day? Tape it to the bag and hit until you feel better.",
    "when": [
     "When you are still angry on the way home",
@@ -1377,7 +1377,7 @@
     ],
     [
      "Three weapons",
-     "A quick glove, a heavy bat, a wooden club. Each one sounds and lands differently."
+     "A quick glove, a heavy bat, a wooden stick. Each one sounds and lands differently."
     ],
     [
      "49 achievements",
@@ -1393,8 +1393,8 @@
    ],
    "faq": [
     [
-     "Where is my photo stored?",
-     "Nowhere. It is used on your phone only and is gone when you close the app."
+     "Where does my photo go?",
+     "Not to our servers. If you save a result, an image with the photo in it goes to your album. If you share it, the person you send it to sees the photo."
     ],
     [
      "Do others see my photo in the ranking?",
@@ -1408,7 +1408,7 @@
   },
   "es": {
    "tag": "Pega una foto en el saco y suelta el estrés",
-   "d": "Bagshot es un juego de golpes para quitarse el estrés. Pega una foto en el saco y dale con el guante, el bate o el palo mientras se arruga. La foto nunca sale de tu teléfono.",
+   "d": "Bagshot es un juego de golpes para quitarse el estrés. Pega una foto en el saco y dale con el guante, el bate o el palo mientras se arruga. No subimos tu foto a nuestros servidores.",
    "lead": "¿Esa cara te arruinó el día? Pégala en el saco y golpea hasta sentirte mejor.",
    "when": [
     "Cuando vuelves a casa todavía enfadado",
@@ -1442,8 +1442,8 @@
    ],
    "faq": [
     [
-     "¿Dónde se guarda mi foto?",
-     "En ningún sitio. Solo se usa en tu teléfono y desaparece al cerrar la app."
+     "¿A dónde va mi foto?",
+     "A nuestros servidores, no. Si guardas el resultado, queda en tu álbum una imagen con la foto. Si lo compartes, quien lo reciba verá la foto."
     ],
     [
      "¿Se ve mi foto en la clasificación?",
@@ -1457,7 +1457,7 @@
   },
   "ja": {
    "tag": "写真を貼って叩くストレス解消サンドバッグ",
-   "d": "写真をサンドバッグに貼り、グローブ、バット、こん棒で叩くストレス解消ゲーム、Bagshot。叩くほど写真がくしゃくしゃになり、コンボがたまります。写真は端末の外に出ません。アプリは英語表示です。",
+   "d": "写真をサンドバッグに貼り、グローブ、バット、棒で叩くストレス解消ゲーム、Bagshot。叩くほど写真がくしゃくしゃになり、コンボがたまります。写真を当社のサーバーに送ることはありません。アプリは英語表示です。",
    "lead": "今日いちばん腹が立ったあの顔。サンドバッグに貼って、すっきりするまで叩きます。",
    "when": [
     "帰り道でも怒りが収まらないときに",
@@ -1475,7 +1475,7 @@
     ],
     [
      "武器は3種類",
-     "素早いグローブ、重いバット、木のこん棒。音も手ごたえも違います。"
+     "素早いグローブ、重いバット、木の棒。音も手ごたえも違います。"
     ],
     [
      "49個の実績",
@@ -1491,8 +1491,8 @@
    ],
    "faq": [
     [
-     "写真はどこに保存されますか？",
-     "保存しません。端末の中だけで使い、アプリを閉じると消えます。"
+     "選んだ写真はどこへ行きますか？",
+     "当社のサーバーには送りません。結果を保存すると、写真入りの画像がアルバムに残ります。共有すると、受け取った人にも写真が見えます。"
     ],
     [
      "ランキングに写真は出ますか？",
