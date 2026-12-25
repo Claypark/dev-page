@@ -1,143 +1,3172 @@
 {
-  "_heading": { "ko": "주요 기능", "en": "Features", "es": "Funciones", "ja": "主な機能" },
-  "chonchon": {
-    "ko": { "tags": ["가족앱", "가족도", "호칭", "촌수", "가족사진", "제사", "형제회비"],
-      "features": ["사람을 누르면 내가 부르는 말과 나를 부르는 말이 바로 나와요", "글·사진·영상은 볼 사람을 골라 가족끼리만 봐요", "음력 생신과 제사를 달력에 넣어 두면 미리 알려 드려요", "회비를 누가 냈는지, 어디에 썼는지 장부로 남아요"] },
-    "en": { "tags": ["family app", "family tree", "relationship terms", "family photos", "family calendar"],
-      "features": ["Tap anyone to see how you call each other", "Choose who sees each post, photo and video", "Reminders for birthdays and memorial days, lunar dates included", "A shared record of family dues and spending"] },
-    "es": { "tags": ["app familiar", "árbol genealógico", "parentesco", "fotos familiares", "calendario familiar"],
-      "features": ["Toca a alguien para ver cómo se llaman entre ustedes", "Elige quién ve cada publicación, foto y video", "Avisos de cumpleaños y aniversarios, también en calendario lunar", "Registro compartido de cuotas y gastos familiares"] },
-    "ja": { "tags": ["家族アプリ", "家系図", "続柄", "家族写真", "家族カレンダー"],
-      "features": ["タップするだけで互いの呼び方がわかります", "投稿・写真・動画は見せる家族を選べます", "誕生日や法事を旧暦でもお知らせ", "家族の会費と支出を帳簿で共有"] }
+ "chonchon": {
+  "ko": {
+   "tag": "가족도와 소식, 회비를 한곳에 모으는 가족 앱",
+   "d": "가족을 누르면 호칭이 바로 나오는 가족도, 가족끼리만 보는 소식과 사진, 음력 생신과 제사 알림, 형제 회비 장부까지 담은 가족 앱 촌촌이에요. 아이폰과 안드로이드에서 받아요.",
+   "lead": "명절에 뭐라고 부를지 헷갈릴 때, 단톡방에 묻힌 사진을 찾을 때, 이번 달 회비를 누가 냈는지 궁금할 때 열어요.",
+   "when": [
+    "처가나 시가에 처음 인사 가기 전에 호칭을 확인할 때",
+    "부모님 생신과 제사가 음력이라 해마다 날짜를 다시 찾을 때",
+    "형제끼리 모은 돈을 누가 냈고 어디에 썼는지 남겨 둘 때"
+   ],
+   "f": [
+    [
+     "나를 가운데 둔 가족도",
+     "부모님, 형제, 배우자, 자녀부터 큰아버지, 사촌, 처남까지 넣어요. 사람이 많아져도 겹치지 않게 자리를 잡고, 친가나 외가, 처가만 골라 볼 수 있어요."
+    ],
+    [
+     "누르면 호칭이 바로",
+     "사람을 누르면 내가 부르는 말과 나를 부르는 말이 함께 나와요. 우리 집에서만 쓰는 말이 따로 있으면 그 말로 바꿔 둬요."
+    ],
+    [
+     "가족끼리만 보는 소식",
+     "글과 사진, 1분까지의 영상을 올릴 때 볼 사람을 직접 골라요. 처가에만, 우리 집에만 올릴 수 있어요."
+    ],
+    [
+     "음력 생신과 제사도 미리",
+     "음력 생일과 기일, 결혼기념일을 넣어 두면 올해 날짜로 달력에 보이고 미리 알려 드려요. 가족 식사는 누가 오는지도 물어봐요."
+    ],
+    [
+     "회비는 장부로",
+     "이번 달에 누가 냈는지, 지금 얼마가 남았는지, 어디에 썼는지 한 화면에 남아요. 돈을 대신 보내거나 맡아 두지는 않아요."
+    ],
+    [
+     "사진은 사람별로",
+     "사진 속 사람을 표시해 두면 부모님 사진, 조카 사진을 따로 모아 볼 수 있어요."
+    ]
+   ],
+   "price": [
+    "가족도와 호칭, 부모님과 형제, 자녀와 연결하는 것은 무료예요.",
+    "배우자나 처가, 시가의 계정과 연결하려면 가족 플러스가 필요해요. 월 8,800원 또는 연 77,000원이고 처음 구독하면 한 달은 무료예요. 한 명이 구독하면 배우자와 자녀도 함께 써요."
+   ],
+   "faq": [
+    [
+     "가족이 모두 가입해야 하나요?",
+     "아니요. 혼자 가족도를 만들고 호칭을 보는 데는 나만 있으면 돼요. 소식을 나누고 싶은 가족에게만 초대 링크를 보내요."
+    ],
+    [
+     "가입 전에 볼 수 있나요?",
+     "네. 예시 가족으로 둘러보기를 할 수 있어요. 마음에 들면 카카오, 네이버, 구글, 애플 계정으로 시작해요."
+    ],
+    [
+     "회비를 앱으로 보내나요?",
+     "아니요. 촌촌은 누가 냈는지 적어 두는 장부예요. 돈은 쓰시던 은행 앱으로 보내요."
+    ]
+   ]
   },
-  "muhanpalace": {
-    "ko": { "tags": ["벨트스크롤", "횡스크롤액션", "오락실게임", "도트게임", "콤보액션", "보스전"],
-      "features": ["좌우·안팎으로 움직이며 적을 띄우고 이어 치는 오락실식 벨트스크롤 액션", "헬스장에서 배운 기술을 버튼에 끼워 나만의 콤보를 만들어요", "층마다 다른 풍경과 함정, 저마다 다른 두목", "짓다 만 아파트 꼭대기 펜트하우스까지 올라가는 이야기"] },
-    "en": { "tags": ["beat 'em up", "belt-scroll action", "arcade brawler", "pixel art game", "combo action", "boss fights"],
-      "features": ["Arcade-style belt-scroll action: move in every direction, launch enemies and juggle them in the air", "Learn moves at the gym and slot them into buttons to build your own combos", "Every floor brings new scenery, new traps and a new boss", "Fight your way to the penthouse of an apartment tower left half-built for ten years"] },
-    "es": { "tags": ["beat 'em up", "acción arcade", "juego de peleas", "pixel art", "combos", "jefes"],
-      "features": ["Acción beat 'em up al estilo arcade: muévete en todas direcciones, lanza enemigos y encadena golpes en el aire", "Aprende técnicas en el gimnasio y asígnalas a los botones para crear tus propios combos", "Cada piso trae paisajes, trampas y jefes distintos", "Abre camino hasta el ático de un edificio que lleva diez años a medio construir"] },
-    "ja": { "tags": ["ベルトスクロール", "ベルスクアクション", "アーケード", "ドット絵ゲーム", "コンボ", "ボス戦"],
-      "features": ["奥行きも使って動き、敵を浮かせて追撃するアーケード風ベルトスクロールアクション", "ジムで覚えた技をボタンにセットして自分だけのコンボを作れます", "フロアごとに変わる景色と罠、個性的なボス", "10年間建設が止まったマンションの最上階ペントハウスを目指す物語"] }
+  "en": {
+   "tag": "A private family app with a family tree, posts and shared dues",
+   "d": "Chonchon is a private family app: a family tree that shows how you call each other, posts only your family sees, birthday and memorial day reminders, and a ledger for family dues. For iPhone and Android.",
+   "lead": "Open it when you forget how someone is related to you, when a family photo is buried in the group chat, or when nobody remembers who paid this month.",
+   "when": [
+    "Before meeting your partner’s relatives for the first time",
+    "When family birthdays or memorial days follow the lunar calendar",
+    "When siblings put money together and want a clear record"
+   ],
+   "f": [
+    [
+     "A family tree with you in the middle",
+     "Add parents, siblings, partner and children, then aunts, uncles, cousins and in-laws. The tree arranges itself, and you can view just one side of the family."
+    ],
+    [
+     "Tap a person, see the relation",
+     "You see what they are to you and what you are to them. If your family uses its own name for someone, change it."
+    ],
+    [
+     "Posts that stay in the family",
+     "Share text, photos and videos up to one minute, and pick who sees each one."
+    ],
+    [
+     "Birthdays and memorial days, on time",
+     "Dates can follow the solar or lunar calendar. They land on this year’s calendar and you get a reminder ahead of time."
+    ],
+    [
+     "A ledger for shared dues",
+     "See who has paid this month, how much is left and what it was spent on. The app keeps the record and never holds or moves money."
+    ],
+    [
+     "Photos sorted by person",
+     "Tag the people in a photo, then browse everything with your mom or your niece in it."
+    ]
+   ],
+   "price": [
+    "The family tree, relationship names and connecting with parents, siblings and children are free.",
+    "Connecting accounts with your spouse or in-laws needs Family Plus, billed monthly or yearly with the first month free for new subscribers. One subscription also covers your spouse and children. Your store shows the price for your country."
+   ],
+   "faq": [
+    [
+     "Does everyone in my family need to join?",
+     "No. You can build the tree and look up relations on your own, then invite only the people you want to share posts with."
+    ],
+    [
+     "Can I try it before signing up?",
+     "Yes. A sample family lets you look around first. When you are ready, sign in with Google or Apple."
+    ],
+    [
+     "Does the app move money?",
+     "No. It is a ledger. You send money the way you already do."
+    ]
+   ]
   },
-  "hoegwan": {
-    "ko": { "tags": ["테니스레슨", "레슨장관리", "회원관리앱", "레슨시간표", "출석부", "코치앱"],
-      "features": ["영업시간·코치 일정·코트 빈자리를 따져서 새 회원이 들어갈 시간을 찾아 줘요", "출석 체크, 남은 횟수, 보강 날짜까지 한곳에서", "수강 연장과 못 받은 레슨비 정리", "회원은 설치하지 않아도 돼요. 코치만 쓰면 돼요"] },
-    "en": { "tags": ["tennis lessons", "lesson scheduling", "member management", "coach app", "attendance tracker"],
-      "features": ["Finds open slots for new members by checking business hours, coach schedules and free courts", "Attendance, remaining sessions and make-up lessons in one place", "Track renewals and unpaid lesson fees", "Members don't need to install anything — only coaches use the app"] },
-    "es": { "tags": ["clases de tenis", "gestión de alumnos", "horario de clases", "app para entrenadores", "control de asistencia"],
-      "features": ["Encuentra horarios para nuevos alumnos según el horario del club, la agenda de los entrenadores y las pistas libres", "Asistencia, clases restantes y recuperaciones en un solo lugar", "Renovaciones y cuotas pendientes bajo control", "Los alumnos no necesitan instalar nada: solo lo usan los entrenadores"] },
-    "ja": { "tags": ["テニスレッスン", "スクール管理", "会員管理アプリ", "レッスン予定表", "出欠管理"],
-      "features": ["営業時間・コーチの予定・空きコートから新しい会員が入れる時間を探します", "出欠、残り回数、振替日まで一か所で管理", "受講延長と未払いレッスン料の整理", "会員はアプリ不要。コーチだけが使えばOK"] }
+  "es": {
+   "tag": "App privada para la familia: árbol, noticias y cuentas en común",
+   "d": "Chonchon es una app privada para tu familia: árbol que muestra el parentesco, publicaciones que solo ve la familia, avisos de cumpleaños y aniversarios y un registro de las cuotas. Para iPhone y Android.",
+   "lead": "Ábrela cuando no recuerdas qué parentesco tienes con alguien, cuando una foto se pierde en el chat o cuando nadie sabe quién pagó este mes.",
+   "when": [
+    "Antes de conocer a la familia de tu pareja",
+    "Para no olvidar cumpleaños ni aniversarios familiares",
+    "Cuando los hermanos ponen dinero en común y quieren cuentas claras"
+   ],
+   "f": [
+    [
+     "Un árbol contigo en el centro",
+     "Añade a padres, hermanos, pareja e hijos, y después a tíos, primos y familia política. El árbol se ordena solo y puedes ver solo una rama."
+    ],
+    [
+     "Toca a alguien y verás el parentesco",
+     "Aparece qué es esa persona para ti y qué eres tú para ella. Si en casa le llaman de otra forma, puedes cambiarlo."
+    ],
+    [
+     "Noticias que se quedan en familia",
+     "Comparte textos, fotos y videos de hasta un minuto y elige quién ve cada publicación."
+    ],
+    [
+     "Cumpleaños y aniversarios a tiempo",
+     "Las fechas pueden seguir el calendario solar o el lunar. Aparecen en el calendario de este año y recibes un aviso antes."
+    ],
+    [
+     "Las cuotas, en un registro",
+     "Mira quién ha pagado este mes, cuánto queda y en qué se gastó. La app solo lleva el registro: no guarda ni envía dinero."
+    ],
+    [
+     "Fotos por persona",
+     "Etiqueta a quien sale en la foto y luego mira todas las de tu madre o tu sobrino."
+    ]
+   ],
+   "price": [
+    "El árbol, los parentescos y la conexión con padres, hermanos e hijos son gratis.",
+    "Para conectar tu cuenta con la de tu pareja o tu familia política necesitas Familia Plus, mensual o anual, con el primer mes gratis para nuevos suscriptores. Una suscripción incluye también a tu pareja e hijos. La tienda muestra el precio de tu país."
+   ],
+   "faq": [
+    [
+     "¿Tiene que registrarse toda la familia?",
+     "No. Puedes crear el árbol y consultar parentescos por tu cuenta e invitar solo a quien quieras."
+    ],
+    [
+     "¿Puedo probarla antes de registrarme?",
+     "Sí. Hay una familia de ejemplo para echar un vistazo. Después entras con Google o Apple."
+    ],
+    [
+     "¿La app mueve dinero?",
+     "No. Es un registro. El dinero lo envías como siempre."
+    ]
+   ]
   },
-  "cannon": {
-    "ko": { "tags": ["타워디펜스", "로그라이크", "뱀서류", "픽셀게임", "오프라인게임", "디펜스게임"],
-      "features": ["조준점을 끌어 주포를 겨누고, 붙인 파츠는 알아서 쏴요", "레벨업마다 셋 중 하나를 골라서 판마다 빌드가 달라져요", "파츠 30종 이상, 속성 시너지 15종 이상, 보스 39종 이상", "인터넷 없이 오프라인으로 즐겨요"] },
-    "en": { "tags": ["tower defense", "roguelike", "survivor-like", "pixel game", "offline game"],
-      "features": ["Drag to aim your main cannon while attached parts fire on their own", "Pick one of three upgrades every level — every run is a different build", "30+ parts, 15+ element synergies and 39+ bosses", "Plays fully offline"] },
-    "es": { "tags": ["tower defense", "roguelike", "estilo survivors", "juego pixel", "juego sin conexión"],
-      "features": ["Arrastra para apuntar el cañón principal; las piezas acopladas disparan solas", "Elige una de tres mejoras en cada nivel: cada partida es una build distinta", "Más de 30 piezas, 15 sinergias de elementos y 39 jefes", "Se juega sin conexión"] },
-    "ja": { "tags": ["タワーディフェンス", "ローグライク", "ヴァンサバ系", "ドット絵ゲーム", "オフラインゲーム"],
-      "features": ["照準をドラッグして主砲を狙い、付けたパーツは自動で攻撃", "レベルアップごとに3択、毎回違うビルドに", "パーツ30種以上、属性シナジー15種以上、ボス39種以上", "オフラインで遊べます"] }
-  },
-  "dandori": {
-    "ko": { "tags": ["매장관리", "오픈마감체크리스트", "근무표", "출퇴근기록", "알바관리", "재고관리"],
-      "features": ["시간대별 할 일을 오늘 근무자에게 자동으로 배정하고, 사진 인증·관리자 더블체크까지", "근무표를 짜면 매주 반복되고, 근무 변경·휴가는 요청과 승인으로", "매장 Wi-Fi·위치로 출퇴근을 확인하고, 연장·주휴까지 정산을 자동으로 계산해요", "재고 실사와 발주를 날짜별 표로"] },
-    "en": { "tags": ["store management", "opening and closing checklist", "staff schedule", "time clock", "inventory"],
-      "features": ["Assigns each shift's tasks to whoever works today, with photo proof and manager double-checks", "Build a schedule once and it repeats weekly; shift swaps and time off go through requests and approvals", "Verifies clock-ins by store Wi-Fi or location and calculates pay, overtime included", "Stock counts and orders in a simple dated table"] },
-    "es": { "tags": ["gestión de tiendas", "checklist de apertura y cierre", "horarios de personal", "control horario", "inventario"],
-      "features": ["Asigna las tareas de cada turno a quien trabaja hoy, con foto de comprobación y doble revisión del encargado", "El horario se repite cada semana; cambios y permisos se piden y se aprueban", "Verifica fichajes por Wi-Fi o ubicación de la tienda y calcula el pago, horas extra incluidas", "Recuentos de stock y pedidos en una tabla por fechas"] },
-    "ja": { "tags": ["店舗管理", "開店閉店チェックリスト", "シフト表", "勤怠管理", "在庫管理"],
-      "features": ["時間帯ごとの作業を今日の出勤者に自動で割り当て、写真確認や管理者のダブルチェックも", "シフトは一度作れば毎週くり返し、交代や休みは申請と承認で", "店舗のWi-Fiや位置で出退勤を確認し、残業を含む給与を自動計算", "在庫の棚卸しと発注を日付ごとの表で"] }
-  },
-  "naru": {
-    "ko": { "tags": ["낚시게임", "힐링게임", "물멍", "픽셀아트", "물고기도감", "방치형"],
-      "features": ["찌를 띄우고 입질을 기다리는 잔잔한 낚시", "한국 호수, 노르웨이 피요르드, 심연 동굴, 남태평양 아이투타키까지 네 곳의 낚시터", "계절과 날씨에 따라 다른 물고기, 도감 채우기", "수조를 꾸미고 통발로 잡은 물고기를 받아요"] },
-    "en": { "tags": ["fishing game", "cozy game", "relaxing game", "pixel art", "fish collection", "idle game"],
-      "features": ["Calm fishing: cast your float and wait for a bite", "Four fishing spots — a Korean lake, a Norwegian fjord, an abyssal cave and Aitutaki in the South Pacific", "Different fish by season and weather; fill your fish encyclopedia", "Decorate your aquarium and collect fish from your traps"] },
-    "es": { "tags": ["juego de pesca", "juego relajante", "cozy game", "pixel art", "colección de peces", "juego idle"],
-      "features": ["Pesca tranquila: lanza el flotador y espera a que piquen", "Cuatro lugares de pesca: un lago coreano, un fiordo noruego, una cueva abisal y Aitutaki en el Pacífico Sur", "Peces distintos según la estación y el clima; completa tu enciclopedia", "Decora tu acuario y recoge los peces de tus nasas"] },
-    "ja": { "tags": ["釣りゲーム", "癒しゲーム", "ぼんやり", "ドット絵", "魚図鑑", "放置ゲーム"],
-      "features": ["ウキを浮かべてアタリを待つ、のんびりした釣り", "韓国の湖、ノルウェーのフィヨルド、深淵の洞窟、南太平洋アイツタキの4つの釣り場", "季節と天気で変わる魚、図鑑を埋めよう", "水槽を飾り、仕掛けにかかった魚を受け取れます"] }
-  },
-  "bagshot": {
-    "ko": { "tags": ["스트레스해소", "샌드백게임", "타격감", "심심풀이게임", "사진게임"],
-      "features": ["앨범이나 카메라 사진을 샌드백에 붙여요", "글러브, 방망이, 몽둥이 세 가지 무기와 콤보", "업적과 리더보드로 기록 겨루기"] },
-    "en": { "tags": ["stress relief", "punching bag game", "satisfying hits", "time killer", "photo game"],
-      "features": ["Put any photo from your album or camera on the punching bag", "Three weapons — gloves, bat and club — plus combos", "Achievements and leaderboards to compare your records"] },
-    "es": { "tags": ["antiestrés", "saco de boxeo", "golpes satisfactorios", "pasatiempo", "juego con fotos"],
-      "features": ["Pon cualquier foto de tu galería o cámara en el saco de boxeo", "Tres armas: guantes, bate y garrote, con combos", "Logros y clasificaciones para comparar récords"] },
-    "ja": { "tags": ["ストレス解消", "サンドバッグゲーム", "爽快感", "暇つぶしゲーム", "写真ゲーム"],
-      "features": ["アルバムやカメラの写真をサンドバッグに貼れます", "グローブ、バット、こん棒の3つの武器とコンボ", "実績とランキングで記録を競う"] }
-  },
-  "doughlab": {
-    "ko": { "tags": ["베이킹레시피", "베이커스퍼센트", "사워도우", "홈베이킹", "제빵노트", "발효빵"],
-      "features": ["밀가루 100% 기준으로 배합 비율과 수화율을 자동 계산해요", "총 반죽량이나 개수만 정하면 재료 무게가 맞춰져요", "회차마다 사진·별점·메모를 남기고 배합을 비교해요", "굽기 일정을 등록하면 시작 시각에 알림이 와요"] },
-    "en": { "tags": ["baking recipes", "baker's percentage", "sourdough", "home baking", "bread journal"],
-      "features": ["Calculates baker's percentages and hydration with flour as 100%", "Set a total dough weight or piece count and ingredient weights scale automatically", "Log each bake with photos, ratings and notes, and compare formulas", "Schedule bakes and get a reminder when it's time to start"] },
-    "es": { "tags": ["recetas de panadería", "porcentaje panadero", "masa madre", "pan casero", "diario de horneado"],
-      "features": ["Calcula porcentajes panaderos e hidratación tomando la harina como 100%", "Indica el peso total o el número de piezas y los ingredientes se ajustan solos", "Registra cada horneada con fotos, valoración y notas, y compara fórmulas", "Programa horneadas y recibe un aviso a la hora de empezar"] },
-    "ja": { "tags": ["パンレシピ", "ベーカーズパーセント", "サワードウ", "ホームベーカリー", "パン作りノート"],
-      "features": ["粉を100%としてベーカーズパーセントと加水率を自動計算", "総生地量や個数を決めるだけで材料の重さが合います", "焼くたびに写真・評価・メモを残し、配合を比較", "焼く予定を登録すると開始時刻に通知"] }
-  },
-  "sogak": {
-    "ko": { "tags": ["인생카운트다운", "메멘토모리", "동기부여앱", "시간관리", "라이프인위크"],
-      "features": ["남은 주말·시간·일수를 숫자 하나로 보여 줘요", "벚꽃을 몇 번 더 볼까? 같은 인생 프리셋 80개 이상", "태어난 날부터 주 단위로 칠하는 인생 그리드", "아침·저녁 체크인으로 오늘을 기록해요"] },
-    "en": { "tags": ["life countdown", "memento mori", "motivation app", "time management", "life in weeks"],
-      "features": ["Shows your remaining weekends, hours and days as a single number", "80+ life presets like 'How many more cherry blossom seasons?'", "A life-in-weeks grid filled in from the day you were born", "Morning and evening check-ins to record each day"] },
-    "es": { "tags": ["cuenta atrás de vida", "memento mori", "app de motivación", "gestión del tiempo", "vida en semanas"],
-      "features": ["Muestra los fines de semana, horas y días que te quedan en un solo número", "Más de 80 ajustes de vida, como '¿cuántas primaveras más?'", "Una cuadrícula de tu vida en semanas desde el día en que naciste", "Registros de mañana y noche para anotar cada día"] },
-    "ja": { "tags": ["人生カウントダウン", "メメントモリ", "モチベーションアプリ", "時間管理", "ライフインウィークス"],
-      "features": ["残りの週末・時間・日数をひとつの数字で表示", "「桜をあと何回見られる?」など人生プリセット80種以上", "生まれた日から週ごとに塗っていく人生グリッド", "朝と夜のチェックインで今日を記録"] }
-  },
-  "dustler": {
-    "ko": { "tags": ["청소앱", "청소일정", "집안일관리", "가사분담", "청소체크리스트"],
-      "features": ["오늘 할 청소와 밀린 청소를 한눈에", "거실·주방·욕실처럼 방마다 맞춤 청소 루틴", "가족·룸메이트를 초대해 가사 분담"] },
-    "en": { "tags": ["cleaning app", "cleaning schedule", "chore tracker", "household chores", "cleaning checklist"],
-      "features": ["See today's cleaning and overdue chores at a glance", "Custom cleaning routines for each room — living room, kitchen, bathroom", "Invite family or roommates and share the chores"] },
-    "es": { "tags": ["app de limpieza", "calendario de limpieza", "tareas del hogar", "reparto de tareas", "lista de limpieza"],
-      "features": ["Ve de un vistazo la limpieza de hoy y las tareas atrasadas", "Rutinas de limpieza para cada estancia: salón, cocina, baño", "Invita a tu familia o compañeros de piso y repartid las tareas"] },
-    "ja": { "tags": ["掃除アプリ", "掃除スケジュール", "家事管理", "家事分担", "掃除チェックリスト"],
-      "features": ["今日の掃除とたまった掃除がひと目でわかる", "リビング・キッチン・浴室など部屋ごとの掃除ルーティン", "家族やルームメイトを招待して家事分担"] }
-  },
-  "amen": {
-    "ko": { "tags": ["기도앱", "중보기도", "성경말씀", "기도일지", "큐티"],
-      "features": ["기도 내용을 적으면 어울리는 성경 구절과 묵상을 찾아 줘요", "가족·교회를 위한 중보기도문 작성", "기도 제목과 응답 기록, 기도 일지", "개역한글·KJV·RVR1960 성경 읽기와 오늘의 말씀"] },
-    "en": { "tags": ["prayer app", "intercessory prayer", "Bible verses", "prayer journal", "daily devotional"],
-      "features": ["Write your prayer and get fitting Bible verses and reflections", "Intercessory prayers for family and church", "Prayer requests, answered prayers and a prayer journal", "Read the Bible (KJV, RVR1960, Korean) and a daily verse"] },
-    "es": { "tags": ["app de oración", "oración intercesora", "versículos bíblicos", "diario de oración", "devocional diario"],
-      "features": ["Escribe tu oración y recibe versículos y reflexiones que encajan", "Oraciones intercesoras por la familia y la iglesia", "Peticiones, oraciones respondidas y diario de oración", "Lee la Biblia (RVR1960, KJV, coreano) y el versículo del día"] },
-    "ja": { "tags": ["祈りアプリ", "とりなしの祈り", "聖書の言葉", "祈りの日記", "デボーション"],
-      "features": ["祈りを書くと、合う聖書の言葉と黙想を見つけます", "家族や教会のためのとりなしの祈り", "祈りの課題と応答の記録、祈りの日記", "聖書(韓国語・KJV・RVR1960)と今日のみことば"] }
-  },
-  "ounwan": {
-    "ko": { "tags": ["오늘의운세", "사주", "카드운세", "궁합", "일진"],
-      "features": ["매일 그날의 일진으로 정해지는 카드 한 장", "사람과 마음·재물·몸과 기운·일을 카드로 넘겨 읽는 풀이", "두 사람의 카드로 보는 궁합", "태어난 해·달·날·시 네 장으로 보는 내 사주"] },
-    "en": { "tags": ["daily horoscope", "saju", "Korean fortune", "card reading", "compatibility"],
-      "features": ["One card a day, chosen by the day's energy", "Readings for love, money, health and work, card by card", "Compatibility from two people's cards", "Your Four Pillars (saju) laid out as four cards"] },
-    "es": { "tags": ["horóscopo diario", "saju", "fortuna coreana", "lectura de cartas", "compatibilidad"],
-      "features": ["Una carta al día, elegida por la energía del día", "Lecturas de amor, dinero, salud y trabajo, carta a carta", "Compatibilidad con las cartas de dos personas", "Tus Cuatro Pilares (saju) en cuatro cartas"] },
-    "ja": { "tags": ["今日の運勢", "四柱推命", "カード占い", "相性占い", "日運"],
-      "features": ["その日の日運で決まる一枚のカード", "人間関係・金運・体調・仕事をカードでめくって読む", "二人のカードで見る相性", "生まれた年・月・日・時の4枚で見る四柱推命"] }
-  },
-  "ipsomun": {
-    "ko": { "tags": ["음식트렌드", "편의점신상", "신메뉴", "맛집추천", "오늘뭐먹지"],
-      "features": ["AI가 매일 뉴스·블로그·유튜브에서 뜨는 음식을 골라 줘요", "프랜차이즈 신메뉴와 편의점 신상", "제철 음식과 간단 레시피"] },
-    "en": { "tags": ["food trends", "Korean food", "new menu items", "convenience store snacks", "what to eat"],
-      "features": ["AI picks trending foods from news, blogs and YouTube every day", "New menu items from chains and new convenience store snacks in Korea", "Seasonal foods and easy recipes"] },
-    "es": { "tags": ["tendencias gastronómicas", "comida coreana", "nuevos menús", "snacks de tienda", "qué comer hoy"],
-      "features": ["La IA elige cada día las comidas de moda en noticias, blogs y YouTube", "Nuevos menús de cadenas y novedades de tiendas de conveniencia en Corea", "Comida de temporada y recetas sencillas"] },
-    "ja": { "tags": ["グルメトレンド", "韓国グルメ", "新メニュー", "コンビニ新商品", "今日なに食べる"],
-      "features": ["AIが毎日ニュース・ブログ・YouTubeから話題の食べ物を選びます", "韓国のチェーン店新メニューとコンビニ新商品", "旬の食べ物と簡単レシピ"] }
-  },
-  "jukforest": {
-    "ko": { "tags": ["익명게시판", "고민상담", "익명커뮤니티", "속마음", "대나무숲"],
-      "features": ["익명으로 외치면 누군가 엿듣고 마음을 남겨요", "외침은 24시간 뒤에 사라져요", "말 못 할 이야기는 땅에 묻으면 어디에도 남지 않아요"] },
-    "en": { "tags": ["anonymous board", "vent app", "anonymous community", "share secrets"],
-      "features": ["Shout anonymously and someone listens and leaves a kind word", "Shouts disappear after 24 hours", "Bury what you can't say — it stays nowhere"] },
-    "es": { "tags": ["foro anónimo", "desahogo", "comunidad anónima", "secretos"],
-      "features": ["Grita de forma anónima y alguien te escucha y deja una palabra amable", "Los gritos desaparecen a las 24 horas", "Entierra lo que no puedes decir: no queda en ningún lado"] },
-    "ja": { "tags": ["匿名掲示板", "悩み相談", "匿名コミュニティ", "本音"],
-      "features": ["匿名で叫ぶと、誰かが聞いて気持ちを残してくれます", "叫びは24時間後に消えます", "言えない話は土に埋めれば、どこにも残りません"] }
+  "ja": {
+   "tag": "家系図と投稿、会費をひとつにまとめる家族アプリ",
+   "d": "タップすると続柄がわかる家系図、家族だけが見る投稿と写真、誕生日や法事のお知らせ、きょうだいの会費の帳簿まで。家族アプリのチョンチョンです。iPhoneとAndroidで使えます。",
+   "lead": "親戚の続柄がわからないとき、写真がグループチャットに埋もれたとき、今月の会費を誰が払ったか確かめたいときに開きます。",
+   "when": [
+    "結婚相手の親戚に初めて会う前に",
+    "旧暦の誕生日や命日を毎年調べ直しているときに",
+    "きょうだいで集めたお金の記録を残したいときに"
+   ],
+   "f": [
+    [
+     "自分を中心にした家系図",
+     "両親、きょうだい、配偶者、子どもから、おじ、いとこ、義理の家族まで追加できます。人が増えても重ならないように並び、父方や母方だけを見ることもできます。"
+    ],
+    [
+     "タップすれば続柄がすぐに",
+     "相手が自分にとって何にあたるか、自分が相手にとって何にあたるかが一緒に出ます。家での呼び方に変えておくこともできます。"
+    ],
+    [
+     "家族だけが見る投稿",
+     "文章、写真、1分までの動画を、見せる相手を選んで投稿できます。"
+    ],
+    [
+     "誕生日も法事も前もって",
+     "旧暦の日付も今年のカレンダーに表示され、前もってお知らせします。家族の食事には誰が来るかも確認できます。"
+    ],
+    [
+     "会費は帳簿で",
+     "今月誰が払ったか、いくら残っているか、何に使ったかがひとつの画面に残ります。お金を預かったり送ったりはしません。"
+    ]
+   ],
+   "price": [
+    "家系図と続柄、両親やきょうだい、子どもとのつながりは無料です。",
+    "配偶者や義理の家族のアカウントとつながるには家族プラス(月額または年額)が必要です。初めての方は1か月無料で、1人の購読で配偶者と子どもも使えます。金額はお使いのストアに表示されます。"
+   ],
+   "faq": [
+    [
+     "家族全員の登録が必要ですか？",
+     "いいえ。家系図を作って続柄を見るだけなら自分だけで使えます。投稿を共有したい家族だけを招待してください。"
+    ],
+    [
+     "登録の前に試せますか？",
+     "はい。見本の家族で中を見て回れます。気に入ったらGoogleやAppleのアカウントで始めます。"
+    ],
+    [
+     "アプリでお金を送れますか？",
+     "いいえ。誰が払ったかを書いておく帳簿です。送金は普段の方法で行ってください。"
+    ]
+   ]
   }
+ },
+ "hoegwan": {
+  "ko": {
+   "tag": "테니스 레슨 코치의 회원 관리와 시간표 앱",
+   "d": "테니스 레슨 코치와 레슨장 사장님이 쓰는 회원 관리 앱 회관이에요. 새 회원이 들어갈 시간을 찾아 주고, 출석과 남은 횟수, 보강, 레슨비까지 한곳에서 챙겨요. 매장 하나를 혼자 쓰면 무료예요.",
+   "lead": "수첩과 엑셀, 단톡방에 흩어진 레슨 일을 모아요. 레슨 사이 5분에 다음 회원을 확인하고 출석을 누르면 남은 횟수가 줄어요.",
+   "when": [
+    "새 회원이 언제 들어올 수 있는지 시간표를 한참 들여다볼 때",
+    "보강 날짜를 잡느라 문자가 여러 번 오갈 때",
+    "레슨비를 누가 냈는지, 수강이 언제 끝나는지 자꾸 놓칠 때"
+   ],
+   "f": [
+    [
+     "오늘 레슨이 한눈에",
+     "하루 시간표는 코트별로, 주간 시간표는 요일별로 봐요. 코치마다 색이 달라 누구 레슨인지 바로 알 수 있고, 회원 이름으로 그 사람 레슨만 골라 봐요."
+    ],
+    [
+     "새 회원 시간은 앱이 찾아요",
+     "레슨 유형과 코치를 고르면 영업시간, 코치 일정, 코트 빈자리를 함께 따져 들어갈 수 있는 시간을 보여 드려요. 주 2회면 화·목처럼 두 요일을 묶어요."
+    ],
+    [
+     "출석 한 번에 남은 횟수까지",
+     "출석을 누르면 남은 횟수가 줄고, 오늘 가르친 것을 한 줄 메모로 남겨요. 다음 레슨 전에 지난 메모를 다시 보면 돼요."
+    ],
+    [
+     "비 오는 날 휴강도 한 번에",
+     "쉬는 날을 고르면 그날 걸린 레슨을 한꺼번에 미뤄요. 회원에게 보강 링크를 보내면 비는 시간 중에서 직접 고르고, 코치님은 승인만 누르면 돼요."
+    ],
+    [
+     "특강과 체험 신청은 링크로",
+     "신청 페이지를 만들어 보내면 손님이 앱 없이 신청해요. 신청한 사람과 입금, 출석이 앱에 그대로 들어와요."
+    ],
+    [
+     "코치 정산도 계산해 둬요",
+     "시급, 강습료의 비율, 회당 금액처럼 코치마다 다른 방식을 정해 두면 달마다 줄 금액이 나와요. 매출은 사장님만 봐요."
+    ]
+   ],
+   "price": [
+    "내 매장 하나를 코치 혼자 쓰면 무료예요.",
+    "매장을 여러 개 두거나 코치를 더 부르려면 회관 프리미엄이 필요해요. 월 6,900원 또는 연 59,000원이고, 월간 구독을 처음 시작하면 한 달은 무료예요."
+   ],
+   "faq": [
+    [
+     "회원도 앱을 깔아야 하나요?",
+     "아니요. 보강 날짜 고르기와 특강 신청은 링크로 열리는 웹 화면에서 해요. 앱은 코치만 쓰면 돼요."
+    ],
+    [
+     "엑셀에 있는 회원을 옮길 수 있나요?",
+     "네. 엑셀 양식에 적어 한 번에 옮겨요."
+    ],
+    [
+     "PC에서도 되나요?",
+     "네. hgwan.me에서 시간표와 회원을 큰 화면으로 관리해요."
+    ],
+    [
+     "테니스가 아니어도 쓸 수 있나요?",
+     "지금은 테니스 레슨에 맞춰져 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Member management and lesson schedules for tennis coaches",
+   "d": "Hoegwan is a Korean-language app for tennis coaches and lesson clubs. It finds open slots for new members and keeps attendance, remaining lessons, make-ups and fees in one place.",
+   "lead": "It gathers the notebook, the spreadsheet and the group chat into one schedule. Mark attendance between lessons and the remaining count goes down. The app is in Korean.",
+   "when": [
+    "When you need a free slot for a new member",
+    "When arranging one make-up lesson takes ten messages",
+    "When you lose track of who has paid and whose term is ending"
+   ],
+   "f": [
+    [
+     "Today’s lessons at a glance",
+     "See the day by court and the week by day. Each coach has a color, and you can filter the schedule to one member."
+    ],
+    [
+     "It finds the slot for you",
+     "Pick a lesson type and a coach. The app checks opening hours, coach schedules and free courts, and suggests times, paired days included."
+    ],
+    [
+     "Attendance that counts itself",
+     "Mark a member present and the remaining lessons go down. Leave a one-line note to read before the next lesson."
+    ],
+    [
+     "Rain days handled together",
+     "Choose the day off and move every lesson on it at once. Members pick a make-up time from a link, and you approve it."
+    ],
+    [
+     "Sign-ups by link",
+     "Send a page for a clinic or trial lesson. Guests apply without the app, and payment and attendance land in your list."
+    ],
+    [
+     "Coach payouts worked out",
+     "Set hourly pay, a share of the fee or a rate per lesson for each coach and get the monthly amount."
+    ]
+   ],
+   "price": [
+    "Free for one club run by one coach.",
+    "Premium, billed monthly or yearly, adds more clubs and unlimited coaches. The store shows the price for your country."
+   ],
+   "faq": [
+    [
+     "Do members need the app?",
+     "No. They choose make-up times and sign up for clinics on a web page. Only coaches use the app."
+    ],
+    [
+     "Is it available in English?",
+     "Not yet. The app and its screens are in Korean."
+    ],
+    [
+     "Does it work on a computer?",
+     "Yes. Coaches can manage schedules and members at hgwan.me."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Gestión de alumnos y horarios para entrenadores de tenis",
+   "d": "Hoegwan es una app en coreano para entrenadores de tenis y clubes. Encuentra huecos para nuevos alumnos y reúne asistencia, clases restantes, recuperaciones y pagos.",
+   "lead": "Reúne en un solo horario lo que hoy está en la libreta, la hoja de cálculo y el chat. Marcas la asistencia entre clases y se descuenta sola. La app está en coreano.",
+   "when": [
+    "Cuando buscas un hueco para un alumno nuevo",
+    "Cuando acordar una recuperación cuesta diez mensajes",
+    "Cuando no recuerdas quién ha pagado o a quién se le acaba el curso"
+   ],
+   "f": [
+    [
+     "Las clases de hoy, de un vistazo",
+     "El día se ve por pista y la semana por días. Cada entrenador tiene un color y puedes filtrar por alumno."
+    ],
+    [
+     "Encuentra el hueco por ti",
+     "Eliges el tipo de clase y el entrenador, y la app cruza horario del club, agenda y pistas libres para proponerte horas."
+    ],
+    [
+     "La asistencia se descuenta sola",
+     "Marcas que vino y bajan las clases restantes. Deja una nota de una línea para la próxima vez."
+    ],
+    [
+     "Los días de lluvia, de una vez",
+     "Eliges el día y mueves todas sus clases. El alumno escoge la recuperación desde un enlace y tú la apruebas."
+    ],
+    [
+     "Inscripciones con un enlace",
+     "Envía la página de un clínic o una clase de prueba. La gente se apunta sin instalar nada y todo entra en tu lista."
+    ],
+    [
+     "Pagos a entrenadores calculados",
+     "Define pago por hora, porcentaje o tarifa por clase para cada uno y obtén el total del mes."
+    ]
+   ],
+   "price": [
+    "Gratis para un club con un solo entrenador.",
+    "Premium, mensual o anual, permite más clubes y entrenadores sin límite. La tienda muestra el precio de tu país."
+   ],
+   "faq": [
+    [
+     "¿Los alumnos necesitan la app?",
+     "No. Eligen recuperaciones y se inscriben desde una página web. Solo la usan los entrenadores."
+    ],
+    [
+     "¿Está en español?",
+     "Todavía no. La app y sus pantallas están en coreano."
+    ],
+    [
+     "¿Funciona en el ordenador?",
+     "Sí. Los entrenadores pueden gestionar horarios y alumnos en hgwan.me."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "テニスコーチのための会員管理とレッスン時間割アプリ",
+   "d": "テニスコーチとレッスン場のための会員管理アプリ、フェグァンです。新しい会員が入れる時間を探し、出席、残り回数、振替、レッスン料をまとめます。アプリは韓国語です。",
+   "lead": "手帳、表計算、グループチャットに散らばったレッスンの仕事をひとつの時間割に集めます。出席を押すと残り回数が減ります。アプリの画面は韓国語です。",
+   "when": [
+    "新しい会員が入れる時間を探すときに",
+    "振替の日程調整で何度もやりとりするときに",
+    "誰が支払ったか、いつ受講が終わるかを忘れがちなときに"
+   ],
+   "f": [
+    [
+     "今日のレッスンがひと目で",
+     "1日はコート別、1週間は曜日別に表示します。コーチごとに色が違い、会員の名前で絞り込めます。"
+    ],
+    [
+     "空き時間はアプリが探します",
+     "レッスンの種類とコーチを選ぶと、営業時間、コーチの予定、コートの空きを合わせて入れる時間を提案します。"
+    ],
+    [
+     "出席を押すと残り回数も",
+     "出席を付けると残り回数が減り、今日教えたことを1行メモに残せます。"
+    ],
+    [
+     "雨の日の休講もまとめて",
+     "休む日を選ぶと、その日のレッスンを一度に動かせます。会員はリンクから振替の時間を選び、コーチは承認するだけです。"
+    ],
+    [
+     "申し込みはリンクで",
+     "特別レッスンや体験の申し込みページを送ると、アプリなしで申し込めます。入金と出席もそのまま入ります。"
+    ],
+    [
+     "コーチの精算も計算",
+     "時給、レッスン料の割合、1回ごとの金額をコーチ別に決めておくと、毎月の金額が出ます。"
+    ]
+   ],
+   "price": [
+    "ひとつの店舗をコーチ1人で使う場合は無料です。",
+    "複数の店舗やコーチの追加にはプレミアム(月額または年額)が必要です。金額はお使いのストアに表示されます。"
+   ],
+   "faq": [
+    [
+     "会員もアプリが必要ですか？",
+     "いいえ。振替の選択や申し込みはウェブページで行います。アプリを使うのはコーチだけです。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。アプリの画面は韓国語です。"
+    ],
+    [
+     "パソコンでも使えますか？",
+     "はい。hgwan.meで時間割と会員を管理できます。"
+    ]
+   ]
+  }
+ },
+ "dandori": {
+  "ko": {
+   "tag": "근무표, 출퇴근, 알바 월급을 챙기는 매장 앱",
+   "d": "카페와 식당, 편의점처럼 교대로 일하는 매장을 위한 앱 단도리예요. 오픈·마감 체크, 근무표, 출퇴근 기록, 주휴수당까지 계산한 급여를 한곳에서 봐요. 사장님까지 3명이면 무료예요.",
+   "lead": "사장님은 가게에 없어도 오픈이 끝났는지 알고, 알바생은 이번 달 받을 돈을 미리 봐요.",
+   "when": [
+    "마감 때 무엇을 빠뜨렸는지 다음 날 아침에야 알 때",
+    "한 달 근무표를 짜고 바뀔 때마다 다시 보낼 때",
+    "주휴수당이 맞게 들어왔는지 알바생이 직접 확인하고 싶을 때"
+   ],
+   "f": [
+    [
+     "오픈·마감 할 일은 체크로",
+     "시간대별 할 일을 등록하면 오늘 일하는 사람에게 보여요. 누가 몇 시에 했는지 남고, 중요한 일은 사진이나 관리자 확인을 한 번 더 받아요."
+    ],
+    [
+     "근무표는 한 달을 한 장에",
+     "주간과 월간을 오가며 누가 언제 나오는지 봐요. 매주 같은 근무는 반복으로 넣고 바뀐 날만 고쳐요."
+    ],
+    [
+     "출근은 버튼 하나로",
+     "매장 와이파이나 위치로 가게에 있는지 확인하고 출근 시각을 남겨요. 빠진 기록이 있으면 알려 주고, 고치는 요청은 사장님이 승인해요."
+    ],
+    [
+     "급여는 저절로 모여요",
+     "시급에 주휴수당과 연장, 야간 가산까지 더해 직원별 예상 급여를 보여 드려요. 급여표는 CSV 파일로 내려받아요."
+    ],
+    [
+     "대타와 근무 변경도 앱에서",
+     "직원이 날짜를 눌러 시간 변경이나 대타를 요청하고, 사장님이 승인하면 근무표가 바뀌어요."
+    ],
+    [
+     "알바생 혼자서도 써요",
+     "일하는 가게가 단도리를 안 써도 근무를 적으면 이번 달 예상 월급이 나와요. 여러 곳에서 일하면 달력 하나에 합쳐 봐요."
+    ]
+   ],
+   "price": [
+    "매장 하나를 사장님까지 3명이 쓰는 것과 알바생이 혼자 쓰는 것은 무료예요.",
+    "사람이 더 많거나 매장이 여러 곳이면 단도리 프리미엄이 필요해요. 월 9,900원 또는 연 99,000원이에요."
+   ],
+   "faq": [
+    [
+     "직원은 어떻게 들어오나요?",
+     "사장님이 보낸 초대 코드나 QR로 들어와요. 직책에 따라 볼 수 있는 화면을 나눌 수 있어요."
+    ],
+    [
+     "예상 급여가 실제 월급과 같나요?",
+     "근무 기록과 시급으로 셈한 예상 금액이에요. 세금과 가게마다 다른 약속은 따로 확인해 주세요."
+    ],
+    [
+     "PC에서도 볼 수 있나요?",
+     "프리미엄 매장이면 돼요. 사장님과 점장이 dandori.me에 로그인해 큰 화면으로 봐요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Shift schedules, time clock and pay for small shops in Korea",
+   "d": "Dandori is a Korean-language app for cafes, restaurants and stores with shift workers: opening and closing checklists, schedules, clock-in records and pay estimates. Free for up to three people, owner included.",
+   "lead": "Owners can tell from anywhere that opening is done, and part-timers can see what they will earn this month. The app is in Korean.",
+   "when": [
+    "When you learn about a missed closing task the next morning",
+    "When every shift change means sending the schedule again",
+    "When part-timers want to check their weekly holiday pay"
+   ],
+   "f": [
+    [
+     "Opening and closing checklists",
+     "Tasks show up for whoever is on shift. You see who finished what and when, and key items can require a photo or a manager check."
+    ],
+    [
+     "A month of shifts on one page",
+     "Switch between week and month. Repeat regular shifts and edit only the days that change."
+    ],
+    [
+     "Clock in with one button",
+     "Store Wi-Fi or location confirms the person is there. Missing records are flagged, and corrections go to the owner for approval."
+    ],
+    [
+     "Pay adds itself up",
+     "Hourly pay plus weekly holiday, overtime and night rates under Korean rules, estimated per employee, with CSV export."
+    ],
+    [
+     "Swaps and cover requests",
+     "Staff tap a date to ask for a change or find cover. Once approved, the schedule updates."
+    ],
+    [
+     "Useful on your own, too",
+     "Part-timers can log shifts even if the shop does not use Dandori, and combine several jobs in one calendar."
+    ]
+   ],
+   "price": [
+    "Free for one shop with up to three people, owner included, and free for individual workers.",
+    "Premium, billed monthly or yearly, is for shops with four or more people, or for more than one shop. The store shows the price for your country."
+   ],
+   "faq": [
+    [
+     "Is it available in English?",
+     "Not yet. The app is in Korean and follows Korean pay rules."
+    ],
+    [
+     "How do employees join?",
+     "With an invite code or QR from the owner. Access can differ by role."
+    ],
+    [
+     "Is the pay amount final?",
+     "It is an estimate based on recorded hours and the hourly rate, before taxes and shop-specific terms."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Turnos, fichaje y sueldos para pequeños negocios en Corea",
+   "d": "Dandori es una app en coreano para cafés, restaurantes y tiendas con turnos: tareas de apertura y cierre, horarios, fichaje y cálculo estimado del sueldo. Gratis hasta tres personas, contando al dueño.",
+   "lead": "El dueño sabe desde cualquier sitio que la apertura está hecha y cada empleado ve cuánto cobrará este mes. La app está en coreano.",
+   "when": [
+    "Cuando descubres por la mañana lo que faltó al cerrar",
+    "Cuando cada cambio obliga a reenviar el horario",
+    "Cuando un empleado quiere comprobar sus horas y su paga"
+   ],
+   "f": [
+    [
+     "Tareas de apertura y cierre",
+     "Aparecen a quien está de turno. Ves quién hizo qué y a qué hora, y las importantes pueden pedir foto o revisión."
+    ],
+    [
+     "Un mes de turnos en una pantalla",
+     "Pasa de semana a mes. Repite los turnos fijos y cambia solo los días necesarios."
+    ],
+    [
+     "Fichar con un botón",
+     "El wifi del local o la ubicación confirma que la persona está allí. Si falta un registro, avisa, y el dueño aprueba las correcciones."
+    ],
+    [
+     "El sueldo se calcula solo",
+     "Suma pago por hora, descanso semanal, horas extra y nocturnas según las reglas de Corea. Se exporta en CSV."
+    ],
+    [
+     "Cambios y sustituciones",
+     "El empleado toca una fecha y pide un cambio o un sustituto. Al aprobarlo, se actualiza el horario."
+    ],
+    [
+     "También para uno solo",
+     "Puedes apuntar tus turnos aunque tu local no use Dandori y juntar varios trabajos en un calendario."
+    ]
+   ],
+   "price": [
+    "Gratis para un local de hasta tres personas, contando al dueño, y para trabajadores individuales.",
+    "Premium, mensual o anual, es para locales de cuatro o más personas o para tener varios locales. La tienda muestra el precio de tu país."
+   ],
+   "faq": [
+    [
+     "¿Está en español?",
+     "Todavía no. La app está en coreano y sigue las reglas salariales de Corea."
+    ],
+    [
+     "¿Cómo entran los empleados?",
+     "Con un código o QR del dueño. El acceso puede variar según el puesto."
+    ],
+    [
+     "¿El sueldo es definitivo?",
+     "Es una estimación con las horas y la tarifa, antes de impuestos."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "シフト、出退勤、給与をまとめる韓国の店舗向けアプリ",
+   "d": "カフェや飲食店、コンビニなど交代で働く店のためのアプリ、ダンドリです。開店・閉店チェック、シフト表、出退勤、給与の見込みをまとめます。店長を含めて3人まで無料。アプリは韓国語です。",
+   "lead": "店長は離れていても開店準備が終わったことがわかり、アルバイトは今月もらえる金額を先に見られます。アプリの画面は韓国語です。",
+   "when": [
+    "閉店作業の抜けに翌朝気づくときに",
+    "シフトが変わるたびに表を送り直すときに",
+    "働いた時間と給与を自分で確かめたいときに"
+   ],
+   "f": [
+    [
+     "開店・閉店の作業をチェックで",
+     "時間帯ごとの作業が、その日働く人に表示されます。誰が何時に終えたかが残り、大事な作業は写真や管理者の確認も付けられます。"
+    ],
+    [
+     "1か月のシフトを1枚で",
+     "週と月を切り替えて見られます。毎週同じシフトは繰り返しで入れ、変わった日だけ直します。"
+    ],
+    [
+     "出勤はボタンひとつ",
+     "店のWi-Fiや位置で店にいることを確かめて時刻を残します。抜けた記録は知らせ、修正は店長が承認します。"
+    ],
+    [
+     "給与は自動で集計",
+     "時給に週休手当、残業、深夜の加算を韓国の決まりで足し、従業員ごとの見込みを出します。CSVでも保存できます。"
+    ],
+    [
+     "交代の相談もアプリで",
+     "日付を押して時間の変更や代わりの人を頼み、承認されるとシフト表が変わります。"
+    ],
+    [
+     "アルバイト1人でも",
+     "店が使っていなくても勤務を記録でき、掛け持ちの仕事もひとつのカレンダーで見られます。"
+    ]
+   ],
+   "price": [
+    "店長を含めて3人までの店舗1か所と、個人での利用は無料です。",
+    "4人以上で使う場合や複数の店舗にはプレミアム(月額または年額)が必要です。金額はお使いのストアに表示されます。"
+   ],
+   "faq": [
+    [
+     "日本語で使えますか？",
+     "まだ使えません。アプリは韓国語で、韓国の給与の決まりに合わせています。"
+    ],
+    [
+     "従業員はどう参加しますか？",
+     "店長が送る招待コードかQRで参加します。役割ごとに見える範囲を分けられます。"
+    ],
+    [
+     "表示される給与は確定額ですか？",
+     "記録した時間と時給から計算した見込みです。税金などは含みません。"
+    ]
+   ]
+  }
+ },
+ "naru": {
+  "ko": {
+   "tag": "강가에 앉아 물멍하는 픽셀 낚시 게임",
+   "d": "찌를 띄우고 입질을 기다리는 힐링 픽셀 낚시 게임 나루예요. 호수와 피요르드, 심연 동굴, 아이투타키, 아마존 다섯 낚시터에서 계절마다 다른 물고기로 도감을 채워요. 아이폰, 안드로이드 무료.",
+   "lead": "자기 전 십 분, 출근길 몇 정거장. 물소리를 켜 두고 찌를 바라보다가 입질이 오면 감아올려요.",
+   "when": [
+    "아무 생각 없이 물만 보고 싶을 때",
+    "경쟁하는 게임에 지쳤을 때",
+    "도감이 한 칸씩 차는 재미가 좋을 때"
+   ],
+   "f": [
+    [
+     "낚시터가 다르면 낚는 법도 달라요",
+     "호수에서 시작해 노르웨이 피요르드, 등불을 켜는 심연 동굴, 물고기 그림자를 보고 채는 아이투타키로 떠나요. 도감을 채우거나 물에 떠다니는 편지를 낚으면 다음 길이 열려요."
+    ],
+    [
+     "계절과 날씨가 흘러요",
+     "벚꽃이 지고 단풍이 들고, 비가 오고 눈이 내려요. 그때만 나오는 물고기가 있어서 같은 자리도 다시 앉게 돼요."
+    ],
+    [
+     "다섯 번째 낚시터, 아마존",
+     "우기엔 숲이 물에 잠기고 건기엔 모래톱이 드러나요. 좌우로 줄다리기하며 버티는 새 낚시를 해요."
+    ],
+    [
+     "한 마리씩 채우는 도감",
+     "붕어와 잉어부터 피라루쿠, 심해의 신화 속 물고기까지 300종이 넘어요. 못 잡은 칸은 물음표로 남아 있어요."
+    ],
+    [
+     "잡은 날을 카드로",
+     "이름과 크기, 낚은 곳이 적힌 카드로 친구에게 보내요. 수조에 넣어 두고 구경할 수도 있어요."
+    ],
+    [
+     "느긋하게 쌓이는 업적",
+     "첫 손맛, 밤을 새운 낚시, 오로라를 본 날. 급할 것 없이 하다 보면 하나씩 열려요."
+    ]
+   ],
+   "price": [
+    "무료로 내려받아 다섯 낚시터를 모두 즐길 수 있어요.",
+    "광고가 나와요. 광고 제거와 미끼, 통발 칸, 의상은 원할 때만 사면 돼요."
+   ],
+   "faq": [
+    [
+     "회원가입을 해야 하나요?",
+     "아니요. 바로 시작해요. 구글 플레이 게임즈나 애플 게임 센터로 로그인하면 기기를 바꿔도 이어서 할 수 있어요."
+    ],
+    [
+     "낚시를 몰라도 되나요?",
+     "네. 찌가 움직일 때 누르고 게이지를 맞추면 돼요. 처음 호수는 천천히 배울 수 있어요."
+    ],
+    [
+     "손을 안 대도 물고기가 잡히나요?",
+     "통발을 놓아두면 앱을 닫은 동안에도 물고기가 들어와요. 나중에 와서 걷으면 돼요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A calm pixel fishing game for doing nothing by the water",
+   "d": "Naru is a relaxing pixel art fishing game. Drop a line, wait for a bite and fill your fish book across five spots: a lake, a fjord, an abyss cave, Aitutaki and the Amazon. Free on iPhone and Android.",
+   "lead": "Ten minutes before bed, a few stops on the train. Listen to the water, watch the float, and reel in when something bites.",
+   "when": [
+    "When you want to stare at water and think of nothing",
+    "When you are tired of competitive games",
+    "When filling a collection one slot at a time sounds good"
+   ],
+   "f": [
+    [
+     "Every spot fishes differently",
+     "Start at the lake, then travel to a Norwegian fjord, a cave lit by your lantern, and Aitutaki, where you strike at shadows under the surface. Fill your book or catch a drifting letter to find the way."
+    ],
+    [
+     "Seasons and weather pass by",
+     "Blossoms fall, leaves turn, rain and snow come and go. Some fish only appear then, so you return to the same seat."
+    ],
+    [
+     "The fifth spot: the Amazon",
+     "The forest floods in the wet season and sandbars rise in the dry one. Here you hold the line in a left and right tug of war."
+    ],
+    [
+     "A book of more than 300 fish",
+     "From carp and catfish to arapaima and mythical deep sea creatures. What you have not caught stays a question mark."
+    ],
+    [
+     "Keep the catch as a card",
+     "Share a card with the name, size and place, or keep the fish in your own tank."
+    ],
+    [
+     "Achievements at your pace",
+     "Your first catch, a night without sleep, the aurora overhead. They open as you go."
+    ]
+   ],
+   "price": [
+    "Free to download, with all five fishing spots playable.",
+    "The game shows ads. Ad removal, bait, trap slots and outfits are optional purchases."
+   ],
+   "faq": [
+    [
+     "Do I need an account?",
+     "No. Sign in with Google Play Games or Game Center if you want to continue on another device."
+    ],
+    [
+     "Is it hard to learn?",
+     "No. Tap when the float moves and keep the gauge in the zone."
+    ],
+    [
+     "Can I catch fish while away?",
+     "Yes. Set a trap, close the game, and collect what swam in later."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Un juego de pesca pixel art para relajarse junto al agua",
+   "d": "Naru es un juego de pesca relajante en pixel art. Lanza la caña, espera la picada y completa tu libro de peces en cinco lugares: lago, fiordo, cueva abisal, Aitutaki y Amazonas. Gratis en iPhone y Android.",
+   "lead": "Diez minutos antes de dormir o unas paradas en el metro. Escucha el agua, mira el flotador y recoge cuando pique.",
+   "when": [
+    "Cuando quieres mirar el agua sin pensar en nada",
+    "Cuando te cansas de los juegos competitivos",
+    "Cuando te gusta completar una colección poco a poco"
+   ],
+   "f": [
+    [
+     "Cada lugar se pesca distinto",
+     "Empiezas en el lago y viajas a un fiordo noruego, a una cueva iluminada por tu farol y a Aitutaki, donde pescas mirando sombras. Completa el libro o pesca una carta a la deriva para abrir el camino."
+    ],
+    [
+     "Pasan las estaciones y el tiempo",
+     "Caen los cerezos, cambian las hojas, llueve y nieva. Hay peces que solo salen entonces."
+    ],
+    [
+     "El quinto lugar: el Amazonas",
+     "En la época húmeda el bosque se inunda y en la seca asoman los bancos de arena. Aquí aguantas tirando a izquierda y derecha."
+    ],
+    [
+     "Un libro con más de 300 peces",
+     "De carpas y siluros al arapaima y a criaturas míticas del fondo. Lo que falta queda como un signo de interrogación."
+    ],
+    [
+     "Tu captura, en una tarjeta",
+     "Comparte nombre, tamaño y lugar, o guarda el pez en tu acuario."
+    ],
+    [
+     "Logros sin prisa",
+     "La primera captura, una noche entera pescando, la aurora en el cielo. Se abren jugando."
+    ]
+   ],
+   "price": [
+    "Gratis, con los cinco lugares de pesca disponibles.",
+    "Incluye anuncios. Quitar anuncios, cebos, huecos para trampas y trajes son compras opcionales."
+   ],
+   "faq": [
+    [
+     "¿Necesito una cuenta?",
+     "No. Si entras con Google Play Juegos o Game Center puedes seguir en otro dispositivo."
+    ],
+    [
+     "¿Es difícil?",
+     "No. Toca cuando se mueva el flotador y mantén el indicador en la zona."
+    ],
+    [
+     "¿Puedo pescar con el juego cerrado?",
+     "Sí. Deja una trampa y recoge más tarde lo que haya entrado."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "水辺でぼんやり過ごすドット絵の釣りゲーム",
+   "d": "ウキを浮かべてアタリを待つ、癒やしのドット絵釣りゲーム、ナルです。湖、フィヨルド、深淵洞窟、アイツタキ、アマゾンの5つの釣り場で図鑑を埋めます。iPhone、Androidで無料。",
+   "lead": "寝る前の10分、電車で数駅。水の音を聞きながらウキを眺め、アタリが来たら巻き上げます。",
+   "when": [
+    "何も考えず水だけ眺めたいときに",
+    "競い合うゲームに疲れたときに",
+    "図鑑が少しずつ埋まるのが好きな方に"
+   ],
+   "f": [
+    [
+     "釣り場ごとに釣り方も違います",
+     "湖から始まり、ノルウェーのフィヨルド、灯りをともす深淵洞窟、魚影を見て合わせるアイツタキへ。図鑑を埋めたり、漂う手紙を釣ったりすると次の道が開きます。"
+    ],
+    [
+     "季節と天気が移り変わります",
+     "桜が散り、紅葉になり、雨や雪が降ります。その時だけ出る魚がいるので、同じ場所にもまた座りたくなります。"
+    ],
+    [
+     "5つ目の釣り場、アマゾン",
+     "雨季には森が水に沈み、乾季には砂州が現れます。左右に引き合う新しい釣りです。"
+    ],
+    [
+     "300種を超える図鑑",
+     "フナやコイからピラルクー、深海の神話の魚まで。まだ釣っていない魚は「？」のまま残ります。"
+    ],
+    [
+     "釣った日をカードに",
+     "名前と大きさ、場所が入ったカードを友だちに送れます。水槽に入れて眺めることもできます。"
+    ],
+    [
+     "のんびり集まる実績",
+     "初めての一匹、徹夜の釣り、オーロラを見た日。続けるうちにひとつずつ開きます。"
+    ]
+   ],
+   "price": [
+    "無料でダウンロードでき、5つの釣り場をすべて楽しめます。",
+    "広告があります。広告の削除、エサ、仕掛けの枠、衣装は必要なときだけ購入できます。"
+   ],
+   "faq": [
+    [
+     "登録は必要ですか？",
+     "いいえ。Google PlayゲームやGame Centerでログインすると、端末を替えても続きから遊べます。"
+    ],
+    [
+     "釣りを知らなくても大丈夫？",
+     "はい。ウキが動いたら押し、ゲージを合わせるだけです。"
+    ],
+    [
+     "放っておいても釣れますか？",
+     "仕掛けを置けば、アプリを閉じている間にも魚が入ります。"
+    ]
+   ]
+  }
+ },
+ "muhanpalace": {
+  "ko": {
+   "tag": "각목 하나로 꼭대기 집까지 올라가는 벨트스크롤 액션",
+   "d": "짓다 만 아파트를 한 층씩 뚫고 올라가는 도트 벨트스크롤 액션 게임 무한팰리스예요. 적을 띄우고 이어 치는 콤보, 층마다 사연 있는 두목, 네 갈래 기술이 있어요. 아이폰, 안드로이드 무료.",
+   "lead": "엄마가 전 재산을 털어 계약한 펜트하우스. 10년째 짓다 만 그 아파트에 각목 하나 들고 입주하러 가요.",
+   "when": [
+    "오락실에서 하던 벨트스크롤이 그리울 때",
+    "한 층만 깨고 자려고 할 때",
+    "손맛 좋은 콤보를 직접 짜 보고 싶을 때"
+   ],
+   "f": [
+    [
+     "때리는 맛부터 챙겼어요",
+     "좌우는 물론 화면 안쪽과 바깥쪽으로 움직여요. 몰려드는 적을 띄우고 공중에서 이어 친 다음 풀스윙으로 한꺼번에 날려요."
+    ],
+    [
+     "기술은 네 갈래로",
+     "헬스장에서 기술 포인트를 써서 배우고 버튼에 끼워요. 같은 기술도 어느 갈래로 키우느냐에 따라 쓰는 법이 달라져요."
+    ],
+    [
+     "층마다 다른 사람들",
+     "깃대를 휘두르는 텐트촌 반장, 호미를 들고 땅에서 나오는 텃밭 할머니. 올라갈수록 적도 함정도 바뀌어요."
+    ],
+    [
+     "두목에게도 사연이 있어요",
+     "쓰러뜨리고 나면 왜 길을 막았는지 듣게 돼요. 무한팰리스에서 무슨 일이 있었는지 한 층씩 드러나요."
+    ],
+    [
+     "오늘은 뭘 입고 올라갈까",
+     "츄리닝, 교복, 태권도 도복, 메이드복까지 골라 입어요. 대파나 프라이팬처럼 엉뚱한 무기도 휘두를 수 있어요."
+    ],
+    [
+     "지하 결투장",
+     "다른 플레이어의 기술과 장비를 그대로 쓰는 상대와 1:1로 붙어요. 3판 2선승이에요."
+    ]
+   ],
+   "price": [
+    "무료로 내려받아 이야기를 끝까지 볼 수 있어요.",
+    "부활이나 보상을 더 받을 때 광고를 고를 수 있고, 게임 안 재화인 구리를 살 수 있어요."
+   ],
+   "faq": [
+    [
+     "로그인해야 하나요?",
+     "아니요. 로그인 없이 바로 시작할 수 있어요."
+    ],
+    [
+     "가로 화면인가요?",
+     "네. 왼쪽으로 움직이고 오른쪽 버튼으로 때려요."
+    ],
+    [
+     "쓰러지면 처음부터 다시 하나요?",
+     "아니요. 깨 둔 층부터 다시 올라가요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A pixel beat ’em up: fight up a tower to the home you were promised",
+   "d": "Infinite Palace is a pixel belt-scroll beat ’em up. Climb an unfinished tower floor by floor with launchers, air combos, a four-branch skill tree and bosses with stories. Free on iPhone and Android.",
+   "lead": "Mom put everything into a penthouse in a tower that was never finished. Ten years later, you move in with a wooden plank.",
+   "when": [
+    "When you miss arcade belt-scroll games",
+    "When you want one more floor before bed",
+    "When you like building your own combos"
+   ],
+   "f": [
+    [
+     "Hits that feel right",
+     "Move in every direction, launch a crowd, keep them in the air and send them flying with a full swing."
+    ],
+    [
+     "Four branches of skills",
+     "Spend points at the gym and slot moves into buttons. The same move plays differently depending on the branch."
+    ],
+    [
+     "Different people on every floor",
+     "A tent camp boss with a flagpole, a gardener who bursts out of the soil. Enemies and traps change as you climb."
+    ],
+    [
+     "Every boss has a reason",
+     "Beat them and you hear why they stood in your way. The truth about the tower comes out floor by floor."
+    ],
+    [
+     "What to wear today",
+     "Tracksuit, school uniform, taekwondo dobok, maid outfit. You can even swing a leek or a frying pan."
+    ],
+    [
+     "The basement duel hall",
+     "Fight one on one against another player’s build, controlled by the game. Best of three."
+    ]
+   ],
+   "price": [
+    "Free to download and play through the story.",
+    "Ads are optional, for revives and extra rewards. Copper, the in-game currency, can be bought."
+   ],
+   "faq": [
+    [
+     "Do I need to sign in?",
+     "No. You can start right away."
+    ],
+    [
+     "Is it played in landscape?",
+     "Yes. Move with your left thumb and attack with your right."
+    ],
+    [
+     "Do I restart from the bottom?",
+     "No. You climb again from floors you have cleared."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Un beat ’em up pixel art: sube la torre hasta tu propia casa",
+   "d": "Un beat ’em up de desplazamiento lateral en pixel art. Sube piso a piso una torre a medio construir con combos aéreos, cuatro ramas de técnicas y jefes con historia. Gratis en iPhone y Android.",
+   "lead": "Mamá lo apostó todo por un ático en una torre que nunca se terminó. Diez años después te mudas allí con un tablón en la mano.",
+   "when": [
+    "Cuando echas de menos los arcades de siempre",
+    "Cuando quieres un piso más antes de dormir",
+    "Cuando te gusta crear tus propios combos"
+   ],
+   "f": [
+    [
+     "Golpes que se sienten",
+     "Muévete en todas direcciones, levanta a los enemigos, síguelos en el aire y mándalos lejos con un golpe completo."
+    ],
+    [
+     "Cuatro ramas de técnicas",
+     "Gasta puntos en el gimnasio y coloca las técnicas en los botones. La misma técnica cambia según la rama."
+    ],
+    [
+     "Gente distinta en cada piso",
+     "Un jefe de campamento con un mástil, una hortelana que sale de la tierra. Cambian los enemigos y las trampas."
+    ],
+    [
+     "Cada jefe tiene su motivo",
+     "Al vencerlo sabrás por qué te cerraba el paso. La verdad de la torre sale piso a piso."
+    ],
+    [
+     "Qué ponerse hoy",
+     "Chándal, uniforme, dobok de taekwondo o traje de sirvienta. También puedes pelear con un puerro o una sartén."
+    ],
+    [
+     "La sala de duelos",
+     "Lucha uno contra uno con la configuración de otro jugador, controlada por el juego. Al mejor de tres."
+    ]
+   ],
+   "price": [
+    "Gratis para descargar y completar la historia.",
+    "Los anuncios son opcionales, para revivir o ganar más. Se puede comprar cobre, la moneda del juego."
+   ],
+   "faq": [
+    [
+     "¿Hay que iniciar sesión?",
+     "No. Puedes empezar al momento."
+    ],
+    [
+     "¿Se juega en horizontal?",
+     "Sí. Te mueves con la izquierda y golpeas con la derecha."
+    ],
+    [
+     "¿Vuelvo a empezar desde abajo?",
+     "No. Subes desde los pisos que ya superaste."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "角材一本で最上階のわが家を目指すドット絵ベルトスクロール",
+   "d": "建設が止まったマンションを一階ずつ上るドット絵のベルトスクロールアクション。敵を浮かせてつなぐコンボ、4系統の技、事情を抱えたボスが待っています。iPhone、Androidで無料。",
+   "lead": "母が全財産で契約したペントハウス。10年間建設が止まったままのマンションへ、角材一本を持って入居しに行きます。",
+   "when": [
+    "ゲームセンターのベルトスクロールが恋しいときに",
+    "寝る前にもう一階だけ遊びたいときに",
+    "自分のコンボを組み立てたいときに"
+   ],
+   "f": [
+    [
+     "まずは殴る手ごたえ",
+     "左右だけでなく奥と手前にも動けます。敵を浮かせ、空中でつなぎ、フルスイングでまとめて吹き飛ばします。"
+    ],
+    [
+     "技は4つの系統で",
+     "ジムで技を覚えてボタンにセット。同じ技でも、どの系統に伸ばすかで使い方が変わります。"
+    ],
+    [
+     "階ごとに違う相手",
+     "旗ざおを振り回すテント村の班長、土から飛び出す菜園のおばあさん。上るほど敵も罠も変わります。"
+    ],
+    [
+     "ボスにも事情があります",
+     "倒すと、なぜ道をふさいでいたのかを聞けます。このマンションで何があったのか、少しずつ明らかになります。"
+    ],
+    [
+     "今日は何を着て上ろう",
+     "ジャージ、制服、テコンドーの道着、メイド服。長ネギやフライパンも武器になります。"
+    ],
+    [
+     "地下の決闘場",
+     "ほかのプレイヤーの技と装備を使う相手と1対1で戦います。2本先取です。"
+    ]
+   ],
+   "price": [
+    "無料でダウンロードでき、物語を最後まで楽しめます。",
+    "復活や追加の報酬には広告を選べます。ゲーム内の銅は購入もできます。"
+   ],
+   "faq": [
+    [
+     "ログインは必要ですか？",
+     "いいえ。すぐに始められます。"
+    ],
+    [
+     "横画面ですか？",
+     "はい。左で動き、右のボタンで攻撃します。"
+    ],
+    [
+     "倒れたら最初からですか？",
+     "いいえ。クリアした階からまた上れます。"
+    ]
+   ]
+  }
+ },
+ "cannon": {
+  "ko": {
+   "tag": "캐논 하나로 벌레 떼를 버티는 뱀서류 디펜스 게임",
+   "d": "고철 캐논에 파츠를 붙여 몰려오는 벌레 떼를 막는 픽셀 디펜스 게임 캐논 버티기예요. 레벨업마다 셋 중 하나를 고르고 속성을 맞춰 시너지를 켜요. 오프라인으로도 해요. 강제 광고가 없어요.",
+   "lead": "조준점을 끌면 주포가 그 자리를 때려요. 나머지는 캐논에 붙인 파츠가 알아서 쏴요.",
+   "when": [
+    "한 판이 짧은 게임을 찾을 때",
+    "판마다 다른 조합을 시험해 보고 싶을 때",
+    "인터넷이 안 되는 곳에서 할 게임이 필요할 때"
+   ],
+   "f": [
+    [
+     "레벨이 오르면 셋 중 하나",
+     "화염 분사기를 키울지, 새 무기를 붙일지, 보조 파츠로 연사를 올릴지 골라요. 4레벨 무기는 두 각성 가운데 하나를 골라요."
+    ],
+    [
+     "속성을 맞추면 시너지",
+     "전기, 화염, 냉기, 폭발, 기계 파츠를 모으면 증기 폭발이나 과부하 같은 효과가 켜져요. 파츠가 30종이 넘어 판마다 조합이 달라져요."
+    ],
+    [
+     "웨이브 끝에는 보스",
+     "조준 연사, 부채꼴 탄막, 보호막, 순간이동. 보스마다 버릇이 달라요. 보스 탄은 주포로 끊을 수 있어요."
+    ],
+    [
+     "베이스를 바꾸면 싸움이 바뀌어요",
+     "고철 캐논은 방벽을 떨어뜨리고 미사일 터렛은 일제 폭격을 퍼부어요. 주포도 곡사포부터 레일건까지 골라요."
+    ],
+    [
+     "위험할 때는 스킬 한 방",
+     "몰리는 순간 베이스 스킬로 숨을 돌려요. 언제 쓰느냐가 그 판을 갈라요."
+    ],
+    [
+     "다음 판은 더 오래",
+     "모은 고철로 격납고에서 캐논을 강화하고 같은 파츠를 합성해요. 네 지역을 지나 더 높은 위험도에 도전해요."
+    ]
+   ],
+   "price": [
+    "무료예요. 광고는 부활이나 보상 두 배를 원할 때만 봐요. 저절로 뜨는 광고는 없어요.",
+    "코어 셀과 편의 상품을 살 수 있고, 확률형 뽑기는 없어요."
+   ],
+   "faq": [
+    [
+     "인터넷 없이 되나요?",
+     "네. 전투와 강화는 오프라인으로 해요. 로그인은 코어 셀을 사고 보관할 때만 필요해요."
+    ],
+    [
+     "계속 화면을 눌러야 하나요?",
+     "주포만 겨누면 돼요. 무기 파츠는 스스로 적을 노려요."
+    ],
+    [
+     "매일 할 거리가 있나요?",
+     "보스만 연달아 나오는 보스 러시와 요일마다 보스가 바뀌는 일일 구역이 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "One scrap cannon against the swarm: a survivor-style defense game",
+   "d": "Cannon Holdout is a pixel defense game where you bolt parts onto one cannon and survive bug swarms. Pick one of three upgrades, match elements and build synergies. Works offline, no forced ads.",
+   "lead": "Drag the reticle and the main gun hits that spot. The parts you bolt on take care of the rest.",
+   "when": [
+    "When you want a game with short runs",
+    "When you like trying a new build every time",
+    "When you have no signal"
+   ],
+   "f": [
+    [
+     "Level up, pick one of three",
+     "Grow the flamethrower, add a weapon or speed everything up. At level four a weapon awakens in one of two ways."
+    ],
+    [
+     "Match elements for synergy",
+     "Electric, fire, ice, blast and machine parts combine into effects such as Steam Burst and Overload. More than 30 parts keep runs different."
+    ],
+    [
+     "A boss ends the wave",
+     "Aimed bursts, fans of bullets, shields, teleports. Each boss has habits, and your main gun can shoot down its bullets."
+    ],
+    [
+     "Change the base, change the fight",
+     "The scrap cannon drops a barricade, the missile turret rains a barrage. Main guns range from howitzer to railgun."
+    ],
+    [
+     "One skill to turn it around",
+     "Save the base skill for the moment you are surrounded. Timing decides the run."
+    ],
+    [
+     "Last longer next time",
+     "Spend scrap in the hangar, merge matching parts, and take on four regions at rising danger levels."
+    ]
+   ],
+   "price": [
+    "Free. Ads play only when you choose one for a revive or a double reward.",
+    "Core cells and convenience items can be bought. There are no loot boxes."
+   ],
+   "faq": [
+    [
+     "Does it work offline?",
+     "Yes. Battles and upgrades work offline. Sign-in is only for buying and storing core cells."
+    ],
+    [
+     "Do I have to keep tapping?",
+     "No. You aim the main gun, and weapon parts find their own targets."
+    ],
+    [
+     "Is there something to do daily?",
+     "Yes: a boss rush and a daily zone whose boss changes with the day of the week."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Un cañón contra el enjambre: defensa al estilo survivors",
+   "d": "Cannon Holdout es un juego de defensa pixel art: monta piezas en un cañón y resiste oleadas de insectos. Elige una de tres mejoras y combina elementos. Funciona sin conexión y sin anuncios forzados.",
+   "lead": "Arrastra la mira y el cañón principal dispara ahí. Las piezas que montes se ocupan del resto.",
+   "when": [
+    "Cuando buscas partidas cortas",
+    "Cuando te gusta probar una combinación nueva cada vez",
+    "Cuando no tienes conexión"
+   ],
+   "f": [
+    [
+     "Sube de nivel y elige una de tres",
+     "Mejora el lanzallamas, añade un arma o aumenta la cadencia. Al nivel cuatro, un arma despierta de una de dos formas."
+    ],
+    [
+     "Combina elementos",
+     "Las piezas eléctricas, de fuego, hielo, explosión y máquina activan efectos como explosión de vapor o sobrecarga. Hay más de 30."
+    ],
+    [
+     "Un jefe cierra la oleada",
+     "Ráfagas, abanicos de balas, escudos y teletransportes. Tu cañón puede derribar sus balas."
+    ],
+    [
+     "Cambia la base, cambia la batalla",
+     "El cañón de chatarra suelta una barricada y la torreta de misiles lanza un bombardeo."
+    ],
+    [
+     "Una habilidad para darle la vuelta",
+     "Guárdala para cuando estés rodeado. El momento decide la partida."
+    ],
+    [
+     "La próxima, más lejos",
+     "Mejora el cañón en el hangar, fusiona piezas iguales y supera cuatro regiones con más peligro."
+    ]
+   ],
+   "price": [
+    "Gratis. Solo ves un anuncio si lo eliges para revivir o duplicar la recompensa.",
+    "Se pueden comprar células y artículos de comodidad. No hay cajas de azar."
+   ],
+   "faq": [
+    [
+     "¿Funciona sin conexión?",
+     "Sí. Solo hace falta iniciar sesión para comprar y guardar células."
+    ],
+    [
+     "¿Hay que tocar sin parar?",
+     "No. Tú apuntas el cañón y las piezas buscan su objetivo."
+    ],
+    [
+     "¿Hay algo que hacer cada día?",
+     "Sí: una serie de jefes y una zona diaria con un jefe distinto según el día."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "キャノン1台で虫の群れをしのぐサバイバー系ディフェンス",
+   "d": "くず鉄のキャノンにパーツを付けて虫の群れを食い止めるドット絵ディフェンス、Cannon Holdout。3つから1つを選び、属性を合わせてシナジーを作ります。オフライン対応、強制広告なし。",
+   "lead": "照準を動かすと主砲がそこを撃ちます。あとは取り付けたパーツが自動で戦います。",
+   "when": [
+    "短く遊べるゲームを探しているときに",
+    "毎回違う組み合わせを試したいときに",
+    "電波の届かない場所で遊びたいときに"
+   ],
+   "f": [
+    [
+     "レベルアップで3つから1つ",
+     "火炎放射器を育てるか、新しい武器を付けるか、連射を上げるか。レベル4の武器は2つの覚醒から1つを選びます。"
+    ],
+    [
+     "属性を合わせてシナジー",
+     "電気、炎、冷気、爆発、機械のパーツを集めると、蒸気爆発やオーバーロードが発動します。パーツは30種以上です。"
+    ],
+    [
+     "ウェーブの最後にはボス",
+     "狙い撃ち、扇形の弾幕、シールド、瞬間移動。ボスの弾は主砲で撃ち落とせます。"
+    ],
+    [
+     "ベースを替えると戦い方も変わる",
+     "くず鉄キャノンは防壁を落とし、ミサイルタレットは一斉爆撃を浴びせます。"
+    ],
+    [
+     "危ないときはスキルで逆転",
+     "囲まれた瞬間にベースのスキルを使います。使いどころが勝負を分けます。"
+    ],
+    [
+     "次はもっと長く",
+     "格納庫でキャノンを強化し、同じパーツを合成します。4つの地域を越え、さらに高い危険度へ挑みます。"
+    ]
+   ],
+   "price": [
+    "無料です。広告は復活や報酬2倍を選んだときだけ流れます。",
+    "コアセルと便利アイテムを購入できます。ガチャはありません。"
+   ],
+   "faq": [
+    [
+     "オフラインで遊べますか？",
+     "はい。ログインが必要なのはコアセルの購入と保管のときだけです。"
+    ],
+    [
+     "ずっと押し続ける必要は？",
+     "ありません。主砲を狙うだけで、武器パーツは自動で敵を狙います。"
+    ],
+    [
+     "毎日の遊びはありますか？",
+     "ボスラッシュと、曜日でボスが変わる日替わり区域があります。"
+    ]
+   ]
+  }
+ },
+ "bagshot": {
+  "ko": {
+   "tag": "미운 사진을 붙이고 때리는 샌드백 게임",
+   "d": "사진 한 장을 샌드백에 붙이고 글러브, 방망이, 몽둥이로 때리는 스트레스 해소 게임 백샷이에요. 때릴수록 사진이 구겨지고 콤보가 쌓여요. 고른 사진은 우리 서버로 보내지 않아요.",
+   "lead": "오늘 유난히 얄미웠던 그 얼굴. 샌드백에 붙이고 속이 풀릴 때까지 두들겨요.",
+   "when": [
+    "퇴근길에 화가 안 가라앉을 때",
+    "친구 사진을 붙이고 같이 웃고 싶을 때",
+    "아무 생각 없이 두드리고 싶을 때"
+   ],
+   "f": [
+    [
+     "사진 한 장이면 준비 끝",
+     "앨범에서 고르거나 바로 찍어요. 사진이 없으면 이름만 적거나 준비된 캐릭터를 골라요."
+    ],
+    [
+     "때릴수록 구겨져요",
+     "글러브로 이어 치면 콤보가 붙어 한 방이 두 배로 세져요. 샌드백이 흔들리고 사진은 점점 우그러져요."
+    ],
+    [
+     "무기 세 가지",
+     "빠른 글러브, 묵직한 방망이, 나무 몽둥이. 무기마다 소리와 맞는 느낌이 달라요."
+    ],
+    [
+     "업적 49개",
+     "처음 터뜨린 날부터 한 가지 무기만 쓴 날까지, 깬 만큼 배지가 채워져요."
+    ],
+    [
+     "누가 제일 많이 때렸나",
+     "두들긴 횟수, 터뜨린 횟수, 가장 적게 치고 KO 시킨 기록으로 순위를 겨뤄요."
+    ]
+   ],
+   "price": [
+    "무료예요. 광고가 나와요."
+   ],
+   "faq": [
+    [
+     "고른 사진은 어디로 가나요?",
+     "우리 서버로는 보내지 않아요. 때린 결과를 저장하면 사진이 든 그림이 사진첩에 남고, 공유하면 받는 사람도 그 사진을 봐요."
+    ],
+    [
+     "순위에 사진이 보이나요?",
+     "아니요. 닉네임과 점수, 순위만 보여요."
+    ],
+    [
+     "결과를 친구에게 보낼 수 있나요?",
+     "네. 때리는 장면을 움직이는 그림으로 보낼 수 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Put a photo on the bag and punch the stress out",
+   "d": "Bagshot is a stress relief punching game. Stick a photo on the bag and hit it with a glove, a bat or a stick as it crumples and combos build. We never upload your photo to our servers.",
+   "lead": "That face that ruined your day? Tape it to the bag and hit until you feel better.",
+   "when": [
+    "When you are still angry on the way home",
+    "When you want a laugh with a friend’s photo",
+    "When you just want to hit something"
+   ],
+   "f": [
+    [
+     "One photo and you are ready",
+     "Pick one from your album or take it now. No photo? Type a name or choose a character."
+    ],
+    [
+     "It crumples as you hit",
+     "Chain glove punches to double your damage. The bag swings and the photo gets more and more battered."
+    ],
+    [
+     "Three weapons",
+     "A quick glove, a heavy bat, a wooden stick. Each one sounds and lands differently."
+    ],
+    [
+     "49 achievements",
+     "From your first burst bag to a run with a single weapon, every goal adds a badge."
+    ],
+    [
+     "Who hits the most?",
+     "Rankings for total swings, bags destroyed and the fewest hits to a KO."
+    ]
+   ],
+   "price": [
+    "Free, with ads."
+   ],
+   "faq": [
+    [
+     "Where does my photo go?",
+     "Not to our servers. If you save a result, an image with the photo in it goes to your album. If you share it, the person you send it to sees the photo."
+    ],
+    [
+     "Do others see my photo in the ranking?",
+     "No. Only your nickname, score and rank are shown."
+    ],
+    [
+     "Can I share the result?",
+     "Yes, as an animated image."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Pega una foto en el saco y suelta el estrés",
+   "d": "Bagshot es un juego de golpes para quitarse el estrés. Pega una foto en el saco y dale con el guante, el bate o el palo mientras se arruga. No subimos tu foto a nuestros servidores.",
+   "lead": "¿Esa cara te arruinó el día? Pégala en el saco y golpea hasta sentirte mejor.",
+   "when": [
+    "Cuando vuelves a casa todavía enfadado",
+    "Cuando quieres reírte con la foto de un amigo",
+    "Cuando solo quieres golpear algo"
+   ],
+   "f": [
+    [
+     "Con una foto basta",
+     "Elígela del álbum o hazla en el momento. Si no tienes, escribe un nombre o usa un personaje."
+    ],
+    [
+     "Se arruga con cada golpe",
+     "Encadena golpes con el guante y el daño se duplica. El saco se balancea y la foto queda cada vez peor."
+    ],
+    [
+     "Tres armas",
+     "Guante rápido, bate pesado y palo de madera. Cada una suena y pega distinto."
+    ],
+    [
+     "49 logros",
+     "Desde tu primer saco roto hasta una partida con una sola arma."
+    ],
+    [
+     "¿Quién golpea más?",
+     "Clasificación por golpes, sacos destruidos y menos golpes hasta el KO."
+    ]
+   ],
+   "price": [
+    "Gratis, con anuncios."
+   ],
+   "faq": [
+    [
+     "¿A dónde va mi foto?",
+     "A nuestros servidores, no. Si guardas el resultado, queda en tu álbum una imagen con la foto. Si lo compartes, quien lo reciba verá la foto."
+    ],
+    [
+     "¿Se ve mi foto en la clasificación?",
+     "No. Solo se ven el apodo, la puntuación y el puesto."
+    ],
+    [
+     "¿Puedo compartir el resultado?",
+     "Sí, como imagen animada."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "写真を貼って叩くストレス解消サンドバッグ",
+   "d": "写真をサンドバッグに貼り、グローブ、バット、棒で叩くストレス解消ゲーム、Bagshot。叩くほど写真がくしゃくしゃになり、コンボがたまります。写真を当社のサーバーに送ることはありません。アプリは英語表示です。",
+   "lead": "今日いちばん腹が立ったあの顔。サンドバッグに貼って、すっきりするまで叩きます。",
+   "when": [
+    "帰り道でも怒りが収まらないときに",
+    "友だちの写真で一緒に笑いたいときに",
+    "何も考えず叩きたいときに"
+   ],
+   "f": [
+    [
+     "写真1枚で準備完了",
+     "アルバムから選ぶか、その場で撮影します。写真がなければ名前だけでも、用意されたキャラクターでも遊べます。"
+    ],
+    [
+     "叩くほどくしゃくしゃに",
+     "グローブで続けて叩くとコンボになり、ダメージが2倍に。写真もだんだんへこんでいきます。"
+    ],
+    [
+     "武器は3種類",
+     "素早いグローブ、重いバット、木の棒。音も手ごたえも違います。"
+    ],
+    [
+     "49個の実績",
+     "初めて壊した日から、ひとつの武器だけで戦った日まで、バッジが増えていきます。"
+    ],
+    [
+     "いちばん叩いたのは誰？",
+     "叩いた回数、壊した回数、最少打撃のKOで順位を競います。"
+    ]
+   ],
+   "price": [
+    "無料です。広告があります。"
+   ],
+   "faq": [
+    [
+     "選んだ写真はどこへ行きますか？",
+     "当社のサーバーには送りません。結果を保存すると、写真入りの画像がアルバムに残ります。共有すると、受け取った人にも写真が見えます。"
+    ],
+    [
+     "ランキングに写真は出ますか？",
+     "いいえ。ニックネーム、スコア、順位だけです。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。英語、韓国語、スペイン語で表示されます。"
+    ]
+   ]
+  }
+ },
+ "doughlab": {
+  "ko": {
+   "tag": "베이커스 퍼센트로 굽고 기록하는 제빵 레시피 앱",
+   "d": "그램을 넣으면 베이커스 퍼센트와 수분율이 바로 나오는 제빵 레시피 앱 도우랩이에요. 구울 때마다 사진과 별점을 남겨 비교하고, 굽는 일정과 재료 재고도 챙겨요. 로그인 없이 써요.",
+   "lead": "지난번보다 물을 20g 더 넣었던가? 배합과 결과를 함께 남겨 두면 다음 빵이 조금 더 나아져요.",
+   "when": [
+    "2개 분량 레시피를 6개로 늘릴 때",
+    "같은 빵을 여러 번 구우며 배합을 바꿔 볼 때",
+    "언제 반죽을 시작해야 저녁에 구울 수 있는지 셈할 때"
+   ],
+   "f": [
+    [
+     "그램만 넣으면 퍼센트는 알아서",
+     "밀가루를 100%로 두고 물과 소금의 비율을 바로 계산해요. 수분율과 개당 무게도 같이 보여요."
+    ],
+    [
+     "배합과 만드는 법을 한 장에",
+     "굽는 개수를 바꾸면 재료 무게가 다시 맞춰져요. 오토리즈부터 굽기까지 순서와 시간도 함께 적어 둬요."
+    ],
+    [
+     "손에 밀가루가 묻어도",
+     "제조를 시작하면 한 화면에 한 단계씩 나와요. 계량한 재료를 하나씩 체크하며 따라가요."
+    ],
+    [
+     "회차마다 비교하는 기록",
+     "사진과 별점, 메모가 회차별로 쌓여요. 가장 좋았던 배합은 대표로 정해 다음에 바로 꺼내요."
+    ],
+    [
+     "굽는 날을 시간표로",
+     "레시피를 고르면 걸리는 시간만큼 칸이 채워지고, 시작할 때 알림이 와요. 매주 굽는 빵은 요일로 반복해요."
+    ],
+    [
+     "재료가 떨어지기 전에",
+     "남은 양과 유통기한을 적어 두면 구울 때 쓴 만큼 줄고, 부족한 재료를 미리 알려 줘요."
+    ],
+    [
+     "다른 사람의 레시피도",
+     "공개된 레시피를 둘러보고 내 레시피로 담아요. 내 것도 원할 때만 공개해요."
+    ]
+   ],
+   "price": [
+    "무료예요. 광고가 나오고, 11,000원을 한 번 내면 광고가 사라져요. 홈의 추천 상품 배너는 그대로 남아요."
+   ],
+   "faq": [
+    [
+     "로그인해야 하나요?",
+     "아니요. 기록은 휴대폰에 저장되고 인터넷 없이도 써요. 로그인하고 백업에 동의하면 새 휴대폰으로 옮길 수 있어요."
+    ],
+    [
+     "베이커스 퍼센트를 몰라도 되나요?",
+     "네. 평소처럼 그램으로 적으면 퍼센트는 앱이 계산해요."
+    ],
+    [
+     "빵 말고 과자도 되나요?",
+     "밀가루를 기준으로 비율을 셈하는 앱이라 빵과 반죽류에 가장 잘 맞아요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A bread recipe app built on baker’s percentages",
+   "d": "DoughLab turns grams into baker’s percentages and hydration, then keeps a photo log of every bake so you can compare. Plan bakes, track flour stock and work offline without an account.",
+   "lead": "Was it 20 g more water last time? Keep the formula next to the result and the next loaf gets a little better.",
+   "when": [
+    "When you scale a recipe from two loaves to six",
+    "When you bake the same bread again and change one thing",
+    "When you need to know what time to start the dough"
+   ],
+   "f": [
+    [
+     "Type grams, get percentages",
+     "Flour is 100%, and water, salt and the rest follow. Hydration and weight per piece show up too."
+    ],
+    [
+     "Formula and method together",
+     "Change the number of loaves and every weight adjusts. Steps from autolyse to baking sit on the same page."
+    ],
+    [
+     "Easy with floury hands",
+     "Bake mode shows one step at a time, with a checklist for weighing."
+    ],
+    [
+     "Compare every round",
+     "Photos, ratings and notes stack up by bake. Mark the best formula as your main one."
+    ],
+    [
+     "Plan the day around the oven",
+     "Pick a recipe and its time fills the schedule, with a reminder when it is time to start. Repeat weekly bakes."
+    ],
+    [
+     "Know before you run out",
+     "Log amounts and expiry dates. Baking uses up stock, and the app warns you when something is short."
+    ],
+    [
+     "Recipes from other bakers",
+     "Browse shared recipes and save them to your own list. Yours stay private unless you publish them."
+    ]
+   ],
+   "price": [
+    "Free with ads. A one-time purchase removes them, but the product banner on the home screen stays."
+   ],
+   "faq": [
+    [
+     "Do I need an account?",
+     "No. Everything is saved on your phone and works offline. Sign in and turn on backup if you want to move to a new phone."
+    ],
+    [
+     "What if I don’t know baker’s percentages?",
+     "Just enter grams. The app does the math."
+    ],
+    [
+     "Which languages are supported?",
+     "English, Spanish, French and Korean."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Recetas de pan con porcentaje de panadero y diario de horneado",
+   "d": "DoughLab convierte gramos en porcentaje de panadero e hidratación y guarda cada horneado con fotos para comparar. Planifica, controla tus ingredientes y úsala sin conexión ni cuenta.",
+   "lead": "¿La última vez llevaba 20 g más de agua? Guarda la fórmula junto al resultado y el próximo pan saldrá un poco mejor.",
+   "when": [
+    "Cuando pasas una receta de dos panes a seis",
+    "Cuando repites un pan cambiando una sola cosa",
+    "Cuando calculas a qué hora empezar la masa"
+   ],
+   "f": [
+    [
+     "Escribe gramos, obtén porcentajes",
+     "La harina es el 100 % y el agua, la sal y el resto se calculan solos, con hidratación y peso por pieza."
+    ],
+    [
+     "Fórmula y elaboración juntas",
+     "Cambia el número de panes y se ajustan todos los pesos. Los pasos, de la autólisis al horno, están en la misma página."
+    ],
+    [
+     "Fácil con las manos llenas de harina",
+     "El modo horneado muestra un paso cada vez y una lista para ir pesando."
+    ],
+    [
+     "Compara cada intento",
+     "Fotos, notas y valoraciones quedan ordenadas por horneado. Marca la mejor fórmula como principal."
+    ],
+    [
+     "Organiza el día",
+     "Elige una receta y su duración ocupa el horario, con aviso al empezar. Puedes repetirla cada semana."
+    ],
+    [
+     "Antes de quedarte sin harina",
+     "Apunta cantidades y caducidad. Al hornear se descuentan y la app avisa si falta algo."
+    ],
+    [
+     "Recetas de otros panaderos",
+     "Mira las recetas compartidas y guárdalas en tu lista. Las tuyas son privadas salvo que las publiques."
+    ]
+   ],
+   "price": [
+    "Gratis con anuncios. Un pago único los quita."
+   ],
+   "faq": [
+    [
+     "¿Necesito una cuenta?",
+     "No. Todo se guarda en tu teléfono y funciona sin conexión. Si activas la copia de seguridad, puedes pasar a otro teléfono."
+    ],
+    [
+     "¿Y si no conozco el porcentaje de panadero?",
+     "Escribe los gramos y la app hace la cuenta."
+    ],
+    [
+     "¿En qué idiomas está?",
+     "Español, inglés, francés y coreano."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "ベーカーズパーセントで焼いて記録するパンのレシピアプリ",
+   "d": "グラムを入れるとベーカーズパーセントと加水率がわかるパンのレシピアプリ、DoughLab。焼くたびに写真と評価を残して比べられ、予定と材料の在庫も管理できます。アプリは英語表示です。",
+   "lead": "前回は水を20g多くしたかな？ 配合と結果を一緒に残しておくと、次のパンが少し良くなります。",
+   "when": [
+    "2個分のレシピを6個に増やすときに",
+    "同じパンを配合を変えて焼き比べるときに",
+    "何時に生地を始めればよいか計算するときに"
+   ],
+   "f": [
+    [
+     "グラムを入れるだけ",
+     "粉を100%として、水や塩の割合をすぐに計算します。加水率と1個の重さも表示します。"
+    ],
+    [
+     "配合と作り方を1枚に",
+     "個数を変えると材料の重さも変わります。オートリーズから焼成までの手順も一緒に残せます。"
+    ],
+    [
+     "粉だらけの手でも",
+     "製造を始めると、1画面に1工程ずつ表示します。計量した材料にチェックを付けて進めます。"
+    ],
+    [
+     "焼くたびに比べる記録",
+     "写真、評価、メモが回ごとに残ります。いちばん良かった配合を代表に決められます。"
+    ],
+    [
+     "焼く日を時間割に",
+     "レシピを選ぶと所要時間が埋まり、始める時刻に知らせます。毎週の繰り返しもできます。"
+    ],
+    [
+     "材料がなくなる前に",
+     "残りの量と期限を入れておくと、焼いた分だけ減り、足りない材料を知らせます。"
+    ],
+    [
+     "ほかの人のレシピも",
+     "公開レシピを見て、自分のリストに保存できます。自分のレシピは公開を選んだときだけ見えます。"
+    ]
+   ],
+   "price": [
+    "無料です。広告があり、一度の購入で消せます。ホームのおすすめ商品バナーは残ります。"
+   ],
+   "faq": [
+    [
+     "登録は必要ですか？",
+     "いいえ。記録は端末に保存され、オフラインでも使えます。"
+    ],
+    [
+     "ベーカーズパーセントを知らなくても？",
+     "はい。グラムで入れれば、割合はアプリが計算します。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。英語、スペイン語、フランス語、韓国語に対応しています。"
+    ]
+   ]
+  }
+ },
+ "sogak": {
+  "ko": {
+   "tag": "내 인생에 남은 시간을 보여 주는 인생 시계",
+   "d": "생년월일과 기대수명을 넣으면 남은 시간을 숫자 하나로 보여 주는 앱 소각이에요. 남은 벚꽃, 부모님과의 식사 횟수, 한 칸이 한 주인 인생 그리드를 봐요. 기록은 휴대폰에만 남아요.",
+   "lead": "남은 시간을 숫자로 보면 오늘 할 일이 달라져요. 하루 30초, 아침에 하나 고르고 저녁에 돌아봐요.",
+   "when": [
+    "하루가 그냥 지나간 것 같은 밤에",
+    "부모님께 전화한 지 오래됐을 때",
+    "미루던 일을 시작할 이유가 필요할 때"
+   ],
+   "f": [
+    [
+     "남은 시간이 숫자 하나로",
+     "시간, 일, 주, 달, 년으로 바꿔 봐요. 숫자를 누르면 단위가 넘어가요."
+    ],
+    [
+     "한 칸이 한 주",
+     "태어난 날부터 기대수명까지 한 장에 펼쳐요. 살아온 주는 채워지고 남은 주는 비어 있어요."
+    ],
+    [
+     "소중한 사람과 남은 횟수",
+     "부모님과 밥을 몇 번 더 먹을 수 있는지 알려 줘요. 보고 바로 전화하거나 만난 날을 적어요."
+    ],
+    [
+     "아침엔 고르고 저녁엔 돌아봐요",
+     "운동, 공부, 일, 가족, 친구, 쉼 가운데 오늘 쓸 곳을 하나 골라요. 한 줄을 덧붙여도 돼요."
+    ],
+    [
+     "오늘의 문장과 이번 주",
+     "매일 다른 문장을 읽고, 이번 주에 며칠을 남겼는지 동그라미로 봐요."
+    ]
+   ],
+   "price": [
+    "모든 기능이 무료예요. 광고가 나와요."
+   ],
+   "faq": [
+    [
+     "기대수명은 어떻게 정하나요?",
+     "직접 정해요. 앱의 숫자는 그 값으로 셈한 것이고, 실제 수명을 예측하지 않아요."
+    ],
+    [
+     "내 정보가 서버로 가나요?",
+     "생년월일과 기록은 휴대폰에만 저장돼요. 앱을 지우면 함께 사라져요."
+    ],
+    [
+     "홈 화면에서 볼 수 있나요?",
+     "네. 남은 시간과 인생 그리드를 위젯으로 놓을 수 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A life clock that shows the time you have left",
+   "d": "Sogak turns your birth date and life expectancy into one number: the time you have left. See your life in weeks, meals left with your parents, and check in for 30 seconds a day. Data stays on your phone.",
+   "lead": "Seeing the number changes what you do today. Pick one thing in the morning, look back at night.",
+   "when": [
+    "On a night when the day just slipped by",
+    "When it has been a while since you called your parents",
+    "When you need a reason to start"
+   ],
+   "f": [
+    [
+     "One number for the time left",
+     "Switch between hours, days, weeks, months and years with a tap."
+    ],
+    [
+     "One square is one week",
+     "Your whole life on one page, from birth to your expected age. Weeks lived are filled, the rest are open."
+    ],
+    [
+     "Times left with the people you love",
+     "See roughly how many more meals you will share with your parents, then call or log a visit from the same card."
+    ],
+    [
+     "Choose in the morning, look back at night",
+     "Pick where today goes: exercise, study, work, family, friends or rest. Add a line if you like."
+    ],
+    [
+     "A line a day, ready to share",
+     "Read a new quote each day. Pick a background and send it as a card."
+    ]
+   ],
+   "price": [
+    "Every feature is free. The app shows ads."
+   ],
+   "faq": [
+    [
+     "How is life expectancy set?",
+     "You choose it. The numbers are simple math from that value, not a prediction."
+    ],
+    [
+     "Does my data leave my phone?",
+     "Your birth date and check-ins are stored only on your phone and are gone if you delete the app."
+    ],
+    [
+     "Are there widgets?",
+     "Yes, for your remaining time and your life grid."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Un reloj de vida que muestra el tiempo que te queda",
+   "d": "Sogak convierte tu fecha de nacimiento y tu esperanza de vida en un número: el tiempo que te queda. Mira tu vida en semanas y las comidas que quedan con tus padres. Los datos se quedan en tu teléfono.",
+   "lead": "Ver el número cambia lo que haces hoy. Elige una cosa por la mañana y repásala por la noche.",
+   "when": [
+    "Una noche en la que el día se fue sin más",
+    "Cuando hace tiempo que no llamas a tus padres",
+    "Cuando necesitas un motivo para empezar"
+   ],
+   "f": [
+    [
+     "Un número para el tiempo que queda",
+     "Cambia entre horas, días, semanas, meses y años con un toque."
+    ],
+    [
+     "Un cuadro es una semana",
+     "Toda tu vida en una página. Las semanas vividas están llenas y las demás, vacías."
+    ],
+    [
+     "Las veces que quedan con quien quieres",
+     "Mira cuántas comidas más compartirás con tus padres, y llama o apunta una visita desde la misma tarjeta."
+    ],
+    [
+     "Elige por la mañana, repasa por la noche",
+     "Ejercicio, estudio, trabajo, familia, amigos o descanso. Añade una frase si quieres."
+    ],
+    [
+     "Una frase al día, lista para compartir",
+     "Lee una frase nueva cada día. Elige un fondo y envíala como tarjeta."
+    ]
+   ],
+   "price": [
+    "Todas las funciones son gratis. La app muestra anuncios."
+   ],
+   "faq": [
+    [
+     "¿Cómo se fija la esperanza de vida?",
+     "La eliges tú. Los números salen de ese valor: no son una predicción."
+    ],
+    [
+     "¿Mis datos salen del teléfono?",
+     "Tu fecha de nacimiento y tus registros se guardan solo en el teléfono y se borran con la app."
+    ],
+    [
+     "¿Tiene widgets?",
+     "Sí, del tiempo restante y de tu vida en semanas."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "人生の残り時間を見せる人生時計",
+   "d": "生年月日と期待寿命を入れると、残り時間をひとつの数字で見せるアプリ、Sogak。1マス1週間の人生グリッドや、両親との残りの食事の回数も。記録は端末だけに残ります。アプリは英語表示です。",
+   "lead": "残り時間を数字で見ると、今日の使い方が変わります。朝にひとつ選び、夜に振り返ります。",
+   "when": [
+    "一日がただ過ぎてしまった夜に",
+    "両親にしばらく電話していないときに",
+    "先延ばしを始めるきっかけが欲しいときに"
+   ],
+   "f": [
+    [
+     "残り時間をひとつの数字で",
+     "時間、日、週、月、年を、押すだけで切り替えられます。"
+    ],
+    [
+     "1マスが1週間",
+     "生まれた日から期待寿命までを1枚に広げます。過ごした週は塗られ、残りの週は空いています。"
+    ],
+    [
+     "大切な人との残り回数",
+     "両親とあと何回食事ができるかの目安を見て、同じカードから電話や記録ができます。"
+    ],
+    [
+     "朝に選び、夜に振り返る",
+     "運動、勉強、仕事、家族、友だち、休みから今日の過ごし方をひとつ選びます。一言を添えることもできます。"
+    ],
+    [
+     "今日の言葉をカードで送る",
+     "毎日違う言葉を読み、背景を選んでカードとして送れます。"
+    ]
+   ],
+   "price": [
+    "すべての機能が無料です。広告があります。"
+   ],
+   "faq": [
+    [
+     "期待寿命はどう決まりますか？",
+     "自分で決めます。数字はその値からの計算で、寿命の予測ではありません。"
+    ],
+    [
+     "情報はサーバーに送られますか？",
+     "生年月日と記録は端末だけに保存されます。アプリを消すと一緒に消えます。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。英語、韓国語、スペイン語に対応しています。"
+    ]
+   ]
+  }
+ },
+ "dustler": {
+  "ko": {
+   "tag": "우리 집 평면도로 보는 청소 스케줄 앱",
+   "d": "우리 집 평면도를 그리면 오늘 청소할 방이 색으로 보이는 집안일 앱 더슬러예요. 청소 주기를 정해 두면 차례를 알려 주고, 가족에게 부탁도 보내요. 공간 하나, 두 명까지 무료예요.",
+   "lead": "오늘은 욕실 두 개만 하면 끝. 무엇을 언제 했는지 기억하지 않아도 집사가 차례를 챙겨요.",
+   "when": [
+    "이불을 언제 빨았는지 기억이 안 날 때",
+    "집안일을 늘 같은 사람만 하고 있을 때",
+    "주말에 몰아서 하다 지칠 때"
+   ],
+   "f": [
+    [
+     "오늘 할 방이 보여요",
+     "끝낸 방은 초록, 남은 방은 파랑이에요. 방을 누르면 그 방에서 할 일만 나와요."
+    ],
+    [
+     "우리 집 모양 그대로",
+     "방을 끌어서 옮기고 모서리를 당겨 크기를 맞춰요. 이름도 우리 집에서 부르는 대로 바꿔요."
+    ],
+    [
+     "차례가 오면 알려 줘요",
+     "냉장고는 2주, 욕조는 1주처럼 주기를 정해요. 마지막으로 한 날과 다음 날짜가 함께 보여요."
+    ],
+    [
+     "잔소리 대신 부탁으로",
+     "가족 이름을 누르면 휴대폰으로 부탁이 가요. 누가 무엇을 했는지도 남아서 고맙다고 말하기 좋아요."
+    ],
+    [
+     "밤에는 어두운 화면으로",
+     "자기 전에 내일 할 일을 훑어봐도 눈이 편해요. 홈 화면 위젯으로도 봐요."
+    ]
+   ],
+   "price": [
+    "공간 하나를 두 명이 쓰는 것까지 무료예요.",
+    "공간이나 사람을 더 늘리려면 더슬러 프리미엄이 필요해요. 월 3,900원 또는 연 33,000원이에요."
+   ],
+   "faq": [
+    [
+     "방을 하나씩 다 만들어야 하나요?",
+     "아니요. 집 유형을 고르면 방과 청소가 준비돼요. 거기서 고치면 돼요."
+    ],
+    [
+     "가족은 어떻게 부르나요?",
+     "초대 코드를 보내면 같은 집을 함께 봐요."
+    ],
+    [
+     "며칠 못 하면 어떻게 되나요?",
+     "밀린 청소가 오늘 목록에 남아 있어요. 지금 했다고 누르면 다음 차례가 다시 잡혀요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A cleaning schedule on your own floor plan",
+   "d": "Dustler shows today’s chores on a floor plan of your home. Set how often each task comes around, get reminders and ask family for help. Free for one home and two people, on iPhone and Android.",
+   "lead": "Just the bathroom left today. You don’t have to remember when anything was last cleaned.",
+   "when": [
+    "When you can’t remember when you last washed the sheets",
+    "When the same person does all the housework",
+    "When weekend cleaning wears you out"
+   ],
+   "f": [
+    [
+     "See which room is next",
+     "Finished rooms turn green, the rest stay blue. Tap a room to see only its tasks."
+    ],
+    [
+     "Shaped like your home",
+     "Drag rooms into place, pull the corners to resize, and name them the way you do."
+    ],
+    [
+     "Tasks come around on time",
+     "Fridge every two weeks, tub every week. You see the last time and the next date together."
+    ],
+    [
+     "Ask, don’t nag",
+     "Tap a name and a request goes to their phone. A record of who did what makes it easy to say thanks."
+    ],
+    [
+     "Easy on the eyes at night",
+     "Check tomorrow’s list in dark mode, or keep it on your home screen as a widget."
+    ]
+   ],
+   "price": [
+    "Free for one home with two people.",
+    "Premium, billed monthly or yearly, removes the limits on homes and people. The store shows the price for your country."
+   ],
+   "faq": [
+    [
+     "Do I have to set up every room?",
+     "No. Choose a home type and Dustler prepares rooms and tasks for you to edit."
+    ],
+    [
+     "How do I add my family?",
+     "Send an invite code and you share the same home."
+    ],
+    [
+     "What if I miss a few days?",
+     "Missed tasks stay on today’s list. Mark one done and its next date moves."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "El plan de limpieza sobre el plano de tu casa",
+   "d": "Dustler muestra las tareas de hoy sobre el plano de tu casa. Decide cada cuánto toca cada cosa, recibe avisos y pide ayuda a tu familia. Gratis para una casa y dos personas, en iPhone y Android.",
+   "lead": "Hoy solo queda el baño. No hace falta recordar cuándo se limpió cada cosa.",
+   "when": [
+    "Cuando no recuerdas cuándo lavaste las sábanas",
+    "Cuando siempre limpia la misma persona",
+    "Cuando te agota dejarlo todo para el fin de semana"
+   ],
+   "f": [
+    [
+     "Mira qué habitación toca",
+     "Las terminadas se ponen verdes y las pendientes, azules. Toca una para ver solo sus tareas."
+    ],
+    [
+     "Con la forma de tu casa",
+     "Arrastra las habitaciones, ajusta su tamaño y ponles el nombre que usáis."
+    ],
+    [
+     "Cada tarea vuelve a su tiempo",
+     "La nevera cada dos semanas, la bañera cada semana. Ves la última vez y la próxima fecha."
+    ],
+    [
+     "Pide sin regañar",
+     "Toca un nombre y la petición llega a su teléfono. Queda anotado quién hizo qué."
+    ],
+    [
+     "Cómoda por la noche",
+     "Repasa la lista en modo oscuro o tenla en la pantalla de inicio con un widget."
+    ]
+   ],
+   "price": [
+    "Gratis para una casa con dos personas.",
+    "Premium, mensual o anual, quita los límites de casas y personas. La tienda muestra el precio de tu país."
+   ],
+   "faq": [
+    [
+     "¿Tengo que crear cada habitación?",
+     "No. Elige un tipo de casa y Dustler prepara habitaciones y tareas que puedes cambiar."
+    ],
+    [
+     "¿Cómo añado a mi familia?",
+     "Envía un código de invitación y compartiréis la misma casa."
+    ],
+    [
+     "¿Y si no limpio unos días?",
+     "Lo pendiente sigue en la lista de hoy. Al marcarlo, se mueve la próxima fecha."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "わが家の間取り図で見る掃除スケジュールアプリ",
+   "d": "間取り図の上で、今日掃除する部屋が色でわかる家事アプリ、Dustler。掃除の間隔を決めておくと順番を知らせ、家族にお願いも送れます。ひとつの家、2人まで無料です。",
+   "lead": "今日はお風呂だけで終わり。いつ何を掃除したか覚えていなくても、執事が順番を見てくれます。",
+   "when": [
+    "シーツをいつ洗ったか思い出せないときに",
+    "家事がいつも同じ人に偏っているときに",
+    "週末のまとめ掃除に疲れたときに"
+   ],
+   "f": [
+    [
+     "今日の部屋が見えます",
+     "終わった部屋は緑、残りは青。部屋を押すと、その部屋の掃除だけが出ます。"
+    ],
+    [
+     "わが家の形のままに",
+     "部屋を動かし、角を引いて大きさを合わせます。名前も普段の呼び方に変えられます。"
+    ],
+    [
+     "順番が来たらお知らせ",
+     "冷蔵庫は2週間、浴槽は1週間のように間隔を決めます。前回と次回の日付が一緒に見えます。"
+    ],
+    [
+     "小言の代わりにお願いを",
+     "名前を押すと、家族のスマホにお願いが届きます。誰が何をしたかも残ります。"
+    ],
+    [
+     "夜はダークモードで",
+     "寝る前に明日の掃除を見ても目にやさしく、ホーム画面のウィジェットでも確認できます。"
+    ]
+   ],
+   "price": [
+    "ひとつの家を2人で使うまで無料です。",
+    "家や人数を増やすにはプレミアム(月額または年額)が必要です。金額はお使いのストアに表示されます。"
+   ],
+   "faq": [
+    [
+     "部屋をひとつずつ作る必要は？",
+     "ありません。家のタイプを選ぶと部屋と掃除が用意されるので、そこから直せます。"
+    ],
+    [
+     "家族はどう招待しますか？",
+     "招待コードを送ると、同じ家を一緒に見られます。"
+    ],
+    [
+     "何日かできなかったら？",
+     "残った掃除は今日のリストに残ります。終えたら次の日付が決まります。"
+    ]
+   ]
+  }
+ },
+ "amen": {
+  "ko": {
+   "tag": "마음을 적으면 기도문으로 돌려주는 기도 앱",
+   "d": "걱정을 적으면 AI가 중보기도문을 써 주고 어울리는 성경 구절을 함께 보여 주는 기도 앱 아멘이에요. 기도 제목과 응답을 기록하고 개역한글 성경을 읽어요. 하루 한 번 무료예요.",
+   "lead": "무슨 말로 기도해야 할지 모를 때, 있는 그대로 적어 보세요. 그 마음을 담은 기도문이 나와요.",
+   "when": [
+    "걱정이 커서 기도할 말이 떠오르지 않을 때",
+    "가족이나 친구를 위해 기도하고 싶을 때",
+    "기도한 제목이 어떻게 됐는지 돌아보고 싶을 때"
+   ],
+   "f": [
+    [
+     "편하게 적기만 하면 돼요",
+     "형식은 없어도 돼요. 아이의 수술, 새 직장, 말 못 한 걱정까지 떠오르는 대로 적어요."
+    ],
+    [
+     "기도문과 말씀을 함께",
+     "적은 내용에 맞춘 기도문이 나오고, 어울리는 성경 구절이 이어져요. 저장하거나 그림으로 만들어 나눠요."
+    ],
+    [
+     "기도 제목을 잊지 않게",
+     "며칠째, 몇 번 기도했는지 남아요. 응답받은 제목은 따로 모아 다시 읽어요."
+    ],
+    [
+     "성경도 이 안에서",
+     "한국어는 개역한글이에요. 책과 장을 골라 읽거나 낱말로 찾아요."
+    ],
+    [
+     "한 구절에 머물기",
+     "화면에 한 구절만 두고 천천히 읽어요. 위아래로 다음 구절로 넘어가요."
+    ],
+    [
+     "이번 주 기도한 날",
+     "기도한 날이 홈에 표시돼요. 예배 대표기도를 맡았다면 예배와 길이를 골라 초안을 받아요."
+    ]
+   ],
+   "price": [
+    "AI 기도문은 하루 한 번 무료이고, 광고를 보면 그날 한 번 더 받아요. 성경과 기도 기록은 무료예요.",
+    "아멘 프리미엄은 월 2,900원 또는 연 24,000원이에요. 기도문을 횟수 제한 없이 받고 광고가 없어져요."
+   ],
+   "faq": [
+    [
+     "기도문은 누가 쓰나요?",
+     "AI가 적어 주신 내용을 읽고 써요. 목회자의 상담을 대신하지는 않아요."
+    ],
+    [
+     "어떤 성경인가요?",
+     "한국어 개역한글, 영어 KJV, 스페인어 RVR1960이에요."
+    ],
+    [
+     "적은 내용은 다른 사람이 보나요?",
+     "다른 이용자에게 보이지 않아요. 기도문을 만들 때 AI로 전달돼요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Write what is on your heart and receive a prayer",
+   "d": "AMEN writes an intercessory prayer from what you share and pairs it with a Bible verse. Keep prayer requests and answers, and read the KJV Bible. One AI prayer a day is free on iPhone and Android.",
+   "lead": "When you don’t know how to pray, write it down as it is. A prayer for that very worry comes back.",
+   "when": [
+    "When worry leaves you without words",
+    "When you want to pray for family or a friend",
+    "When you want to look back on answered prayers"
+   ],
+   "f": [
+    [
+     "Just write it down",
+     "No format needed. A child’s surgery, a new job, something you have told no one."
+    ],
+    [
+     "A prayer and a verse",
+     "You receive a prayer shaped by your words, followed by a fitting verse. Save it or share it as an image."
+    ],
+    [
+     "Remember every request",
+     "See how many days and times you have prayed. Answered prayers are kept together to read again."
+    ],
+    [
+     "The Bible is here too",
+     "Read the King James Version by book and chapter, or search for a word."
+    ],
+    [
+     "Stay with one verse",
+     "One verse fills the screen. Move up or down when you are ready."
+    ],
+    [
+     "Your week of prayer",
+     "The home screen marks the days you prayed and the requests still open."
+    ]
+   ],
+   "price": [
+    "One AI prayer a day is free, plus one more if you watch an ad. The Bible and prayer records are free.",
+    "Premium, billed monthly or yearly, gives unlimited prayers and no ads. The store shows the price for your country."
+   ],
+   "faq": [
+    [
+     "Who writes the prayer?",
+     "AI writes it from what you share. It does not replace pastoral care."
+    ],
+    [
+     "Which Bible versions are included?",
+     "KJV in English, RVR1960 in Spanish and the Korean Revised Version."
+    ],
+    [
+     "Can others read what I write?",
+     "Other users cannot. Your words are sent to the AI to create the prayer."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Escribe lo que llevas en el corazón y recibe una oración",
+   "d": "AMEN escribe una oración de intercesión a partir de lo que compartes y la acompaña con un versículo. Guarda peticiones y respuestas y lee la Biblia RVR1960. Una oración con IA al día es gratis.",
+   "lead": "Cuando no sepas cómo orar, escríbelo tal como lo sientes. Recibirás una oración por esa preocupación.",
+   "when": [
+    "Cuando la preocupación te deja sin palabras",
+    "Cuando quieres orar por tu familia o un amigo",
+    "Cuando quieres recordar las oraciones respondidas"
+   ],
+   "f": [
+    [
+     "Solo tienes que escribir",
+     "Sin formato. La operación de un hijo, un trabajo nuevo, algo que no has contado a nadie."
+    ],
+    [
+     "Una oración y un versículo",
+     "Recibes una oración hecha con tus palabras y un versículo que la acompaña. Guárdala o compártela como imagen."
+    ],
+    [
+     "Ninguna petición se olvida",
+     "Mira cuántos días y veces has orado. Las respondidas quedan juntas para volver a leerlas."
+    ],
+    [
+     "La Biblia, en la misma app",
+     "Lee la Reina-Valera 1960 por libro y capítulo, o busca una palabra."
+    ],
+    [
+     "Quédate con un versículo",
+     "Un solo versículo llena la pantalla. Pasa al siguiente cuando quieras."
+    ],
+    [
+     "Tu semana de oración",
+     "El inicio marca los días que oraste y las peticiones abiertas."
+    ]
+   ],
+   "price": [
+    "Una oración con IA al día es gratis, y otra más si ves un anuncio. La Biblia y tus registros son gratis.",
+    "Premium, mensual o anual, ofrece oraciones sin límite y sin anuncios. La tienda muestra el precio de tu país."
+   ],
+   "faq": [
+    [
+     "¿Quién escribe la oración?",
+     "La escribe una IA con lo que compartes. No sustituye el acompañamiento pastoral."
+    ],
+    [
+     "¿Qué versiones de la Biblia incluye?",
+     "RVR1960 en español, KJV en inglés y la versión revisada coreana."
+    ],
+    [
+     "¿Otros pueden leer lo que escribo?",
+     "Otros usuarios no. Tu texto se envía a la IA para crear la oración."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "心の内を書くと祈りの言葉が届く祈りのアプリ",
+   "d": "悩みを書くとAIがとりなしの祈りを書き、合う聖書の言葉を添える祈りのアプリ、AMEN。祈りの課題と答えを記録し、聖書も読めます。1日1回無料。アプリは英語表示です。",
+   "lead": "どう祈ればいいかわからないとき、そのまま書いてみてください。その思いに合わせた祈りが届きます。",
+   "when": [
+    "心配が大きくて言葉が出ないときに",
+    "家族や友人のために祈りたいときに",
+    "祈ったことを振り返りたいときに"
+   ],
+   "f": [
+    [
+     "思うままに書くだけ",
+     "形式はいりません。子どもの手術、新しい仕事、誰にも言えない心配も。"
+    ],
+    [
+     "祈りと聖書の言葉を一緒に",
+     "書いた内容に合わせた祈りと、ふさわしい聖句が出ます。保存や画像での共有もできます。"
+    ],
+    [
+     "祈りの課題を忘れない",
+     "何日目か、何回祈ったかが残ります。答えられた祈りはまとめて読み返せます。"
+    ],
+    [
+     "聖書もこのアプリで",
+     "英語はKJVです。書と章を選んで読むか、言葉で探せます。"
+    ],
+    [
+     "ひとつの聖句にとどまる",
+     "画面に一節だけを置き、ゆっくり読みます。上下で次の節へ進みます。"
+    ],
+    [
+     "今週祈った日",
+     "祈った日と続いている課題がホームに表示されます。"
+    ]
+   ],
+   "price": [
+    "AIの祈りは1日1回無料で、広告を見るともう1回受け取れます。聖書と記録は無料です。",
+    "プレミアム(月額または年額)では回数の制限と広告がなくなります。金額はお使いのストアに表示されます。"
+   ],
+   "faq": [
+    [
+     "祈りは誰が書きますか？",
+     "書いた内容をもとにAIが書きます。牧会の相談に代わるものではありません。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。英語、スペイン語、韓国語に対応しています。"
+    ],
+    [
+     "書いた内容は他の人に見えますか？",
+     "ほかの利用者には見えません。祈りを作るためにAIへ送られます。"
+    ]
+   ]
+  }
+ },
+ "ounwan": {
+  "ko": {
+   "tag": "카드 한 장으로 읽는 오늘의 사주 운세",
+   "d": "매일 그날의 카드 한 장을 뒤집어 내 사주로 읽은 오늘의 운세를 보는 앱 오운완이에요. 사람과 마음, 재물, 기운, 일을 카드로 넘겨 보고 두 사람의 궁합도 봐요. 안드로이드에서 받아요.",
+   "lead": "아침에 카드를 뒤집으면 오늘 하루가 한 줄로 나와요. 어려운 사주 말은 쉬운 말로 풀어 드려요.",
+   "when": [
+    "중요한 약속이 있는 날 아침에",
+    "요즘 들어 일이 잘 안 풀리는 것 같을 때",
+    "좋아하는 사람과 잘 맞는지 궁금할 때"
+   ],
+   "f": [
+    [
+     "하루 한 장, 엎어 둔 카드",
+     "산, 바다, 촛불, 비처럼 열 가지 카드 가운데 그날의 기운에 맞는 한 장이 기다려요."
+    ],
+    [
+     "뒤집으면 오늘 한 줄",
+     "내 생년월일시로 읽은 오늘의 풀이가 나와요. 아래로 내리면 하루의 흐름을 더 자세히 봐요."
+    ],
+    [
+     "분야마다 한 장씩",
+     "사람과 마음, 재물, 몸과 기운, 일을 옆으로 넘겨요. 카드마다 점수와 풀이가 적혀 있어요."
+    ],
+    [
+     "두 사람의 궁합",
+     "상대의 생일을 넣으면 두 사람의 카드가 나란히 놓여요. 마음, 대화, 성격, 함께할 때의 기운을 봐요."
+    ],
+    [
+     "태어난 네 장의 뜻",
+     "해와 달, 날과 시가 어떤 카드인지, 무엇을 뜻하는지 하나씩 눌러 읽어요."
+    ],
+    [
+     "지난 날도 달력에",
+     "그날 뒤집은 카드가 달력에 남아요. 이번 달 흐름을 선으로 봐요."
+    ]
+   ],
+   "price": [
+    "내려받기는 무료이고 광고가 나와요. 처음 시작하면 풀이나 궁합을 두 번 무료로 보고, 다 쓰면 필요한 만큼 이용권을 살 수 있어요."
+   ],
+   "faq": [
+    [
+     "태어난 시간을 몰라도 되나요?",
+     "네. 모른다고 하고 시작할 수 있어요."
+    ],
+    [
+     "누가 풀이를 쓰나요?",
+     "사주를 계산한 다음 AI가 쉬운 말로 풀어 써요. 재미와 참고로 봐 주세요."
+    ],
+    [
+     "아이폰에서도 되나요?",
+     "아직 앱은 안드로이드에만 있어요. 타고난 내 카드는 웹에서 볼 수 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Your day in one card, read from Korean Saju",
+   "d": "Ounwan is a Korean-language fortune app. Flip one card a day for a reading based on Saju, the Korean four pillars of birth, plus compatibility for two. Available on Android.",
+   "lead": "Flip the card in the morning and read your day in one line. The app is in Korean.",
+   "when": [
+    "On the morning of an important day",
+    "When things have not been going your way",
+    "When you wonder how well you match with someone"
+   ],
+   "f": [
+    [
+     "One card a day, face down",
+     "Mountain, sea, candle, rain: one of ten cards matches the energy of the day."
+    ],
+    [
+     "Flip it to read today",
+     "The reading comes from your birth date and time, and opens into more detail as you scroll."
+    ],
+    [
+     "A card for each side of life",
+     "Swipe through people, money, energy and work. Each has a score and a reading."
+    ],
+    [
+     "Compatibility for two",
+     "Enter someone’s birthday and see both cards side by side, with four parts to read."
+    ],
+    [
+     "Your four birth cards",
+     "Tap year, month, day and hour to learn what each one means."
+    ],
+    [
+     "Past days on a calendar",
+     "Every card you flipped stays on the calendar, with a line for the month."
+    ]
+   ],
+   "price": [
+    "Free to download, with ads. New users get two free readings, and more can be bought after that."
+   ],
+   "faq": [
+    [
+     "Is it available in English?",
+     "Not yet. The app and its readings are in Korean."
+    ],
+    [
+     "Who writes the readings?",
+     "The app calculates your Saju, then AI explains it in plain words. Please read it for fun."
+    ],
+    [
+     "Is there an iPhone app?",
+     "Not at the moment. It is on Google Play."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Tu día en una carta, según el Saju coreano",
+   "d": "Ounwan es una app de fortuna en coreano. Da la vuelta a una carta al día y lee tu jornada según el Saju, los cuatro pilares del nacimiento, con compatibilidad para dos. Disponible en Android.",
+   "lead": "Da la vuelta a la carta por la mañana y lee tu día en una frase. La app está en coreano.",
+   "when": [
+    "La mañana de un día importante",
+    "Cuando últimamente nada sale bien",
+    "Cuando quieres saber si encajas con alguien"
+   ],
+   "f": [
+    [
+     "Una carta al día, boca abajo",
+     "Montaña, mar, vela, lluvia: una de diez cartas coincide con la energía del día."
+    ],
+    [
+     "Dale la vuelta y lee",
+     "La lectura parte de tu fecha y hora de nacimiento y se amplía al bajar."
+    ],
+    [
+     "Una carta para cada tema",
+     "Personas, dinero, energía y trabajo, cada una con su puntuación."
+    ],
+    [
+     "Compatibilidad para dos",
+     "Escribe el cumpleaños de la otra persona y verás las dos cartas juntas."
+    ],
+    [
+     "Tus cuatro cartas de nacimiento",
+     "Toca año, mes, día y hora para saber qué significa cada una."
+    ],
+    [
+     "Los días pasados, en el calendario",
+     "Cada carta que abriste queda guardada, con una línea del mes."
+    ]
+   ],
+   "price": [
+    "La descarga es gratis y la app muestra anuncios. Al empezar hay dos lecturas gratis y después puedes comprar más."
+   ],
+   "faq": [
+    [
+     "¿Está en español?",
+     "Todavía no. La app y las lecturas están en coreano."
+    ],
+    [
+     "¿Quién escribe las lecturas?",
+     "La app calcula tu Saju y una IA lo explica con palabras sencillas. Tómalo como entretenimiento."
+    ],
+    [
+     "¿Hay app para iPhone?",
+     "Por ahora no. Está en Google Play."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "1枚のカードで読む今日の四柱推命",
+   "d": "毎日1枚のカードをめくり、四柱推命で今日の運勢を読むアプリ、オウンワン。人間関係、お金、気力、仕事のカードと、ふたりの相性も。アプリは韓国語で、Androidで使えます。",
+   "lead": "朝カードをめくると、今日が一言で出ます。アプリの画面は韓国語です。",
+   "when": [
+    "大事な約束がある日の朝に",
+    "最近うまくいかないと感じるときに",
+    "気になる人との相性を知りたいときに"
+   ],
+   "f": [
+    [
+     "1日1枚、伏せたカード",
+     "山、海、ろうそく、雨など10種類から、その日の気に合う1枚が待っています。"
+    ],
+    [
+     "めくると今日の一言",
+     "生年月日と時刻から読んだ運勢が出ます。下へ進むと詳しく読めます。"
+    ],
+    [
+     "テーマごとに1枚ずつ",
+     "人と心、お金、体と気、仕事。カードごとに点数と解説があります。"
+    ],
+    [
+     "ふたりの相性",
+     "相手の誕生日を入れると、ふたりのカードが並びます。"
+    ],
+    [
+     "生まれ持った4枚の意味",
+     "年、月、日、時のカードを押して、それぞれの意味を読めます。"
+    ],
+    [
+     "過ぎた日もカレンダーに",
+     "めくったカードが残り、ひと月の流れを線で見られます。"
+    ]
+   ],
+   "price": [
+    "ダウンロードは無料で、広告があります。最初に2回まで無料で、使い切ったら必要な分だけ購入できます。"
+   ],
+   "faq": [
+    [
+     "日本語で使えますか？",
+     "まだ使えません。アプリと解説は韓国語です。"
+    ],
+    [
+     "解説は誰が書きますか？",
+     "四柱を計算したあと、AIがやさしい言葉で書きます。楽しみとして読んでください。"
+    ],
+    [
+     "iPhoneで使えますか？",
+     "今はAndroidだけです。"
+    ]
+   ]
+  }
+ },
+ "ipsomun": {
+  "ko": {
+   "tag": "오늘 뜨는 음식을 매일 골라 주는 푸드 매거진",
+   "d": "신메뉴와 편의점 신상, 요즘 뜨는 맛집을 매일 한 권으로 묶어 주는 푸드 매거진 앱 입소문이에요. 얼마나 화제인지 점수로 보고, 매장은 네이버 지도로 바로 찾아요. 무료예요.",
+   "lead": "내일 점심은 뭐 먹지? 저녁마다 올라오는 한 권을 훑어보면 먹고 싶은 게 한두 개는 생겨요.",
+   "when": [
+    "출근길에 점심 메뉴를 고를 때",
+    "편의점에 새로 나온 것이 궁금할 때",
+    "주말에 갈 만한 맛집을 찾을 때"
+   ],
+   "f": [
+    [
+     "매일 한 권씩",
+     "그날 화제인 음식을 표지부터 차례로 읽어요. 지난 날짜로 돌아가 놓친 것도 봐요."
+    ],
+    [
+     "한눈에 보기",
+     "길게 읽을 시간이 없으면 분야별 목록으로 봐요. 신메뉴, 편의점 신상, 제철, 핫플, 레시피까지 여덟 가지예요."
+    ],
+    [
+     "얼마나 뜨는지 숫자로",
+     "뉴스와 블로그, 유튜브에서 얼마나 이야기되는지 10점 만점으로 보여 줘요."
+    ],
+    [
+     "보고 바로 찾아가기",
+     "매장은 네이버 지도로, 살 수 있는 상품은 쇼핑 링크로 이어져요. 근거가 된 글도 함께 봐요."
+    ],
+    [
+     "한 주를 몰아 보기",
+     "바빠서 못 봤다면 주간 다이제스트로 이번 주에 가장 많이 나온 음식을 정리해 봐요."
+    ]
+   ],
+   "price": [
+    "무료예요. 광고와 제휴 링크로 운영해요. 제휴 링크로 물건을 사면 수수료를 받을 수 있어요."
+   ],
+   "faq": [
+    [
+     "누가 고르나요?",
+     "AI가 매일 뉴스와 블로그, 유튜브를 읽고 많이 이야기되는 음식을 골라 글로 써요."
+    ],
+    [
+     "우리 동네 맛집도 나오나요?",
+     "전국 소식을 다뤄요. 지역을 고르면 그 지역 이야기를 모아 볼 수 있어요."
+    ],
+    [
+     "가격이 정확한가요?",
+     "글이 나온 날의 정보라 바뀔 수 있어요. 가기 전에 매장에 확인해 주세요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A daily magazine of what Korea is eating",
+   "d": "Ipsomun is a Korean-language food magazine app. Every day it gathers new menus, convenience store releases and restaurants people are talking about in Korea, each with a trend score. Free.",
+   "lead": "What is everyone eating in Seoul today? One issue a day tells you. The app is in Korean.",
+   "when": [
+    "When you are choosing lunch in Korea",
+    "When you want to try new convenience store snacks",
+    "When you are planning a food trip and can read some Korean"
+   ],
+   "f": [
+    [
+     "One issue a day",
+     "Read the day’s food stories from the cover on, or go back to earlier dates."
+    ],
+    [
+     "A quick list view",
+     "Short on time? Browse by section: new menus, convenience stores, seasonal food, hot spots, recipes and more."
+    ],
+    [
+     "How hot is it?",
+     "A score out of ten shows how much it comes up in news, blogs and videos."
+    ],
+    [
+     "Go straight there",
+     "Restaurants open in Naver Map, products open in a store link, and sources are listed."
+    ],
+    [
+     "The week in one read",
+     "The weekly digest rounds up what people talked about most."
+    ]
+   ],
+   "price": [
+    "Free, supported by ads and affiliate links, which may earn us a commission."
+   ],
+   "faq": [
+    [
+     "Is it available in English?",
+     "Not yet. The app and its articles are in Korean."
+    ],
+    [
+     "Who picks the stories?",
+     "AI reads news, blogs and videos every day and writes up what people are talking about."
+    ],
+    [
+     "Does it cover places outside Korea?",
+     "No. It focuses on food in Korea."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Una revista diaria de lo que se come en Corea",
+   "d": "Ipsomun es una revista gastronómica en coreano. Cada día reúne menús nuevos, novedades de tiendas y restaurantes de los que se habla en Corea, con una puntuación de tendencia. Gratis.",
+   "lead": "¿Qué se come hoy en Seúl? Un número al día te lo cuenta. La app está en coreano.",
+   "when": [
+    "Cuando eliges dónde comer en Corea",
+    "Cuando quieres probar novedades de las tiendas coreanas",
+    "Cuando preparas un viaje y lees algo de coreano"
+   ],
+   "f": [
+    [
+     "Un número al día",
+     "Lee las historias del día desde la portada o vuelve a fechas anteriores."
+    ],
+    [
+     "Lista rápida",
+     "Si tienes prisa, mira por secciones: menús nuevos, tiendas, temporada, sitios de moda, recetas y más."
+    ],
+    [
+     "¿Cuánto se habla de ello?",
+     "Una nota sobre diez resume su presencia en noticias, blogs y videos."
+    ],
+    [
+     "Ve directo",
+     "Los restaurantes se abren en Naver Map y los productos en su tienda. También ves las fuentes."
+    ],
+    [
+     "La semana, de una vez",
+     "El resumen semanal reúne lo más comentado."
+    ]
+   ],
+   "price": [
+    "Gratis, con anuncios y enlaces de afiliado que pueden darnos una comisión."
+   ],
+   "faq": [
+    [
+     "¿Está en español?",
+     "Todavía no. La app y los artículos están en coreano."
+    ],
+    [
+     "¿Quién elige las historias?",
+     "Una IA lee cada día noticias, blogs y videos y escribe sobre lo más comentado."
+    ],
+    [
+     "¿Incluye sitios fuera de Corea?",
+     "No. Se centra en la comida de Corea."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "韓国で今話題の食べ物を毎日届けるフードマガジン",
+   "d": "韓国の新メニュー、コンビニ新商品、話題のお店を毎日1冊にまとめるフードマガジンアプリ、イプソムン。話題の度合いを点数で見られます。無料。アプリは韓国語です。",
+   "lead": "今日の韓国では何が話題？ 1日1冊でわかります。アプリの記事は韓国語です。",
+   "when": [
+    "韓国でランチを選ぶときに",
+    "韓国コンビニの新商品を知りたいときに",
+    "韓国旅行の行き先を探すときに"
+   ],
+   "f": [
+    [
+     "毎日1冊ずつ",
+     "その日の話題を表紙から順に読みます。過ぎた日付に戻ることもできます。"
+    ],
+    [
+     "ひと目で見る",
+     "時間がないときは、新メニュー、コンビニ、旬、話題のお店、レシピなどの一覧で見られます。"
+    ],
+    [
+     "話題の度合いを数字で",
+     "ニュース、ブログ、YouTubeでどれだけ語られているかを10点満点で表示します。"
+    ],
+    [
+     "見たらすぐ探せる",
+     "お店はNaver Map、商品はショップへつながります。元の記事も見られます。"
+    ],
+    [
+     "1週間をまとめて",
+     "週間ダイジェストで、いちばん話題になった食べ物を振り返れます。"
+    ]
+   ],
+   "price": [
+    "無料です。広告とアフィリエイトリンクで運営し、購入により手数料を受け取ることがあります。"
+   ],
+   "faq": [
+    [
+     "日本語で読めますか？",
+     "まだ読めません。アプリと記事は韓国語です。"
+    ],
+    [
+     "誰が選んでいますか？",
+     "AIが毎日ニュースやブログ、動画を読み、よく語られている食べ物を記事にします。"
+    ],
+    [
+     "韓国以外のお店は？",
+     "韓国の食べ物を中心に扱っています。"
+    ]
+   ]
+  }
+ },
+ "jukforest": {
+  "ko": {
+   "tag": "이름 없이 털어놓고, 하루 뒤 사라지는 익명 앱",
+   "d": "말 못 할 이야기를 가입 없이 익명으로 외치는 앱 대나무숲이에요. 외침은 24시간 뒤 사라지고, 땅에 묻은 이야기는 어디에도 저장되지 않아요. 댓글 대신 공감만 남겨요.",
+   "lead": "아는 사람에게는 못 하는 말이 있어요. 숲에 외치거나 땅에 묻고 나면 조금 가벼워져요.",
+   "when": [
+    "누구에게도 말 못 한 일이 있을 때",
+    "잠이 안 와서 마음이 복잡할 때",
+    "다른 사람은 어떻게 버티는지 궁금할 때"
+   ],
+   "f": [
+    [
+     "숲에 외치기",
+     "하고 싶은 말을 적고 외치면 글자가 바람에 흩어져요. 누가 썼는지 표시되지 않아요."
+    ],
+    [
+     "누군가의 외침을 엿듣기",
+     "한 장씩 넘기며 읽어요. 댓글은 없고, 안아 줄게요나 나도 그래요 같은 짧은 공감만 남겨요."
+    ],
+    [
+     "땅에 묻기",
+     "보여 주고 싶지 않은 이야기는 쪽지에 적어 묻어요. 앱에도 서버에도 저장하지 않아요."
+    ],
+    [
+     "공감만큼 자라는 떡잎",
+     "내 외침이 받은 공감만큼 떡잎이 자라요. 누군가 들었다는 뜻이에요."
+    ],
+    [
+     "하루 뒤엔 바람처럼",
+     "외침은 24시간이 지나면 지워져요. 내일의 내가 부끄러울 일이 없어요."
+    ]
+   ],
+   "price": [
+    "무료예요. 광고가 나와요.",
+    "한 번에 세 번까지 털어놓을 수 있고, 두 시간마다 한 번씩 다시 채워져요. 광고를 보고 바로 채울 수도 있어요."
+   ],
+   "faq": [
+    [
+     "정말 익명인가요?",
+     "이름도 가입도 없고, 다른 사람에게는 글만 보여요. 규칙을 어긴 글은 신고로 가려져요."
+    ],
+    [
+     "24시간 전에 지울 수 있나요?",
+     "네. 내 외침에서 바로 지워요."
+    ],
+    [
+     "많이 힘들 때는 어떻게 하나요?",
+     "이 앱은 상담을 대신하지 않아요. 위급하거나 혼자 견디기 힘들면 자살예방상담전화 109로 연락해 주세요. 24시간 열려 있어요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "Say it anonymously. It is gone in a day.",
+   "d": "Bamboo Forest is an anonymous app for things you can’t say out loud. No sign-up. Shouts disappear after 24 hours, buried notes are never stored, and people answer with reactions, not comments.",
+   "lead": "Some things can’t be told to people you know. Shout them into the forest or bury them, and feel a little lighter.",
+   "when": [
+    "When there is something you have told no one",
+    "When your mind won’t let you sleep",
+    "When you wonder how others get through it"
+   ],
+   "f": [
+    [
+     "Shout into the forest",
+     "Write it, shout it, and watch the words scatter in the wind. No name is attached."
+    ],
+    [
+     "Overhear someone else",
+     "Read one shout at a time. There are no comments, only short reactions such as a hug or me too."
+    ],
+    [
+     "Bury it in the ground",
+     "Write what you don’t want anyone to see and bury it. It is not saved in the app or on a server."
+    ],
+    [
+     "A sprout that grows with kindness",
+     "Your sprout grows with every reaction you receive. It means someone heard you."
+    ],
+    [
+     "Gone like the wind",
+     "Shouts are deleted after 24 hours, so tomorrow starts clean."
+    ]
+   ],
+   "price": [
+    "Free, with ads.",
+    "You have up to three visits at a time, and one comes back every two hours. You can also watch an ad to refill."
+   ],
+   "faq": [
+    [
+     "Is it really anonymous?",
+     "There is no sign-up or name, and others only see the text. Posts that break the rules can be reported and hidden."
+    ],
+    [
+     "Can I delete a shout early?",
+     "Yes, from your own shouts."
+    ],
+    [
+     "What if I am in crisis?",
+     "This app is not counseling. Please contact your local emergency number or a crisis line, such as 988 in the United States."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Dilo sin nombre. Mañana ya no estará.",
+   "d": "Bosque de Bambú es una app anónima para lo que no puedes decir en voz alta. Sin registro. Los gritos desaparecen a las 24 horas y lo que entierras no se guarda en ningún sitio.",
+   "lead": "Hay cosas que no se cuentan a quien conoces. Grítalas al bosque o entiérralas y te sentirás un poco más ligero.",
+   "when": [
+    "Cuando hay algo que no has contado a nadie",
+    "Cuando la cabeza no te deja dormir",
+    "Cuando te preguntas cómo lo llevan los demás"
+   ],
+   "f": [
+    [
+     "Grita al bosque",
+     "Escríbelo, grítalo y mira cómo las palabras se van con el viento. No aparece ningún nombre."
+    ],
+    [
+     "Escucha a otra persona",
+     "Lee los gritos de uno en uno. No hay comentarios, solo reacciones cortas como un abrazo."
+    ],
+    [
+     "Entiérralo",
+     "Escribe lo que no quieres que nadie vea y entiérralo. No se guarda en la app ni en un servidor."
+    ],
+    [
+     "Un brote que crece",
+     "Tu brote crece con cada reacción que recibes. Alguien te escuchó."
+    ],
+    [
+     "Se va con el viento",
+     "Los gritos se borran a las 24 horas."
+    ]
+   ],
+   "price": [
+    "Gratis, con anuncios.",
+    "Tienes hasta tres visitas y recuperas una cada dos horas. También puedes ver un anuncio para recargar."
+   ],
+   "faq": [
+    [
+     "¿Es anónima de verdad?",
+     "No hay registro ni nombre, y los demás solo ven el texto. Lo que incumple las normas se puede denunciar y ocultar."
+    ],
+    [
+     "¿Puedo borrar un grito antes?",
+     "Sí, desde tus propios gritos."
+    ],
+    [
+     "¿Y si estoy en crisis?",
+     "Esta app no sustituye a un profesional. Llama al número de emergencias de tu país o a una línea de ayuda, como el 024 en España."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "名前なしで打ち明け、1日で消える匿名アプリ",
+   "d": "言えない話を登録なしの匿名で叫べるアプリ、竹林。叫びは24時間で消え、土に埋めた話はどこにも保存されません。コメントはなく、共感だけを残します。アプリは英語表示です。",
+   "lead": "知っている人には言えないことがあります。森に叫ぶか、土に埋めると、少し軽くなります。",
+   "when": [
+    "誰にも言えなかったことがあるときに",
+    "眠れず考えごとが止まらないときに",
+    "ほかの人はどうしているのか知りたいときに"
+   ],
+   "f": [
+    [
+     "森に叫ぶ",
+     "書いて叫ぶと、文字が風に散っていきます。誰が書いたかは表示されません。"
+    ],
+    [
+     "誰かの叫びに耳を傾ける",
+     "1枚ずつめくって読みます。コメントはなく、短い共感だけを残せます。"
+    ],
+    [
+     "土に埋める",
+     "見せたくない話は紙に書いて埋めます。アプリにもサーバーにも保存しません。"
+    ],
+    [
+     "共感で育つ双葉",
+     "もらった共感の分だけ双葉が育ちます。誰かが聞いてくれたしるしです。"
+    ],
+    [
+     "1日たてば風のように",
+     "叫びは24時間後に消えます。"
+    ]
+   ],
+   "price": [
+    "無料です。広告があります。",
+    "一度に3回まで打ち明けられ、2時間ごとに1回分戻ります。広告を見て補充することもできます。"
+   ],
+   "faq": [
+    [
+     "本当に匿名ですか？",
+     "名前も登録もなく、ほかの人には文章だけが見えます。ルール違反の投稿は通報で隠されます。"
+    ],
+    [
+     "日本語で使えますか？",
+     "まだ使えません。英語、韓国語、スペイン語に対応しています。"
+    ],
+    [
+     "とてもつらいときは？",
+     "このアプリは相談窓口ではありません。命の危険があるときは119へ、つらいときは「#いのちSOS」0120-061-338などの窓口へ連絡してください。"
+    ]
+   ]
+  }
+ },
+ "sheaf": {
+  "ko": {
+   "tag": "Claude Code와 Codex 세션을 한 화면에서 챙기는 맥 앱",
+   "d": "여러 터미널에 흩어진 Claude Code와 Codex 세션을 한 화면에 모아 주는 맥 상황판 Sheaf예요. 나를 기다리는 질문, 끝난 일, 슬랙과 메일, 일정을 함께 봐요. 14일 무료, 그 뒤 $29 한 번.",
+   "lead": "질문해 놓고 40분째 기다리는 세션, 이제 놓치지 않아요. 옆 모니터에 켜 두면 내 차례만 위로 올라와요.",
+   "when": [
+    "세션을 세 개 넘게 띄워 놓고 일할 때",
+    "돌아와서 이 세션이 뭘 하던 건지 거슬러 읽을 때",
+    "저녁에 오늘 뭘 끝냈는지 적어야 할 때"
+   ],
+   "f": [
+    [
+     "나를 기다리는 일이 맨 위에",
+     "세션이 멈추고 물으면 무엇을 묻는지 한 줄로 줄이고, 고를 답을 버튼으로 달아요. cmux를 쓰면 고른 답이 터미널에 바로 들어가요."
+    ],
+    [
+     "끝낸 일은 달력에",
+     "회의와 에이전트가 끝낸 일이 같은 주간 달력에 보여요. 지난 대화가 지워져도 무엇을 했는지는 남아요."
+    ],
+    [
+     "슬랙과 메일, 지라도 같이",
+     "나를 부른 멘션, 답이 필요한 메일, 나에게 배정된 이슈를 같은 화면에 둬요. 맥에 이미 있는 계정과 Claude Code 연결을 그대로 써요."
+    ],
+    [
+     "우리 서버는 없어요",
+     "맥에 있는 기록을 읽고, 요약은 Apple 인텔리전스나 이미 쓰는 Claude, Codex가 해요. 코드와 대화가 저희를 거치지 않아요."
+    ],
+    [
+     "분위기는 골라 쓰세요",
+     "종이, 포스트잇, 공책, 픽셀, 터미널까지 여러 스킨을 추가 결제 없이 써요."
+    ]
+   ],
+   "price": [
+    "14일 동안 모든 기능이 무료예요. 가입도 카드도 필요 없어요.",
+    "그 뒤에는 $29를 한 번 내면 맥 2대에서 계속 써요. 산 지 14일 안에는 전액 환불해 드려요."
+   ],
+   "faq": [
+    [
+     "어떤 맥에서 되나요?",
+     "macOS 14 이상, Apple 실리콘(M1 이후) 맥이에요. Claude Code나 Codex 중 하나를 쓰고 있으면 돼요."
+    ],
+    [
+     "모니터가 하나여도 되나요?",
+     "네. ⌥⌘S로 부르고 다시 숨겨요."
+    ],
+    [
+     "에이전트 사용량이 늘어나나요?",
+     "요약은 한두 문장이라 조금만 써요. macOS 26에서 Apple 인텔리전스를 고르면 들지 않아요."
+    ]
+   ]
+  },
+  "en": {
+   "tag": "A Mac dashboard for your Claude Code and Codex sessions",
+   "d": "Sheaf gathers scattered Claude Code and Codex sessions onto one Mac screen: questions waiting for you, finished work, Slack, mail and calendar. Free for 14 days, then $29 once.",
+   "lead": "No more sessions waiting 40 minutes for an answer. Keep it on a second monitor and only your turn rises to the top.",
+   "when": [
+    "When you run more than three sessions at once",
+    "When you come back and can’t tell what a session was doing",
+    "When you need to write down what got done today"
+   ],
+   "f": [
+    [
+     "What needs you, on top",
+     "When a session stops to ask, Sheaf shortens the question to one line and turns the options into buttons. With cmux, your pick goes straight into the terminal."
+    ],
+    [
+     "Finished work on your calendar",
+     "Meetings and work your agents finished share one weekly calendar. It stays even after old conversations are deleted."
+    ],
+    [
+     "Slack, mail and Jira alongside",
+     "Mentions, mail that needs a reply and issues assigned to you, using the accounts and Claude Code connections you already have."
+    ],
+    [
+     "No server of ours",
+     "Sheaf reads records on your Mac. Summaries come from Apple Intelligence or the Claude or Codex you already use, so your code never passes through us."
+    ],
+    [
+     "Pick a look",
+     "Paper, sticky notes, notebook, pixel, terminal and more, all included."
+    ]
+   ],
+   "price": [
+    "Every feature is free for 14 days, with no account and no card.",
+    "After that, $29 once covers up to two Macs, with a full refund within 14 days of purchase."
+   ],
+   "faq": [
+    [
+     "Which Macs are supported?",
+     "macOS 14 or later on Apple silicon (M1 or newer), with Claude Code or Codex."
+    ],
+    [
+     "What if I have one monitor?",
+     "Press ⌥⌘S to show it and hide it again."
+    ],
+    [
+     "Does it use up my agent quota?",
+     "Very little, since summaries are a sentence or two. On macOS 26 with Apple Intelligence it uses none."
+    ]
+   ]
+  },
+  "es": {
+   "tag": "Un panel para Mac con tus sesiones de Claude Code y Codex",
+   "d": "Sheaf reúne en una pantalla del Mac tus sesiones de Claude Code y Codex: preguntas que te esperan, trabajo terminado, Slack, correo y calendario. 14 días gratis y después 29 $ una sola vez.",
+   "lead": "Se acabaron las sesiones que esperan 40 minutos una respuesta. Déjalo en el segundo monitor y solo sube lo que te toca. La app está en inglés, coreano y japonés.",
+   "when": [
+    "Cuando tienes más de tres sesiones abiertas",
+    "Cuando vuelves y no sabes qué hacía una sesión",
+    "Cuando quieres anotar lo que se terminó hoy"
+   ],
+   "f": [
+    [
+     "Lo que te espera, arriba",
+     "Si una sesión se detiene a preguntar, Sheaf resume la pregunta en una línea y convierte las opciones en botones. Con cmux, tu respuesta entra directa en la terminal."
+    ],
+    [
+     "Lo terminado, en el calendario",
+     "Reuniones y trabajo de tus agentes en el mismo calendario semanal, aunque se borren las conversaciones."
+    ],
+    [
+     "Slack, correo y Jira al lado",
+     "Menciones, correos por responder y tareas asignadas, con las cuentas y conexiones que ya usas."
+    ],
+    [
+     "Sin servidor nuestro",
+     "Lee los registros de tu Mac. Los resúmenes los hace Apple Intelligence o el Claude o Codex que ya usas: tu código no pasa por nosotros."
+    ],
+    [
+     "Elige el aspecto",
+     "Papel, notas adhesivas, cuaderno, píxel, terminal y más, todo incluido."
+    ]
+   ],
+   "price": [
+    "Todas las funciones gratis durante 14 días, sin cuenta ni tarjeta.",
+    "Después, 29 $ una sola vez para dos Mac, con reembolso completo en los 14 días siguientes a la compra."
+   ],
+   "faq": [
+    [
+     "¿En qué Mac funciona?",
+     "macOS 14 o posterior con Apple silicon (M1 o más nuevo), y Claude Code o Codex."
+    ],
+    [
+     "¿Está en español?",
+     "Todavía no. Está en inglés, coreano y japonés."
+    ],
+    [
+     "¿Gasta mi cuota del agente?",
+     "Muy poco: los resúmenes son de una o dos frases. En macOS 26 con Apple Intelligence no gasta nada."
+    ]
+   ]
+  },
+  "ja": {
+   "tag": "Claude CodeとCodexのセッションを1画面で見るMacアプリ",
+   "d": "散らばったClaude CodeとCodexのセッションをMacの1画面に集めるボード、Sheaf。自分を待つ質問、終わった仕事、Slack、メール、予定を一緒に見られます。14日間無料、その後は29ドルの買い切り。",
+   "lead": "質問したまま40分待っているセッションを、もう見逃しません。隣のモニターに出しておくと、自分の番だけが上に来ます。",
+   "when": [
+    "セッションを3つ以上開いて働くときに",
+    "戻ってきて何の作業だったか読み返すときに",
+    "今日終えたことを書き出したいときに"
+   ],
+   "f": [
+    [
+     "自分を待つ仕事がいちばん上に",
+     "セッションが止まって質問すると、内容を1行にまとめ、選べる答えをボタンにします。cmuxなら選んだ答えがそのままターミナルに入ります。"
+    ],
+    [
+     "終えた仕事はカレンダーに",
+     "会議とエージェントが終えた仕事を同じ週間カレンダーで見られます。古い会話が消えても記録は残ります。"
+    ],
+    [
+     "Slack、メール、Jiraも一緒に",
+     "メンション、返信が必要なメール、担当の課題を同じ画面に。すでにあるアカウントと接続をそのまま使います。"
+    ],
+    [
+     "当社のサーバーはありません",
+     "Macの中の記録を読み、要約はApple Intelligenceか、使っているClaudeやCodexが行います。コードが当社を通ることはありません。"
+    ],
+    [
+     "見た目は好みで",
+     "紙、ふせん、ノート、ピクセル、ターミナルなど、すべて追加料金なしです。"
+    ]
+   ],
+   "price": [
+    "14日間、すべての機能が無料です。登録もカードも要りません。",
+    "その後は29ドルを一度払うと、Mac 2台で使い続けられます。購入から14日以内は全額返金します。"
+   ],
+   "faq": [
+    [
+     "対応するMacは？",
+     "macOS 14以降、Appleシリコン(M1以降)です。Claude CodeかCodexのどちらかを使っていれば動きます。"
+    ],
+    [
+     "モニターが1台でも？",
+     "はい。⌥⌘Sで呼び出し、もう一度押すと隠れます。"
+    ],
+    [
+     "エージェントの使用量は増えますか？",
+     "要約は1、2文なので少しだけです。macOS 26のApple Intelligenceなら使いません。"
+    ]
+   ]
+  }
+ }
 }

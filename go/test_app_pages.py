@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""앱 소개 페이지 검사 — python3 go/build.py 뒤에 돌린다: python3 go/test_app_pages.py"""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+bad, n = [], 0
+HOLD = re.findall(r"'(\w+)'", re.search(r'^HOLD = (.*?)#', open(f'{ROOT}/go/build.py', encoding='utf-8').read(), re.M).group(1))
+for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', open(f'{ROOT}/sitemap.xml', encoding='utf-8').read()):
+    n += 1; t = open(f'{ROOT}{u}index.html', encoding='utf-8').read(); i = u.split('/')[1]
+    if i in HOLD:
+        if '/pages/' in t: bad.append(f'{u} 미루기로 한 앱인데 새 쪽이 들어 있음')
+        continue
+    body = t.split('<body>')[1]
+    shots = re.findall(r'<div class="feat">.*?<img src="(/[^"]+)"', body, re.S)
+    files = shots + re.findall(r'(?:poster|src)="(/[^"]+\.(?:mp4|webp))"', body)
+    og = re.search(r'og:image" content="https://clpak\.dev(/[^?"]+)', t).group(1)
+    def need(ok, why): ok or bad.append(f'{u} {why}')
+    need(len(shots) >= 5, f'화면 {len(shots)}장'); need('.mp4"' in body, '영상 없음')
+    for f in files + [og]: need(os.path.exists(ROOT + f), f'파일 없음 {f}')
+    need(body.count('class="app-links"') == 2, '받기 버튼이 위아래 두 곳이 아님')
+    want = ['sheafapp.dev'] if i == 'sheaf' else ['play.google.com'] if i == 'ounwan' else ['play.google.com', 'apps.apple.com']
+    for w in want: need(body.count(f'href="https://{w}') >= 2, f'{w} 버튼 빠짐')
+    need(('ounwan.day' in body) == (u == '/ounwan/'), '오운완 웹 버튼은 한국어에만')
+    need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
+    need(i != 'dandori' or not re.search(r'직원 3명|three employees|tres empleados|従業員3人', t), '단도리 무료는 사장까지 3명')
+    need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
+if n != 60: bad.append(f'쪽수 {n}')
+print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))

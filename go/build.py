@@ -41,8 +41,13 @@ FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'  # shortcut: macOS 전용 �
 ACCENT = dict(re.findall(r"\{ id: '([a-z0-9]+)'[^}]*?accent: '(#[0-9a-fA-F]{6})'", src))
 ICON = {i: (re.search(r"\{ id: '%s'[^}]*?icon: '([^']+)'" % i, src) or [None, f'{i}-icon.png'])[1] for i in ids}
 
-def og_image(i, name, desc):
-    banner = os.path.join(ROOT, 'banners', f'{i}.jpg')
+OGV = {'jukforest': '20261201'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+ogv = lambda i: OGV.get(i, '20261116')
+
+def og_image(i, name, desc, lang=''):
+    out = os.path.join(ROOT, 'go', f'{i}{lang}.png' if not lang else f'{i}{lang}.jpg')
+    if os.path.exists(out) and '--og' not in sys.argv: return  # 배너를 바꿨을 때만 --og로 다시 만든다
+    banner = os.path.join(ROOT, 'banners', f'{i}{lang}.jpg')
     if os.path.exists(banner):
         # 스토어 배너를 가운데 1100px에 두고, 가장자리는 배너 색을 흐리게 이어 붙인다(네이버 5:3 잘림 안쪽)
         b = Image.open(banner).convert('RGB')
@@ -50,7 +55,7 @@ def og_image(i, name, desc):
         w = 1100; h = round(b.height * w / b.width)
         m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rectangle((24, 24, w - 25, h - 25), fill=255)
         c.paste(b.resize((w, h), Image.LANCZOS), ((1200 - w) // 2, (630 - h) // 2), m.filter(ImageFilter.GaussianBlur(14)))
-        c.save(os.path.join(ROOT, 'go', f'{i}.png')); return
+        c.save(out, quality=88); return
     bg = ACCENT.get(i, '#1c1c1e')
     c = Image.new('RGB', (1200, 630), bg)
     icon = Image.open(os.path.join(ROOT, ICON[i])).convert('RGBA').resize((220, 220), Image.LANCZOS)
@@ -61,7 +66,7 @@ def og_image(i, name, desc):
     f = ImageFont.truetype(FONT, 38, index=4)
     while d.textlength(desc, font=f) > 600 and len(desc) > 4: desc = desc[:-2] + '…'
     d.text((444, 375), desc, font=f, fill=(255, 255, 255, 200))
-    c.save(os.path.join(ROOT, 'go', f'{i}.png'))
+    c.save(out)
 
 made = []
 for i in ids:
@@ -69,7 +74,7 @@ for i in ids:
     if not name:
         print(f'건너뜀 {i}: 이름 없음', file=sys.stderr); continue
     og_image(i, name, desc)
-    img = f'{BASE}/go/{i}.png?v=20261116'
+    img = f'{BASE}/go/{i}.png?v={ogv(i)}'
     out = TPL.format(id=i, name=html.escape(name), desc=html.escape(desc), image=img,
                      url=f'{BASE}/go/{i}.html', icon=f'{BASE}/{ICON[i]}')
     open(os.path.join(ROOT, 'go', f'{i}.html'), 'w', encoding='utf-8').write(out)
@@ -77,13 +82,13 @@ for i in ids:
 print(f'{len(made)}개: ' + ' '.join(made))
 
 # ── 앱 소개 페이지 /<id>/(ko)·/<id>/<lang>/ — 검색용(색인 허용, hreflang로 서로 묶음). go/는 공유 링크용이라 메인 시트로 넘긴다 ──
-# 문구는 메인 index.html의 I18N·상세 시트(detail-<id>)에서 가져온다. 문구를 고치면 메인만 고치고 이 스크립트를 다시 돌린다
+# 글은 go/app_pages.json, 이름·스토어 버튼·약관 링크는 메인 index.html의 상세 시트(detail-<id>)에서 가져온다. 화면 그림과 영상 표지는 pages/<id>/<언어>/, 영상은 거기 app.mp4가 없으면 media/<id>/<언어>/promo.mp4
 import subprocess
 I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(eval("(" + require("fs").readFileSync(0, "utf8") + ")")))'],
                                  input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 LANGS = ['ko', 'en', 'es', 'ja']
 BANNER_LANGS = json.loads(re.sub(r'(\w+):', r'"\1":', re.search(r'const BANNER_LANGS = (\{.*?\});', src).group(1).replace("'", '"')))
-EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 태그·주요 기능(언어별)
+EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
 LABEL = {'ko': '한국어', 'en': 'English', 'es': 'Español', 'ja': '日本語'}
 path = lambda i, l: f'/{i}/' + ('' if l == 'ko' else f'{l}/')
 
@@ -101,42 +106,130 @@ PAGE = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}">
 <meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{icon}">
 <link rel="apple-touch-icon" href="{icon}">
+<link rel="preload" as="image" href="{poster}" fetchpriority="high">
 <script type="application/ld+json">{ld}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QS77BLL0BN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-QS77BLL0BN');
-document.addEventListener('click',e=>{{const a=e.target.closest('a.link-badge');if(!a)return;const ios=a.href.includes('apps.apple.com');
-gtag('event',ios?'app_store_click':'play_store_click',{{app_id:'{id}',language:'{lang}',store:ios?'app_store':'google_play',source:'app-page',transport_type:'beacon'}})}},true);</script>
-<style>
-:root{{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#6b7280;--line:#e5e7eb}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--line:#27272a}}}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif}}
-nav{{max-width:640px;margin:0 auto;padding:16px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}}
-nav a{{color:var(--sub);text-decoration:none}} .home{{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700}} .home img{{width:24px;height:24px;border-radius:6px}}
-.lng a{{margin-left:10px}} .lng a[aria-current]{{color:var(--fg);font-weight:600}}
-main{{max-width:640px;margin:0 auto;padding:28px 20px 64px}}
-header{{display:flex;gap:16px;align-items:center}} header img{{width:72px;height:72px;border-radius:18px}}
-h1{{margin:0;font-size:26px}} .tag{{margin:2px 0 0;color:var(--sub)}}
-.banner{{width:100%;border-radius:14px;margin:24px 0 8px;display:block}}
-.app-links{{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}} .link-badge img{{height:44px;display:block}}
-.meta,.langs{{color:var(--sub);font-size:14px}} .meta a,.more a{{color:inherit}} .separator{{margin:0 6px}}
-.tags{{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}} .tags li{{font-size:13px;color:var(--sub);background:var(--line);border-radius:999px;padding:3px 10px}}
-h2{{font-size:17px;margin:28px 0 8px}} .feat{{margin:0;padding-left:20px}} .feat li{{margin:4px 0}}
-.more{{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}} .more a{{color:var(--fg)}}
-</style>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
+<style>{css}</style>
 </head><body>
-<nav><a class="home" href="{home}"><img src="{base}/clpak-icon.png" alt="">CLPAK</a><span class="lng">{lnav}</span></nav>
-<main>
-<header><img src="{icon}" alt=""><div><h1>{name}</h1><p class="tag">{tagline}</p></div></header>
-{banner}<p>{desc}</p>
-{{extra}}
-{links}
-{langs}
+<header{art_cls} style="--h:{hue}">{art}
+<nav><a class="home" href="{home}"><img src="{logo}" alt="" width="24" height="24">CLPAK</a><span class="lng">{lnav}</span></nav>
+<section class="hero {kind}">
+<div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{tagline}</h1>
+<p class="lead">{lead}</p>
+{links}</div>
+<div class="show"><video muted loop playsinline preload="none" width="{vw}" height="{vh}" poster="{poster}" src="{video}" aria-label="{name}"></video><button type="button" class="pp" aria-label="{pause}"></button></div>
+</section>
+</header>
+<main class="{kind}">
+<section class="when"><h2>{h_when}</h2><ul>{when}</ul></section>
+<section class="feats">{feats}</section>
+<section class="qa"><h2>{h_price}</h2>{price}</section>
+<section class="qa"><h2>{h_faq}</h2>{faq}</section>
+<section class="get"><p class="nm"><img src="{ic}" alt="" width="56" height="56" loading="lazy">{name}</p>
+{links}</section>
+<footer>{langs}
 {meta}
-<p class="more"><a href="{home}">{more} →</a></p>
-</main></body></html>
+<p class="more"><a href="{home}">{more} →</a></p></footer>
+</main>
+<script>{js}</script>
+</body></html>
 """
+
+CSS = """
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
+header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
+.lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
+section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
+.hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
+.lead{margin-top:10px;color:rgba(255,255,255,.88)}
+.app-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .link-badge img{height:48px;width:auto}
+.web-badge{height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:#e2aa50;color:#2b2117;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.on-mac{margin-top:18px;font-weight:600} .on-mac+.app-links{margin-top:8px}
+.show{position:relative;width:248px;margin:28px auto 0} .show video,.feats img{border-radius:24px;box-shadow:var(--shade);background:var(--soft)} .show video{width:100%}
+.pp{position:absolute;right:-56px;bottom:0;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer} .pp::before{content:"";position:absolute;inset:14px 15px;background:linear-gradient(90deg,#fff 5px,transparent 5px 9px,#fff 9px)} .pp.off::before{background:#fff;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight:700;text-wrap:balance}
+.when{background:var(--soft);border-radius:20px;padding:26px 22px} .when ul{list-style:none;padding:0} .when li{margin-top:12px}
+.feats{display:grid;gap:56px} .feat p{margin-top:8px;color:var(--sub)} .feat img{width:248px;margin:22px auto 0}
+.qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
+.get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
+footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
+.has-art{position:relative}
+.wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
+@media (min-width:820px){
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
+header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
+section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
+.feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
+.hero.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .wide .show{width:100%;margin-bottom:0} .wide .feats{grid-template-columns:1fr 1fr;gap:64px 40px} .wide .feat,.wide .feat:nth-child(even){display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch} .wide .feat img,.wide .feat:nth-child(even) img{order:-1;width:100%;margin:0 0 20px} .wide h3{font-size:22px}
+.qa{max-width:720px} .get{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap} .get .app-links,.get .on-mac{margin-top:0}
+}
+"""
+
+# 버튼 세기 이름은 메인과 같다: 구글 플레이 play_store_click · 앱스토어 app_store_click · 그 밖의 사이트 site_click. 시프 링크 보내기는 link_send
+JS = """
+(function(){var id='%(id)s',lang='%(lang)s';
+document.addEventListener('click',function(e){var a=e.target.closest('.app-links a');if(!a)return;var h=a.hostname,s=a.dataset.send?'':h==='apps.apple.com'?'app_store':h==='play.google.com'?'google_play':'site';
+gtag('event',{app_store:'app_store_click',google_play:'play_store_click',site:'site_click'}[s]||'link_send',{app_id:id,language:lang,store:s||'link_send',source:'app-page',transport_type:'beacon'})},true);
+var v=document.querySelector('.show video'),b=document.querySelector('.pp'),held=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function paint(){b.classList.toggle('off',v.paused)}
+v.addEventListener('play',paint);v.addEventListener('pause',paint);paint();
+b.addEventListener('click',function(){held=!v.paused;held?v.pause():v.play()});
+addEventListener('load',function(){new IntersectionObserver(function(x){if(x[0].isIntersecting){if(!held)v.play().catch(function(){})}else v.pause()},{threshold:.25}).observe(v)});
+%(more)s})();
+"""
+# 시프: 휴대폰에서는 받을 수 없으니 맥으로 링크를 보내게 한다(sheafapp.dev 내려받기 화면과 같은 방식)
+SHEAF_JS = """if(matchMedia('(hover:none) and (pointer:coarse)').matches){var T=%s,u=%s;document.querySelectorAll('.app-links').forEach(function(d){var p=document.createElement('p');p.className='on-mac';p.textContent=T[0];d.before(p);
+var a=d.querySelector('a');a.textContent=T[1];a.dataset.send=1;a.removeAttribute('target');a.href='mailto:?subject=Sheaf&body='+encodeURIComponent(T[2]+'\\n'+u);a.addEventListener('click',function(e){if(navigator.share){e.preventDefault();navigator.share({title:'Sheaf',text:T[2],url:u}).catch(function(){})}})})}
+"""
+SHEAF = {  # 언어별 받는 곳(스페인어는 sheafapp.dev에 없어 영어로)과 휴대폰 안내
+    'ko': ('https://sheafapp.dev/ko/', ['Sheaf는 맥에서 받아요.', '맥으로 링크 보내기', 'Sheaf: Claude Code와 Codex 세션을 한 화면에서 챙기는 맥 상황판']),
+    'en': ('https://sheafapp.dev/', ['Sheaf is a Mac app.', 'Send the link to your Mac', 'Sheaf: a Mac dashboard for your Claude Code and Codex sessions']),
+    'es': ('https://sheafapp.dev/', ['Sheaf es una app para Mac.', 'Enviar el enlace a mi Mac', 'Sheaf: un panel para Mac con tus sesiones de Claude Code y Codex']),
+    'ja': ('https://sheafapp.dev/ja/', ['SheafはMacでダウンロードします。', 'Macにリンクを送る', 'Sheaf: Claude CodeとCodexのセッションを1画面で見るMacアプリ']),
+}
+HEAD = {'ko': ('이럴 때 써요', '이럴 때 해요', '요금', '자주 묻는 것', '영상 멈추기·재생'), 'en': ('When to use it', 'When to play', 'Price', 'Questions', 'Pause or play video'),
+        'es': ('Cuándo usarla', 'Cuándo jugar', 'Precio', 'Preguntas', 'Pausar o reproducir el video'), 'ja': ('こんなときに', 'こんなときに', '料金', 'よくある質問', '動画を停止・再生')}
+# 첫 화면 바탕 — 앱에서 쓰는 색(흰 글자가 읽히는 짙기)
+HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru': '#17395c', 'muhanpalace': '#3a1a1c', 'cannon': '#2a3033', 'bagshot': '#9c2323', 'doughlab': '#96502f',
+       'sogak': '#1b1412', 'dustler': '#2a5cb0', 'amen': '#5a4a3f', 'ounwan': '#2b1846', 'ipsomun': '#7a2f14', 'jukforest': '#12382a', 'sheaf': '#4a3a22'}
+WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
+ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
+
+HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
+
+def media(i, l):
+    """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""
+    root = {'sheaf': 'media/sheaf'}.get(i, f'pages/{i}')
+    d = next(f'{root}/{x}' for x in (l, 'en', 'ko') if os.path.isdir(os.path.join(ROOT, root, x)))
+    v = next(f'{r}/{x}/{n}' for r, n in ((f'pages/{i}', 'app'), (f'media/{i}', 'promo')) for x in (l, 'en', 'ko') if os.path.exists(os.path.join(ROOT, r, x, n + '.mp4')))
+    shots = sorted(f for f in os.listdir(os.path.join(ROOT, d)) if f.split('.')[0].isdigit())
+    return [f'{d}/{f}' for f in shots], v
+
+def small_icon(src_png, out, px):
+    """아이콘 PNG(400px 안팎)를 화면에 보이는 크기의 두 배로 줄여 둔다."""
+    os.makedirs(os.path.dirname(os.path.join(ROOT, out)), exist_ok=True)
+    if not os.path.exists(os.path.join(ROOT, out)) or '--og' in sys.argv:
+        Image.open(os.path.join(ROOT, src_png)).convert('RGBA').resize((px, px), Image.LANCZOS).save(os.path.join(ROOT, out), quality=85, method=6)
+    return '/' + out
+
+def size(f):
+    return Image.open(os.path.join(ROOT, f)).size
+
+def page_og(i, l):
+    """링크 카드 그림 — 그 언어 배너가 있으면 그것으로, 없으면 한국어 카드."""
+    bl = 'en' if l == 'ja' else l
+    if l == 'ko' or bl not in BANNER_LANGS.get(i, []): return f'{BASE}/go/{i}.png?v={ogv(i)}'
+    og_image(i, '', '', f'_{bl}')
+    return f'{BASE}/go/{i}_{bl}.jpg?v=20261225'
 
 def block(i):
     m = re.search(r'<div class="app-detail" id="detail-%s"(.*?)(?=<div class="app-detail" id="detail-|</body>)' % i, src, re.S)
@@ -160,34 +253,41 @@ for i in made:
     for l in langs_here:
         d = I18N[l]; A = d['apps'][i]
         links_l = links if l == 'ko' else re.sub(r'\s*<a [^>]*ko-only[^>]*>.*?</a>', '', links)  # 한국어로만 된 페이지로 가는 버튼
-        name, tag, desc = A['name'], A['detail_tagline'], A['detail_desc']
+        x = EXTRA[i][l]  # 이 페이지만의 글(시트 글과 따로)
+        name, tag, desc = A['name'], x['tag'], x['d']
+        esc = html.escape
         url = BASE + path(i, l)
+        shots, video = media(i, l)
+        assert len(shots) >= len(x['f']) >= 5, f'{i}/{l}: 화면 {len(shots)}장, 기능 {len(x["f"])}개'
+        poster = f'{video}.webp'.replace('media/', 'pages/').replace('promo.', 'app.'); vw, vh = size(poster)
+        if i == 'sheaf':
+            links_l = links_l.replace('https://sheafapp.dev/', SHEAF[l][0] + '?utm_source=clpak.dev&amp;utm_medium=app-page')
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': name, 'description': desc, 'inLanguage': l,
-                         'operatingSystem': ', '.join(x for x, k in (('iOS', 'apple'), ('Android', 'google'), ('macOS', 'sheafapp')) if any(k in u for u in stores)),
-                         'applicationCategory': 'GameApplication' if game else 'MobileApplication',
-                         'url': url, 'image': f'{BASE}/{ICON[i]}', 'sameAs': stores,
+                         'operatingSystem': ', '.join(o for o, k in (('iOS', 'apple'), ('Android', 'google'), ('macOS', 'sheafapp')) if any(k in u for u in stores)),
+                         'applicationCategory': 'GameApplication' if game else 'DeveloperApplication' if i == 'sheaf' else 'MobileApplication',
+                         'offers': {'@type': 'Offer', 'price': '29' if i == 'sheaf' else '0', 'priceCurrency': 'USD'},
+                         'url': url, 'image': f'{BASE}/{ICON[i]}', 'screenshot': [f'{BASE}/{f}' for f in shots[:len(x['f'])]], 'sameAs': stores,
                          'author': {'@type': 'Person', 'name': 'CLPAK', 'url': BASE + '/'}}, ensure_ascii=False)
-        bl = 'en' if l == 'ja' else l
-        bfile = f'{i}_{bl}.jpg' if bl in BANNER_LANGS.get(i, []) else f'{i}.jpg'
-        has_banner = os.path.exists(os.path.join(ROOT, 'banners', bfile))
         home = BASE + '/' + ('' if l == 'ko' else f'?lang={l}')
-        lnav = ''.join(f'<a href="{path(i, x)}" hreflang="{x}"' + (' aria-current="page"' if x == l else '') + f'>{LABEL[x]}</a>' for x in langs_here)
-        out = PAGE.format(lang=l, id=i, name=html.escape(name), tagline=html.escape(tag), desc=html.escape(desc), url=url, base=BASE, alts=alts,
-                          image=f'{BASE}/go/{i}.png?v=20261116', icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav,
-                          more=html.escape(d['more_apps']),
-                          banner=f'<img class="banner" src="{BASE}/banners/{bfile}" alt="">' if has_banner else '',
-                          links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'),
-                          meta=localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta'))
-        x = EXTRA.get(i, {}).get(l)
-        extra = (f'<h2>{EXTRA["_heading"][l]}</h2><ul class="feat">' + ''.join(f'<li>{html.escape(f)}</li>' for f in x['features']) + '</ul>'
-                 + '<ul class="tags">' + ''.join(f'<li>#{html.escape(t)}</li>' for t in x['tags']) + '</ul>') if x else ''
-        out = out.replace('{extra}', extra)
-        if 'ko-only' in links_l:
-            css = re.search(r'^ *(\.app-links \.web-badge \{.*\})$', src, re.M).group(1)
-            out = out.replace('</style>', css + '\n</style>', 1)
+        lnav = ''.join(f'<a href="{path(i, y)}" hreflang="{y}"' + (' aria-current="page"' if y == l else '') + f'>{LABEL[y]}</a>' for y in langs_here)
+        h = HEAD[l]
+        feats = ''.join('<div class="feat"><div><h3>{}</h3><p>{}</p></div><img src="/{}" alt="{}" width="{}" height="{}" loading="lazy" decoding="async"></div>\n'.format(esc(t), esc(p), f, esc(t), *size(f))
+                        for (t, p), f in zip(x['f'], shots))
+        meta = localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta')
+        if i == 'muhanpalace':  # 이용약관은 시트에 없고 이 페이지에만 있다
+            meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
+        art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
+        more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
+        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), desc=esc(desc), url=url, alts=alts, css=CSS, logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/icon.webp', 112), js=JS % {'id': i, 'lang': l, 'more': more},
+                          image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
+                          hue=HUE[i], art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
+                          h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{esc(w)}</li>' for w in x['when']), feats=feats,
+                          price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
+                          links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)
+        urls.append(url)
+        if i in HOLD: continue
         os.makedirs(os.path.join(ROOT, path(i, l).strip('/')), exist_ok=True)
         open(os.path.join(ROOT, path(i, l).strip('/'), 'index.html'), 'w', encoding='utf-8').write(out)
-        urls.append(url)
     pages.append(i)
 
 sm = '\n'.join(f'  <url><loc>{u}</loc></url>' for u in [BASE + '/'] + urls)
