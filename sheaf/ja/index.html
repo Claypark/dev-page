@@ -27,7 +27,7 @@
 :root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
 @media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
+body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja){word-break:keep-all} h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
 .art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
@@ -61,7 +61,7 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 <header style="--h:#4a3a22">
 <nav><a class="home" href="https://clpak.dev/?lang=ja"><img src="/pages/clpak.webp" alt="" width="24" height="24">CLPAK</a><span class="lng"><a href="/sheaf/" hreflang="ko">한국어</a><a href="/sheaf/en/" hreflang="en">English</a><a href="/sheaf/es/" hreflang="es">Español</a><a href="/sheaf/ja/" hreflang="ja" aria-current="page">日本語</a></span></nav>
 <section class="hero wide">
-<div class="say"><h1><span class="nm"><img src="/pages/sheaf/icon.webp" alt="" width="56" height="56">Sheaf</span>Claude CodeとCodexのセッションを1画面で見るMacアプリ</h1>
+<div class="say"><h1><span class="nm"><img src="/pages/sheaf/icon.webp" alt="" width="56" height="56">Sheaf</span>Claude Codeと<wbr>Codexの<wbr>セッションを<wbr>1画面で<wbr>見る<wbr>Macアプリ</h1>
 <p class="lead">質問したまま40分待っているセッションを、もう見逃しません。隣のモニターに出しておくと、自分の番だけが上に来ます。</p>
 <div class="app-links">
                 <a href="https://sheafapp.dev/ja/?utm_source=clpak.dev&amp;utm_medium=app-page" class="link-badge web-badge" target="_blank" rel="noopener" data-app-id="sheaf" data-i18n="apps.sheaf.get">macOS版をダウンロード</a>
