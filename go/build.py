@@ -43,7 +43,7 @@ ICON = {i: (re.search(r"\{ id: '%s'[^}]*?icon: '([^']+)'" % i, src) or [None, f'
 
 import subprocess
 sys.path.insert(0, os.path.join(ROOT, 'go')); sys.dont_write_bytecode = True
-from look import CSS, LOOK, vars_css
+from look import CSS, HIDE, LOOK, vars_css
 I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(eval("(" + require("fs").readFileSync(0, "utf8") + ")")))'],
                                  input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
@@ -235,7 +235,7 @@ def pic(i, f, style='', cls='', eager=False):
     return f'<img src="/{f}" alt="" width="{w}" height="{h}"' + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + ('>' if eager else ' loading="lazy" decoding="async">')
 
 def feat(i, l, look, title, text, shot, em, ja):
-    band, way, o = look; st = ';'.join(f'--{a}:{o.get(f"{a}:{l}", o[a])}' for a in ('ar', 'y', 'z', 'x', 't') if a in o); w, h = size(shot)
+    band, way, o = look; st = ';'.join(f'--{a}:{o.get(f"{a}:{l}", o[a])}' for a in ('ar', 'y', 'z', 'x', 't', 'hide') if a in o); w, h = size(shot)
     s = f'<img class="s{" fr" if way in ("stage", "hang", "tilt", "phone") else ""}" src="/{shot}" alt="{html.escape(title)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
     if way in ('stage', 'hang', 'zoom'): s = f'<div class="cut">{s}</div>'
     d = ''.join(pic(i, x[0], x[1], 'd ' + (x[2] if len(x) > 2 else '')) for x in o.get('d', []))
@@ -291,7 +291,7 @@ for i in made:
             meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
         art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
-        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
+        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (HIDE if any('hide' in o for *_, o in k['f']) else '') + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
                           font=f'\n<link rel="preload" as="font" type="font/woff2" href="/{font}" crossorigin>' if has_font else '', back='' if not k.get('back') else pic(i, k['back'], '', 'back', True) if isinstance(k['back'], str) else pic(i, k['back'][0], k['back'][1], 'back glow', True), perch=pic(i, k['perch'], '', 'perch', True) if k.get('perch') else '', logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/look/icon.webp', 264), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
                           hue=HUE[i], head_ink=f';--hf:{k["back"][2]};--hi:{k["back"][3]};--lb:none' if isinstance(k.get('back'), tuple) and len(k['back']) > 2 else '', art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],

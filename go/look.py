@@ -10,7 +10,7 @@ LOOK[앱]
   perch         첫 화면 영상 위 오른쪽에 올려놓는 점 그림
   when          (면, 모양, 그림 셋). 모양: tiles 그림 카드 · fan 기운 카드 · talk 말풍선 · big 큰 글씨 · mid 가운데 글씨
   f             기능마다 (면, 놓는 법, 설정). 놓는 법: card 그림 그대로 · stage 면 위에 아래가 잘린 휴대폰 · hang 위가 잘린 휴대폰
-                zoom 한 부분 크게(ar 비율, y 자리, z 배율, x) · bleed 화면 끝까지 · tilt 기운 휴대폰 · phone 휴대폰
+                zoom 한 부분 크게(ar 비율, y 자리, z 배율, x) · bleed 화면 끝까지 · tilt 기운 휴대폰(hide 아래로 숨는 높이 ÷ 휴대폰 폭) · phone 휴대폰
                 'y:es'처럼 적으면 그 언어만 그 값. 설정 d = 곁들이는 그림 [(파일, 자리)], bg = 구간 바탕 그림
                 곁들이는 그림은 화면 속 글을 가리지 않는 자리에만 둔다(글이 없는 가장자리나 화면 밖). 재는 프로그램은 그림 속 글을 못 본다
   get           (면, 그림, 모양) 마지막 받기 칸. 모양: foot 아래에 놓기 · pxl 아래에 작게(점 그림) · full 화면 끝까지 · shot 그림 자리에 화면 번호(그 언어 화면)
@@ -75,6 +75,11 @@ header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-col
 }
 @media (min-width:820px) and (max-width:1179px){.tall .pp{right:0;bottom:-54px}}
 @media (min-width:820px) and (max-width:959px){h1{font-size:38px} .feat{gap:40px} .feat h3{font-size:28px}}
+"""
+
+# hide를 적은 앱에만 붙는다(구간 아래 여백 + 휴대폰 폭 x hide 만큼 숨긴다)
+HIDE = """.tilt .pic{margin-bottom:calc(-60px - var(--hide)*250px)}
+@media (min-width:820px){.tilt .pic{margin-bottom:calc(-104px - var(--hide)*330px)}}
 """
 
 LOOK = {
@@ -145,7 +150,7 @@ LOOK = {
  'ounwan': dict(font='Nanum Myeongjo', r=18, back=('fan.webp', '--bw:594px;--pw:clamp(540px,62vw,640px);--pb:0px'),
   dark=dict(c0='#1d1033', c1='#2a1848', c2='#53307f', c3='#f3e8d6', i3='#34204f', h3='#7a4d13', ink='#f6eefb', dim='#c5b5d8', acc='#e8c681', pop='#f2d594', panel='#40266a'),
   when=('b2', 'fan', ['sun.webp', 'rain.webp', 'sea.webp']),
-  f=[('b0', 'phone', {}), ('b3', 'zoom', dict(ar='.84', y='30%')), ('b0', 'tilt', dict(r=1)), ('b2', 'zoom', dict(ar='.885', y='9.8%')), ('b1', 'stage', dict(ar='.8')), ('b0', 'zoom', dict(ar='1.05', y='94%'))],
+  f=[('b0', 'phone', {}), ('b3', 'zoom', dict(ar='.84', y='30%')), ('b0', 'tilt', dict(r=1, hide='.355')), ('b2', 'zoom', dict(ar='.885', y='9.8%')), ('b1', 'stage', dict(ar='.8')), ('b0', 'zoom', dict(ar='1.05', y='94%'))],
   price='b1', faq='b0', get=('b2', 'fan.webp', 'foot')),
  'jukforest': dict(font='Gowun Batang', r=16, back=('forest.webp', '--bw:640px;--bb:0px'),
   dark=dict(c0='#08130e', c1='#0f231a', c2='#1d6a42', c3='#33210f', i3='#f3e7d3', h3='#f0c884', ink='#eef3ec', dim='#a5b5aa', acc='#7fd694', pop='#d3f5a4', panel='#1c4230'),
