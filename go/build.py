@@ -298,7 +298,7 @@ for i in made:
                           h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{pic(i, wi[n], "", wo.get("cls", "")) if wi else ""}{"<span>" if wi else ""}{mark(w, "", l == "ja")}{"</span>" if wi else ""}</li>' for n, w in enumerate(x['when'])), feats=feats,
                           w_cls=f'{wb} w-{wk}' + (' w-photo' if wo.get('photo') else ''), w_bg=pic(i, wo['bg'], f'--o:{wo["o"]}', 'bgi') if 'bg' in wo else '',
                           b_price=k['price'], b_faq=k['faq'], b_get=gb, g_art=f'<img class="fr" src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" loading="lazy" decoding="async">' if gk == 'shot' else f'<img src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" style="width:min(100%,820px);aspect-ratio:{k["win_ar"].get(f"ar:{l}", k["win_ar"]["ar"])};object-fit:cover;object-position:0 0;margin:48px auto 0;border-radius:12px;box-shadow:var(--shade)" loading="lazy" decoding="async">' if gk == 'win' else pic(i, gi, '', {'foot': 'foot', 'pxl': 'foot pxl px', 'full': 'foot full'}[gk]),
-                          price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
+                          price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{"<br>".join(map(esc, p.splitlines()))}</p>' for q, p in x['faq']),
                           links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)
         urls.append(url)
         if i in HOLD: continue

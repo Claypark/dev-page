@@ -1738,7 +1738,7 @@
  "sogak": {
   "ko": {
    "tag": "내 인생에 남은 시간을 보여 주는 인생 시계",
-   "d": "생년월일과 기대수명을 넣으면 남은 시간을 숫자 하나로 보여 주는 앱 소각이에요. 남은 벚꽃, 부모님과의 식사 횟수, 한 칸이 한 주인 인생 그리드를 봐요. 기록은 휴대폰에만 남아요.",
+   "d": "생년월일과 기대수명을 넣으면 남은 시간을 숫자 하나로 보여 주는 앱 소각이에요. 남은 벚꽃, 부모님과의 식사 횟수, 한 칸이 한 달인 인생 그리드를 봐요.",
    "lead": "남은 시간을 숫자로 보면 오늘 할 일이 달라져요. 하루 30초, 아침에 하나 고르고 저녁에 돌아봐요.",
    "when": [
     "하루가 그냥 지나간 것 같은 밤에",
@@ -1751,8 +1751,8 @@
      "시간, 일, 주, 달, 년으로 바꿔 봐요. 숫자를 누르면 단위가 넘어가요."
     ],
     [
-     "한 칸이 한 주",
-     "태어난 날부터 기대수명까지 한 장에 펼쳐요. 살아온 주는 채워지고 남은 주는 비어 있어요."
+     "한 칸이 한 달",
+     "태어난 날부터 기대수명까지 한 장에 펼쳐요. 살아온 달은 채워지고 남은 달은 비어 있어요."
     ],
     [
      "소중한 사람과 남은 횟수",
@@ -1760,7 +1760,7 @@
     ],
     [
      "아침엔 고르고 저녁엔 돌아봐요",
-     "운동, 공부, 일, 가족, 친구, 쉼 가운데 오늘 쓸 곳을 하나 골라요. 한 줄을 덧붙여도 돼요."
+     "운동, 공부, 일, 가족, 친구, 쉼, 기타 가운데 오늘 쓸 곳을 하나 골라요. 한 줄을 덧붙여도 돼요."
     ],
     [
      "오늘의 문장과 이번 주",
@@ -1777,7 +1777,7 @@
     ],
     [
      "내 정보가 서버로 가나요?",
-     "생년월일과 기록은 휴대폰에만 저장돼요. 앱을 지우면 함께 사라져요."
+     "일부는 가요. 입력한 정보와 기록은 휴대폰에 저장되고, 휴대폰 백업을 켜 두면 백업에도 남을 수 있어요.\n연 화면, 체크인 종류와 하루 평가, 나이대, 소중한 사람과의 관계 종류, 언어 같은 사용 기록과 꺼짐 기록은 Google로 가요. 사용 기록에 생년월일, 이름, 전화번호, 직접 쓴 글은 넣지 않아요.\n알림이 켜져 있으면 알림 주소, 언어, 시간대, 휴대폰 종류가 우리 서버로 가요. 알림과 상관없이 홈 상품 배너를 보거나 누르면 배너와 그림 번호, 자리, 휴대폰 종류, 언어도 가요.\nGoogle과 광고 협력사는 광고에 광고 ID(아이폰은 허락했을 때만), IP 주소, 기기 정보, 광고를 보거나 누른 기록을 써요."
     ],
     [
      "홈 화면에서 볼 수 있나요?",
@@ -1787,7 +1787,7 @@
   },
   "en": {
    "tag": "A life clock that shows the time you have left",
-   "d": "Sogak turns your birth date and life expectancy into one number: the time you have left. See your life in weeks, meals left with your parents, and check in for 30 seconds a day. Data stays on your phone.",
+   "d": "Sogak turns your birth date and life expectancy into one number: the time you have left. See your life month by month, meals left with your parents, and check in for 30 seconds a day.",
    "lead": "Seeing the number changes what you do today. Pick one thing in the morning, look back at night.",
    "when": [
     "On a night when the day just slipped by",
@@ -1800,8 +1800,8 @@
      "Switch between hours, days, weeks, months and years with a tap."
     ],
     [
-     "One square is one week",
-     "Your whole life on one page, from birth to your expected age. Weeks lived are filled, the rest are open."
+     "One square is one month",
+     "Your whole life on one page, from birth to your expected age. Months lived are filled, the rest are open."
     ],
     [
      "Times left with the people you love",
@@ -1809,7 +1809,7 @@
     ],
     [
      "Choose in the morning, look back at night",
-     "Pick where today goes: exercise, study, work, family, friends or rest. Add a line if you like."
+     "Pick where today goes: exercise, study, work, family, friends, rest or other. Add a line if you like."
     ],
     [
      "A line a day, ready to share",
@@ -1826,7 +1826,7 @@
     ],
     [
      "Does my data leave my phone?",
-     "Your birth date and check-ins are stored only on your phone and are gone if you delete the app."
+     "Some of it does. What you enter is stored on your phone, and may also stay in your phone backup if you have backup on.\nUsage data (screens, check-in category and day rating, age range, relationship to loved ones, language, etc.) and crash logs go to Google. Usage data never includes your birth date, names, phone numbers, or what you write.\nIf notifications are on, your notification address, language, time zone and phone type go to our server. Notifications on or off, when you see or tap the product banner on Home, the banner and image number, position, phone type and language go there too.\nFor ads, Google and its ad partners use your advertising ID (on iPhone, only if you allow it), IP address, device info, and the ads you see or tap."
     ],
     [
      "Are there widgets?",
@@ -1836,7 +1836,7 @@
   },
   "es": {
    "tag": "Un reloj de vida que muestra el tiempo que te queda",
-   "d": "Sogak convierte tu fecha de nacimiento y tu esperanza de vida en un número: el tiempo que te queda. Mira tu vida en semanas y las comidas que quedan con tus padres. Los datos se quedan en tu teléfono.",
+   "d": "Sogak convierte tu fecha de nacimiento y tu esperanza de vida en un número: el tiempo que te queda. Mira tu vida mes a mes y las comidas que quedan con tus padres.",
    "lead": "Ver el número cambia lo que haces hoy. Elige una cosa por la mañana y repásala por la noche.",
    "when": [
     "Una noche en la que el día se fue sin más",
@@ -1849,8 +1849,8 @@
      "Cambia entre horas, días, semanas, meses y años con un toque."
     ],
     [
-     "Un cuadro es una semana",
-     "Toda tu vida en una página. Las semanas vividas están llenas y las demás, vacías."
+     "Un cuadro es un mes",
+     "Toda tu vida en una página. Los meses vividos están llenos y los demás, vacíos."
     ],
     [
      "Las veces que quedan con quien quieres",
@@ -1858,7 +1858,7 @@
     ],
     [
      "Elige por la mañana, repasa por la noche",
-     "Ejercicio, estudio, trabajo, familia, amigos o descanso. Añade una frase si quieres."
+     "Ejercicio, estudio, trabajo, familia, amigos, descanso u otro. Añade una frase si quieres."
     ],
     [
      "Una frase al día, lista para compartir",
@@ -1875,7 +1875,7 @@
     ],
     [
      "¿Mis datos salen del teléfono?",
-     "Tu fecha de nacimiento y tus registros se guardan solo en el teléfono y se borran con la app."
+     "Una parte, sí. Lo que introduces se guarda en el teléfono y, si tienes activada la copia de seguridad, también puede quedar en ella.\nLos datos de uso (pantallas, tipo de check-in y valoración del día, franja de edad, relación con seres queridos, idioma, etc.) y los fallos van a Google. Los datos de uso no incluyen tu fecha de nacimiento, nombres, teléfonos ni lo que escribes.\nCon las notificaciones activas, la dirección de notificación, el idioma, la zona horaria y el tipo de teléfono van a nuestro servidor. Con o sin notificaciones, al ver o tocar el banner de productos de Inicio también van el número de banner y de imagen, la posición, el tipo de teléfono y el idioma.\nPara los anuncios, Google y sus socios usan el ID de publicidad (en iPhone, solo si lo permites), la IP, datos del dispositivo y los anuncios que ves o tocas."
     ],
     [
      "¿Tiene widgets?",
@@ -1885,7 +1885,7 @@
   },
   "ja": {
    "tag": "人生の残り時間を見せる人生時計",
-   "d": "生年月日と期待寿命を入れると、残り時間をひとつの数字で見せるアプリ、Sogak。1マス1週間の人生グリッドや、両親との残りの食事の回数も。記録は端末だけに残ります。アプリは英語表示です。",
+   "d": "生年月日と期待寿命を入れると、残り時間をひとつの数字で見せるアプリ、Sogak。1マス1か月の人生グリッドや、両親との残りの食事の回数も。アプリは英語表示です。",
    "lead": "残り時間を数字で見ると、今日の使い方が変わります。朝にひとつ選び、夜に振り返ります。",
    "when": [
     "一日がただ過ぎてしまった夜に",
@@ -1898,8 +1898,8 @@
      "時間、日、週、月、年を、押すだけで切り替えられます。"
     ],
     [
-     "1マスが1週間",
-     "生まれた日から期待寿命までを1枚に広げます。過ごした週は塗られ、残りの週は空いています。"
+     "1マスが1か月",
+     "生まれた日から期待寿命までを1枚に広げます。過ごした月は塗られ、残りの月は空いています。"
     ],
     [
      "大切な人との残り回数",
@@ -1907,7 +1907,7 @@
     ],
     [
      "朝に選び、夜に振り返る",
-     "運動、勉強、仕事、家族、友だち、休みから今日の過ごし方をひとつ選びます。一言を添えることもできます。"
+     "運動、勉強、仕事、家族、友だち、休み、その他から今日の過ごし方をひとつ選びます。一言を添えることもできます。"
     ],
     [
      "今日の言葉をカードで送る",
@@ -1924,7 +1924,7 @@
     ],
     [
      "情報はサーバーに送られますか？",
-     "生年月日と記録は端末だけに保存されます。アプリを消すと一緒に消えます。"
+     "一部は送られます。入力した情報と記録は端末に保存され、端末のバックアップをオンにしているとバックアップにも残ることがあります。\n開いた画面、チェックインの種類と一日の評価、年代、大切な人との関係の種類、言語などの利用記録と、クラッシュ記録はGoogleに送られます。利用記録に生年月日、名前、電話番号、書いた文章は含めません。\n通知がオンの場合は、通知の宛先、言語、タイムゾーン、端末の種類が当社のサーバーに送られます。通知に関係なく、ホームの商品バナーを見たり押したりすると、バナーと画像の番号、位置、端末の種類、言語も送られます。\n広告のために、Googleと広告パートナーは広告ID（iPhoneでは許可した場合のみ）、IPアドレス、端末情報、見たり押したりした広告の記録を使います。"
     ],
     [
      "日本語で使えますか？",
