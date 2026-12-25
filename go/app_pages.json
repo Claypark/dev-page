@@ -438,7 +438,7 @@
  "dandori": {
   "ko": {
    "tag": "근무표, 출퇴근, 알바 월급을 챙기는 매장 앱",
-   "d": "카페와 식당, 편의점처럼 교대로 일하는 매장을 위한 앱 단도리예요. 오픈·마감 체크, 근무표, 출퇴근 기록, 주휴수당까지 계산한 급여를 한곳에서 봐요. 직원 3명까지 무료예요.",
+   "d": "카페와 식당, 편의점처럼 교대로 일하는 매장을 위한 앱 단도리예요. 오픈·마감 체크, 근무표, 출퇴근 기록, 주휴수당까지 계산한 급여를 한곳에서 봐요. 사장님까지 3명이면 무료예요.",
    "lead": "사장님은 가게에 없어도 오픈이 끝났는지 알고, 알바생은 이번 달 받을 돈을 미리 봐요.",
    "when": [
     "마감 때 무엇을 빠뜨렸는지 다음 날 아침에야 알 때",
@@ -472,8 +472,8 @@
     ]
    ],
    "price": [
-    "매장은 직원 3명까지, 알바생이 혼자 쓰는 것은 무료예요.",
-    "직원이 더 많거나 매장이 여러 곳이면 단도리 프리미엄이 필요해요. 월 9,900원 또는 연 99,000원이에요."
+    "매장 하나를 사장님까지 3명이 쓰는 것과 알바생이 혼자 쓰는 것은 무료예요.",
+    "사람이 더 많거나 매장이 여러 곳이면 단도리 프리미엄이 필요해요. 월 9,900원 또는 연 99,000원이에요."
    ],
    "faq": [
     [
@@ -486,13 +486,13 @@
     ],
     [
      "PC에서도 볼 수 있나요?",
-     "네. dandori.me에서 사장님이 큰 화면으로 볼 수 있어요."
+     "프리미엄 매장이면 돼요. 사장님과 점장이 dandori.me에 로그인해 큰 화면으로 봐요."
     ]
    ]
   },
   "en": {
    "tag": "Shift schedules, time clock and pay for small shops in Korea",
-   "d": "Dandori is a Korean-language app for cafes, restaurants and stores with shift workers: opening and closing checklists, schedules, clock-in records and pay estimates. Free for up to three employees.",
+   "d": "Dandori is a Korean-language app for cafes, restaurants and stores with shift workers: opening and closing checklists, schedules, clock-in records and pay estimates. Free for up to three people, owner included.",
    "lead": "Owners can tell from anywhere that opening is done, and part-timers can see what they will earn this month. The app is in Korean.",
    "when": [
     "When you learn about a missed closing task the next morning",
@@ -526,8 +526,8 @@
     ]
    ],
    "price": [
-    "Free for shops with up to three employees, and free for individual workers.",
-    "Premium, billed monthly or yearly, removes the staff limit and adds more shops. The store shows the price for your country."
+    "Free for one shop with up to three people, owner included, and free for individual workers.",
+    "Premium, billed monthly or yearly, is for shops with four or more people, or for more than one shop. The store shows the price for your country."
    ],
    "faq": [
     [
@@ -546,7 +546,7 @@
   },
   "es": {
    "tag": "Turnos, fichaje y sueldos para pequeños negocios en Corea",
-   "d": "Dandori es una app en coreano para cafés, restaurantes y tiendas con turnos: tareas de apertura y cierre, horarios, fichaje y cálculo estimado del sueldo. Gratis hasta tres empleados.",
+   "d": "Dandori es una app en coreano para cafés, restaurantes y tiendas con turnos: tareas de apertura y cierre, horarios, fichaje y cálculo estimado del sueldo. Gratis hasta tres personas, contando al dueño.",
    "lead": "El dueño sabe desde cualquier sitio que la apertura está hecha y cada empleado ve cuánto cobrará este mes. La app está en coreano.",
    "when": [
     "Cuando descubres por la mañana lo que faltó al cerrar",
@@ -580,8 +580,8 @@
     ]
    ],
    "price": [
-    "Gratis para negocios de hasta tres empleados y para trabajadores individuales.",
-    "Premium, mensual o anual, quita el límite de personal y permite varios locales. La tienda muestra el precio de tu país."
+    "Gratis para un local de hasta tres personas, contando al dueño, y para trabajadores individuales.",
+    "Premium, mensual o anual, es para locales de cuatro o más personas o para tener varios locales. La tienda muestra el precio de tu país."
    ],
    "faq": [
     [
@@ -600,7 +600,7 @@
   },
   "ja": {
    "tag": "シフト、出退勤、給与をまとめる韓国の店舗向けアプリ",
-   "d": "カフェや飲食店、コンビニなど交代で働く店のためのアプリ、ダンドリです。開店・閉店チェック、シフト表、出退勤、給与の見込みをまとめます。従業員3人まで無料。アプリは韓国語です。",
+   "d": "カフェや飲食店、コンビニなど交代で働く店のためのアプリ、ダンドリです。開店・閉店チェック、シフト表、出退勤、給与の見込みをまとめます。店長を含めて3人まで無料。アプリは韓国語です。",
    "lead": "店長は離れていても開店準備が終わったことがわかり、アルバイトは今月もらえる金額を先に見られます。アプリの画面は韓国語です。",
    "when": [
     "閉店作業の抜けに翌朝気づくときに",
@@ -634,8 +634,8 @@
     ]
    ],
    "price": [
-    "従業員3人までの店舗と、個人での利用は無料です。",
-    "人数の制限をなくし複数の店舗を使うにはプレミアム(月額または年額)が必要です。金額はお使いのストアに表示されます。"
+    "店長を含めて3人までの店舗1か所と、個人での利用は無料です。",
+    "4人以上で使う場合や複数の店舗にはプレミアム(月額または年額)が必要です。金額はお使いのストアに表示されます。"
    ],
    "faq": [
     [
@@ -1546,7 +1546,7 @@
     ]
    ],
    "price": [
-    "무료예요. 광고가 나오고, 11,000원을 한 번 내면 광고가 사라져요."
+    "무료예요. 광고가 나오고, 11,000원을 한 번 내면 광고가 사라져요. 홈의 추천 상품 배너는 그대로 남아요."
    ],
    "faq": [
     [
@@ -1603,7 +1603,7 @@
     ]
    ],
    "price": [
-    "Free with ads. A one-time purchase removes them."
+    "Free with ads. A one-time purchase removes them, but the product banner on the home screen stays."
    ],
    "faq": [
     [
@@ -1717,7 +1717,7 @@
     ]
    ],
    "price": [
-    "無料です。広告があり、一度の購入で消せます。"
+    "無料です。広告があり、一度の購入で消せます。ホームのおすすめ商品バナーは残ります。"
    ],
    "faq": [
     [
@@ -2390,7 +2390,7 @@
     ]
    ],
    "price": [
-    "내려받기는 무료예요. 처음 시작하면 풀이나 궁합을 두 번 무료로 보고, 다 쓰면 필요한 만큼 이용권을 살 수 있어요."
+    "내려받기는 무료이고 광고가 나와요. 처음 시작하면 풀이나 궁합을 두 번 무료로 보고, 다 쓰면 필요한 만큼 이용권을 살 수 있어요."
    ],
    "faq": [
     [
@@ -2443,7 +2443,7 @@
     ]
    ],
    "price": [
-    "Free to download. New users get two free readings, and more can be bought after that."
+    "Free to download, with ads. New users get two free readings, and more can be bought after that."
    ],
    "faq": [
     [
@@ -2496,7 +2496,7 @@
     ]
    ],
    "price": [
-    "La descarga es gratis. Al empezar hay dos lecturas gratis y después puedes comprar más."
+    "La descarga es gratis y la app muestra anuncios. Al empezar hay dos lecturas gratis y después puedes comprar más."
    ],
    "faq": [
     [
@@ -2549,7 +2549,7 @@
     ]
    ],
    "price": [
-    "ダウンロードは無料です。最初に2回まで無料で、使い切ったら必要な分だけ購入できます。"
+    "ダウンロードは無料で、広告があります。最初に2回まで無料で、使い切ったら必要な分だけ購入できます。"
    ],
    "faq": [
     [

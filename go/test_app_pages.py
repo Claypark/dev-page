@@ -21,6 +21,7 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     for w in want: need(body.count(f'href="https://{w}') >= 2, f'{w} 버튼 빠짐')
     need(('ounwan.day' in body) == (u == '/ounwan/'), '오운완 웹 버튼은 한국어에만')
     need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
+    need(i != 'dandori' or not re.search(r'직원 3명|three employees|tres empleados|従業員3人', t), '단도리 무료는 사장까지 3명')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if n != 60: bad.append(f'쪽수 {n}')
 print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))
