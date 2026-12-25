@@ -62,7 +62,7 @@ footer{padding:40px 20px 64px;max-width:1080px;margin:0 auto;color:var(--dim);fo
 .art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px}
 .back~nav .lng{background:var(--lb,rgba(0,0,0,.5));padding:4px 14px 4px 2px;border-radius:8px} .back{left:auto;right:0;top:0;bottom:auto;width:36%;height:100%}
 .glow{--k:1.17;--w:var(--pw,calc(var(--bw)*var(--k)));right:auto;top:auto;width:var(--w);height:auto;left:calc(min(50% + 375px,100% - 165px) - var(--w)/2 + var(--bx,0px)*var(--k));bottom:var(--pb,calc(72px + (var(--bb,0px) - 44px)*var(--k)))}
-header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:44px;line-height:1.28} .show{width:290px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
+header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:44px;line-height:1.28} .show{width:290px;margin:0} .lead{font-size:18px;margin-top:16px;max-width:500px;text-wrap:pretty} .glow~.hero h1{max-width:610px} .app-links{margin-top:26px}
 .band{padding:104px 40px} h2{font-size:38px} .feat h3{font-size:38px;line-height:1.3}
 .when ul{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px} .w-tiles li{flex-direction:column;align-items:flex-start;padding:28px 26px} .w-tiles li img{width:104px;height:104px} .w-talk li{max-width:none} .w-talk li:nth-child(2){margin-top:28px} .w-big li{font-size:26px;padding-right:20px} .w-mid ul{gap:44px} .w-fan li{padding:28px;flex-direction:column;align-items:flex-start;justify-content:flex-start} .w-fan li img{width:120px}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:80px;align-items:center} .feat p{font-size:18px} .pic{margin:0;width:100%} .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,460px) minmax(0,1fr)} .bands .band:nth-child(even) .pic{order:-1}
@@ -73,6 +73,8 @@ header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-col
 .hero.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .wide .show{width:100%;margin-bottom:0}
 .wide .feat,.wide .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px} .wide .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,7fr) minmax(0,4fr)} .wide .pic{max-width:none} .wide .bleed .pic{margin:0} .wide .bleed .s{height:auto;aspect-ratio:var(--ar,auto);border-radius:var(--r)}
 }
+@media (min-width:820px) and (max-width:1179px){.tall .pp{right:0;bottom:-54px}}
+@media (min-width:820px) and (max-width:959px){h1{font-size:38px} .feat{gap:40px} .feat h3{font-size:28px}}
 """
 
 LOOK = {
@@ -139,8 +141,8 @@ LOOK = {
   dark=dict(c0='#1b1613', c1='#28211c', c2='#5a4a3f', c3='#d3dcc8', i3='#2f3527', h3='#5b4a1d', ink='#f4ecdf', dim='#bfb0a2', acc='#e6c07a', pop='#f0cf8a', panel='#4a3d33'),
   when=('b1', 'mid', []),
   f=[('b0', 'stage', {}), ('b3', 'zoom', {'ar': '.98', 'y': '34%', 'y:es': '30.9%', 'y:ko': '32%'}), ('b0', 'zoom', dict(ar='1.1', y='0%')), ('b1', 'tilt', {}), ('b2', 'zoom', dict(ar='1.05', y='52%')), ('b0', 'zoom', dict(ar='1.02', y='6%'))],
-  price='b1', faq='b0', get=('b2', 2, 'shot')),
- 'ounwan': dict(font='Nanum Myeongjo', r=18, back='fan.webp',
+  price='b1', faq='b0', get=('b2', 1, 'shot')),
+ 'ounwan': dict(font='Nanum Myeongjo', r=18, back=('fan.webp', '--bw:594px;--pw:clamp(540px,62vw,640px);--pb:0px'),
   dark=dict(c0='#1d1033', c1='#2a1848', c2='#53307f', c3='#f3e8d6', i3='#34204f', h3='#7a4d13', ink='#f6eefb', dim='#c5b5d8', acc='#e8c681', pop='#f2d594', panel='#40266a'),
   when=('b1', 'fan', ['sun.webp', 'rain.webp', 'sea.webp']),
   f=[('b0', 'phone', {}), ('b3', 'zoom', dict(ar='.84', y='30%')), ('b0', 'tilt', dict(r=1)), ('b2', 'zoom', dict(ar='.885', y='9.8%')), ('b1', 'stage', dict(ar='.8')), ('b0', 'zoom', dict(ar='1.05', y='94%'))],
