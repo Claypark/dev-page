@@ -144,7 +144,7 @@ LOOK = {
   price='b1', faq='b0', get=('b2', 1, 'shot')),
  'ounwan': dict(font='Nanum Myeongjo', r=18, back=('fan.webp', '--bw:594px;--pw:clamp(540px,62vw,640px);--pb:0px'),
   dark=dict(c0='#1d1033', c1='#2a1848', c2='#53307f', c3='#f3e8d6', i3='#34204f', h3='#7a4d13', ink='#f6eefb', dim='#c5b5d8', acc='#e8c681', pop='#f2d594', panel='#40266a'),
-  when=('b1', 'fan', ['sun.webp', 'rain.webp', 'sea.webp']),
+  when=('b2', 'fan', ['sun.webp', 'rain.webp', 'sea.webp']),
   f=[('b0', 'phone', {}), ('b3', 'zoom', dict(ar='.84', y='30%')), ('b0', 'tilt', dict(r=1)), ('b2', 'zoom', dict(ar='.885', y='9.8%')), ('b1', 'stage', dict(ar='.8')), ('b0', 'zoom', dict(ar='1.05', y='94%'))],
   price='b1', faq='b0', get=('b2', 'fan.webp', 'foot')),
  'jukforest': dict(font='Gowun Batang', r=16, back=('forest.webp', '--bw:640px;--bb:0px'),

@@ -48,7 +48,7 @@ I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.strin
                                  input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
 
-OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226', 'ounwan': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
 ogv = lambda i: OGV.get(i, '20261116')
 
 # 배너의 앱 화면이 옛것이라 지금 화면으로 카드를 그리는 앱: 화면 번호. 스토어 배너를 새 화면으로 바꾸면 여기서 빼고 --og
@@ -196,7 +196,7 @@ ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 �
 # 사파리는 일본어를 낱말 가운데서 끊는다(auto-phrase 없음). 제목과 이럴 때 써요는 조사 뒤와 긴 가타카나 앞에서 끊게 한다
 JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?<!振り)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
 
-HOLD = {'ipsomun', 'dustler', 'chonchon', 'ounwan'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
+HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
 def media(i, l):
     """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""
@@ -268,7 +268,6 @@ for i in made:
         name, tag, desc = A['name'], x['tag'], x['d']
         esc = html.escape
         url = BASE + path(i, l)
-        if i in HOLD: urls.append(url); continue
         shots, video = media(i, l)
         assert len(shots) >= len(x['f']) >= 5, f'{i}/{l}: 화면 {len(shots)}장, 기능 {len(x["f"])}개'
         poster = f'{video}.webp'.replace('media/', 'pages/').replace('promo.', 'app.'); vw, vh = size(poster)
@@ -302,6 +301,7 @@ for i in made:
                           price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
                           links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)
         urls.append(url)
+        if i in HOLD: continue
         os.makedirs(os.path.join(ROOT, path(i, l).strip('/')), exist_ok=True)
         open(os.path.join(ROOT, path(i, l).strip('/'), 'index.html'), 'w', encoding='utf-8').write(out)
     pages.append(i)
