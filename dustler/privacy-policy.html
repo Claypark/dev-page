@@ -77,91 +77,422 @@
       color: var(--text-muted);
       font-size: 0.8rem;
     }
+
+    .lang-switch {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .lang-btn {
+      min-height: 44px;
+      padding: 0 0.6rem;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    p, li { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>개인정보처리방침</h1>
-    <p class="date">시행일: 2026년 12월 25일</p>
-
-    <p>Dustler(더슬러, 이하 "본 앱")은 이용자의 개인정보를 소중히 여기며, 관련 법령에 따라 개인정보를 보호하고 있습니다. 이 방침은 본 앱이 어떤 정보를 수집하고, 어떻게 이용하며, 어떻게 보호하는지 안내합니다.</p>
-
-    <h2>1. 수집하는 정보</h2>
-    <div class="highlight">
-      <p><strong>계정 정보 (Google · Apple 로그인)</strong></p>
-      <p>본 앱은 Google 또는 Apple 계정으로 로그인하며, 아래 정보를 수집합니다.</p>
-    </div>
-    <ul>
-      <li>이메일 주소</li>
-      <li>표시 이름 (Google 또는 Apple 계정 이름)</li>
-      <li>프로필 사진 URL</li>
-    </ul>
-
-    <div class="highlight">
-      <p><strong>청소 일정 데이터</strong></p>
-      <p>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록, 소모품, 공간에서 쓰는 이름, 가족과 주고받은 알림, 구독 결제 확인 정보가 서버에 저장됩니다.</p>
+    <div class="lang-switch">
+      <button class="lang-btn" type="button" data-lang="ko" lang="ko">한국어</button>
+      <button class="lang-btn" type="button" data-lang="en" lang="en">English</button>
+      <button class="lang-btn" type="button" data-lang="es" lang="es">Español</button>
+      <button class="lang-btn" type="button" data-lang="ja" lang="ja">日本語</button>
     </div>
 
-    <div class="highlight">
-      <p><strong>디바이스 정보 (푸시 알림)</strong></p>
-      <p>푸시 알림을 위해 FCM 디바이스 토큰이 서버에 등록됩니다.</p>
-    </div>
+    <article id="lang-ko" lang="ko">
+      <h1>개인정보처리방침</h1>
+      <p class="date">시행일: 2026년 12월 29일</p>
+      <p>Dustler(더슬러, 이하 "본 앱")은 이용자의 개인정보를 소중히 여기며, 관련 법령에 따라 개인정보를 보호하고 있습니다. 이 방침은 본 앱이 어떤 정보를 수집하고, 어떻게 이용하며, 어떻게 보호하는지 안내합니다.</p>
+      <h2>1. 수집하는 정보</h2>
+      <div class="highlight">
+        <p><strong>계정 정보 (Google · Apple 로그인)</strong></p>
+        <p>본 앱은 Google 또는 Apple 계정으로 로그인하며, 아래 정보를 수집합니다.</p>
+      </div>
+      <ul>
+        <li>이메일 주소</li>
+        <li>표시 이름 (Google 또는 Apple 계정 이름)</li>
+        <li>프로필 사진 URL</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>청소 일정 데이터</strong></p>
+        <p>사용자가 등록한 공간, 방, 청소 작업, 일정 완료 기록, 소모품, 공간에서 쓰는 이름, 가족과 주고받은 알림, 구독 결제 확인 정보가 서버에 저장됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>디바이스 정보 (푸시 알림)</strong></p>
+        <p>푸시 알림을 위해 FCM 디바이스 토큰이 기기 종류(Android/iOS), 휴대폰 언어, 시간대, 계정 번호와 함께 서버에 등록됩니다. 알림을 받을 시각도 저장됩니다.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>앱 사용 분석</strong></p>
+        <p>서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자(Android에서는 광고 ID 포함), 기기 모델과 운영체제, IP 주소로 짐작한 대략적인 지역, 앱 사용 이벤트(연 화면, 쓴 기능, 인앱 구매), 오류 기록이 수집됩니다. 이 기록은 이름, 이메일, 더슬러 계정과 연결하지 않습니다.</p>
+      </div>
+      <h2>2. 정보의 이용 목적</h2>
+      <p>수집된 정보는 아래 목적으로만 사용됩니다.</p>
+      <ul>
+        <li>사용자 인증 및 계정 관리</li>
+        <li>청소 일정 관리 서비스 제공</li>
+        <li>가족 구성원 간 일정 공유</li>
+        <li>푸시 알림 발송 (청소 리마인더, 가족 활동 알림)</li>
+        <li>서비스 개선 및 통계 분석</li>
+      </ul>
+      <h2>3. 정보의 저장 및 전송</h2>
+      <div class="highlight">
+        <p><strong>데이터는 Supabase(PostgreSQL) 클라우드 서버에 안전하게 저장됩니다.</strong></p>
+        <p>모든 데이터 전송은 HTTPS를 통해 암호화됩니다. Row Level Security(RLS) 정책을 통해 본인 및 가족 그룹의 데이터에만 접근 가능합니다.</p>
+      </div>
+      <h2>4. 제3자 제공</h2>
+      <p>본 앱은 수집한 정보를 제3자에게 판매하거나 제공하지 않습니다. 단, 아래 서비스를 통해 데이터가 처리됩니다.</p>
+      <ul>
+        <li>Google (인증): Google OAuth 로그인</li>
+        <li>Apple (인증): Apple Sign In 로그인</li>
+        <li>Supabase (데이터 저장): 청소 일정 및 계정 데이터</li>
+        <li>Firebase (푸시 알림 및 분석): FCM을 통한 알림 발송, 앱 사용 통계, 오류 기록. 앱 사용 통계는 Google이 자사 제품과 서비스를 개선하는 데에도 쓸 수 있습니다.</li>
+        <li>Google Play · App Store (결제): 인앱 구매 처리와 구매 확인</li>
+      </ul>
+      <p><strong>추천 배너</strong>: 할 일·소모품 화면에 청소 용품 추천 배너가 보입니다. 배너를 고르기 위해 공간에 등록된 방 종류(예: 욕실, 주방)를 공용 서버(Supabase)에 보내고, 배너가 보이거나 눌렸을 때 배너·이미지 번호, 배너 자리, 기기 종류(Android/iOS), 앱 언어를 기록합니다. 이 요청과 기록에는 이름, 계정, 기기 식별자 등 이용자를 식별할 수 있는 정보가 포함되지 않습니다.</p>
+      <p>추천 배너는 쿠팡 파트너스 또는 아마존 어소시에이트 제휴 링크입니다. 배너를 누르면 쿠팡·아마존 웹사이트나 앱으로 이동하며, 그 이후의 정보 처리는 해당 서비스의 개인정보처리방침을 따릅니다. 이를 통해 구매가 이뤄지면 개발자가 일정액의 수수료를 받을 수 있습니다.</p>
+      <h2>5. 데이터 보관 기간</h2>
+      <p>앱을 지우는 것만으로는 계정과 서버에 저장된 데이터가 삭제되지 않습니다. 사용자 데이터는 계정이 활성화된 동안 보관됩니다. 가족과 주고받은 알림은 30일이 지나면 삭제됩니다. 꺼진 알림용 기기 등록은 마지막으로 쓴 때부터 90일이 지나면 삭제됩니다.</p>
+      <p>앱에서 직접 계정을 삭제하면 더슬러 기록이 바로 삭제되고, 이메일로 요청하면 30일 이내에 처리됩니다. 혼자 쓰던 집은 삭제됩니다. 가족과 함께 쓰던 집은 남고, 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 함께 쓰던 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 그 집에 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 알림용 기기 등록도 함께 삭제합니다. 처리가 안 돼 남은 것은 이메일로 요청하면 30일 이내에 삭제합니다.</p>
+      <p>아래 기록은 계정과 따로 보관되어, 계정을 삭제해도 정해진 기간이 지나야 삭제됩니다.</p>
+      <ul>
+        <li>앱 사용 기록(Google Analytics): 2개월. 앱 설치 번호처럼 이용자를 구분하는 자료는 앱을 마지막으로 쓴 때부터 14개월. 기간이 지난 자료는 한 달에 한 번 삭제됩니다.</li>
+        <li>이용자를 구분할 수 없게 합친 통계: 이 기간과 관계없이 남습니다.</li>
+        <li>오류 기록(Crashlytics): 90일이 지나면 삭제를 시작합니다.</li>
+        <li>보낸 푸시 알림 기록(알림에 적힌 글 포함): 30일.</li>
+        <li>인앱 구매 기록(주문 번호, 상품, 날짜): 관련 법령에 따라 5년. 이름과 이메일은 들어 있지 않습니다.</li>
+        <li>알림을 전하는 데 쓰는 Firebase 설치 번호: 저희가 삭제를 요청할 때까지 Google에 남습니다.</li>
+      </ul>
+      <p>계정을 삭제하는 방법과 지워지는 것, 남는 것은 <a href="delete-account.html">계정 및 데이터 삭제 안내</a>에서 볼 수 있습니다.</p>
+      <h2>6. 이용자의 권리</h2>
+      <ul>
+        <li>언제든지 앱 안에서 직접 계정을 삭제할 수 있습니다. 삭제 후에도 남는 데이터는 위 5항을 참고해 주세요.</li>
+        <li>푸시 알림은 앱 설정에서 언제든 비활성화할 수 있습니다. 1.8.6까지의 버전에서는 앱에서 꺼도 다시 켜질 수 있으니 휴대폰 설정에서 꺼 주세요.</li>
+        <li>Android에서는 휴대폰 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+        <li>개인정보 열람, 정정, 삭제를 요청할 수 있습니다.</li>
+      </ul>
+      <h2>7. 아동의 개인정보</h2>
+      <p>본 앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 만약 아동의 정보가 수집된 것을 발견하면 즉시 삭제합니다.</p>
+      <h2>8. 방침의 변경</h2>
+      <p>이 방침은 법령 변경이나 서비스 변동에 따라 수정될 수 있습니다. 변경 사항은 이 페이지를 통해 안내합니다. 이 방침은 2026년 12월 29일부터 적용됩니다. 바뀐 문장은 <a href="changes.html">전후 비교</a>에서 볼 수 있습니다.</p>
+      <ul>
+        <li>이전 방침: <a href="privacy-policy-2026-12-25.html">2026년 12월 25일 ~ 2026년 12월 28일 적용</a></li>
+        <li>이전 방침: <a href="privacy-policy-2026-10-14.html">2026년 10월 14일 ~ 2026년 12월 24일 적용</a></li>
+      </ul>
+      <h2>9. 문의</h2>
+      <p>개인정보 관련 문의는 아래로 연락해 주세요.</p>
+      <ul>
+        <li>이메일: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <div class="highlight">
-      <p><strong>앱 사용 분석</strong></p>
-      <p>서비스 개선을 위해 Firebase Analytics와 Crashlytics를 통해 기기 식별자, 앱 사용 이벤트, 오류 기록이 수집됩니다.</p>
-    </div>
+    <article id="lang-en" lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="date">Effective: December 29, 2026</p>
+      <p>Dustler ("the app") takes your personal information seriously and protects it in line with applicable law. This policy explains what information the app collects, how it is used and how it is protected.</p>
+      <h2>1. Information we collect</h2>
+      <div class="highlight">
+        <p><strong>Account information (sign-in with Google or Apple)</strong></p>
+        <p>You sign in to the app with a Google or Apple account, and the app collects the following:</p>
+      </div>
+      <ul>
+        <li>Email address</li>
+        <li>Display name (the name on your Google or Apple account)</li>
+        <li>Profile photo URL</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Cleaning schedule data</strong></p>
+        <p>The homes, rooms and chores you add, completion records, supplies, the nickname you use in a home, notifications exchanged with family, and information that confirms your subscription payment are stored on the server.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Device information (push notifications)</strong></p>
+        <p>An FCM device token is registered on the server, together with the device type (Android/iOS), phone language, time zone and account ID, so that push notifications can be sent. The times you want to be notified are stored too.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>App usage analytics</strong></p>
+        <p>To improve the service, the following are collected through Firebase Analytics and Crashlytics: device identifiers (including the advertising ID on Android), device model and operating system, approximate region estimated from the IP address, app usage events (screens opened, features used, in-app purchases) and crash records. We do not link these records to your name, email or Dustler account.</p>
+      </div>
+      <h2>2. How we use the information</h2>
+      <p>The information collected is used only for the purposes below.</p>
+      <ul>
+        <li>Signing you in and managing your account</li>
+        <li>Providing the cleaning schedule service</li>
+        <li>Sharing the schedule between family members</li>
+        <li>Sending push notifications (cleaning reminders, family activity)</li>
+        <li>Improving the service and analyzing statistics</li>
+      </ul>
+      <h2>3. Storage and transmission</h2>
+      <div class="highlight">
+        <p><strong>Your data is stored securely on Supabase (PostgreSQL) cloud servers.</strong></p>
+        <p>All data is encrypted in transit over HTTPS. Row Level Security (RLS) policies limit access to your own data and the data of your family group.</p>
+      </div>
+      <h2>4. Third parties</h2>
+      <p>The app does not sell or provide the information it collects to third parties. However, data is processed through the services below.</p>
+      <ul>
+        <li>Google (authentication): sign-in with Google OAuth</li>
+        <li>Apple (authentication): Sign in with Apple</li>
+        <li>Supabase (data storage): cleaning schedule and account data</li>
+        <li>Firebase (push notifications and analytics): sending notifications through FCM, app usage statistics, crash records. Google may also use the app usage statistics to improve its own products and services.</li>
+        <li>Google Play and App Store (payments): processing and confirming in-app purchases</li>
+      </ul>
+      <p><strong>Recommendation banners</strong>: The chores and supplies screens show banners that recommend cleaning products. To choose a banner, the app sends the types of rooms in your home (for example, bathroom or kitchen) to a shared server (Supabase). When a banner is shown or tapped, we record the banner and image number, where it appeared, the device type (Android/iOS) and the app language. These requests and records contain nothing that can identify you, such as your name, account or device identifier.</p>
+      <p>Recommendation banners are affiliate links from Coupang Partners or Amazon Associates. Tapping a banner takes you to the Coupang or Amazon website or app, and from then on that service's privacy policy applies. If you buy something through the link, the developer may receive a commission.</p>
+      <h2>5. How long we keep data</h2>
+      <p>Uninstalling the app does not delete your account or the data stored on the server. Your data is kept while your account is active. Notifications exchanged with family are deleted after 30 days. A device registration for notifications that has been turned off is deleted 90 days after it was last used.</p>
+      <p>If you delete your account in the app, your Dustler records are deleted right away. If you ask by email, we handle it within 30 days. A home you used alone is deleted. A home you shared with family stays, and if you created it, it passes to the remaining member who joined first. Chores you added to a shared home and completion records also stay in that home, without showing who did them. If you use another of our apps with the same account, the sign-in account stays. Your device's registration for notifications is deleted as well. If anything is left over because it could not be processed, email us and we will delete it within 30 days.</p>
+      <p>The records below are kept separately from your account, so even if you delete your account they are only deleted after the period shown.</p>
+      <ul>
+        <li>App usage records (Google Analytics): 2 months. Data that tells users apart, such as the app installation ID: 14 months from the last time you used the app. Data past its period is deleted once a month.</li>
+        <li>Statistics combined so that individual users cannot be told apart: kept regardless of these periods.</li>
+        <li>Crash records (Crashlytics): deletion starts after 90 days.</li>
+        <li>Records of push notifications sent (including the text of the notification): 30 days.</li>
+        <li>In-app purchase records (order number, product, date): 5 years, as required by Korean law. They do not contain your name or email.</li>
+        <li>The Firebase installation ID used to deliver notifications: stays with Google until we ask for it to be deleted.</li>
+      </ul>
+      <p>See <a href="delete-account.html">Deleting your account and data</a> for how to delete your account, what is deleted and what stays.</p>
+      <h2>6. Your rights</h2>
+      <ul>
+        <li>You can delete your account in the app at any time. See section 5 above for the data that remains afterwards.</li>
+        <li>You can turn off push notifications in the app settings at any time. In versions up to 1.8.6 they may turn back on after you turn them off in the app, so please turn them off in your phone's settings.</li>
+        <li>On Android, you can reset or delete your advertising ID in your phone's settings.</li>
+        <li>You can ask to see, correct or delete your personal information.</li>
+      </ul>
+      <h2>7. Children's privacy</h2>
+      <p>The app does not knowingly collect personal information from children under 14. If we find that a child's information has been collected, we delete it immediately.</p>
+      <h2>8. Changes to this policy</h2>
+      <p>This policy may be revised when the law or the service changes. Changes are announced on this page. This policy applies from December 29, 2026. You can see the changed sentences in <a href="changes.html">Before and after</a>.</p>
+      <ul>
+        <li>Earlier policy: <a href="privacy-policy-2026-12-25.html">December 25, 2026 to December 28, 2026</a> (in Korean)</li>
+        <li>Earlier policy: <a href="privacy-policy-2026-10-14.html">October 14, 2026 to December 24, 2026</a> (in Korean)</li>
+      </ul>
+      <h2>9. Contact</h2>
+      <p>For questions about your personal information, contact us at:</p>
+      <ul>
+        <li>Email: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <h2>2. 정보의 이용 목적</h2>
-    <p>수집된 정보는 아래 목적으로만 사용됩니다.</p>
-    <ul>
-      <li>사용자 인증 및 계정 관리</li>
-      <li>청소 일정 관리 서비스 제공</li>
-      <li>가족 구성원 간 일정 공유</li>
-      <li>푸시 알림 발송 (청소 리마인더, 가족 활동 알림)</li>
-      <li>서비스 개선 및 통계 분석</li>
-    </ul>
+    <article id="lang-es" lang="es">
+      <h1>Política de privacidad</h1>
+      <p class="date">En vigor desde: 29 de diciembre de 2026</p>
+      <p>Dustler («la app») cuida tu información personal y la protege conforme a la legislación aplicable. Esta política explica qué información recopila la app, cómo la usa y cómo la protege.</p>
+      <h2>1. Información que recopilamos</h2>
+      <div class="highlight">
+        <p><strong>Información de la cuenta (inicio de sesión con Google o Apple)</strong></p>
+        <p>Inicias sesión en la app con una cuenta de Google o Apple, y la app recopila lo siguiente:</p>
+      </div>
+      <ul>
+        <li>Dirección de correo electrónico</li>
+        <li>Nombre visible (el nombre de tu cuenta de Google o Apple)</li>
+        <li>URL de la foto de perfil</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Datos del plan de limpieza</strong></p>
+        <p>En el servidor se guardan los hogares, las habitaciones y las tareas que añades, los registros de tareas completadas, los suministros, el apodo que usas en un hogar, los avisos que intercambias con tu familia y la información que confirma el pago de tu suscripción.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Información del dispositivo (notificaciones push)</strong></p>
+        <p>Para enviar notificaciones push, se registra en el servidor un token FCM del dispositivo junto con el tipo de dispositivo (Android/iOS), el idioma del teléfono, la zona horaria y el identificador de la cuenta. También se guardan las horas a las que quieres recibir los avisos.</p>
+      </div>
+      <div class="highlight">
+        <p><strong>Análisis de uso de la app</strong></p>
+        <p>Para mejorar el servicio, mediante Firebase Analytics y Crashlytics se recopilan identificadores del dispositivo (incluido el ID de publicidad en Android), el modelo y el sistema operativo del dispositivo, la zona aproximada estimada a partir de la dirección IP, eventos de uso de la app (pantallas abiertas, funciones usadas y compras dentro de la app) y registros de errores. No vinculamos estos registros con tu nombre, tu correo ni tu cuenta de Dustler.</p>
+      </div>
+      <h2>2. Para qué usamos la información</h2>
+      <p>La información recopilada se usa solo para los fines siguientes.</p>
+      <ul>
+        <li>Iniciar tu sesión y gestionar tu cuenta</li>
+        <li>Ofrecer el servicio de plan de limpieza</li>
+        <li>Compartir el plan entre los miembros de la familia</li>
+        <li>Enviar notificaciones push (recordatorios de limpieza y actividad de la familia)</li>
+        <li>Mejorar el servicio y analizar estadísticas</li>
+      </ul>
+      <h2>3. Almacenamiento y transmisión</h2>
+      <div class="highlight">
+        <p><strong>Tus datos se guardan de forma segura en servidores en la nube de Supabase (PostgreSQL).</strong></p>
+        <p>Todos los datos se transmiten cifrados mediante HTTPS. Las políticas de Row Level Security (RLS) limitan el acceso a tus propios datos y a los de tu grupo familiar.</p>
+      </div>
+      <h2>4. Terceros</h2>
+      <p>La app no vende ni facilita a terceros la información que recopila. No obstante, los datos se tratan a través de los siguientes servicios.</p>
+      <ul>
+        <li>Google (autenticación): inicio de sesión con Google OAuth</li>
+        <li>Apple (autenticación): inicio de sesión con Apple</li>
+        <li>Supabase (almacenamiento de datos): plan de limpieza y datos de la cuenta</li>
+        <li>Firebase (notificaciones push y análisis): envío de notificaciones mediante FCM, estadísticas de uso de la app y registros de errores. Google también puede usar las estadísticas de uso de la app para mejorar sus propios productos y servicios.</li>
+        <li>Google Play y App Store (pagos): procesamiento y confirmación de las compras dentro de la app</li>
+      </ul>
+      <p><strong>Banners de recomendaciones</strong>: En las pantallas de tareas y de suministros aparecen banners que recomiendan productos de limpieza. Para elegir el banner, la app envía a un servidor compartido (Supabase) los tipos de habitación de tu hogar (por ejemplo, baño o cocina). Cuando se muestra o se toca un banner, registramos el número del banner y de la imagen, el lugar donde aparece, el tipo de dispositivo (Android/iOS) y el idioma de la app. Estas solicitudes y registros no incluyen nada que pueda identificarte, como tu nombre, tu cuenta o el identificador del dispositivo.</p>
+      <p>Los banners de recomendaciones son enlaces de afiliado de Coupang Partners o Amazon Associates. Al tocar un banner pasas al sitio web o a la app de Coupang o Amazon y, desde ese momento, se aplica la política de privacidad de ese servicio. Si compras a través del enlace, el desarrollador puede recibir una comisión.</p>
+      <h2>5. Cuánto tiempo conservamos los datos</h2>
+      <p>Desinstalar la app no elimina tu cuenta ni los datos guardados en el servidor. Tus datos se conservan mientras tu cuenta está activa. Los avisos que intercambias con tu familia se borran pasados 30 días. El registro de un dispositivo con las notificaciones desactivadas se borra 90 días después de su último uso.</p>
+      <p>Si eliminas tu cuenta en la app, tus registros de Dustler se borran al momento. Si lo pides por correo, lo tramitamos en un plazo de 30 días. Un hogar que usabas solo tú se elimina. Un hogar que compartías con tu familia se conserva y, si lo creaste tú, pasa a la persona que se unió primero entre las que quedan. Las tareas que añadiste a un hogar compartido y los registros de tareas completadas también se quedan en ese hogar, sin indicar quién las hizo. Si usas otra de nuestras apps con la misma cuenta, la cuenta de inicio de sesión se conserva. También se borra el registro de tu dispositivo para las notificaciones. Si queda algo que no se pudo procesar, escríbenos por correo y lo borraremos en un plazo de 30 días.</p>
+      <p>Los registros siguientes se guardan aparte de tu cuenta, así que, aunque elimines la cuenta, solo se borran cuando pasa el plazo indicado.</p>
+      <ul>
+        <li>Registros de uso de la app (Google Analytics): 2 meses. Los datos que distinguen a los usuarios, como el identificador de instalación de la app: 14 meses desde la última vez que usaste la app. Los datos cuyo plazo ha vencido se borran una vez al mes.</li>
+        <li>Estadísticas agregadas en las que no se distingue a cada usuario: se conservan sin sujetarse a estos plazos.</li>
+        <li>Registros de errores (Crashlytics): el borrado empieza pasados 90 días.</li>
+        <li>Registros de las notificaciones push enviadas (incluido su texto): 30 días.</li>
+        <li>Registros de compras dentro de la app (número de pedido, producto y fecha): 5 años, según exige la ley coreana. No incluyen tu nombre ni tu correo.</li>
+        <li>El identificador de instalación de Firebase que se usa para entregar las notificaciones: Google lo conserva hasta que solicitemos su eliminación.</li>
+      </ul>
+      <p>En <a href="delete-account.html">Eliminar tu cuenta y tus datos</a> puedes ver cómo eliminar tu cuenta, qué se borra y qué se conserva.</p>
+      <h2>6. Tus derechos</h2>
+      <ul>
+        <li>Puedes eliminar tu cuenta en la app en cualquier momento. Consulta en el apartado 5 qué datos se conservan después.</li>
+        <li>Puedes desactivar las notificaciones push en los ajustes de la app en cualquier momento. En las versiones hasta la 1.8.6 pueden volver a activarse aunque las desactives en la app, así que desactívalas en los ajustes del teléfono.</li>
+        <li>En Android puedes restablecer o eliminar tu ID de publicidad en los ajustes del teléfono.</li>
+        <li>Puedes solicitar ver, corregir o eliminar tu información personal.</li>
+      </ul>
+      <h2>7. Privacidad de los menores</h2>
+      <p>La app no recopila de forma intencionada información personal de menores de 14 años. Si descubrimos que se ha recopilado información de un menor, la eliminamos de inmediato.</p>
+      <h2>8. Cambios en esta política</h2>
+      <p>Esta política puede modificarse si cambian la ley o el servicio. Los cambios se comunican en esta página. Esta política se aplica desde el 29 de diciembre de 2026. Puedes ver las frases que cambian en <a href="changes.html">Antes y después</a>.</p>
+      <ul>
+        <li>Política anterior: <a href="privacy-policy-2026-12-25.html">del 25 de diciembre de 2026 al 28 de diciembre de 2026</a> (en coreano)</li>
+        <li>Política anterior: <a href="privacy-policy-2026-10-14.html">del 14 de octubre de 2026 al 24 de diciembre de 2026</a> (en coreano)</li>
+      </ul>
+      <h2>9. Contacto</h2>
+      <p>Si tienes preguntas sobre tu información personal, escríbenos a:</p>
+      <ul>
+        <li>Correo: clpak@clpak.dev</li>
+      </ul>
+    </article>
 
-    <h2>3. 정보의 저장 및 전송</h2>
-    <div class="highlight">
-      <p><strong>데이터는 Supabase(PostgreSQL) 클라우드 서버에 안전하게 저장됩니다.</strong></p>
-      <p>모든 데이터 전송은 HTTPS를 통해 암호화됩니다. Row Level Security(RLS) 정책을 통해 본인 및 가족 그룹의 데이터에만 접근 가능합니다.</p>
-    </div>
-
-    <h2>4. 제3자 제공</h2>
-    <p>본 앱은 수집한 정보를 제3자에게 판매하거나 제공하지 않습니다. 단, 아래 서비스를 통해 데이터가 처리됩니다.</p>
-    <ul>
-      <li>Google (인증): Google OAuth 로그인</li>
-      <li>Apple (인증): Apple Sign In 로그인</li>
-      <li>Supabase (데이터 저장): 청소 일정 및 계정 데이터</li>
-      <li>Firebase (푸시 알림 및 분석): FCM을 통한 알림 발송, 앱 사용 통계, 오류 기록</li>
-    </ul>
-    <p><strong>추천 배너</strong>: 할 일·소모품 화면에 청소 용품 추천 배너가 보입니다. 배너를 고르기 위해 공간에 등록된 방 종류(예: 욕실, 주방)를 공용 서버(Supabase)에 보내고, 배너가 보이거나 눌렸을 때 배너·이미지 번호, 배너 자리, 기기 종류(Android/iOS), 앱 언어를 기록합니다. 이 요청과 기록에는 이름, 계정, 기기 식별자 등 이용자를 식별할 수 있는 정보가 포함되지 않습니다.</p>
-    <p>추천 배너는 쿠팡 파트너스 또는 아마존 어소시에이트 제휴 링크입니다. 배너를 누르면 쿠팡·아마존 웹사이트나 앱으로 이동하며, 그 이후의 정보 처리는 해당 서비스의 개인정보처리방침을 따릅니다. 이를 통해 구매가 이뤄지면 개발자가 일정액의 수수료를 받을 수 있습니다.</p>
-
-    <h2>5. 데이터 보관 기간</h2>
-    <p>사용자 데이터는 계정이 활성화된 동안 보관됩니다. 앱에서 직접 계정을 삭제하면 더슬러 기록이 바로 삭제되고, 이메일로 요청하면 30일 이내에 처리됩니다. 혼자 쓰던 집은 삭제됩니다. 가족과 함께 쓰던 집은 남고, 본인이 만든 집이면 남은 가족 가운데 가장 먼저 들어온 사람에게 넘어갑니다. 함께 쓰던 집에 추가한 청소와 완료 기록도 누가 했는지를 뺀 채 그 집에 남습니다. 같은 계정으로 저희의 다른 앱을 쓰고 있으면 로그인 계정은 남습니다. 알림용 기기 등록도 함께 삭제합니다. 처리가 안 돼 남은 것은 이메일로 요청하면 30일 이내에 삭제합니다.</p>
-
-    <h2>6. 이용자의 권리</h2>
-    <ul>
-      <li>언제든지 앱 안에서 직접 계정을 삭제할 수 있습니다. 삭제 후에도 남는 데이터는 위 5항을 참고해 주세요.</li>
-      <li>푸시 알림은 앱 설정에서 언제든 비활성화할 수 있습니다.</li>
-      <li>개인정보 열람, 정정, 삭제를 요청할 수 있습니다.</li>
-    </ul>
-
-    <h2>7. 아동의 개인정보</h2>
-    <p>본 앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 만약 아동의 정보가 수집된 것을 발견하면 즉시 삭제합니다.</p>
-
-    <h2>8. 방침의 변경</h2>
-    <p>이 방침은 법령 변경이나 서비스 변동에 따라 수정될 수 있습니다. 변경 사항은 이 페이지를 통해 안내합니다. 이 방침은 2026년 12월 25일부터 적용됩니다. 이전 방침(2026년 10월 14일 ~ 2026년 12월 24일 적용)은 <a href="privacy-policy-2026-10-14.html">여기</a>에서 볼 수 있습니다.</p>
-
-    <h2>9. 문의</h2>
-    <p>개인정보 관련 문의는 아래로 연락해 주세요.</p>
-    <ul>
-      <li>이메일: clpak@clpak.dev</li>
-    </ul>
+    <article id="lang-ja" lang="ja">
+      <h1>プライバシーポリシー</h1>
+      <p class="date">施行日：2026年12月29日</p>
+      <p>Dustler（以下「本アプリ」）は、利用者の個人情報を大切に扱い、関連法令に従って保護しています。このポリシーでは、本アプリがどのような情報を収集し、どのように利用し、どのように保護するかをご案内します。</p>
+      <h2>1. 収集する情報</h2>
+      <div class="highlight">
+        <p><strong>アカウント情報（Google・Appleでのログイン）</strong></p>
+        <p>本アプリにはGoogleまたはAppleのアカウントでログインし、以下の情報を収集します。</p>
+      </div>
+      <ul>
+        <li>メールアドレス</li>
+        <li>表示名（GoogleまたはAppleアカウントの名前）</li>
+        <li>プロフィール写真のURL</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>掃除スケジュールのデータ</strong></p>
+        <p>登録したおうち、部屋、掃除の項目、完了の記録、消耗品、おうちで使うニックネーム、家族とやり取りした通知、サブスクリプションの支払い確認情報がサーバーに保存されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>端末情報（プッシュ通知）</strong></p>
+        <p>プッシュ通知のため、FCMデバイストークンが、端末の種類（Android/iOS）、スマートフォンの言語、タイムゾーン、アカウント番号とともにサーバーに登録されます。通知を受け取る時刻も保存されます。</p>
+      </div>
+      <div class="highlight">
+        <p><strong>アプリの利用分析</strong></p>
+        <p>サービス改善のため、Firebase AnalyticsとCrashlyticsを通じて、端末識別子（Androidでは広告IDを含む）、端末のモデルとOS、IPアドレスから推定したおおよその地域、アプリの利用イベント（開いた画面、使った機能、アプリ内購入）、エラーの記録が収集されます。これらの記録を、名前、メールアドレス、Dustlerのアカウントと結び付けることはありません。</p>
+      </div>
+      <h2>2. 情報の利用目的</h2>
+      <p>収集した情報は、以下の目的にのみ使用します。</p>
+      <ul>
+        <li>ログインの認証とアカウント管理</li>
+        <li>掃除スケジュール管理サービスの提供</li>
+        <li>家族間でのスケジュール共有</li>
+        <li>プッシュ通知の送信（掃除のリマインダー、家族の活動のお知らせ）</li>
+        <li>サービスの改善と統計分析</li>
+      </ul>
+      <h2>3. 情報の保存と送信</h2>
+      <div class="highlight">
+        <p><strong>データはSupabase（PostgreSQL）のクラウドサーバーに安全に保存されます。</strong></p>
+        <p>データの送受信はすべてHTTPSで暗号化されます。Row Level Security（RLS）ポリシーにより、アクセスできるのは本人と家族グループのデータだけです。</p>
+      </div>
+      <h2>4. 第三者への提供</h2>
+      <p>本アプリは、収集した情報を第三者に販売・提供しません。ただし、以下のサービスを通じてデータが処理されます。</p>
+      <ul>
+        <li>Google（認証）：Google OAuthでのログイン</li>
+        <li>Apple（認証）：Appleでサインイン</li>
+        <li>Supabase（データの保存）：掃除スケジュールとアカウントのデータ</li>
+        <li>Firebase（プッシュ通知と分析）：FCMによる通知の送信、アプリの利用統計、エラーの記録。アプリの利用統計は、Googleが自社の製品やサービスを改善するためにも使うことがあります。</li>
+        <li>Google Play・App Store（支払い）：アプリ内購入の処理と購入の確認</li>
+      </ul>
+      <p><strong>おすすめバナー</strong>：やることと消耗品の画面に、掃除用品のおすすめバナーが表示されます。バナーを選ぶため、おうちに登録された部屋の種類（例：浴室、キッチン）を共用サーバー（Supabase）に送り、バナーが表示またはタップされたときに、バナーと画像の番号、表示場所、端末の種類（Android/iOS）、アプリの言語を記録します。この送信と記録には、名前、アカウント、端末識別子など、利用者を特定できる情報は含まれません。</p>
+      <p>おすすめバナーは、CoupangパートナーズまたはAmazonアソシエイトの提携リンクです。バナーをタップするとCoupangまたはAmazonのウェブサイトやアプリに移動し、その後の情報の取り扱いは各サービスのプライバシーポリシーに従います。リンクから購入があった場合、開発者が一定の手数料を受け取ることがあります。</p>
+      <h2>5. データの保管期間</h2>
+      <p>アプリを端末から削除するだけでは、アカウントとサーバーに保存されたデータは削除されません。データは、アカウントが有効な間保管されます。家族とやり取りした通知は、30日が過ぎると削除されます。オフになった通知用の端末登録は、最後に使った時から90日が過ぎると削除されます。</p>
+      <p>アプリで直接アカウントを削除すると、Dustlerの記録はすぐに削除されます。メールで依頼した場合は30日以内に処理します。一人で使っていたおうちは削除されます。家族と一緒に使っていたおうちは残り、自分が作ったおうちの場合は、残った家族のうち最初に参加した人に引き継がれます。一緒に使っていたおうちに追加した掃除と完了の記録も、誰がしたかを除いた形でそのおうちに残ります。同じアカウントで当方の別のアプリを使っている場合、ログイン用のアカウントは残ります。通知用の端末登録も一緒に削除します。処理できずに残ったものは、メールでご依頼いただければ30日以内に削除します。</p>
+      <p>以下の記録はアカウントとは別に保管されるため、アカウントを削除しても、決められた期間が過ぎてから削除されます。</p>
+      <ul>
+        <li>アプリの利用記録（Google Analytics）：2か月。アプリのインストール番号のように利用者を区別するデータは、アプリを最後に使った時から14か月。期間が過ぎたデータは月に1回削除されます。</li>
+        <li>利用者を区別できない形でまとめた統計：この期間に関係なく残ります。</li>
+        <li>エラーの記録（Crashlytics）：90日が過ぎると削除を始めます。</li>
+        <li>送信したプッシュ通知の記録（通知の文面を含む）：30日。</li>
+        <li>アプリ内購入の記録（注文番号、商品、日付）：韓国の法令に基づき5年。名前とメールアドレスは含まれません。</li>
+        <li>通知を届けるために使うFirebaseのインストール番号：当方が削除を依頼するまでGoogleに残ります。</li>
+      </ul>
+      <p>アカウントの削除方法と、消えるもの・残るものは<a href="delete-account.html">アカウントとデータの削除</a>で確認できます。</p>
+      <h2>6. 利用者の権利</h2>
+      <ul>
+        <li>いつでもアプリ内で直接アカウントを削除できます。削除後も残るデータについては、上の第5項をご覧ください。</li>
+        <li>プッシュ通知は、アプリの設定からいつでもオフにできます。バージョン1.8.6までは、アプリでオフにしても再びオンになることがあるため、スマートフォンの設定でオフにしてください。</li>
+        <li>Androidでは、スマートフォンの設定で広告IDをリセットまたは削除できます。</li>
+        <li>個人情報の閲覧、訂正、削除を依頼できます。</li>
+      </ul>
+      <h2>7. 子どもの個人情報</h2>
+      <p>本アプリは、14歳未満の子どもの個人情報を意図的に収集しません。子どもの情報が収集されたことが分かった場合は、直ちに削除します。</p>
+      <h2>8. ポリシーの変更</h2>
+      <p>このポリシーは、法令やサービスの変更に応じて改定されることがあります。変更内容はこのページでお知らせします。このポリシーは2026年12月29日から適用されます。変わった文は<a href="changes.html">変更前と変更後</a>で確認できます。</p>
+      <ul>
+        <li>以前のポリシー：<a href="privacy-policy-2026-12-25.html">2026年12月25日～2026年12月28日適用</a>（韓国語）</li>
+        <li>以前のポリシー：<a href="privacy-policy-2026-10-14.html">2026年10月14日～2026年12月24日適用</a>（韓国語）</li>
+      </ul>
+      <h2>9. お問い合わせ</h2>
+      <p>個人情報に関するお問い合わせは、以下までご連絡ください。</p>
+      <ul>
+        <li>メール：clpak@clpak.dev</li>
+      </ul>
+    </article>
 
     <footer>&copy; 2026 CLPAK. All rights reserved.</footer>
   </div>
+  <script>
+    (function () {
+      var SUPPORTED = ['ko', 'en', 'es', 'ja'];
+      var TITLES = {"ko": "개인정보처리방침 - Dustler", "en": "Privacy Policy - Dustler", "es": "Política de privacidad - Dustler", "ja": "プライバシーポリシー - Dustler"};
+      var saved = null;
+      try { saved = localStorage.getItem('clpak_lang'); } catch (e) {}
+      // 주소의 언어 → 전에 고른 언어 → 휴대폰 언어 순서. 넷 다 아니면 영어.
+      var lang = [new URLSearchParams(location.search).get('lang'), saved]
+        .concat(navigator.languages || [navigator.language])
+        .map(function (l) { return (l || '').slice(0, 2).toLowerCase(); })
+        .filter(function (l) { return SUPPORTED.indexOf(l) !== -1; })[0] || 'en';
+
+      function setLang(l) {
+        SUPPORTED.forEach(function (s) { document.getElementById('lang-' + s).hidden = s !== l; });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.lang === l);
+        });
+        // 다음 글도 같은 언어로 열리게 한다.
+        document.querySelectorAll('article a[href*=".html"]').forEach(function (a) {
+          a.search = '?lang=' + l;
+        });
+        document.documentElement.lang = l;
+        document.title = TITLES[l];
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('clpak_lang', b.dataset.lang); } catch (e) {}
+          history.replaceState(null, '', '?lang=' + b.dataset.lang);
+          setLang(b.dataset.lang);
+        });
+      });
+      setLang(lang);
+    })();
+  </script>
 </body>
 </html>
