@@ -211,6 +211,7 @@
           body: JSON.stringify({ p_code: code })
         }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(ready);
       }
+      var outside = '카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.';
       var host = group ? 'group' : 'invite';
       var mark = qs.get('test') === '1' ? '?test=1' : '';
       var scheme = 'chonchon://' + host + '/' + code + mark;
@@ -223,8 +224,14 @@
       }
       var open = $('open');
       if (isIOS) {
-        // 아이폰 앱은 아직 공개 전 — 설치 버튼을 숨기고, 1.5초 안에 앱이 안 열리면 안내만 한다.
-        $('store').style.display = 'none';
+        // App Store는 초대 코드를 앱에 넘겨주지 않는다 — 설치한 뒤 이 링크를 다시 눌러야 이어진다.
+        $('store').href = 'https://apps.apple.com/app/id6848908238';
+        $('store').addEventListener('click', function (e) {
+          e.stopPropagation();
+          count('invite_install_tap', { btn: 'install' });
+          say((inApp ? outside + '\n\n' : '') + '앱을 받은 뒤 이 초대 링크를 한 번 더 눌러 주세요.');
+          hint.scrollIntoView({ block: 'center' }); // 작은 화면은 사파리 아래 막대에 가린다
+        });
         open.href = scheme;
         open.addEventListener('click', function (e) {
           e.preventDefault();
@@ -248,7 +255,7 @@
           });
         });
       }
-      if (inApp) say('카카오톡 안에서는 앱이 안 열릴 수 있어요.\n오른쪽 아래 ⋯ 를 눌러 다른 브라우저로 열어 주세요.');
+      if (inApp) say(outside);
     }
   </script>
 </body>
