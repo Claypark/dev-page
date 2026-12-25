@@ -40,4 +40,8 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if HEARD.search(open(f'{ROOT}/index.html', encoding='utf-8').read()): bad.append('앱 목록의 대나무숲 글이 누가 들어 줬다고 말함')
 if n != 60: bad.append(f'쪽수 {n}')
+for f, words in (('privacy-policy', 'Unity Crashlytics Supabase Unsplash iCloud clpak@clpak.dev'), ('terms-of-service', 'Unity iCloud clpak@clpak.dev')):  # 소각 안내와 약관은 세 언어가 실제 앱과 같은 말을 한다
+    for t in open(f'{ROOT}/sogak/{f}.html', encoding='utf-8').read().split('<section id="')[1:]:
+        bad += [f'소각 {f} {t[:2]} 빠짐: {w}' for w in words.split() if w not in t]
+        if re.search(r'myrealtrip|수집하지 않아요\.</strong>|기기에만|기기 내부|exclusively on your|only on your device|does not collect any|exclusivamente en|únicamente en tu|no recopila ninguna', t): bad.append(f'소각 {f} {t[:2]} 옛 글이 남음')
 print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))

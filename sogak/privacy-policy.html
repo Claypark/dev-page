@@ -113,7 +113,7 @@
 <body>
   <div class="container">
     <h1>개인정보처리방침</h1>
-    <p class="date">시행일: 2026년 10월 16일</p>
+    <p class="date">시행일: 2026년 12월 25일</p>
 
     <nav class="lang-nav">
       <a href="#ko">한국어</a>
@@ -122,113 +122,266 @@
     </nav>
 
     <section id="ko">
-      <p>소각(Sogak, 이하 "본 앱")은 이용자의 개인정보를 소중히 여기며, 관련 법령에 따라 개인정보를 보호하고 있어요. 이 방침은 본 앱이 어떤 정보를 어떻게 처리하는지 안내해요.</p>
+      <p>소각(Sogak, 이하 "본 앱")은 로그인과 계정이 없는 앱이에요. 입력한 기록은 휴대폰에 저장하고, 사용 기록과 알림, 광고에 필요한 정보는 밖으로 보내요. 무엇을 어디로 보내는지 아래에 적었어요.</p>
 
-      <h2>1. 수집하는 개인정보</h2>
-      <div class="highlight">
-        <p><strong>본 앱은 어떠한 개인정보도 수집하지 않아요.</strong></p>
-        <p>앱 내에서 입력하는 생년월일, 기대수명, 성별, 알림 설정, 소중한 사람 정보, 체크인 기록은 오직 기기 내부(sqflite 로컬 데이터베이스)에만 저장되며, 외부 서버로 전송되거나 제3자와 공유되지 않아요.</p>
-      </div>
-
-      <h2>2. 광고 (Google AdMob)</h2>
-      <p>본 앱은 Google AdMob을 통해 광고를 표시해요. Google AdMob은 광고 제공 목적으로 기기 식별자(광고 ID) 등 일부 정보를 수집할 수 있어요. 자세한 내용은 Google의 개인정보처리방침을 참고해 주세요.</p>
+      <h2>1. 휴대폰에 저장하는 정보</h2>
       <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>생년월일, 기대수명, 성별(건너뛸 수 있어요)</li>
+        <li>소중한 사람의 이름, 관계, 생년월일, 기대수명, 전화번호(안 넣어도 돼요), 만나거나 연락한 기록</li>
+        <li>아침과 저녁 체크인에서 고른 것과 직접 쓴 글</li>
+        <li>알림과 알람 시간, 알람 소리, 좋아한 문장, 화면 설정</li>
+      </ul>
+      <p><strong>연락처</strong>: 연락처에서 가져오기를 누르고 허락하면, 직접 고른 한 사람의 이름, 첫 번째 전화번호, 생일을 읽어 입력 칸에 채워요. 저장된 번호가 없는 사람에게 전화나 문자를 누를 때도 직접 고른 사람의 번호를 읽어요. 연락처 목록을 우리 서버나 Google로 보내지 않아요.</p>
+      <p><strong>휴대폰 백업</strong>: Android의 Google 백업이나 iPhone의 iCloud 백업을 켜 두었다면, 이 정보가 내 Google 계정이나 iCloud에도 백업돼요.</p>
+
+      <h2>2. 밖으로 보내는 정보</h2>
+      <div class="highlight">
+        <p><strong>Google로: 사용 기록</strong> (Google Analytics, 앱을 어떻게 쓰는지 보고 고치려고)</p>
+        <ul>
+          <li>나이대: 20세 미만, 20대, 30대, 40대, 50대, 60세 이상 가운데 하나</li>
+          <li>처음 설정할 때 넣은 소중한 사람과의 관계 종류</li>
+          <li>체크인을 아침에 했는지 저녁에 했는지, 고른 종류와 하루 평가</li>
+          <li>연 화면, 앱을 다시 연 날, 처음 쓴 뒤 지난 기간, 언어, 알림을 허락했는지, 공유한 것의 종류, 앱에서 난 오류의 종류</li>
+          <li>후원 화면을 연 것, 누른 금액, 결제한 금액과 거래 번호</li>
+          <li>앱 설치마다 붙는 번호, 광고 ID, 휴대폰 기종과 운영체제, 앱 버전, 인터넷 주소(IP)로 짐작한 대략적인 지역</li>
+        </ul>
+        <p><strong>Google로: 꺼짐과 오류 기록</strong> (Firebase Crashlytics, 고장을 고치려고)</p>
+        <ul>
+          <li>오류 내용, 휴대폰 기종과 운영체제, 앱 버전, 앱 설치마다 붙는 번호</li>
+          <li>기록을 저장하다 오류가 나면, 저장하려던 내용(이름, 생년월일, 전화번호, 쓴 글)의 앞부분이 오류 내용에 섞일 수 있어요.</li>
+        </ul>
+        <p><strong>우리 서버로: 알림 정보</strong> (알림을 보내려고, 휴대폰 알림이 켜져 있을 때)</p>
+        <ul>
+          <li>알림 주소(알림을 받을 휴대폰을 가리키는 번호), 언어, 시간대, 휴대폰 종류(Android 또는 iOS)</li>
+        </ul>
+        <p><strong>우리 서버로: 상품 배너 기록</strong> (어떤 배너가 쓸모 있는지 보려고, 알림과 상관없이)</p>
+        <ul>
+          <li>홈의 상품 배너가 보이거나 눌릴 때 배너와 그림 번호, 배너 자리, 휴대폰 종류, 언어. 누구의 기록인지 가리키는 번호는 넣지 않아요.</li>
+        </ul>
+        <p><strong>Google과 Unity로: 광고 정보</strong> (광고를 고르고 보여 주고, 효과를 재고, 부정 사용을 막으려고)</p>
+        <ul>
+          <li>광고 ID와 그 밖의 기기 번호, Unity가 붙이는 이용자 번호, 인터넷 주소(IP)와 그것으로 짐작한 대략적인 지역</li>
+          <li>휴대폰 기종, 언어, 화면 크기 같은 기기 정보, 앱을 켠 때와 쓴 시간, 보거나 누른 광고, 구매 기록, 앱 성능과 오류 정보</li>
+        </ul>
+      </div>
+      <p>우리 서버는 Supabase가 싱가포르에서 맡아 운영해요. 알림은 Google(Firebase Cloud Messaging)을 거치고, iPhone은 Apple도 거쳐요. Google과 Unity는 미국 등 다른 나라의 서버에서 정보를 처리해요.</p>
+      <p>Google은 위 사용 기록을 자기 제품과 서비스를 개선하는 데에도 쓸 수 있어요. 이 기록은 우리 Google 광고 계정과도 이어져 있어, 광고를 고르거나 효과를 재는 데 쓰일 수 있어요.</p>
+      <p>배너 그림, 다른 앱 소개, 공유 카드 배경 사진(Unsplash), 이 안내 페이지를 불러올 때는 인터넷 연결에 쓰이는 IP 주소가 그 서버에 전해져요.</p>
+
+      <h2>3. 보내지 않는 정보</h2>
+      <p>생년월일, 기대수명, 성별, 이름, 전화번호, 직접 쓴 글은 사용 기록, 알림 정보, 배너 기록에 넣지 않고 광고 회사에도 넘기지 않아요. 예외는 2번에 적은 오류 기록과, 직접 공유 버튼을 눌러 고른 앱으로 보내는 경우예요.</p>
+
+      <h2>4. 광고와 상품 배너</h2>
+      <ul>
+        <li><strong>Google 광고(AdMob)와 Unity 광고</strong>: 홈과 기록 목록에 나오고, 앱을 켜거나 다시 열 때와 체크인 뒤에는 전체 화면으로 나올 때가 있어요.</li>
+        <li><strong>맞춤 광고 끄기</strong>: iPhone은 설정의 개인정보 보호 및 보안 → 추적에서 소각을 꺼요. Android는 설정의 Google → 광고에서 광고 ID를 지워요. 꺼도 광고는 나와요.</li>
+        <li>동의가 필요한 지역에서는 앱을 켤 때 Google의 광고 동의 창이 나올 수 있어요. 앱 안에서 동의를 다시 고르는 버튼은 아직 없어요.</li>
+        <li><strong>상품 배너</strong>: 한국어에서는 쿠팡 파트너스, 영어와 스페인어에서는 아마존 어소시에이트 링크예요. 배너로 들어가 구매하면 운영자가 일정액의 수수료를 받아요. 쿠팡과 아마존에서의 이용은 각 회사의 개인정보처리방침을 따라요.</li>
+        <li>자세한 내용: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>, <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Unity 개인정보처리방침</a></li>
       </ul>
 
-      <p><strong>추천 배너</strong>: 홈 화면 위의 추천 배너를 보여 주기 위해 공용 서버(Supabase)에서 배너 목록을 받아 오고, 배너가 보이거나 눌렸을 때 배너·이미지 번호, 배너 자리, 기기 종류(Android/iOS), 앱 언어를 기록해요. 이 기록에는 이름, 기기 식별자 등 이용자를 식별할 수 있는 정보가 포함되지 않아요. 일부 배너는 쿠팡 파트너스(한국어) 또는 아마존 어소시에이트(영어·스페인어) 제휴 링크로, 배너를 눌러 쿠팡이나 아마존에서 구매하면 운영자가 일정액의 수수료를 받을 수 있어요. 쿠팡·아마존에서의 이용은 각 회사의 개인정보처리방침을 따라요.</p>
+      <h2>5. 후원 결제</h2>
+      <p>후원(1,100원, 5,500원, 11,000원)은 App Store나 Google Play가 결제를 처리해요. 카드 번호 같은 결제 수단 정보는 우리에게 오지 않아요. 후원하지 않으면 결제 기록도 생기지 않아요.</p>
 
-      <h2>3. 로그인 및 계정</h2>
-      <p>본 앱은 로그인, 회원가입, 계정 생성 기능이 없어요.</p>
-
-      <h2>4. 데이터 삭제</h2>
-      <p>앱을 기기에서 삭제하면 모든 로컬 데이터가 함께 삭제돼요.</p>
-
-      <h2>5. 아동 개인정보 보호</h2>
-      <p>본 앱은 만 12세 미만 아동을 대상으로 하지 않으며, 아동으로부터 의도적으로 개인정보를 수집하지 않아요.</p>
-
-      <h2>6. 개인정보처리방침 변경</h2>
-      <p>본 방침은 변경될 수 있으며, 변경 시 앱 스토어 업데이트 설명에 안내해 드려요.</p>
-
-      <h2>7. 문의</h2>
+      <h2 id="delete">6. 보관 기간과 지우는 방법</h2>
       <ul>
-        <li>이메일: <a href="mailto:jeongsoo.park@myrealtrip.com">jeongsoo.park@myrealtrip.com</a></li>
+        <li><strong>휴대폰에 저장한 정보</strong>: 앱을 지우면 휴대폰에서 지워져요. 백업에 남은 것은 Google 계정이나 iCloud의 백업 관리에서 따로 지워야 해요.</li>
+        <li><strong>Google 사용 기록</strong>: 사용 기록은 2개월, 앱 설치 번호에 묶인 값은 마지막으로 쓴 뒤 14개월 보관돼요. 앱을 지웠다가 다시 깔면 새 번호가 붙어요.</li>
+        <li><strong>꺼짐과 오류 기록</strong>: 90일 보관된 뒤 지워지기 시작해요.</li>
+        <li><strong>알림 정보</strong>: 휴대폰에서 알림을 끄거나 앱을 지워도 바로 지워지지 않아요. 알림을 보내다가 앱이 지워진 것을 알게 되면 더 쓰지 않도록 끄고, 마지막으로 등록한 때부터 90일이 지나면 지워요.</li>
+        <li><strong>상품 배너 기록</strong>: 누구의 기록인지 알 수 없는 채로 통계에 남아요.</li>
+        <li><strong>광고 정보</strong>: Google과 Unity의 보관 기간을 따라요. 위 두 회사의 방침에서 지우는 방법을 볼 수 있어요.</li>
+      </ul>
+      <p><strong>삭제 요청</strong>: <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a>로 휴대폰 종류와 앱을 처음 켠 날짜와 시각을 알려 주시면 알림 정보를 찾아 지울게요. 계정이 없어서 어느 기록이 내 것인지 가려내지 못할 수도 있어요. 그때는 못 찾았다고 알려 드려요.</p>
+
+      <h2>7. 어린이</h2>
+      <p>본 앱은 만 14세 미만 어린이를 위한 앱이 아니고, 만 14세 미만인 것을 알면서 정보를 모으지 않아요. 앱은 가입이 없고 나이로 막지 않으며, 보내는 나이대도 20세 미만은 하나로 묶여 있어 만 14세 미만인지 알 수 없어요. 어린이가 쓴 것을 알게 된 보호자는 아래 이메일로 알려 주세요.</p>
+
+      <h2>8. 방침 변경</h2>
+      <p>방침이 바뀌면 이 페이지의 시행일과 내용을 고치고, 다음 앱 업데이트 설명에도 알려요.</p>
+      <p><strong>2026년 12월 25일에 바뀐 것</strong>: 개인정보를 수집하지 않는다는 말이 실제 앱과 달라 바로잡았어요. 밖으로 보내는 정보, Unity 광고, 휴대폰 백업, 후원 결제, 알림, 보관 기간과 지우는 방법을 새로 적었고, 어린이 기준을 만 12세에서 만 14세로 고쳤어요.</p>
+
+      <h2>9. 문의</h2>
+      <ul>
+        <li>이메일: <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></li>
       </ul>
     </section>
 
     <section id="en" class="lang-divider">
       <h1>Privacy Policy</h1>
-      <p class="date">Last updated: October 16, 2026</p>
+      <p class="date">Effective: December 25, 2026</p>
 
-      <p>Sogak (hereinafter "the App") values your privacy and protects personal information in accordance with applicable laws. This policy explains what information the App handles and how.</p>
+      <p>Sogak (hereinafter "the App") has no login and no accounts. What you enter is stored on your phone, while usage data and the information needed for notifications and ads are sent out. This page explains what goes where.</p>
 
-      <h2>1. Information We Collect</h2>
-      <div class="highlight">
-        <p><strong>The App does not collect any personal information.</strong></p>
-        <p>All data you enter in the App — including your birth date, life expectancy, gender, notification settings, loved ones, and check-in records — is stored exclusively on your device (in a local sqflite database). It is never transmitted to external servers or shared with third parties.</p>
-      </div>
-
-      <h2>2. Advertising (Google AdMob)</h2>
-      <p>The App displays ads through Google AdMob. Google AdMob may collect certain information such as device identifiers (advertising ID) for the purpose of serving ads. Please refer to Google's Privacy Policy for details.</p>
+      <h2>1. Information stored on your phone</h2>
       <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Your birth date, life expectancy, and gender (you can skip gender)</li>
+        <li>For your loved ones: name, relationship, birth date, life expectancy, phone number (optional), and records of when you met or got in touch</li>
+        <li>What you pick and write in morning and evening check-ins</li>
+        <li>Notification and alarm times, alarm sound, liked quotes, and display settings</li>
+      </ul>
+      <p><strong>Contacts</strong>: If you tap Import from Contacts and allow access, the App reads the name, first phone number, and birthday of the one person you pick and fills in the form. If you tap call or message for someone with no saved number, it reads the number of the person you pick. Your contact list is not sent to our server or to Google.</p>
+      <p><strong>Phone backup</strong>: If Google backup (Android) or iCloud backup (iPhone) is on, this information is also backed up to your Google account or iCloud.</p>
+
+      <h2>2. Information sent out</h2>
+      <div class="highlight">
+        <p><strong>To Google: usage data</strong> (Google Analytics, to see how the App is used and improve it)</p>
+        <ul>
+          <li>Age range: one of under 20, 20s, 30s, 40s, 50s, or 60 and over</li>
+          <li>Your relationship to the loved one you add during first setup</li>
+          <li>Whether a check-in was in the morning or evening, the category you picked, and your day rating</li>
+          <li>Screens opened, days you return to the App, time since first use, language, whether notifications are allowed, the kind of thing you shared, and the kind of error that occurred</li>
+          <li>Opening the support screen, the amount you tapped, and the amount and transaction number of a payment</li>
+          <li>A number assigned to each installation, advertising ID, phone model and operating system, app version, and approximate region estimated from your IP address</li>
+        </ul>
+        <p><strong>To Google: crash and error logs</strong> (Firebase Crashlytics, to fix problems)</p>
+        <ul>
+          <li>Error details, phone model and operating system, app version, and a number assigned to each installation</li>
+          <li>If an error occurs while a record is being saved, the beginning of what was being saved (name, birth date, phone number, or text you wrote) may be included in the error details.</li>
+        </ul>
+        <p><strong>To our server: notification information</strong> (to send notifications, when notifications are on)</p>
+        <ul>
+          <li>Notification address (a number that points to the phone receiving notifications), language, time zone, and phone type (Android or iOS)</li>
+        </ul>
+        <p><strong>To our server: product banner records</strong> (to see which banners are useful, whether or not notifications are on)</p>
+        <ul>
+          <li>When the product banner on Home is shown or tapped: banner and image number, banner position, phone type, and language. Nothing in these records points to who you are.</li>
+        </ul>
+        <p><strong>To Google and Unity: ad information</strong> (to choose and show ads, measure them, and prevent fraud)</p>
+        <ul>
+          <li>Advertising ID and other device identifiers, a user number assigned by Unity, IP address, and the approximate region estimated from it</li>
+          <li>Device information such as model, language, and screen size, when and how long the App is used, ads seen or tapped, purchase history, and app performance and error information</li>
+        </ul>
+      </div>
+      <p>Our server is run for us by Supabase in Singapore. Notifications pass through Google (Firebase Cloud Messaging) and, on iPhone, also Apple. Google and Unity process information on servers in the United States and other countries.</p>
+      <p>Google may also use the usage data above to improve its own products and services. This data is also linked to our Google Ads account, so it may be used to choose ads or measure how they perform.</p>
+      <p>When the App loads banner images, introductions to our other apps, share card background photos (Unsplash), or this page, the IP address used for your internet connection reaches those servers.</p>
+
+      <h2>3. Information we do not send</h2>
+      <p>Your birth date, life expectancy, gender, names, phone numbers, and the text you write are not included in usage data, notification information, or banner records, and are not passed to ad companies. The exceptions are the error logs described in section 2 and anything you choose to send to another app with the share button.</p>
+
+      <h2>4. Ads and product banners</h2>
+      <ul>
+        <li><strong>Google ads (AdMob) and Unity ads</strong>: They appear on Home and in record lists, and sometimes full screen when you open or return to the App or after a check-in.</li>
+        <li><strong>Turning off personalized ads</strong>: On iPhone, turn off Sogak in Settings → Privacy &amp; Security → Tracking. On Android, delete your advertising ID in Settings → Google → Ads. You will still see ads.</li>
+        <li>In regions where consent is required, Google's ad consent form may appear when you open the App. The App does not yet have a button for changing that choice later.</li>
+        <li><strong>Product banners</strong>: These are Coupang Partners links in Korean and Amazon Associates links in English and Spanish. If you buy through a banner, the operator receives a commission. As an Amazon Associate I earn from qualifying purchases. Your use of Coupang or Amazon is governed by that company's privacy policy.</li>
+        <li>More information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Unity Privacy Policy</a></li>
       </ul>
 
-      <p><strong>Recommendation banners</strong>: To show the recommendation banner at the top of the home screen, the App fetches the banner list from our shared server (Supabase) and, when a banner is shown or tapped, records the banner and image number, the banner slot, the device type (Android/iOS) and the app language. These records contain nothing that identifies you, such as your name or a device identifier. Some banners are affiliate links (Coupang Partners in Korean, Amazon Associates in English and Spanish); if you buy on Coupang or Amazon after tapping one, the operator may receive a commission. As an Amazon Associate I earn from qualifying purchases. Your use of Coupang or Amazon is governed by that company's privacy policy.</p>
+      <h2>5. Support payments</h2>
+      <p>Support payments (KRW 1,100, 5,500, or 11,000, shown in your local currency) are processed by the App Store or Google Play. We never receive your card number or other payment details. If you do not make a support payment, no payment record is created.</p>
 
-      <h2>3. Login and Accounts</h2>
-      <p>The App has no login, registration, or account creation features.</p>
-
-      <h2>4. Data Deletion</h2>
-      <p>Uninstalling the App from your device will delete all locally stored data.</p>
-
-      <h2>5. Children's Privacy</h2>
-      <p>The App is not directed at children under the age of 12, and we do not knowingly collect personal information from children.</p>
-
-      <h2>6. Changes to This Policy</h2>
-      <p>This policy may be updated. Any changes will be noted in the app store update description.</p>
-
-      <h2>7. Contact</h2>
+      <h2 id="delete-en">6. Retention and deletion</h2>
       <ul>
-        <li>Email: <a href="mailto:jeongsoo.park@myrealtrip.com">jeongsoo.park@myrealtrip.com</a></li>
+        <li><strong>Information stored on your phone</strong>: Deleting the App removes it from your phone. Copies in a backup must be deleted separately in the backup settings of your Google account or iCloud.</li>
+        <li><strong>Google usage data</strong>: Usage events are kept for 2 months, and values tied to the installation number for 14 months after your last use. If you delete and reinstall the App, a new number is assigned.</li>
+        <li><strong>Crash and error logs</strong>: Kept for 90 days, after which removal begins.</li>
+        <li><strong>Notification information</strong>: It is not deleted right away when you turn off notifications or delete the App. If we send a notification and learn that the App has been deleted, we stop using the address and delete it once 90 days have passed since it was last registered.</li>
+        <li><strong>Product banner records</strong>: Kept as statistics that cannot be traced to a person.</li>
+        <li><strong>Ad information</strong>: Kept according to Google's and Unity's own retention periods. Their policies above explain how to delete it.</li>
+      </ul>
+      <p><strong>Deletion requests</strong>: Email <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a> with your phone type and the date and time you first opened the App, and we will find and delete your notification information. Because there are no accounts, we may be unable to tell which record is yours. If so, we will let you know.</p>
+
+      <h2>7. Children</h2>
+      <p>The App is not intended for children under 14, and we do not knowingly collect information from them. The App has no sign-up and does not block anyone by age, and the age range it sends groups everyone under 20 together, so we cannot tell whether someone is under 14. If you are a parent or guardian and learn that a child has used the App, please email us at the address below.</p>
+
+      <h2>8. Changes to this policy</h2>
+      <p>When this policy changes, we update the effective date and the text on this page and mention it in the next app update notes.</p>
+      <p><strong>Changed on December 25, 2026</strong>: We corrected the statement that no personal information is collected, because it did not match the App. We added the information that is sent out, Unity ads, phone backup, support payments, notifications, and retention and deletion, and changed the age for children from 12 to 14.</p>
+
+      <h2>9. Contact</h2>
+      <ul>
+        <li>Email: <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></li>
       </ul>
     </section>
 
     <section id="es" class="lang-divider">
       <h1>Política de Privacidad</h1>
-      <p class="date">Última actualización: 16 de octubre de 2026</p>
+      <p class="date">Vigente desde: 25 de diciembre de 2026</p>
 
-      <p>Sogak (en adelante, "la App") valora tu privacidad y protege la información personal de acuerdo con la legislación aplicable. Esta política explica qué información maneja la App y cómo lo hace.</p>
+      <p>Sogak (en adelante, "la App") no tiene inicio de sesión ni cuentas. Lo que introduces se guarda en tu teléfono, mientras que los datos de uso y la información necesaria para las notificaciones y los anuncios se envían fuera. Aquí explicamos qué se envía y adónde.</p>
 
-      <h2>1. Información que recopilamos</h2>
-      <div class="highlight">
-        <p><strong>La App no recopila ninguna información personal.</strong></p>
-        <p>Todos los datos que introduces en la App — incluidos tu fecha de nacimiento, esperanza de vida, género, ajustes de notificaciones, seres queridos y registros de check-in — se almacenan exclusivamente en tu dispositivo (en una base de datos local sqflite). Nunca se transmiten a servidores externos ni se comparten con terceros.</p>
-      </div>
-
-      <h2>2. Publicidad (Google AdMob)</h2>
-      <p>La App muestra anuncios a través de Google AdMob. Google AdMob puede recopilar cierta información, como identificadores de dispositivo (ID de publicidad), con el fin de mostrar anuncios. Consulta la Política de Privacidad de Google para más detalles.</p>
+      <h2>1. Información que se guarda en tu teléfono</h2>
       <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Tu fecha de nacimiento, esperanza de vida y género (puedes omitir el género)</li>
+        <li>De tus seres queridos: nombre, relación, fecha de nacimiento, esperanza de vida, teléfono (opcional) y registros de cuándo os visteis o hablasteis</li>
+        <li>Lo que eliges y escribes en los check-ins de mañana y noche</li>
+        <li>Horas de notificaciones y alarmas, sonido de alarma, frases que te gustan y ajustes de pantalla</li>
+      </ul>
+      <p><strong>Contactos</strong>: Si tocas Importar desde Contactos y das permiso, la App lee el nombre, el primer teléfono y el cumpleaños de la persona que elijas y rellena el formulario. Si tocas llamar o enviar mensaje a alguien sin teléfono guardado, lee el número de la persona que elijas. Tu lista de contactos no se envía a nuestro servidor ni a Google.</p>
+      <p><strong>Copia de seguridad del teléfono</strong>: Si tienes activada la copia de Google (Android) o de iCloud (iPhone), esta información también se guarda en tu cuenta de Google o en iCloud.</p>
+
+      <h2>2. Información que se envía fuera</h2>
+      <div class="highlight">
+        <p><strong>A Google: datos de uso</strong> (Google Analytics, para ver cómo se usa la App y mejorarla)</p>
+        <ul>
+          <li>Franja de edad: menos de 20, 20-29, 30-39, 40-49, 50-59 o 60 y más</li>
+          <li>Tu relación con el ser querido que añades en la configuración inicial</li>
+          <li>Si el check-in fue por la mañana o por la noche, la categoría elegida y tu valoración del día</li>
+          <li>Pantallas abiertas, días en que vuelves a la App, tiempo desde el primer uso, idioma, si permites notificaciones, qué tipo de contenido compartes y qué tipo de error ocurrió</li>
+          <li>Abrir la pantalla de apoyo, el importe que tocas y el importe y número de transacción de un pago</li>
+          <li>Un número asignado a cada instalación, el ID de publicidad, el modelo y sistema operativo del teléfono, la versión de la App y la región aproximada estimada a partir de tu dirección IP</li>
+        </ul>
+        <p><strong>A Google: registros de fallos y errores</strong> (Firebase Crashlytics, para corregir problemas)</p>
+        <ul>
+          <li>Detalles del error, modelo y sistema operativo del teléfono, versión de la App y un número asignado a cada instalación</li>
+          <li>Si ocurre un error al guardar un registro, el comienzo de lo que se estaba guardando (nombre, fecha de nacimiento, teléfono o texto escrito) puede quedar incluido en los detalles del error.</li>
+        </ul>
+        <p><strong>A nuestro servidor: información de notificaciones</strong> (para enviarlas, cuando están activadas)</p>
+        <ul>
+          <li>Dirección de notificación (un número que identifica el teléfono que las recibe), idioma, zona horaria y tipo de teléfono (Android o iOS)</li>
+        </ul>
+        <p><strong>A nuestro servidor: registros del banner de productos</strong> (para saber qué banners son útiles, con o sin notificaciones)</p>
+        <ul>
+          <li>Cuando el banner de productos de Inicio se muestra o se toca: número de banner y de imagen, posición, tipo de teléfono e idioma. Nada en estos registros indica quién eres.</li>
+        </ul>
+        <p><strong>A Google y Unity: información publicitaria</strong> (para elegir y mostrar anuncios, medirlos y prevenir el fraude)</p>
+        <ul>
+          <li>ID de publicidad y otros identificadores del dispositivo, un número de usuario que asigna Unity, dirección IP y la región aproximada estimada a partir de ella</li>
+          <li>Información del dispositivo como modelo, idioma y tamaño de pantalla, cuándo y cuánto tiempo se usa la App, anuncios vistos o tocados, historial de compras e información de rendimiento y errores</li>
+        </ul>
+      </div>
+      <p>Supabase opera nuestro servidor en Singapur por encargo nuestro. Las notificaciones pasan por Google (Firebase Cloud Messaging) y, en iPhone, también por Apple. Google y Unity tratan la información en servidores de Estados Unidos y otros países.</p>
+      <p>Google también puede usar los datos de uso anteriores para mejorar sus propios productos y servicios. Estos datos están vinculados además a nuestra cuenta de Google Ads, por lo que pueden usarse para elegir anuncios o medir sus resultados.</p>
+      <p>Cuando la App carga imágenes de banners, presentaciones de nuestras otras apps, fotos de fondo para compartir (Unsplash) o esta página, la dirección IP de tu conexión llega a esos servidores.</p>
+
+      <h2>3. Información que no enviamos</h2>
+      <p>Tu fecha de nacimiento, esperanza de vida, género, los nombres, los teléfonos y los textos que escribes no se incluyen en los datos de uso, la información de notificaciones ni los registros de banners, y no se entregan a empresas de publicidad. Las excepciones son los registros de errores descritos en el apartado 2 y lo que tú decidas enviar a otra app con el botón de compartir.</p>
+
+      <h2>4. Anuncios y banners de productos</h2>
+      <ul>
+        <li><strong>Anuncios de Google (AdMob) y Unity</strong>: Aparecen en Inicio y en las listas de registros, y a veces a pantalla completa al abrir la App, al volver a ella o tras un check-in.</li>
+        <li><strong>Desactivar los anuncios personalizados</strong>: En iPhone, desactiva Sogak en Ajustes → Privacidad y seguridad → Rastreo. En Android, elimina tu ID de publicidad en Ajustes → Google → Anuncios. Seguirás viendo anuncios.</li>
+        <li>En las regiones donde se exige consentimiento, puede aparecer el formulario de consentimiento publicitario de Google al abrir la App. La App todavía no tiene un botón para cambiar esa elección después.</li>
+        <li><strong>Banners de productos</strong>: Son enlaces de Coupang Partners en coreano y de Amazon Afiliados en inglés y español. Si compras a través de un banner, el operador recibe una comisión. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. El uso de Coupang o Amazon se rige por la política de privacidad de cada empresa.</li>
+        <li>Más información: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>, <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Política de Privacidad de Unity</a></li>
       </ul>
 
-      <p><strong>Banners de recomendación</strong>: Para mostrar el banner de recomendación en la parte superior de la pantalla de inicio, la App obtiene la lista de banners de nuestro servidor compartido (Supabase) y, cuando un banner se muestra o se toca, registra el número de banner y de imagen, el espacio del banner, el tipo de dispositivo (Android/iOS) y el idioma de la App. Estos registros no contienen nada que te identifique, como tu nombre o un identificador del dispositivo. Algunos banners son enlaces de afiliado (Coupang Partners en coreano, Amazon Associates en inglés y español); si compras en Coupang o Amazon después de tocar uno, el operador puede recibir una comisión. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. El uso de Coupang o Amazon se rige por la política de privacidad de cada empresa.</p>
+      <h2>5. Pagos de apoyo</h2>
+      <p>Los pagos de apoyo (1.100, 5.500 u 11.000 wones surcoreanos, mostrados en tu moneda) los procesa App Store o Google Play. Nunca recibimos el número de tu tarjeta ni otros datos de pago. Si no haces un pago de apoyo, no se crea ningún registro de pago.</p>
 
-      <h2>3. Inicio de sesión y cuentas</h2>
-      <p>La App no tiene funciones de inicio de sesión, registro ni creación de cuenta.</p>
-
-      <h2>4. Eliminación de datos</h2>
-      <p>Desinstalar la App de tu dispositivo eliminará todos los datos almacenados localmente.</p>
-
-      <h2>5. Privacidad de menores</h2>
-      <p>La App no está dirigida a menores de 12 años y no recopila intencionadamente información personal de menores.</p>
-
-      <h2>6. Cambios en esta política</h2>
-      <p>Esta política puede actualizarse. Cualquier cambio se indicará en la descripción de la actualización en la tienda de aplicaciones.</p>
-
-      <h2>7. Contacto</h2>
+      <h2 id="delete-es">6. Conservación y eliminación</h2>
       <ul>
-        <li>Correo: <a href="mailto:jeongsoo.park@myrealtrip.com">jeongsoo.park@myrealtrip.com</a></li>
+        <li><strong>Información guardada en tu teléfono</strong>: Al eliminar la App se borra del teléfono. Las copias de seguridad deben borrarse aparte en los ajustes de copias de tu cuenta de Google o de iCloud.</li>
+        <li><strong>Datos de uso en Google</strong>: Los eventos de uso se conservan 2 meses, y los valores vinculados al número de instalación, 14 meses desde tu último uso. Si eliminas la App y la vuelves a instalar, se asigna un número nuevo.</li>
+        <li><strong>Registros de fallos y errores</strong>: Se conservan 90 días y después empieza su eliminación.</li>
+        <li><strong>Información de notificaciones</strong>: No se borra de inmediato al desactivar las notificaciones ni al eliminar la App. Si enviamos una notificación y sabemos así que la App fue eliminada, dejamos de usar la dirección y la borramos cuando hayan pasado 90 días desde su último registro.</li>
+        <li><strong>Registros del banner de productos</strong>: Se conservan como estadísticas que no permiten saber de quién son.</li>
+        <li><strong>Información publicitaria</strong>: Se conserva según los plazos de Google y Unity. Sus políticas, enlazadas arriba, explican cómo eliminarla.</li>
+      </ul>
+      <p><strong>Solicitudes de eliminación</strong>: Escribe a <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a> indicando el tipo de teléfono y la fecha y hora en que abriste la App por primera vez, y buscaremos y borraremos tu información de notificaciones. Como no hay cuentas, es posible que no podamos saber qué registro es el tuyo. En ese caso, te avisaremos.</p>
+
+      <h2>7. Menores</h2>
+      <p>La App no está pensada para menores de 14 años y no recopilamos a sabiendas información de ellos. La App no tiene registro ni bloquea a nadie por edad, y la franja de edad que envía agrupa a todos los menores de 20 años, así que no podemos saber si alguien tiene menos de 14. Si eres madre, padre o tutor y descubres que un menor ha usado la App, escríbenos a la dirección de abajo.</p>
+
+      <h2>8. Cambios en esta política</h2>
+      <p>Cuando esta política cambie, actualizaremos la fecha y el texto de esta página y lo indicaremos en las notas de la siguiente actualización de la App.</p>
+      <p><strong>Cambios del 25 de diciembre de 2026</strong>: Corregimos la afirmación de que no se recopila información personal, porque no coincidía con la App. Añadimos la información que se envía fuera, los anuncios de Unity, la copia de seguridad del teléfono, los pagos de apoyo, las notificaciones, y la conservación y eliminación, y cambiamos la edad de los menores de 12 a 14 años.</p>
+
+      <h2>9. Contacto</h2>
+      <ul>
+        <li>Correo: <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></li>
       </ul>
     </section>
 
