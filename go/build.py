@@ -204,7 +204,7 @@ HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru'
 WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
 ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
 
-HOLD = {'ipsomun'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 다음 날 쓰는 앱. 그날 여기서 빼고 다시 돌린다
+HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
 def media(i, l):
     """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""
