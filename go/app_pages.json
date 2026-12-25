@@ -2569,8 +2569,8 @@
  },
  "ipsomun": {
   "ko": {
-   "tag": "오늘 뜨는 음식을 매일 골라 주는 푸드 매거진",
-   "d": "신메뉴와 편의점 신상, 요즘 뜨는 맛집을 매일 한 권으로 묶어 주는 푸드 매거진 앱 입소문이에요. 얼마나 화제인지 점수로 보고, 매장은 네이버 지도로 바로 찾아요. 무료예요.",
+   "tag": "편의점 신상과 카페 신메뉴를 매일 저녁 한 권으로",
+   "d": "편의점 신상과 카페 신메뉴, 요즘 화제인 맛집을 매일 저녁 한 권으로 묶어 주는 푸드 매거진 앱 입소문이에요. 매장은 네이버 지도로 바로 찾아요. 무료예요.",
    "lead": "내일 점심은 뭐 먹지? 저녁마다 올라오는 한 권을 훑어보면 먹고 싶은 게 한두 개는 생겨요.",
    "when": [
     "출근길에 점심 메뉴를 고를 때",
@@ -2587,8 +2587,8 @@
      "길게 읽을 시간이 없으면 분야별 목록으로 봐요. 신메뉴, 편의점 신상, 제철, 핫플, 레시피까지 여덟 가지예요."
     ],
     [
-     "얼마나 뜨는지 숫자로",
-     "뉴스와 블로그, 유튜브에서 얼마나 이야기되는지 10점 만점으로 보여 줘요."
+     "편의점 신상만 모아 보기",
+     "편의점 신상, 신메뉴, 핫플, 레시피 가운데 보고 싶은 것만 날짜순으로 봐요. 음식 그림은 직접 만든 것이라 실제 상품과 모양이 달라요."
     ],
     [
      "보고 바로 찾아가기",
@@ -2605,7 +2605,7 @@
    "faq": [
     [
      "누가 고르나요?",
-     "AI가 매일 뉴스와 블로그, 유튜브를 읽고 많이 이야기되는 음식을 골라 글로 써요."
+     "AI가 매일 뉴스와 블로그에서 먹거리 소식을 찾아 짧은 글로 정리해요. 틀린 내용이 있을 수 있어요."
     ],
     [
      "우리 동네 맛집도 나오나요?",
@@ -2619,7 +2619,7 @@
   },
   "en": {
    "tag": "A daily magazine of what Korea is eating",
-   "d": "Ipsomun is a Korean-language food magazine app. Every day it gathers new menus, convenience store releases and restaurants people are talking about in Korea, each with a trend score. Free.",
+   "d": "Ipsomun is a Korean-language food magazine app. Every evening it gathers new convenience store snacks, new café menus and restaurants people are talking about in Korea. Free.",
    "lead": "What is everyone eating in Seoul today? One issue a day tells you. The app is in Korean.",
    "when": [
     "When you are choosing lunch in Korea",
@@ -2636,8 +2636,8 @@
      "Short on time? Browse by section: new menus, convenience stores, seasonal food, hot spots, recipes and more."
     ],
     [
-     "How hot is it?",
-     "A score out of ten shows how much it comes up in news, blogs and videos."
+     "Just the new snacks",
+     "Pick one section, such as convenience stores, new menus, hot spots or recipes, and browse it by date. The food pictures are our own illustrations, so real items look different."
     ],
     [
      "Go straight there",
@@ -2658,7 +2658,7 @@
     ],
     [
      "Who picks the stories?",
-     "AI reads news, blogs and videos every day and writes up what people are talking about."
+     "AI looks through news and blogs every day and writes short summaries. They can contain mistakes."
     ],
     [
      "Does it cover places outside Korea?",
@@ -2668,7 +2668,7 @@
   },
   "es": {
    "tag": "Una revista diaria de lo que se come en Corea",
-   "d": "Ipsomun es una revista gastronómica en coreano. Cada día reúne menús nuevos, novedades de tiendas y restaurantes de los que se habla en Corea, con una puntuación de tendencia. Gratis.",
+   "d": "Ipsomun es una revista gastronómica en coreano. Cada tarde reúne novedades de las tiendas de conveniencia, menús nuevos de cafeterías y restaurantes de los que se habla en Corea. Gratis.",
    "lead": "¿Qué se come hoy en Seúl? Un número al día te lo cuenta. La app está en coreano.",
    "when": [
     "Cuando eliges dónde comer en Corea",
@@ -2685,8 +2685,8 @@
      "Si tienes prisa, mira por secciones: menús nuevos, tiendas, temporada, sitios de moda, recetas y más."
     ],
     [
-     "¿Cuánto se habla de ello?",
-     "Una nota sobre diez resume su presencia en noticias, blogs y videos."
+     "Solo las novedades",
+     "Elige una sección, como tiendas, menús nuevos, sitios de moda o recetas, y mírala por fecha. Las imágenes de comida son ilustraciones nuestras, así que el producto real se ve distinto."
     ],
     [
      "Ve directo",
@@ -2707,7 +2707,7 @@
     ],
     [
      "¿Quién elige las historias?",
-     "Una IA lee cada día noticias, blogs y videos y escribe sobre lo más comentado."
+     "Una IA busca cada día en noticias y blogs y escribe resúmenes breves. Pueden contener errores."
     ],
     [
      "¿Incluye sitios fuera de Corea?",
@@ -2717,7 +2717,7 @@
   },
   "ja": {
    "tag": "韓国で今話題の食べ物を毎日届けるフードマガジン",
-   "d": "韓国の新メニュー、コンビニ新商品、話題のお店を毎日1冊にまとめるフードマガジンアプリ、イプソムン。話題の度合いを点数で見られます。無料。アプリは韓国語です。",
+   "d": "韓国コンビニの新商品、カフェの新メニュー、話題のお店を毎日夕方1冊にまとめるフードマガジンアプリ、イプソムン。無料。アプリは韓国語です。",
    "lead": "今日の韓国では何が話題？ 1日1冊でわかります。アプリの記事は韓国語です。",
    "when": [
     "韓国でランチを選ぶときに",
@@ -2734,8 +2734,8 @@
      "時間がないときは、新メニュー、コンビニ、旬、話題のお店、レシピなどの一覧で見られます。"
     ],
     [
-     "話題の度合いを数字で",
-     "ニュース、ブログ、YouTubeでどれだけ語られているかを10点満点で表示します。"
+     "新商品だけまとめて",
+     "コンビニ、新メニュー、話題のお店、レシピから選んで日付順に見られます。料理の絵はオリジナルのイラストなので、実際の商品とは見た目が異なります。"
     ],
     [
      "見たらすぐ探せる",
@@ -2756,7 +2756,7 @@
     ],
     [
      "誰が選んでいますか？",
-     "AIが毎日ニュースやブログ、動画を読み、よく語られている食べ物を記事にします。"
+     "AIが毎日ニュースやブログから食べ物の話題を探し、短くまとめます。間違いが含まれることもあります。"
     ],
     [
      "韓国以外のお店は？",

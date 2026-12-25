@@ -41,7 +41,7 @@ FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'  # shortcut: macOS 전용 �
 ACCENT = dict(re.findall(r"\{ id: '([a-z0-9]+)'[^}]*?accent: '(#[0-9a-fA-F]{6})'", src))
 ICON = {i: (re.search(r"\{ id: '%s'[^}]*?icon: '([^']+)'" % i, src) or [None, f'{i}-icon.png'])[1] for i in ids}
 
-OGV = {'jukforest': '20261201'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+OGV = {'jukforest': '20261201', 'ipsomun': '20261230'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
 ogv = lambda i: OGV.get(i, '20261116')
 
 def og_image(i, name, desc, lang=''):
