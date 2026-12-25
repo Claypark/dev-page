@@ -13,7 +13,7 @@ LOOK[앱]
                 zoom 한 부분 크게(ar 비율, y 자리, z 배율, x) · bleed 화면 끝까지 · tilt 기운 휴대폰 · phone 휴대폰
                 'y:es'처럼 적으면 그 언어만 그 값. 설정 d = 곁들이는 그림 [(파일, 자리)], bg = 구간 바탕 그림
                 곁들이는 그림은 화면 속 글을 가리지 않는 자리에만 둔다(글이 없는 가장자리나 화면 밖). 재는 프로그램은 그림 속 글을 못 본다
-  get           (면, 그림, 모양) 마지막 받기 칸. 모양: foot 아래에 놓기 · pxl 아래에 작게(점 그림) · full 화면 끝까지 · shot 그림 자리에 화면 번호(그 언어 화면)
+  get           (면, 그림, 모양) 마지막 받기 칸. 모양: foot 아래에 놓기 · pxl 아래에 작게(점 그림) · full 화면 끝까지 · shot 그림 자리에 화면 번호(그 언어 화면) · win 화면 번호, 가로 창 전체
 """
 CSS = """
 *{box-sizing:border-box} body{margin:0;background:var(--c0);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
@@ -152,12 +152,12 @@ LOOK = {
   when=('b1', 'talk', []),
   f=[('b2', 'tilt', {}), ('b0', 'zoom', dict(ar='.93', y='44%')), ('b3', 'zoom', dict(ar='.95', y='10%')), ('b1', 'zoom', dict(ar='.98', y='54%')), ('b0', 'stage', {})],
   price='b1', faq='b0', get=('b2', 'bamboo.webp', 'full')),
- 'sheaf': dict(r=12, perch='angler.webp',
+ 'sheaf': dict(r=12,
   light=dict(c0='#f7f3e9', c1='#fffdf6', c2='#4a3a22', c3='#e9bd6c', i3='#2b2117', h3='#6e3d08', ink='#2b2117', dim='#6e604f', acc='#9a5f10', pop='#f0c473', panel='#e8dcc4'),
   dark=dict(c0='#17130e', c1='#241d15', c2='#4a3a22', c3='#e9bd6c', i3='#2b2117', h3='#6e3d08', ink='#f5eddf', dim='#bcae9b', acc='#eab65c', pop='#f0c473', panel='#453623'),
   when=('b1', 'big', []),
   f=[('b0', 'zoom', dict(ar='1.524', x='18.4%', y='74.1%', z='1.66')), ('b2', 'card', {}), ('b1', 'zoom', dict(ar='1.423', x='100%')), ('b3', 'card', {}), ('b0', 'bleed', {})],
-  price='b1', faq='b0', get=('b2', 'dock.webp', 'pxl')),
+  price='b1', faq='b0', get=('b2', 3, 'win')),
  'dustler': dict(font='SUIT', r=20, back=None,
   light=dict(c0='#f3f6fb', c1='#ffffff', c2='#2a5cb0', c3='#c4ead3', i3='#152033', h3='#17633a', ink='#152033', dim='#5a667a', acc='#2a62c4', pop='#bdeccd', panel='#d5e2f8'),
   dark=dict(c0='#0d131d', c1='#182131', c2='#2a5cb0', c3='#c4ead3', i3='#152033', h3='#17633a', ink='#eef2f9', dim='#a5b0c2', acc='#82acf5', pop='#bdeccd', panel='#273a5c'),
