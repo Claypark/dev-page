@@ -30,6 +30,7 @@
 body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
 .lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
 section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
 .hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
@@ -45,8 +46,10 @@ h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight
 .qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
 .get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
 footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
+.has-art{position:relative}
 .wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
 @media (min-width:820px){
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
 header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
 section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
 .feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
@@ -55,7 +58,8 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 }
 </style>
 </head><body>
-<header style="--h:#17395c">
+<header class="has-art" style="--h:#17395c">
+<picture class="art"><source media="(max-width:819px)" srcset="/pages/naru/art-m.webp"><img src="/pages/naru/art.webp" alt="" fetchpriority="high"></picture>
 <nav><a class="home" href="https://clpak.dev/?lang=en"><img src="/pages/clpak.webp" alt="" width="24" height="24">CLPAK</a><span class="lng"><a href="/naru/" hreflang="ko">한국어</a><a href="/naru/en/" hreflang="en" aria-current="page">English</a><a href="/naru/es/" hreflang="es">Español</a><a href="/naru/ja/" hreflang="ja">日本語</a></span></nav>
 <section class="hero tall">
 <div class="say"><h1><span class="nm"><img src="/pages/naru/icon.webp" alt="" width="56" height="56">Naru</span>A calm pixel fishing game for doing nothing by the water</h1>
@@ -72,9 +76,9 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 <section class="feats"><div class="feat"><div><h3>Every spot fishes differently</h3><p>Start at the lake, then travel to a Norwegian fjord, a cave lit by your lantern, and Aitutaki, where you strike at shadows under the surface. Fill your book or catch a drifting letter to find the way.</p></div><img src="/pages/naru/en/1.webp" alt="Every spot fishes differently" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>Seasons and weather pass by</h3><p>Blossoms fall, leaves turn, rain and snow come and go. Some fish only appear then, so you return to the same seat.</p></div><img src="/pages/naru/en/2.webp" alt="Seasons and weather pass by" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>The fifth spot: the Amazon</h3><p>The forest floods in the wet season and sandbars rise in the dry one. Here you hold the line in a left and right tug of war.</p></div><img src="/pages/naru/en/3.webp" alt="The fifth spot: the Amazon" width="540" height="953" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>A book of more than 300 fish</h3><p>From carp and catfish to arapaima and mythical deep sea creatures. What you have not caught stays a silhouette.</p></div><img src="/pages/naru/en/4.webp" alt="A book of more than 300 fish" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>A book of more than 300 fish</h3><p>From carp and catfish to arapaima and mythical deep sea creatures. What you have not caught stays a question mark.</p></div><img src="/pages/naru/en/4.webp" alt="A book of more than 300 fish" width="540" height="1170" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>Keep the catch as a card</h3><p>Share a card with the name, size and place, or keep the fish in your own tank.</p></div><img src="/pages/naru/en/5.webp" alt="Keep the catch as a card" width="540" height="620" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>Achievements at your pace</h3><p>Your first catch, a night without sleep, the aurora overhead. They open as you go.</p></div><img src="/pages/naru/en/6.webp" alt="Achievements at your pace" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>Achievements at your pace</h3><p>Your first catch, a night without sleep, the aurora overhead. They open as you go.</p></div><img src="/pages/naru/en/6.webp" alt="Achievements at your pace" width="540" height="1170" loading="lazy" decoding="async"></div>
 </section>
 <section class="qa"><h2>Price</h2><p>Free to download, with all five fishing spots playable.</p><p>The game shows ads. Ad removal, bait, trap slots and outfits are optional purchases.</p></section>
 <section class="qa"><h2>Questions</h2><h3>Do I need an account?</h3><p>No. Sign in with Google Play Games or Game Center if you want to continue on another device.</p><h3>Is it hard to learn?</h3><p>No. Tap when the float moves and keep the gauge in the zone.</p><h3>Can I catch fish while away?</h3><p>Yes. Set a trap, close the game, and collect what swam in later.</p></section>

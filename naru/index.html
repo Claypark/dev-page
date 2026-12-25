@@ -30,6 +30,7 @@
 body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
 .lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
 section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
 .hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
@@ -45,8 +46,10 @@ h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight
 .qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
 .get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
 footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
+.has-art{position:relative}
 .wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
 @media (min-width:820px){
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
 header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
 section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
 .feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
@@ -55,7 +58,8 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 }
 </style>
 </head><body>
-<header style="--h:#17395c">
+<header class="has-art" style="--h:#17395c">
+<picture class="art"><source media="(max-width:819px)" srcset="/pages/naru/art-m.webp"><img src="/pages/naru/art.webp" alt="" fetchpriority="high"></picture>
 <nav><a class="home" href="https://clpak.dev/"><img src="/pages/clpak.webp" alt="" width="24" height="24">CLPAK</a><span class="lng"><a href="/naru/" hreflang="ko" aria-current="page">한국어</a><a href="/naru/en/" hreflang="en">English</a><a href="/naru/es/" hreflang="es">Español</a><a href="/naru/ja/" hreflang="ja">日本語</a></span></nav>
 <section class="hero tall">
 <div class="say"><h1><span class="nm"><img src="/pages/naru/icon.webp" alt="" width="56" height="56">나루</span>강가에 앉아 물멍하는 픽셀 낚시 게임</h1>
@@ -72,9 +76,9 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 <section class="feats"><div class="feat"><div><h3>낚시터가 다르면 낚는 법도 달라요</h3><p>호수에서 시작해 노르웨이 피요르드, 등불을 켜는 심연 동굴, 물고기 그림자를 보고 채는 아이투타키로 떠나요. 도감을 채우거나 물에 떠다니는 편지를 낚으면 다음 길이 열려요.</p></div><img src="/pages/naru/ko/1.webp" alt="낚시터가 다르면 낚는 법도 달라요" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>계절과 날씨가 흘러요</h3><p>벚꽃이 지고 단풍이 들고, 비가 오고 눈이 내려요. 그때만 나오는 물고기가 있어서 같은 자리도 다시 앉게 돼요.</p></div><img src="/pages/naru/ko/2.webp" alt="계절과 날씨가 흘러요" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>다섯 번째 낚시터, 아마존</h3><p>우기엔 숲이 물에 잠기고 건기엔 모래톱이 드러나요. 좌우로 줄다리기하며 버티는 새 낚시를 해요.</p></div><img src="/pages/naru/ko/3.webp" alt="다섯 번째 낚시터, 아마존" width="540" height="953" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>한 마리씩 채우는 도감</h3><p>붕어와 잉어부터 피라루쿠, 심해의 신화 속 물고기까지 300종이 넘어요. 못 잡은 칸은 그림자로 남아 있어요.</p></div><img src="/pages/naru/ko/4.webp" alt="한 마리씩 채우는 도감" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>한 마리씩 채우는 도감</h3><p>붕어와 잉어부터 피라루쿠, 심해의 신화 속 물고기까지 300종이 넘어요. 못 잡은 칸은 물음표로 남아 있어요.</p></div><img src="/pages/naru/ko/4.webp" alt="한 마리씩 채우는 도감" width="540" height="1170" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>잡은 날을 카드로</h3><p>이름과 크기, 낚은 곳이 적힌 카드로 친구에게 보내요. 수조에 넣어 두고 구경할 수도 있어요.</p></div><img src="/pages/naru/ko/5.webp" alt="잡은 날을 카드로" width="540" height="620" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>느긋하게 쌓이는 업적</h3><p>첫 손맛, 밤을 새운 낚시, 오로라를 본 날. 급할 것 없이 하다 보면 하나씩 열려요.</p></div><img src="/pages/naru/ko/6.webp" alt="느긋하게 쌓이는 업적" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>느긋하게 쌓이는 업적</h3><p>첫 손맛, 밤을 새운 낚시, 오로라를 본 날. 급할 것 없이 하다 보면 하나씩 열려요.</p></div><img src="/pages/naru/ko/6.webp" alt="느긋하게 쌓이는 업적" width="540" height="1170" loading="lazy" decoding="async"></div>
 </section>
 <section class="qa"><h2>요금</h2><p>무료로 내려받아 다섯 낚시터를 모두 즐길 수 있어요.</p><p>광고가 나와요. 광고 제거와 미끼, 통발 칸, 의상은 원할 때만 사면 돼요.</p></section>
 <section class="qa"><h2>자주 묻는 것</h2><h3>회원가입을 해야 하나요?</h3><p>아니요. 바로 시작해요. 구글 플레이 게임즈나 애플 게임 센터로 로그인하면 기기를 바꿔도 이어서 할 수 있어요.</p><h3>낚시를 몰라도 되나요?</h3><p>네. 찌가 움직일 때 누르고 게이지를 맞추면 돼요. 처음 호수는 천천히 배울 수 있어요.</p><h3>손을 안 대도 물고기가 잡히나요?</h3><p>통발을 놓아두면 앱을 닫은 동안에도 물고기가 들어와요. 나중에 와서 걷으면 돼요.</p></section>

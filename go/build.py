@@ -115,7 +115,7 @@ PAGE = """<!doctype html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
 <style>{css}</style>
 </head><body>
-<header style="--h:{hue}">
+<header{art_cls} style="--h:{hue}">{art}
 <nav><a class="home" href="{home}"><img src="{logo}" alt="" width="24" height="24">CLPAK</a><span class="lng">{lnav}</span></nav>
 <section class="hero {kind}">
 <div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{tagline}</h1>
@@ -146,6 +146,7 @@ CSS = """
 body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
 .lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
 section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
 .hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
@@ -161,8 +162,10 @@ h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight
 .qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
 .get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
 footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
+.has-art{position:relative}
 .wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
 @media (min-width:820px){
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
 header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
 section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
 .feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
@@ -199,6 +202,7 @@ HEAD = {'ko': ('이럴 때 써요', '이럴 때 해요', '요금', '자주 묻�
 HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru': '#17395c', 'muhanpalace': '#3a1a1c', 'cannon': '#2a3033', 'bagshot': '#9c2323', 'doughlab': '#96502f',
        'sogak': '#1b1412', 'dustler': '#2a5cb0', 'amen': '#5a4a3f', 'ounwan': '#2b1846', 'ipsomun': '#7a2f14', 'jukforest': '#12382a', 'sheaf': '#4a3a22'}
 WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
+ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
 
 def media(i, l):
     """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""
@@ -270,10 +274,11 @@ for i in made:
         meta = localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta')
         if i == 'muhanpalace':  # 이용약관은 시트에 없고 이 페이지에만 있다
             meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
+        art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
         out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), desc=esc(desc), url=url, alts=alts, css=CSS, logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/icon.webp', 112), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
-                          hue=HUE[i], kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
+                          hue=HUE[i], art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
                           h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{esc(w)}</li>' for w in x['when']), feats=feats,
                           price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
                           links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)

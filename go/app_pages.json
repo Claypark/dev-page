@@ -678,7 +678,7 @@
     ],
     [
      "한 마리씩 채우는 도감",
-     "붕어와 잉어부터 피라루쿠, 심해의 신화 속 물고기까지 300종이 넘어요. 못 잡은 칸은 그림자로 남아 있어요."
+     "붕어와 잉어부터 피라루쿠, 심해의 신화 속 물고기까지 300종이 넘어요. 못 잡은 칸은 물음표로 남아 있어요."
     ],
     [
      "잡은 날을 카드로",
@@ -732,7 +732,7 @@
     ],
     [
      "A book of more than 300 fish",
-     "From carp and catfish to arapaima and mythical deep sea creatures. What you have not caught stays a silhouette."
+     "From carp and catfish to arapaima and mythical deep sea creatures. What you have not caught stays a question mark."
     ],
     [
      "Keep the catch as a card",
@@ -786,7 +786,7 @@
     ],
     [
      "Un libro con más de 300 peces",
-     "De carpas y siluros al arapaima y a criaturas míticas del fondo. Lo que falta queda como silueta."
+     "De carpas y siluros al arapaima y a criaturas míticas del fondo. Lo que falta queda como un signo de interrogación."
     ],
     [
      "Tu captura, en una tarjeta",
@@ -840,7 +840,7 @@
     ],
     [
      "300種を超える図鑑",
-     "フナやコイからピラルクー、深海の神話の魚まで。まだ釣っていない魚は影のまま残ります。"
+     "フナやコイからピラルクー、深海の神話の魚まで。まだ釣っていない魚は「？」のまま残ります。"
     ],
     [
      "釣った日をカードに",
@@ -1812,8 +1812,8 @@
      "Pick where today goes: exercise, study, work, family, friends or rest. Add a line if you like."
     ],
     [
-     "A line a day, and your week",
-     "Read a new quote each day and see which days this week you checked in."
+     "A line a day, ready to share",
+     "Read a new quote each day. Pick a background and send it as a card."
     ]
    ],
    "price": [
@@ -1861,8 +1861,8 @@
      "Ejercicio, estudio, trabajo, familia, amigos o descanso. Añade una frase si quieres."
     ],
     [
-     "Una frase al día y tu semana",
-     "Lee una frase nueva cada día y mira qué días de la semana registraste."
+     "Una frase al día, lista para compartir",
+     "Lee una frase nueva cada día. Elige un fondo y envíala como tarjeta."
     ]
    ],
    "price": [
@@ -1910,8 +1910,8 @@
      "運動、勉強、仕事、家族、友だち、休みから今日の過ごし方をひとつ選びます。一言を添えることもできます。"
     ],
     [
-     "今日の言葉と今週",
-     "毎日違う言葉を読み、今週どの日に記録したかを丸で見られます。"
+     "今日の言葉をカードで送る",
+     "毎日違う言葉を読み、背景を選んでカードとして送れます。"
     ]
    ],
    "price": [
@@ -2571,7 +2571,7 @@
   "ko": {
    "tag": "오늘 뜨는 음식을 매일 골라 주는 푸드 매거진",
    "d": "신메뉴와 편의점 신상, 요즘 뜨는 맛집을 매일 한 권으로 묶어 주는 푸드 매거진 앱 입소문이에요. 얼마나 화제인지 점수로 보고, 매장은 네이버 지도로 바로 찾아요. 무료예요.",
-   "lead": "점심 뭐 먹지? 아침에 올라온 오늘 치를 훑어보면 한두 개는 먹고 싶은 게 생겨요.",
+   "lead": "내일 점심은 뭐 먹지? 저녁마다 올라오는 한 권을 훑어보면 먹고 싶은 게 한두 개는 생겨요.",
    "when": [
     "출근길에 점심 메뉴를 고를 때",
     "편의점에 새로 나온 것이 궁금할 때",

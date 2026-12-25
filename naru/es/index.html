@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://clpak.dev/naru-icon.png">
 <link rel="apple-touch-icon" href="https://clpak.dev/naru-icon.png">
-<link rel="preload" as="image" href="/pages/naru/en/app.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/pages/naru/es/app.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Naru", "description": "Naru es un juego de pesca relajante en pixel art. Lanza la caña, espera la picada y completa tu libro de peces en cinco lugares: lago, fiordo, cueva abisal, Aitutaki y Amazonas. Gratis en iPhone y Android.", "inLanguage": "es", "operatingSystem": "iOS, Android", "applicationCategory": "GameApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://clpak.dev/naru/es/", "image": "https://clpak.dev/naru-icon.png", "screenshot": ["https://clpak.dev/pages/naru/es/1.webp", "https://clpak.dev/pages/naru/es/2.webp", "https://clpak.dev/pages/naru/es/3.webp", "https://clpak.dev/pages/naru/es/4.webp", "https://clpak.dev/pages/naru/es/5.webp", "https://clpak.dev/pages/naru/es/6.webp"], "sameAs": ["https://play.google.com/store/apps/details?id=com.clpak.naru", "https://apps.apple.com/app/id6777892929"], "author": {"@type": "Person", "name": "CLPAK", "url": "https://clpak.dev/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QS77BLL0BN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
@@ -30,6 +30,7 @@
 body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),h3:lang(ja){word-break:auto-phrase}
 header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
 .lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
 section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
 .hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
@@ -45,8 +46,10 @@ h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight
 .qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
 .get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
 footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
+.has-art{position:relative}
 .wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
 @media (min-width:820px){
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
 header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
 section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
 .feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
@@ -55,7 +58,8 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 }
 </style>
 </head><body>
-<header style="--h:#17395c">
+<header class="has-art" style="--h:#17395c">
+<picture class="art"><source media="(max-width:819px)" srcset="/pages/naru/art-m.webp"><img src="/pages/naru/art.webp" alt="" fetchpriority="high"></picture>
 <nav><a class="home" href="https://clpak.dev/?lang=es"><img src="/pages/clpak.webp" alt="" width="24" height="24">CLPAK</a><span class="lng"><a href="/naru/" hreflang="ko">한국어</a><a href="/naru/en/" hreflang="en">English</a><a href="/naru/es/" hreflang="es" aria-current="page">Español</a><a href="/naru/ja/" hreflang="ja">日本語</a></span></nav>
 <section class="hero tall">
 <div class="say"><h1><span class="nm"><img src="/pages/naru/icon.webp" alt="" width="56" height="56">Naru</span>Un juego de pesca pixel art para relajarse junto al agua</h1>
@@ -64,7 +68,7 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
                 <a href="https://play.google.com/store/apps/details?id=com.clpak.naru" class="link-badge" target="_blank" rel="noopener" data-app-id="naru"><img src="https://clpak.dev/google-play-badge.svg" alt="Get it on Google Play"></a>
                 <a href="https://apps.apple.com/app/id6777892929" class="link-badge" target="_blank" rel="noopener" data-app-id="naru"><img src="https://clpak.dev/app-store-badge.svg" alt="Download on the App Store"></a>
             </div></div>
-<div class="show"><video muted loop playsinline preload="none" width="480" height="1038" poster="/pages/naru/en/app.webp" src="/pages/naru/en/app.mp4" aria-label="Naru"></video><button type="button" class="pp" aria-label="Pausar o reproducir el video"></button></div>
+<div class="show"><video muted loop playsinline preload="none" width="480" height="1038" poster="/pages/naru/es/app.webp" src="/pages/naru/es/app.mp4" aria-label="Naru"></video><button type="button" class="pp" aria-label="Pausar o reproducir el video"></button></div>
 </section>
 </header>
 <main class="tall">
@@ -72,9 +76,9 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 <section class="feats"><div class="feat"><div><h3>Cada lugar se pesca distinto</h3><p>Empiezas en el lago y viajas a un fiordo noruego, a una cueva iluminada por tu farol y a Aitutaki, donde pescas mirando sombras. Completa el libro o pesca una carta a la deriva para abrir el camino.</p></div><img src="/pages/naru/es/1.webp" alt="Cada lugar se pesca distinto" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>Pasan las estaciones y el tiempo</h3><p>Caen los cerezos, cambian las hojas, llueve y nieva. Hay peces que solo salen entonces.</p></div><img src="/pages/naru/es/2.webp" alt="Pasan las estaciones y el tiempo" width="540" height="937" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>El quinto lugar: el Amazonas</h3><p>En la época húmeda el bosque se inunda y en la seca asoman los bancos de arena. Aquí aguantas tirando a izquierda y derecha.</p></div><img src="/pages/naru/es/3.webp" alt="El quinto lugar: el Amazonas" width="540" height="953" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>Un libro con más de 300 peces</h3><p>De carpas y siluros al arapaima y a criaturas míticas del fondo. Lo que falta queda como silueta.</p></div><img src="/pages/naru/es/4.webp" alt="Un libro con más de 300 peces" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>Un libro con más de 300 peces</h3><p>De carpas y siluros al arapaima y a criaturas míticas del fondo. Lo que falta queda como un signo de interrogación.</p></div><img src="/pages/naru/es/4.webp" alt="Un libro con más de 300 peces" width="540" height="1170" loading="lazy" decoding="async"></div>
 <div class="feat"><div><h3>Tu captura, en una tarjeta</h3><p>Comparte nombre, tamaño y lugar, o guarda el pez en tu acuario.</p></div><img src="/pages/naru/es/5.webp" alt="Tu captura, en una tarjeta" width="540" height="620" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>Logros sin prisa</h3><p>La primera captura, una noche entera pescando, la aurora en el cielo. Se abren jugando.</p></div><img src="/pages/naru/es/6.webp" alt="Logros sin prisa" width="540" height="937" loading="lazy" decoding="async"></div>
+<div class="feat"><div><h3>Logros sin prisa</h3><p>La primera captura, una noche entera pescando, la aurora en el cielo. Se abren jugando.</p></div><img src="/pages/naru/es/6.webp" alt="Logros sin prisa" width="540" height="1170" loading="lazy" decoding="async"></div>
 </section>
 <section class="qa"><h2>Precio</h2><p>Gratis, con los cinco lugares de pesca disponibles.</p><p>Incluye anuncios. Quitar anuncios, cebos, huecos para trampas y trajes son compras opcionales.</p></section>
 <section class="qa"><h2>Preguntas</h2><h3>¿Necesito una cuenta?</h3><p>No. Si entras con Google Play Juegos o Game Center puedes seguir en otro dispositivo.</p><h3>¿Es difícil?</h3><p>No. Toca cuando se mueva el flotador y mantén el indicador en la zona.</p><h3>¿Puedo pescar con el juego cerrado?</h3><p>Sí. Deja una trampa y recoge más tarde lo que haya entrado.</p></section>
