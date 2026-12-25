@@ -7,7 +7,7 @@ HOLD = re.findall(r"'(\w+)'", re.search(r'^HOLD = (.*?)#', open(f'{ROOT}/go/buil
 for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', open(f'{ROOT}/sitemap.xml', encoding='utf-8').read()):
     n += 1; t = open(f'{ROOT}{u}index.html', encoding='utf-8').read(); i = u.split('/')[1]
     if i in HOLD:
-        if '/pages/' in t: bad.append(f'{u} 미루기로 한 앱인데 새 쪽이 들어 있음')
+        if '/look/' in t: bad.append(f'{u} 미루기로 한 앱인데 새 쪽이 들어 있음')
         continue
     body = t.split('<body>')[1]
     shots = re.findall(r'<img class="s[^"]*" src="(/[^"]+)"', body)
