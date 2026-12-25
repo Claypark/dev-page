@@ -44,4 +44,7 @@ for f, words in (('privacy-policy', 'Unity Crashlytics Supabase Unsplash iCloud 
     for t in open(f'{ROOT}/sogak/{f}.html', encoding='utf-8').read().split('<section id="')[1:]:
         bad += [f'소각 {f} {t[:2]} 빠짐: {w}' for w in words.split() if w not in t]
         if re.search(r'myrealtrip|수집하지 않아요\.</strong>|기기에만|기기 내부|exclusively on your|only on your device|does not collect any|exclusivamente en|únicamente en tu|no recopila ninguna', t): bad.append(f'소각 {f} {t[:2]} 옛 글이 남음')
+for lang, a, words in (('ko', '저장하다 오류가 나면', '기대수명 성별 관계 알림'), ('en', 'If an error occurs', 'expectancy gender relationship notification'), ('es', 'Si ocurre un error', 'esperanza género relación notificaciones')):  # 알림 설정만 바꿔도 프로필 전체가 저장돼 오류 기록에 섞일 수 있다
+    line = next((x for x in open(f'{ROOT}/sogak/privacy-policy.html', encoding='utf-8') if a in x), '')
+    bad += [f'소각 안내 {lang} 오류 줄 빠짐: {w}' for w in words.split() if w not in line]
 print('\n'.join(bad) or f'{n}쪽 모두 통과' + (f' (미룬 앱: {" ".join(HOLD)})' if HOLD else '')); sys.exit(bool(bad))
