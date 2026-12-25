@@ -33,6 +33,7 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     need(i != 'dandori' or 'CSV' not in t, '급여표는 엑셀로 내보낸다')
     need(i != 'bagshot' or not re.search(r'\bclub\b|garrote|never leaves|nunca sale|밖으로 나가지|端末の外', t), '백샷 무기 이름이나 사진 설명이 앱과 다름')
     need(i != 'dandori' or not re.search(r'직원 3명|three employees|tres empleados|従業員3人', t), '단도리 무료는 사장까지 3명')
+    need(i != 'sogak' or not re.search(r'휴대폰에만|only on your phone|stays on your phone|solo en el teléfono|se quedan en tu teléfono|端末だけに', t), '소각은 사용 기록과 알림 주소를 보낸다')
     need(not u.endswith('/ja/') or '<wbr>' in body.split('</h1>')[0], '일본어 큰 제목에 끊을 자리가 없음')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if n != 60: bad.append(f'쪽수 {n}')
