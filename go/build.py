@@ -139,13 +139,13 @@ PAGE = """<!doctype html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
 <style>{css}</style>
 </head><body>
-<header{art_cls} style="--h:{hue}">{art}{back}
+<header{art_cls} style="--h:{hue}{head_ink}">{art}{back}
 <nav><a class="home" href="{home}"><img src="{logo}" alt="" width="24" height="24">CLPAK</a><span class="lng">{lnav}</span></nav>
 <section class="hero {kind}">
 <div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{title}</h1>
 <p class="lead">{lead}</p>
 {links}</div>
-<div class="show"><video muted loop playsinline preload="none" width="{vw}" height="{vh}" poster="{poster}" src="{video}" aria-label="{name}"></video><button type="button" class="pp" aria-label="{pause}"></button></div>
+<div class="show">{perch}<video muted loop playsinline preload="none" width="{vw}" height="{vh}" poster="{poster}" src="{video}" aria-label="{name}"></video><button type="button" class="pp" aria-label="{pause}"></button></div>
 </section>
 </header>
 <main class="{kind}">
@@ -188,8 +188,8 @@ SHEAF = {  # 언어별 받는 곳(스페인어는 sheafapp.dev에 없어 영어�
 HEAD = {'ko': ('이럴 때 써요', '이럴 때 해요', '요금', '자주 묻는 것', '영상 멈추기·재생'), 'en': ('When to use it', 'When to play', 'Price', 'Questions', 'Pause or play video'),
         'es': ('Cuándo usarla', 'Cuándo jugar', 'Precio', 'Preguntas', 'Pausar o reproducir el video'), 'ja': ('こんなときに', 'こんなときに', '料金', 'よくある質問', '動画を停止・再生')}
 # 첫 화면 바탕 — 앱에서 쓰는 색(흰 글자가 읽히는 짙기)
-HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru': '#17395c', 'muhanpalace': '#3a1a1c', 'cannon': '#2a3033', 'bagshot': '#9c2323', 'doughlab': '#96502f',
-       'sogak': '#1b1412', 'dustler': '#2a5cb0', 'amen': '#5a4a3f', 'ounwan': '#2b1846', 'ipsomun': '#7a2f14', 'jukforest': '#12382a', 'sheaf': '#4a3a22'}
+HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru': '#17395c', 'muhanpalace': '#3a1a1c', 'cannon': '#2a3033', 'bagshot': '#0a0e22', 'doughlab': '#96502f',
+       'sogak': '#1b1412', 'dustler': '#2a5cb0', 'amen': '#f6d9b5', 'ounwan': '#2b1846', 'ipsomun': '#7a2f14', 'jukforest': '#0d2a1d', 'sheaf': '#4a3a22'}
 WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
 ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
 
@@ -234,8 +234,8 @@ def pic(i, f, style='', cls='', eager=False):
     f = f'pages/{i}/look/{f}'; w, h = size(f)
     return f'<img src="/{f}" alt="" width="{w}" height="{h}"' + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + ('>' if eager else ' loading="lazy" decoding="async">')
 
-def feat(i, look, title, text, shot, em, ja):
-    band, way, o = look; st = ';'.join(f'--{a}:{o[a]}' for a in ('ar', 'y', 'z', 'x', 't') if a in o); w, h = size(shot)
+def feat(i, l, look, title, text, shot, em, ja):
+    band, way, o = look; st = ';'.join(f'--{a}:{o.get(f"{a}:{l}", o[a])}' for a in ('ar', 'y', 'z', 'x', 't') if a in o); w, h = size(shot)
     s = f'<img class="s{" fr" if way in ("stage", "hang", "tilt", "phone") else ""}" src="/{shot}" alt="{html.escape(title)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
     if way in ('stage', 'hang', 'zoom'): s = f'<div class="cut">{s}</div>'
     d = ''.join(pic(i, x[0], x[1], 'd ' + (x[2] if len(x) > 2 else '')) for x in o.get('d', []))
@@ -283,7 +283,7 @@ for i in made:
         lnav = ''.join(f'<a href="{path(i, y)}" hreflang="{y}"' + (' aria-current="page"' if y == l else '') + f'>{LABEL[y]}</a>' for y in langs_here)
         h = HEAD[l]
         k = LOOK[i]; em = EM[i, l]; assert len(em) == len(x['f']) + 1, f'{i}/{l}: look_em.txt 칸 수'
-        feats = ''.join(feat(i, lk, t, p, f, e, l == 'ja') for lk, (t, p), f, e in zip(k['f'], x['f'], shots, em[1:]))
+        feats = ''.join(feat(i, l, lk, t, p, f, e, l == 'ja') for lk, (t, p), f, e in zip(k['f'], x['f'], shots, em[1:]))
         wb, wk, wi, *wo = k['when']; wo = wo[0] if wo else {}; gb, gi, gk = k['get']
         font = f'pages/{i}/look/{l}.woff2'; has_font = os.path.exists(os.path.join(ROOT, font))
         meta = localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta')
@@ -292,9 +292,9 @@ for i in made:
         art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
         out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
-                          font=f'\n<link rel="preload" as="font" type="font/woff2" href="/{font}" crossorigin>' if has_font else '', back=pic(i, k['back'], '', 'back', True) if k.get('back') else '', logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/look/icon.webp', 264), js=JS % {'id': i, 'lang': l, 'more': more},
+                          font=f'\n<link rel="preload" as="font" type="font/woff2" href="/{font}" crossorigin>' if has_font else '', back='' if not k.get('back') else pic(i, k['back'], '', 'back', True) if isinstance(k['back'], str) else pic(i, k['back'][0], k['back'][1], 'back glow', True), perch=pic(i, k['perch'], '', 'perch', True) if k.get('perch') else '', logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/look/icon.webp', 264), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
-                          hue=HUE[i], art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
+                          hue=HUE[i], head_ink=f';--hf:{k["back"][2]};--hi:{k["back"][3]};--lb:none' if isinstance(k.get('back'), tuple) and len(k['back']) > 2 else '', art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
                           h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{pic(i, wi[n], "", wo.get("cls", "")) if wi else ""}{"<span>" if wi else ""}{mark(w, "", l == "ja")}{"</span>" if wi else ""}</li>' for n, w in enumerate(x['when'])), feats=feats,
                           w_cls=f'{wb} w-{wk}' + (' w-photo' if wo.get('photo') else ''), w_bg=pic(i, wo['bg'], f'--o:{wo["o"]}', 'bgi') if 'bg' in wo else '',
                           b_price=k['price'], b_faq=k['faq'], b_get=gb, g_art=f'<img class="fr" src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" loading="lazy" decoding="async">' if gk == 'shot' else pic(i, gi, '', {'foot': 'foot', 'pxl': 'foot pxl px', 'full': 'foot full'}[gk]),
