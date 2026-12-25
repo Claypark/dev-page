@@ -145,7 +145,7 @@ LOOK = {
   light=dict(c0='#faf6ee', c1='#f0e8da', c2='#5a4a3f', c3='#d3dcc8', i3='#2f3527', h3='#5b4a1d', ink='#3a2e26', dim='#6d5f54', acc='#94692a', pop='#f0cf8a', panel='#dfd2bd'),
   dark=dict(c0='#1b1613', c1='#28211c', c2='#5a4a3f', c3='#d3dcc8', i3='#2f3527', h3='#5b4a1d', ink='#f4ecdf', dim='#bfb0a2', acc='#e6c07a', pop='#f0cf8a', panel='#4a3d33'),
   when=('b1', 'mid', []),
-  f=[('b0', 'stage', {}), ('b3', 'zoom', {'ar': '.98', 'y': '34%', 'y:es': '30.9%', 'y:ko': '32%'}), ('b0', 'zoom', dict(ar='1.1', y='0%')), ('b1', 'tilt', {}), ('b2', 'zoom', dict(ar='1.05', y='52%')), ('b0', 'zoom', dict(ar='1.02', y='6%'))],
+  f=[('b0', 'stage', {}), ('b3', 'zoom', {'ar': '.98', 'y': '34%', 'y:es': '30.9%', 'y:ko': '32%'}), ('b0', 'zoom', dict(ar='1.1', y='0%')), ('b1', 'stage', {'ar': '.86', 'ar:ko': '.947', 'ar:es': '.898'}), ('b2', 'zoom', dict(ar='1.05', y='52%')), ('b0', 'zoom', dict(ar='1.02', y='6%'))],
   price='b1', faq='b0', get=('b2', 1, 'shot')),
  'ounwan': dict(font='Nanum Myeongjo', r=18, back=('fan.webp', '--bw:594px;--pw:clamp(540px,62vw,640px);--pb:0px'),
   dark=dict(c0='#1d1033', c1='#2a1848', c2='#53307f', c3='#f3e8d6', i3='#34204f', h3='#7a4d13', ink='#f6eefb', dim='#c5b5d8', acc='#e8c681', pop='#f2d594', panel='#40266a'),
