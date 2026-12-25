@@ -10,13 +10,14 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
         if '/pages/' in t: bad.append(f'{u} 미루기로 한 앱인데 새 쪽이 들어 있음')
         continue
     body = t.split('<body>')[1]
-    shots = re.findall(r'<div class="feat">.*?<img src="(/[^"]+)"', body, re.S)
-    files = shots + re.findall(r'(?:poster|src)="(/[^"]+\.(?:mp4|webp))"', body)
+    shots = re.findall(r'<img class="s[^"]*" src="(/[^"]+)"', body)
+    files = shots + re.findall(r'(?:poster|src)="(/[^"]+\.(?:mp4|webp))"', body) + re.findall(r'(/pages/[^")]+\.woff2)', t)
     og = re.search(r'og:image" content="https://clpak\.dev(/[^?"]+)', t).group(1)
     def need(ok, why): ok or bad.append(f'{u} {why}')
     need(len(shots) >= 5, f'화면 {len(shots)}장'); need('.mp4"' in body, '영상 없음')
     for f in files + [og]: need(os.path.exists(ROOT + f), f'파일 없음 {f}')
     need(body.count('class="app-links"') == 2, '받기 버튼이 위아래 두 곳이 아님')
+    need(len(re.findall('<em', body)) == len(shots) + 1, '앱 색을 칠한 제목 수'); need(not re.search(r'\.app-links\{[^}]*wrap', t), '받기 버튼이 두 줄로 떨어질 수 있음')
     want = ['sheafapp.dev'] if i == 'sheaf' else ['play.google.com'] if i == 'ounwan' else ['play.google.com', 'apps.apple.com']
     for w in want: need(body.count(f'href="https://{w}') >= 2, f'{w} 버튼 빠짐')
     need(('ounwan.day' in body) == (u == '/ounwan/'), '오운완 웹 버튼은 한국어에만')

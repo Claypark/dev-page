@@ -14,54 +14,76 @@
 <meta property="og:site_name" content="CLPAK">
 <meta property="og:title" content="소각 — 내 인생에 남은 시간을 보여 주는 인생 시계">
 <meta property="og:description" content="생년월일과 기대수명을 넣으면 남은 시간을 숫자 하나로 보여 주는 앱 소각이에요. 남은 벚꽃, 부모님과의 식사 횟수, 한 칸이 한 주인 인생 그리드를 봐요. 기록은 휴대폰에만 남아요.">
-<meta property="og:image" content="https://clpak.dev/go/sogak.png?v=20261116">
+<meta property="og:image" content="https://clpak.dev/go/sogak.png?v=20261226">
 <meta property="og:url" content="https://clpak.dev/sogak/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://clpak.dev/sogak-icon.png">
 <link rel="apple-touch-icon" href="https://clpak.dev/sogak-icon.png">
 <link rel="preload" as="image" href="/pages/sogak/ko/app.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/pages/sogak/look/ko.woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "소각", "description": "생년월일과 기대수명을 넣으면 남은 시간을 숫자 하나로 보여 주는 앱 소각이에요. 남은 벚꽃, 부모님과의 식사 횟수, 한 칸이 한 주인 인생 그리드를 봐요. 기록은 휴대폰에만 남아요.", "inLanguage": "ko", "operatingSystem": "iOS, Android", "applicationCategory": "MobileApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://clpak.dev/sogak/", "image": "https://clpak.dev/sogak-icon.png", "screenshot": ["https://clpak.dev/pages/sogak/ko/1.webp", "https://clpak.dev/pages/sogak/ko/2.webp", "https://clpak.dev/pages/sogak/ko/3.webp", "https://clpak.dev/pages/sogak/ko/4.webp", "https://clpak.dev/pages/sogak/ko/5.webp"], "sameAs": ["https://play.google.com/store/apps/details?id=com.clpak.sogak", "https://apps.apple.com/app/id6779591274"], "author": {"@type": "Person", "name": "CLPAK", "url": "https://clpak.dev/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QS77BLL0BN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
-<style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
-@media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja){word-break:keep-all} h3:lang(ja){word-break:auto-phrase}
-header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
-nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
-.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
+<style>:root{color-scheme:dark;--r:16px;--shade:0 14px 34px rgba(10,14,24,.22);--font:'Gowun Dodum';--c0:#0b0908;--c1:#1a1310;--c2:#b03b0c;--c3:#efe4d6;--i3:#2a1a12;--h3:#b23c0c;--ink:#f5ece4;--dim:#b5a69b;--acc:#ff7a3d;--pop:#ffd9a8;--panel:#33221a}
+*{box-sizing:border-box} body{margin:0;background:var(--c0);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja),.when li:lang(ja),.feat h3:lang(ja){word-break:keep-all}
+h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto} em{font-style:normal;color:var(--hi)} .nb{white-space:nowrap} .px{image-rendering:pixelated}
+.band{--bg:var(--c0);--fg:var(--ink);--sub:var(--dim);--hi:var(--acc);--in:var(--c1);position:relative;overflow:hidden;background:var(--bg);color:var(--fg);padding:60px 20px}
+.b1{--bg:var(--c1);--in:var(--c0)} .b2{--bg:var(--c2);--fg:#fff;--sub:rgba(255,255,255,.88);--hi:var(--pop);--in:rgba(255,255,255,.12);--panel:rgba(255,255,255,.14)} .b3{--bg:var(--c3);--fg:var(--i3);--sub:var(--i3);--hi:var(--h3);--in:rgba(255,255,255,.4);--panel:rgba(255,255,255,.35)}
+.in{position:relative;max-width:1040px;margin:0 auto} .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--o,.3)}
+header{--hi:var(--pop);background:var(--h);color:#fff;padding-bottom:44px;position:relative;overflow:hidden} nav,.hero{max-width:1080px;margin:0 auto;padding:0 20px} nav{position:relative;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{white-space:nowrap;display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
 .lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
-section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
-.hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
+.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
+.back{position:absolute;left:0;bottom:0;width:100%;height:330px;object-fit:cover}
+.hero{position:relative;margin-top:18px} h1{font-size:28px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
+h1,h2,.feat h3,.get .nm{font-family:var(--font,inherit)} h1:lang(ja),h2:lang(ja),.feat h3:lang(ja){font-family:var(--font,"Hiragino Sans"),"Hiragino Sans","Noto Sans JP",sans-serif}
 .lead{margin-top:10px;color:rgba(255,255,255,.88)}
-.app-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .link-badge img{height:48px;width:auto}
-.web-badge{height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:#e2aa50;color:#2b2117;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.app-links{display:flex;gap:10px;margin-top:18px} .link-badge{flex:0 1 auto;min-width:0} .link-badge[href*="play.google"]{flex-basis:162px} .link-badge[href*="apps.apple"]{flex-basis:143.6px} .link-badge img{width:100%;height:auto}
+.web-badge{flex:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:10px;background:#e2aa50;color:#2b2117;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .on-mac{margin-top:18px;font-weight:600} .on-mac+.app-links{margin-top:8px}
-.show{position:relative;width:248px;margin:28px auto 0} .show video,.feats img{border-radius:24px;box-shadow:var(--shade);background:var(--soft)} .show video{width:100%}
-.pp{position:absolute;right:-56px;bottom:0;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer} .pp::before{content:"";position:absolute;inset:14px 15px;background:linear-gradient(90deg,#fff 5px,transparent 5px 9px,#fff 9px)} .pp.off::before{background:#fff;clip-path:polygon(10% 0,100% 50%,10% 100%)}
-h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight:700;text-wrap:balance}
-.when{background:var(--soft);border-radius:20px;padding:26px 22px} .when ul{list-style:none;padding:0} .when li{margin-top:12px}
-.feats{display:grid;gap:56px} .feat p{margin-top:8px;color:var(--sub)} .feat img{width:248px;margin:22px auto 0}
-.qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
-.get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
-footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
-.has-art{position:relative}
-.wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
+.show{position:relative;width:248px;margin:28px auto 0} .show video,.fr{border:5px solid #0b0c0f;border-radius:30px;background:#0b0c0f;box-shadow:var(--shade)} .show video{width:100%}
+.pp{position:absolute;right:-54px;bottom:0;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.5);cursor:pointer} .pp::before{content:"";position:absolute;inset:14px 15px;background:linear-gradient(90deg,#fff 5px,transparent 5px 9px,#fff 9px)} .pp.off::before{background:#fff;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+@media (max-width:359px){nav{font-size:12px} .home{gap:6px} .lng a{margin-left:8px}.tall .pp{right:12px;bottom:12px}}
+h2{font-size:28px;line-height:1.35;font-weight:800} .feat h3{font-size:28px;line-height:1.35;font-weight:800;text-wrap:balance}
+.when ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px} .when li{text-wrap:balance;background:var(--in);border-radius:var(--r);padding:18px}
+.w-tiles li{display:flex;align-items:center;gap:16px;padding:16px 18px} .w-tiles li img{flex:none;width:72px;height:72px;object-fit:contain} .w-photo li img{object-fit:cover;border-radius:50%}
+.w-fan li{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;background:var(--c3);color:var(--i3);padding:16px 16px 16px 22px;font-weight:600} .w-fan li:nth-child(odd){transform:rotate(-1.6deg)} .w-fan li:nth-child(even){transform:rotate(1.4deg)} .w-fan li img{flex:none;width:92px;aspect-ratio:1;object-fit:cover;object-position:50% 26%;border-radius:8px}
+.w-talk li{max-width:88%;border-radius:22px 22px 22px 4px} .w-talk li:nth-child(2){justify-self:end;border-radius:22px 22px 4px 22px;background:var(--c2);color:#fff}
+.w-big ul{gap:0;margin-top:14px} .w-big li{background:none;padding:14px 0;border-radius:0;font:700 22px/1.45 var(--font,inherit)} .w-big li:nth-child(2){color:var(--hi)}
+.w-mid{text-align:center} .w-mid ul{gap:26px} .w-mid li{background:none;padding:0;font:700 20px/1.6 var(--font,inherit)} .w-mid li img{width:56px;margin:0 auto 10px}
+.feat p{margin-top:12px;color:var(--sub)} .pic{position:relative;margin:28px auto 0;max-width:460px} .pic .s{width:100%} .d{position:absolute;pointer-events:none;z-index:1;max-width:none}
+.card .s{border-radius:var(--r)} .card.sm .pic{max-width:310px}
+.stage .pic,.hang .pic{background:var(--panel);border-radius:calc(var(--r) + 6px)} .stage .cut,.hang .cut{overflow:hidden;border-radius:inherit;aspect-ratio:var(--ar,.92);position:relative} .stage .s{width:70%;margin:34px auto 0;translate:0 var(--t,0)} .hang .s{width:70%;position:absolute;left:15%;bottom:34px}
+.zoom .cut{overflow:hidden;border-radius:var(--r);aspect-ratio:var(--ar,1);box-shadow:var(--shade)} .zoom .s{height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,0);scale:var(--z,1);transform-origin:var(--x,50%) var(--y,0)}
+.bleed .pic{margin:28px -20px -60px;max-width:none} .bleed .s{aspect-ratio:var(--ar,auto);object-fit:cover;object-position:var(--x,50%) var(--y,50%)}
+.phone .s{width:236px;margin:0 auto} .phone.left .s{margin-left:0} .tilt .pic{margin:44px auto -170px} .tilt .s{width:250px;margin:0 auto;transform:rotate(-7deg)} .tilt.r .s{transform:rotate(7deg)}
+.price p{margin-top:12px;border-radius:var(--r);padding:20px;background:var(--in)} .price h2+p{margin-top:22px;font-size:20px;line-height:1.55;font-weight:700;background:var(--c2);color:#fff}
+.price.b2 h2+p{background:var(--c3);color:var(--i3)}
+.faq h3{font-size:18px;line-height:1.5;margin-top:26px} .faq h3+p{margin-top:6px;color:var(--sub)}
+.get{text-align:center;padding-top:76px;padding-bottom:76px} .get .nm{flex-direction:column;gap:18px;margin:0;font-size:40px;line-height:1.25;font-weight:800} .get .nm img{width:104px;height:104px;border-radius:24px} .get .app-links{justify-content:center;margin-top:26px} .get .foot{margin:44px auto -76px;width:min(100%,460px)} .get .fr{width:240px;margin:48px auto -240px} .get .foot.pxl{width:min(76%,330px)} .get .foot.full{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:260px;object-fit:cover;object-position:50% 40%}
+footer{padding:40px 20px 64px;max-width:1080px;margin:0 auto;color:var(--dim);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--ink)}
+.wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .show video{border-radius:16px}
 @media (min-width:820px){
-.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
-header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
-section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
-.feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
-.hero.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .wide .show{width:100%;margin-bottom:0} .wide .feats{grid-template-columns:1fr 1fr;gap:64px 40px} .wide .feat,.wide .feat:nth-child(even){display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch} .wide .feat img,.wide .feat:nth-child(even) img{order:-1;width:100%;margin:0 0 20px} .wide h3{font-size:22px}
-.qa{max-width:720px} .get{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap} .get .app-links,.get .on-mac{margin-top:0}
+.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px}
+.back~nav .lng{background:rgba(0,0,0,.5);padding:4px 14px 4px 2px;border-radius:8px} .back{left:auto;right:0;top:0;bottom:auto;width:36%;height:100%}
+header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:44px;line-height:1.28} .show{width:290px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
+.band{padding:104px 40px} h2{font-size:38px} .feat h3{font-size:38px;line-height:1.3}
+.when ul{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px} .w-tiles li{flex-direction:column;align-items:flex-start;padding:28px 26px} .w-tiles li img{width:104px;height:104px} .w-talk li{max-width:none} .w-talk li:nth-child(2){margin-top:28px} .w-big li{font-size:26px;padding-right:20px} .w-mid ul{gap:44px} .w-fan li{padding:28px;flex-direction:column;align-items:flex-start;justify-content:flex-start} .w-fan li img{width:120px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:80px;align-items:center} .feat p{font-size:18px} .pic{margin:0;width:100%} .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,460px) minmax(0,1fr)} .bands .band:nth-child(even) .pic{order:-1}
+.card.sm .pic,.phone .pic{margin:0 auto} .phone .s{width:290px} .tilt .pic{margin:-20px 0 -260px} .tilt .s{width:330px}
+.bands .band .feat.bleed{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)} .bleed .pic{margin:-104px 0;max-width:none} .bleed .s{height:640px;aspect-ratio:auto} .bands .band:nth-child(even) .feat.bleed{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.price .in,.faq .in{max-width:760px} .price p{padding:26px 28px} .price h2+p{font-size:23px}
+.get{padding-top:110px;padding-bottom:110px} .get .nm{font-size:60px} .get .nm img{width:132px;height:132px;border-radius:30px} .get .foot{margin:56px auto -110px} .get .foot.full{height:380px}
+.hero.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .wide .show{width:100%;margin-bottom:0}
+.wide .feat,.wide .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px} .wide .bands .band:nth-child(even) .feat{grid-template-columns:minmax(0,7fr) minmax(0,4fr)} .wide .pic{max-width:none} .wide .bleed .pic{margin:0} .wide .bleed .s{height:auto;aspect-ratio:var(--ar,auto);border-radius:var(--r)}
 }
-</style>
+@font-face{font-family:'Gowun Dodum';src:url(/pages/sogak/look/ko.woff2) format('woff2');font-display:swap;font-weight:400 900}</style>
 </head><body>
 <header style="--h:#1b1412">
 <nav><a class="home" href="https://clpak.dev/"><img src="/pages/clpak.webp" alt="" width="24" height="24">CLPAK</a><span class="lng"><a href="/sogak/" hreflang="ko" aria-current="page">한국어</a><a href="/sogak/en/" hreflang="en">English</a><a href="/sogak/es/" hreflang="es">Español</a><a href="/sogak/ja/" hreflang="ja">日本語</a></span></nav>
 <section class="hero tall">
-<div class="say"><h1><span class="nm"><img src="/pages/sogak/icon.webp" alt="" width="56" height="56">소각</span>내 인생에 남은 시간을 보여 주는 인생 시계</h1>
+<div class="say"><h1><span class="nm"><img src="/pages/sogak/look/icon.webp" alt="" width="56" height="56">소각</span>내 인생에 <em class="nb">남은 시간</em>을 보여 주는 인생 시계</h1>
 <p class="lead">남은 시간을 숫자로 보면 오늘 할 일이 달라져요. 하루 30초, 아침에 하나 고르고 저녁에 돌아봐요.</p>
 <div class="app-links">
                 <a href="https://play.google.com/store/apps/details?id=com.clpak.sogak" class="link-badge" target="_blank" rel="noopener" data-app-id="sogak"><img src="https://clpak.dev/google-play-badge.svg" alt="Get it on Google Play"></a>
@@ -71,20 +93,20 @@ section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;gri
 </section>
 </header>
 <main class="tall">
-<section class="when"><h2>이럴 때 써요</h2><ul><li>하루가 그냥 지나간 것 같은 밤에</li><li>부모님께 전화한 지 오래됐을 때</li><li>미루던 일을 시작할 이유가 필요할 때</li></ul></section>
-<section class="feats"><div class="feat"><div><h3>남은 시간이 숫자 하나로</h3><p>시간, 일, 주, 달, 년으로 바꿔 봐요. 숫자를 누르면 단위가 넘어가요.</p></div><img src="/pages/sogak/ko/1.webp" alt="남은 시간이 숫자 하나로" width="540" height="1168" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>한 칸이 한 주</h3><p>태어난 날부터 기대수명까지 한 장에 펼쳐요. 살아온 주는 채워지고 남은 주는 비어 있어요.</p></div><img src="/pages/sogak/ko/2.webp" alt="한 칸이 한 주" width="540" height="1169" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>소중한 사람과 남은 횟수</h3><p>부모님과 밥을 몇 번 더 먹을 수 있는지 알려 줘요. 보고 바로 전화하거나 만난 날을 적어요.</p></div><img src="/pages/sogak/ko/3.webp" alt="소중한 사람과 남은 횟수" width="540" height="1169" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>아침엔 고르고 저녁엔 돌아봐요</h3><p>운동, 공부, 일, 가족, 친구, 쉼 가운데 오늘 쓸 곳을 하나 골라요. 한 줄을 덧붙여도 돼요.</p></div><img src="/pages/sogak/ko/4.webp" alt="아침엔 고르고 저녁엔 돌아봐요" width="540" height="1169" loading="lazy" decoding="async"></div>
-<div class="feat"><div><h3>오늘의 문장과 이번 주</h3><p>매일 다른 문장을 읽고, 이번 주에 며칠을 남겼는지 동그라미로 봐요.</p></div><img src="/pages/sogak/ko/5.webp" alt="오늘의 문장과 이번 주" width="540" height="1169" loading="lazy" decoding="async"></div>
-</section>
-<section class="qa"><h2>요금</h2><p>모든 기능이 무료예요. 광고가 나와요.</p></section>
-<section class="qa"><h2>자주 묻는 것</h2><h3>기대수명은 어떻게 정하나요?</h3><p>직접 정해요. 앱의 숫자는 그 값으로 셈한 것이고, 실제 수명을 예측하지 않아요.</p><h3>내 정보가 서버로 가나요?</h3><p>생년월일과 기록은 휴대폰에만 저장돼요. 앱을 지우면 함께 사라져요.</p><h3>홈 화면에서 볼 수 있나요?</h3><p>네. 남은 시간과 인생 그리드를 위젯으로 놓을 수 있어요.</p></section>
-<section class="get"><p class="nm"><img src="/pages/sogak/icon.webp" alt="" width="56" height="56" loading="lazy">소각</p>
+<section class="band when b0 w-big"><div class="in"><h2>이럴 때 써요</h2><ul><li>하루가 그냥 지나간 것 같은 밤에</li><li>부모님께 전화한 지 오래됐을 때</li><li>미루던 일을 시작할 이유가 필요할 때</li></ul></div></section>
+<div class="bands"><section class="band b2"><div class="in feat zoom" style="--ar:1.08;--y:9%"><div><h3>남은 시간이 <em class="nb">숫자 하나로</em></h3><p>시간, 일, 주, 달, 년으로 바꿔 봐요. 숫자를 누르면 단위가 넘어가요.</p></div><div class="pic"><div class="cut"><img class="s" src="/pages/sogak/ko/1.webp" alt="남은 시간이 숫자 하나로" width="540" height="1168" loading="lazy" decoding="async"></div></div></div></section>
+<section class="band b0"><div class="in feat zoom" style="--ar:.86;--y:14%"><div><h3>한 칸이 <em class="nb">한 주</em></h3><p>태어난 날부터 기대수명까지 한 장에 펼쳐요. 살아온 주는 채워지고 남은 주는 비어 있어요.</p></div><div class="pic"><div class="cut"><img class="s" src="/pages/sogak/ko/2.webp" alt="한 칸이 한 주" width="540" height="1169" loading="lazy" decoding="async"></div></div></div></section>
+<section class="band b3"><div class="in feat tilt"><div><h3>소중한 사람과 <em class="nb">남은 횟수</em></h3><p>부모님과 밥을 몇 번 더 먹을 수 있는지 알려 줘요. 보고 바로 전화하거나 만난 날을 적어요.</p></div><div class="pic"><img class="s fr" src="/pages/sogak/ko/3.webp" alt="소중한 사람과 남은 횟수" width="540" height="1169" loading="lazy" decoding="async"></div></div></section>
+<section class="band b1"><div class="in feat stage" style="--ar:.8"><div><h3>아침엔 고르고 저녁엔 <em class="nb">돌아봐요</em></h3><p>운동, 공부, 일, 가족, 친구, 쉼 가운데 오늘 쓸 곳을 하나 골라요. 한 줄을 덧붙여도 돼요.</p></div><div class="pic"><div class="cut"><img class="s fr" src="/pages/sogak/ko/4.webp" alt="아침엔 고르고 저녁엔 돌아봐요" width="540" height="1169" loading="lazy" decoding="async"></div></div></div></section>
+<section class="band b0"><div class="in feat hang" style="--ar:.82"><div><h3><em class="nb">오늘의 문장</em>과 이번 주</h3><p>매일 다른 문장을 읽고, 이번 주에 며칠을 남겼는지 동그라미로 봐요.</p></div><div class="pic"><div class="cut"><img class="s fr" src="/pages/sogak/ko/5.webp" alt="오늘의 문장과 이번 주" width="540" height="1169" loading="lazy" decoding="async"></div></div></div></section>
+</div>
+<section class="band price b1"><div class="in"><h2>요금</h2><p>모든 기능이 무료예요. 광고가 나와요.</p></div></section>
+<section class="band faq b0"><div class="in"><h2>자주 묻는 것</h2><h3>기대수명은 어떻게 정하나요?</h3><p>직접 정해요. 앱의 숫자는 그 값으로 셈한 것이고, 실제 수명을 예측하지 않아요.</p><h3>내 정보가 서버로 가나요?</h3><p>생년월일과 기록은 휴대폰에만 저장돼요. 앱을 지우면 함께 사라져요.</p><h3>홈 화면에서 볼 수 있나요?</h3><p>네. 남은 시간과 인생 그리드를 위젯으로 놓을 수 있어요.</p></div></section>
+<section class="band get b2"><div class="in"><p class="nm"><img src="/pages/sogak/look/icon.webp" alt="" width="104" height="104" loading="lazy">소각</p>
 <div class="app-links">
                 <a href="https://play.google.com/store/apps/details?id=com.clpak.sogak" class="link-badge" target="_blank" rel="noopener" data-app-id="sogak"><img src="https://clpak.dev/google-play-badge.svg" alt="Get it on Google Play"></a>
                 <a href="https://apps.apple.com/app/id6779591274" class="link-badge" target="_blank" rel="noopener" data-app-id="sogak"><img src="https://clpak.dev/app-store-badge.svg" alt="Download on the App Store"></a>
-            </div></section>
+            </div><img class="fr" src="/pages/sogak/ko/2.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></div></section>
 <footer><div class="langs">
                 <span class="langs-label" data-i18n="langs_label">지원 언어</span>
                 <span class="langs-list">한국어<span class="separator">·</span>English<span class="separator">·</span>Español</span>

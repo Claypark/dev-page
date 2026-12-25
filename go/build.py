@@ -41,12 +41,39 @@ FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'  # shortcut: macOS 전용 �
 ACCENT = dict(re.findall(r"\{ id: '([a-z0-9]+)'[^}]*?accent: '(#[0-9a-fA-F]{6})'", src))
 ICON = {i: (re.search(r"\{ id: '%s'[^}]*?icon: '([^']+)'" % i, src) or [None, f'{i}-icon.png'])[1] for i in ids}
 
-OGV = {'jukforest': '20261201'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+import subprocess
+sys.path.insert(0, os.path.join(ROOT, 'go')); sys.dont_write_bytecode = True
+from look import CSS, LOOK, vars_css
+I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(eval("(" + require("fs").readFileSync(0, "utf8") + ")")))'],
+                                 input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
+EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
+
+OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226', 'ounwan': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
 ogv = lambda i: OGV.get(i, '20261116')
+
+# 배너의 앱 화면이 옛것이라 지금 화면으로 카드를 그리는 앱: 화면 번호. 스토어 배너를 새 화면으로 바꾸면 여기서 빼고 --og
+OG_SHOT = {'bagshot': (2, '#b3261e'), 'sogak': (1, '#1b1412'), 'amen': (6, '#5a4a3f'), 'ounwan': (1, '#2b1846')}
+
+def og_shot(i, l, out):
+    """왼쪽에 아이콘·이름·한 줄, 오른쪽에 지금 앱 화면. 글은 app_pages.json의 tag."""
+    face = lambda px: ImageFont.truetype(FONT, px, index=6) if l == 'ko' else ImageFont.truetype('/System/Library/Fonts/HelveticaNeue.ttc', px, index=1)  # 한글 글꼴에는 é, ó가 없다
+    n, bg = OG_SHOT[i]; c = Image.new('RGB', (1200, 630), bg); d = ImageDraw.Draw(c)
+    sl = l if os.path.isdir(os.path.join(ROOT, 'pages', i, l)) else 'ko'  # 그 언어 화면이 없으면 페이지처럼 한국어 화면
+    s = Image.open(os.path.join(ROOT, f'pages/{i}/{sl}/{n}.webp')).convert('RGB'); s = s.resize((330, round(s.height * 330 / s.width)), Image.LANCZOS)
+    h = 630 - 70; m = Image.new('L', (330, h + 60), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 329, h + 59), 38, fill=255)
+    d.rounded_rectangle((732, 62, 732 + 345, 760), 46, fill='#0b0c0f'); c.paste(s.crop((0, 0, 330, h)), (740, 70), m.crop((0, 0, 330, h)))
+    k = Image.open(os.path.join(ROOT, ICON[i])).convert('RGBA').resize((92, 92), Image.LANCZOS); r = Image.new('L', k.size, 0); ImageDraw.Draw(r).rounded_rectangle((0, 0, 91, 91), 21, fill=255)
+    c.paste(k.convert('RGB'), (110, 150), r); d.text((222, 196), I18N[l]['apps'][i]['name'], font=face(40), fill='white', anchor='lm')
+    f = face(50); y = 280; line = ''
+    for w in EXTRA[i][l]['tag'].split() + [None]:
+        if w and d.textlength(f'{line} {w}'.strip(), font=f) <= 580: line = f'{line} {w}'.strip(); continue
+        d.text((110, y), line, font=f, fill='white'); y += 68; line = w or ''
+    c.save(out, quality=88)
 
 def og_image(i, name, desc, lang=''):
     out = os.path.join(ROOT, 'go', f'{i}{lang}.png' if not lang else f'{i}{lang}.jpg')
     if os.path.exists(out) and '--og' not in sys.argv: return  # 배너를 바꿨을 때만 --og로 다시 만든다
+    if i in OG_SHOT: og_shot(i, lang[1:] or 'ko', out); return
     banner = os.path.join(ROOT, 'banners', f'{i}{lang}.jpg')
     if os.path.exists(banner):
         # 스토어 배너를 가운데 1100px에 두고, 가장자리는 배너 색을 흐리게 이어 붙인다(네이버 5:3 잘림 안쪽)
@@ -83,12 +110,9 @@ print(f'{len(made)}개: ' + ' '.join(made))
 
 # ── 앱 소개 페이지 /<id>/(ko)·/<id>/<lang>/ — 검색용(색인 허용, hreflang로 서로 묶음). go/는 공유 링크용이라 메인 시트로 넘긴다 ──
 # 글은 go/app_pages.json, 이름·스토어 버튼·약관 링크는 메인 index.html의 상세 시트(detail-<id>)에서 가져온다. 화면 그림과 영상 표지는 pages/<id>/<언어>/, 영상은 거기 app.mp4가 없으면 media/<id>/<언어>/promo.mp4
-import subprocess
-I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(eval("(" + require("fs").readFileSync(0, "utf8") + ")")))'],
-                                 input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 LANGS = ['ko', 'en', 'es', 'ja']
 BANNER_LANGS = json.loads(re.sub(r'(\w+):', r'"\1":', re.search(r'const BANNER_LANGS = (\{.*?\});', src).group(1).replace("'", '"')))
-EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
+EM = {tuple(r[0].split()): r[1:] for r in (n.split('|') for n in open(os.path.join(ROOT, 'go', 'look_em.txt'), encoding='utf-8').read().splitlines() if n and n[0] != '#')}  # 제목에서 앱 색으로 칠할 부분
 LABEL = {'ko': '한국어', 'en': 'English', 'es': 'Español', 'ja': '日本語'}
 path = lambda i, l: f'/{i}/' + ('' if l == 'ko' else f'{l}/')
 
@@ -109,13 +133,13 @@ PAGE = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{icon}">
 <link rel="apple-touch-icon" href="{icon}">
-<link rel="preload" as="image" href="{poster}" fetchpriority="high">
+<link rel="preload" as="image" href="{poster}" fetchpriority="high">{font}
 <script type="application/ld+json">{ld}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QS77BLL0BN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-QS77BLL0BN');</script>
 <style>{css}</style>
 </head><body>
-<header{art_cls} style="--h:{hue}">{art}
+<header{art_cls} style="--h:{hue}">{art}{back}
 <nav><a class="home" href="{home}"><img src="{logo}" alt="" width="24" height="24">CLPAK</a><span class="lng">{lnav}</span></nav>
 <section class="hero {kind}">
 <div class="say"><h1><span class="nm"><img src="{ic}" alt="" width="56" height="56">{name}</span>{title}</h1>
@@ -125,53 +149,18 @@ PAGE = """<!doctype html>
 </section>
 </header>
 <main class="{kind}">
-<section class="when"><h2>{h_when}</h2><ul>{when}</ul></section>
-<section class="feats">{feats}</section>
-<section class="qa"><h2>{h_price}</h2>{price}</section>
-<section class="qa"><h2>{h_faq}</h2>{faq}</section>
-<section class="get"><p class="nm"><img src="{ic}" alt="" width="56" height="56" loading="lazy">{name}</p>
-{links}</section>
+<section class="band when {w_cls}">{w_bg}<div class="in"><h2>{h_when}</h2><ul>{when}</ul></div></section>
+<div class="bands">{feats}</div>
+<section class="band price {b_price}"><div class="in"><h2>{h_price}</h2>{price}</div></section>
+<section class="band faq {b_faq}"><div class="in"><h2>{h_faq}</h2>{faq}</div></section>
+<section class="band get {b_get}"><div class="in"><p class="nm"><img src="{ic}" alt="" width="104" height="104" loading="lazy">{name}</p>
+{links}{g_art}</div></section>
 <footer>{langs}
 {meta}
 <p class="more"><a href="{home}">{more} →</a></p></footer>
 </main>
 <script>{js}</script>
 </body></html>
-"""
-
-CSS = """
-:root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--sub:#5f6672;--soft:#f4f5f7;--shade:0 10px 30px rgba(20,24,34,.16)}
-@media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#f4f4f5;--sub:#a1a1aa;--soft:#1c1c1f;--shade:0 10px 30px rgba(0,0,0,.5)}}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-body:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;line-break:strict} h1:lang(ja){word-break:keep-all} h3:lang(ja){word-break:auto-phrase}
-header{background:var(--h);color:#fff;padding-bottom:44px} nav,.hero,main{max-width:1080px;margin:0 auto;padding:0 20px} nav{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
-nav a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0} .home{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700} .home img{border-radius:6px}
-.art img{width:100%;aspect-ratio:2/1;object-fit:cover} .has-art nav{position:absolute;top:0;left:0;right:0;padding-bottom:8px;background:rgba(0,0,0,.38);padding-top:8px} .has-art nav a{color:#fff}
-.lng{white-space:nowrap} .lng a{margin-left:12px} .lng a[aria-current]{color:#fff;font-weight:600}
-section{margin-top:64px} h1,h2,h3,p,ul{margin:0} img,video{display:block;max-width:100%;height:auto}
-.hero{margin-top:18px} h1{font-size:27px;line-height:1.35;font-weight:800;text-wrap:balance} .nm{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:14px} .nm img{border-radius:14px}
-.lead{margin-top:10px;color:rgba(255,255,255,.88)}
-.app-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .link-badge img{height:48px;width:auto}
-.web-badge{height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:#e2aa50;color:#2b2117;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
-.on-mac{margin-top:18px;font-weight:600} .on-mac+.app-links{margin-top:8px}
-.show{position:relative;width:248px;margin:28px auto 0} .show video,.feats img{border-radius:24px;box-shadow:var(--shade);background:var(--soft)} .show video{width:100%}
-.pp{position:absolute;right:-56px;bottom:0;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer} .pp::before{content:"";position:absolute;inset:14px 15px;background:linear-gradient(90deg,#fff 5px,transparent 5px 9px,#fff 9px)} .pp.off::before{background:#fff;clip-path:polygon(10% 0,100% 50%,10% 100%)}
-h2{font-size:22px;line-height:1.4} h3{font-size:21px;line-height:1.4;font-weight:700;text-wrap:balance}
-.when{background:var(--soft);border-radius:20px;padding:26px 22px} .when ul{list-style:none;padding:0} .when li{margin-top:12px}
-.feats{display:grid;gap:56px} .feat p{margin-top:8px;color:var(--sub)} .feat img{width:248px;margin:22px auto 0}
-.qa p{margin-top:10px} .qa h3{font-size:17px;margin-top:22px} .qa h3+p{margin-top:4px;color:var(--sub)}
-.get{background:var(--soft);border-radius:20px;padding:30px 22px} .get .nm{margin-bottom:0}
-footer{margin:48px 0 64px;color:var(--sub);font-size:14px} footer a{color:inherit} .meta a{display:inline-block;padding:4px 0} .separator{margin:0 6px} .more{margin-top:20px} .more a{color:var(--fg)}
-.has-art{position:relative}
-.wide .show{width:100%;margin-bottom:46px} .wide .pp{right:0;bottom:-54px} .wide .feat img{width:100%;border-radius:14px} .wide .show video{border-radius:16px}
-@media (min-width:820px){
-.art img{position:absolute;inset:0;height:100%;aspect-ratio:auto} .art::after{content:"";position:absolute;inset:0;background:var(--h);opacity:.68} .has-art nav{position:relative;background:none;padding-top:14px} .has-art .hero{position:relative}
-header{padding-bottom:72px} .hero{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center} h1{font-size:40px;line-height:1.3} .show{width:300px;margin:0} .lead{font-size:18px;margin-top:16px} .app-links{margin-top:26px}
-section{margin-top:96px} .when,.get{padding:40px 44px} .when ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px} h2{font-size:26px} h3{font-size:26px}
-.feats{gap:88px} .feat{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:0 60px} .feat:nth-child(even){grid-template-columns:300px 1fr} .feat:nth-child(even) img{order:-1} .feat img{width:300px;margin:0}
-.hero.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .wide .show{width:100%;margin-bottom:0} .wide .feats{grid-template-columns:1fr 1fr;gap:64px 40px} .wide .feat,.wide .feat:nth-child(even){display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch} .wide .feat img,.wide .feat:nth-child(even) img{order:-1;width:100%;margin:0 0 20px} .wide h3{font-size:22px}
-.qa{max-width:720px} .get{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap} .get .app-links,.get .on-mac{margin-top:0}
-}
 """
 
 # 버튼 세기 이름은 메인과 같다: 구글 플레이 play_store_click · 앱스토어 app_store_click · 그 밖의 사이트 site_click. 시프 링크 보내기는 link_send
@@ -204,8 +193,8 @@ HUE = {'chonchon': '#2a668a', 'hoegwan': '#2450d6', 'dandori': '#0e6b45', 'naru'
 WIDE = {'muhanpalace', 'sheaf'}  # 가로 화면 앱
 ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 게임(pages/<id>/art.webp, 휴대폰은 art-m.webp)
 
-# 사파리는 일본어를 낱말 가운데서 끊는다(auto-phrase 없음). 큰 제목만 조사 뒤와 긴 가타카나 앞에서 끊게 한다
-JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
+# 사파리는 일본어를 낱말 가운데서 끊는다(auto-phrase 없음). 제목과 이럴 때 써요는 조사 뒤와 긴 가타카나 앞에서 끊게 한다
+JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?<!振り)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
 
 HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
@@ -232,7 +221,26 @@ def page_og(i, l):
     bl = 'en' if l == 'ja' else l
     if l == 'ko' or bl not in BANNER_LANGS.get(i, []): return f'{BASE}/go/{i}.png?v={ogv(i)}'
     og_image(i, '', '', f'_{bl}')
-    return f'{BASE}/go/{i}_{bl}.jpg?v=20261225'
+    return f'{BASE}/go/{i}_{bl}.jpg?v={ogv(i) if i in OG_SHOT else 20261225}'
+
+def mark(t, em, ja=False):
+    """제목의 한 부분(em)만 앱 색으로. 글자는 그대로 두고, 일본어는 끊을 자리도 넣는다."""
+    a = t.index(em) if em else -1
+    cuts = {m.start() for m in JA_BREAK.finditer(t)} if ja else set()
+    return ''.join(('</em>' if em and k == a + len(em) else '') + ('<wbr>' if k in cuts else '') + ((f'<em class="nb">' if len(em) < 13 else '<em>') if k == a else '') + html.escape(c) for k, c in enumerate(t)) + ('</em>' if em and a + len(em) == len(t) else '')
+
+def pic(i, f, style='', cls='', eager=False):
+    """pages/<앱>/look/의 꾸밈 그림. 뜻이 없는 그림이라 alt는 비운다."""
+    f = f'pages/{i}/look/{f}'; w, h = size(f)
+    return f'<img src="/{f}" alt="" width="{w}" height="{h}"' + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + ('>' if eager else ' loading="lazy" decoding="async">')
+
+def feat(i, look, title, text, shot, em, ja):
+    band, way, o = look; st = ';'.join(f'--{a}:{o[a]}' for a in ('ar', 'y', 'z', 'x', 't') if a in o); w, h = size(shot)
+    s = f'<img class="s{" fr" if way in ("stage", "hang", "tilt", "phone") else ""}" src="/{shot}" alt="{html.escape(title)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    if way in ('stage', 'hang', 'zoom'): s = f'<div class="cut">{s}</div>'
+    d = ''.join(pic(i, x[0], x[1], 'd ' + (x[2] if len(x) > 2 else '')) for x in o.get('d', []))
+    bg = pic(i, o['bg'], f'--o:{o.get("o", .3)}', 'bgi') if 'bg' in o else ''
+    return f'<section class="band {band}">{bg}<div class="in feat {way}{" sm" if o.get("sm") else ""}{" r" if o.get("r") else ""}{" left" if o.get("left") else ""}"' + (f' style="{st}"' if st else '') + f'><div><h3>{mark(title, em, ja)}</h3><p>{html.escape(text)}</p></div><div class="pic">{s}{d}</div></div></section>\n'
 
 def block(i):
     m = re.search(r'<div class="app-detail" id="detail-%s"(.*?)(?=<div class="app-detail" id="detail-|</body>)' % i, src, re.S)
@@ -274,17 +282,22 @@ for i in made:
         home = BASE + '/' + ('' if l == 'ko' else f'?lang={l}')
         lnav = ''.join(f'<a href="{path(i, y)}" hreflang="{y}"' + (' aria-current="page"' if y == l else '') + f'>{LABEL[y]}</a>' for y in langs_here)
         h = HEAD[l]
-        feats = ''.join('<div class="feat"><div><h3>{}</h3><p>{}</p></div><img src="/{}" alt="{}" width="{}" height="{}" loading="lazy" decoding="async"></div>\n'.format(esc(t), esc(p), f, esc(t), *size(f))
-                        for (t, p), f in zip(x['f'], shots))
+        k = LOOK[i]; em = EM[i, l]; assert len(em) == len(x['f']) + 1, f'{i}/{l}: look_em.txt 칸 수'
+        feats = ''.join(feat(i, lk, t, p, f, e, l == 'ja') for lk, (t, p), f, e in zip(k['f'], x['f'], shots, em[1:]))
+        wb, wk, wi, *wo = k['when']; wo = wo[0] if wo else {}; gb, gi, gk = k['get']
+        font = f'pages/{i}/look/{l}.woff2'; has_font = os.path.exists(os.path.join(ROOT, font))
         meta = localize(grab('app-meta-links'), d).replace('app-meta-links', 'meta')
         if i == 'muhanpalace':  # 이용약관은 시트에 없고 이 페이지에만 있다
             meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
         art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
-        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=JA_BREAK.sub("<wbr>", esc(tag)) if l == "ja" else esc(tag), desc=esc(desc), url=url, alts=alts, css=CSS, logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/icon.webp', 112), js=JS % {'id': i, 'lang': l, 'more': more},
+        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
+                          font=f'\n<link rel="preload" as="font" type="font/woff2" href="/{font}" crossorigin>' if has_font else '', back=pic(i, k['back'], '', 'back', True) if k.get('back') else '', logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/look/icon.webp', 264), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
                           hue=HUE[i], art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
-                          h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{esc(w)}</li>' for w in x['when']), feats=feats,
+                          h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{pic(i, wi[n], "", wo.get("cls", "")) if wi else ""}{"<span>" if wi else ""}{mark(w, "", l == "ja")}{"</span>" if wi else ""}</li>' for n, w in enumerate(x['when'])), feats=feats,
+                          w_cls=f'{wb} w-{wk}' + (' w-photo' if wo.get('photo') else ''), w_bg=pic(i, wo['bg'], f'--o:{wo["o"]}', 'bgi') if 'bg' in wo else '',
+                          b_price=k['price'], b_faq=k['faq'], b_get=gb, g_art=f'<img class="fr" src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" loading="lazy" decoding="async">' if gk == 'shot' else pic(i, gi, '', {'foot': 'foot', 'pxl': 'foot pxl px', 'full': 'foot full'}[gk]),
                           price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
                           links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)
         urls.append(url)
