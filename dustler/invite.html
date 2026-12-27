@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="더슬러 - 공간 초대">
-  <meta property="og:description" content="더슬러에서 함께 청소해요! 초대 코드로 참여하세요.">
+  <!-- 링크 카드는 받는 사람의 언어를 알 수 없어 이름만 둔다. 초대하는 말은 앱이 함께 보내는 글에 그 언어로 있다 -->
+  <meta property="og:title" content="더슬러 Dustler">
   <meta property="og:image" content="https://clpak.dev/dustler/dustler-og.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="https://clpak.dev/dustler/dustler-og.png">
-  <title id="page-title">더슬러 - 공간 초대</title>
+  <title id="page-title">더슬러 Dustler</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, 'Noto Sans KR', sans-serif; text-align: center; padding: 48px 20px; background: #F7F9FC; color: #333; min-height: 100vh; }
@@ -25,6 +25,7 @@
     .copy-btn { display: inline-block; padding: 10px 24px; background: transparent; color: #89B4E8; border: 1.5px solid #89B4E8; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
     .copy-btn:active { background: rgba(137,180,232,0.1); }
     .footer { margin-top: 28px; font-size: 11px; color: #ccc; }
+    :lang(ja) .subtitle, :lang(ja) .desc { white-space: pre-line; }
     .copied { color: #7ECFB3; font-size: 13px; margin-top: 8px; display: none; }
   </style>
 </head>
@@ -32,7 +33,7 @@
   <div class="icon">
     <img src="https://clpak.dev/dustler/dustler-og.png" alt="Dustler" onerror="this.parentElement.innerHTML='🏠'">
   </div>
-  <div class="logo">더슬러</div>
+  <div class="logo" id="logo">더슬러</div>
   <p class="subtitle" id="subtitle"></p>
 
   <div class="code-box">
@@ -82,13 +83,25 @@
         copied: '¡Copiado!',
         footer: 'Si no tienes la app, serás redirigido a la tienda',
       },
+      ja: {
+        title: 'Dustler - おうちへの招待',
+        subtitle: '一緒に掃除するおうちに\n招待されました！',
+        codeLabel: '招待コード',
+        desc: 'アプリをインストールして招待コードを入力すると\n掃除の予定を一緒に管理できます',
+        openBtn: 'アプリで開く',
+        copyBtn: 'コードをコピー',
+        copied: 'コピーしました！',
+        footer: 'アプリがない場合は自動的にストアに移動します',
+      },
     };
 
     // Detect language
     const userLang = (navigator.language || navigator.userLanguage || 'ko').substring(0, 2);
-    const t = i18n[userLang] || i18n.ko;
+    const t = i18n[userLang] || i18n.en;
 
     // Apply translations
+    document.documentElement.lang = i18n[userLang] ? userLang : 'en';
+    if (t !== i18n.ko) document.getElementById('logo').textContent = 'Dustler';
     document.getElementById('page-title').textContent = t.title;
     document.getElementById('subtitle').textContent = t.subtitle;
     document.getElementById('code-label').textContent = t.codeLabel;
@@ -112,13 +125,36 @@
       ';package=' + APP_PACKAGE +
       ';S.browser_fallback_url=' + encodeURIComponent(PLAY_STORE) + ';end';
 
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const ua = navigator.userAgent || '';
+    // iPad Safari는 자기를 Macintosh라고 한다
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const APP_STORE = 'https://apps.apple.com/app/id6779591629';
     const openBtn = document.getElementById('open-btn');
 
+    // iOS에는 intent:// 같은 스토어 대체 주소가 없다. 1.5초 안에 페이지가 가려지지 않으면 App Store로 보낸다 (dandori/invite.html과 같음)
     if (isIOS) {
       openBtn.href = APP_SCHEME + '://invite?code=' + code;
+      openBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var opened = false;
+        var onHide = function() { if (document.hidden) opened = true; };
+        document.addEventListener('visibilitychange', onHide);
+        window.addEventListener('pagehide', function() { opened = true; });
+        window.location.href = openBtn.href;
+        setTimeout(function() {
+          document.removeEventListener('visibilitychange', onHide);
+          if (!opened && !document.hidden) window.location.href = APP_STORE;
+        }, 1500);
+      });
     } else {
       openBtn.href = intentUri;
+    }
+
+    // 카카오톡 안의 브라우저는 앱을 못 열어 기본 브라우저로 한 번 넘긴다. ext=1은 되돌이 막기 (dandori/invite.html과 같음)
+    if (/KAKAOTALK/i.test(ua) && params.get('ext') !== '1') {
+      const target = new URL(window.location.href);
+      target.searchParams.set('ext', '1');
+      window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.toString());
     }
 
     // Copy
