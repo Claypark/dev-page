@@ -31,10 +31,10 @@ doughlab ko|베이커스 퍼센트|알아서|한 장에|밀가루가 묻어도|�
 doughlab en|baker’s percentages|get percentages|together|floury hands|every round|around the oven|before you run out|other bakers
 doughlab es|porcentaje de panadero|obtén porcentajes|juntas|llenas de harina|cada intento|el día|sin harina|otros panaderos
 doughlab ja|ベーカーズパーセント|入れるだけ|1枚に|粉だらけの手|比べる|時間割に|なくなる前に|レシピも
-sogak ko|남은 시간|숫자 하나로|한 주|남은 횟수|돌아봐요|오늘의 문장
-sogak en|time you have left|time left|one week|Times left|look back|A line a day
-sogak es|tiempo que te queda|Un número|una semana|Las veces que quedan|repasa|Una frase al día
-sogak ja|残り時間|ひとつの数字|1週間|残り回数|振り返る|今日の言葉
+sogak ko|남은 시간|숫자 하나로|한 달|남은 횟수|돌아봐요|오늘의 문장
+sogak en|time you have left|time left|one month|Times left|look back|A line a day
+sogak es|tiempo que te queda|Un número|un mes|Las veces que quedan|repasa|Una frase al día
+sogak ja|残り時間|ひとつの数字|1か月|残り回数|振り返る|今日の言葉
 dustler ko|평면도로|오늘 할 방|모양 그대로|알려 줘요|부탁으로|어두운 화면
 dustler en|your own floor plan|next|your home|on time|Ask|at night
 dustler es|plano de tu casa|toca|tu casa|a su tiempo|Pide|por la noche

@@ -156,7 +156,14 @@
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QS77BLL0BN';
       document.head.appendChild(s);
     }
-    function count(name, more) { gtag('event', name, Object.assign({ transport_type: 'beacon' }, from, more)); }
+    // GA4에 등록된 항목은 kind와 action뿐이라, 나눠 볼 값은 action 하나에 합친다: 버튼.기기.카카오톡.시험.기한
+    // 예) install.android.kakao.real.unexpired — 순서와 낱말을 바꾸면 1월 10일·24일에 세는 프로그램이 못 읽는다.
+    var device = isIOS ? 'ios' : /Android/i.test(ua) ? 'android' : 'other';
+    function count(name, more) {
+      var v = Object.assign({ transport_type: 'beacon' }, from, more);
+      v.action = [v.btn || 'view', device, v.kakao ? 'kakao' : 'outside', v.test ? 'test' : 'real', v.expired ? 'expired' : 'unexpired'].join('.');
+      gtag('event', name, v);
+    }
 
     // 미리보기를 받은 뒤(못 받았으면 null) — 기한이 끝났으면 틀린 링크와 같은 안내를 그대로 쓴다.
     function ready(d) {

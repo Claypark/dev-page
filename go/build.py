@@ -43,12 +43,12 @@ ICON = {i: (re.search(r"\{ id: '%s'[^}]*?icon: '([^']+)'" % i, src) or [None, f'
 
 import subprocess
 sys.path.insert(0, os.path.join(ROOT, 'go')); sys.dont_write_bytecode = True
-from look import CSS, LOOK, vars_css
+from look import CSS, HIDE, LOOK, SHOW, WINDOW, vars_css
 I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(eval("(" + require("fs").readFileSync(0, "utf8") + ")")))'],
                                  input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
 
-OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226', 'ounwan': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
 ogv = lambda i: OGV.get(i, '20261116')
 
 # 배너의 앱 화면이 옛것이라 지금 화면으로 카드를 그리는 앱: 화면 번호. 스토어 배너를 새 화면으로 바꾸면 여기서 빼고 --og
@@ -196,7 +196,7 @@ ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 �
 # 사파리는 일본어를 낱말 가운데서 끊는다(auto-phrase 없음). 제목과 이럴 때 써요는 조사 뒤와 긴 가타카나 앞에서 끊게 한다
 JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?<!振り)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
 
-HOLD = {'ipsomun', 'dustler', 'chonchon', 'ounwan'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
+HOLD = {'ipsomun', 'dustler', 'chonchon'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
 def media(i, l):
     """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""
@@ -235,7 +235,7 @@ def pic(i, f, style='', cls='', eager=False):
     return f'<img src="/{f}" alt="" width="{w}" height="{h}"' + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + ('>' if eager else ' loading="lazy" decoding="async">')
 
 def feat(i, l, look, title, text, shot, em, ja):
-    band, way, o = look; st = ';'.join(f'--{a}:{o.get(f"{a}:{l}", o[a])}' for a in ('ar', 'y', 'z', 'x', 't') if a in o); w, h = size(shot)
+    band, way, o = look; st = ';'.join(f'--{a}:{o.get(f"{a}:{l}", o[a])}' for a in ('ar', 'y', 'z', 'x', 't', 'hide', 'show') if a in o); w, h = size(shot)
     s = f'<img class="s{" fr" if way in ("stage", "hang", "tilt", "phone") else ""}" src="/{shot}" alt="{html.escape(title)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
     if way in ('stage', 'hang', 'zoom'): s = f'<div class="cut">{s}</div>'
     d = ''.join(pic(i, x[0], x[1], 'd ' + (x[2] if len(x) > 2 else '')) for x in o.get('d', []))
@@ -268,7 +268,6 @@ for i in made:
         name, tag, desc = A['name'], x['tag'], x['d']
         esc = html.escape
         url = BASE + path(i, l)
-        if i in HOLD: urls.append(url); continue
         shots, video = media(i, l)
         assert len(shots) >= len(x['f']) >= 5, f'{i}/{l}: 화면 {len(shots)}장, 기능 {len(x["f"])}개'
         poster = f'{video}.webp'.replace('media/', 'pages/').replace('promo.', 'app.'); vw, vh = size(poster)
@@ -292,16 +291,17 @@ for i in made:
             meta = meta.replace('</div>', f'<span class="separator">·</span> <a href="{BASE}/muhanpalace/terms-of-service.html?lang={l}">{esc(d["terms"])}</a></div>')
         art = f'\n<picture class="art"><source media="(max-width:819px)" srcset="/pages/{i}/art-m.webp"><img src="/pages/{i}/art.webp" alt="" fetchpriority="high"></picture>' if i in ART else ''
         more = SHEAF_JS % (json.dumps(SHEAF[l][1], ensure_ascii=False), json.dumps(SHEAF[l][0])) if i == 'sheaf' else ''
-        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
+        out = PAGE.format(lang=l, name=esc(name), tagline=esc(tag), title=mark(tag, em[0], l == 'ja'), desc=esc(desc), url=url, alts=alts, css=vars_css(i) + CSS + (HIDE if any('hide' in o for *_, o in k['f']) else '') + (SHOW if any('show' in o for *_, o in k['f']) else '') + (WINDOW if 'win_ar' in k else '') + k.get('css', '') + (f"@font-face{{font-family:'{k['font']}';src:url(/{font}) format('woff2');font-display:swap;font-weight:400 900}}" if has_font else ''),
                           font=f'\n<link rel="preload" as="font" type="font/woff2" href="/{font}" crossorigin>' if has_font else '', back='' if not k.get('back') else pic(i, k['back'], '', 'back', True) if isinstance(k['back'], str) else pic(i, k['back'][0], k['back'][1], 'back glow', True), perch=pic(i, k['perch'], '', 'perch', True) if k.get('perch') else '', logo=small_icon('clpak-icon.png', 'pages/clpak.webp', 48), ic=small_icon(ICON[i], f'pages/{i}/look/icon.webp', 264), js=JS % {'id': i, 'lang': l, 'more': more},
                           image=page_og(i, l), icon=f'{BASE}/{ICON[i]}', ld=ld.replace('</', '<\\/'), home=home, lnav=lnav, more=esc(d['more_apps']),
                           hue=HUE[i], head_ink=f';--hf:{k["back"][2]};--hi:{k["back"][3]};--lb:none' if isinstance(k.get('back'), tuple) and len(k['back']) > 2 else '', art=art, art_cls=' class="has-art"' if art else '', kind='wide' if i in WIDE else 'tall', lead=esc(x['lead']), poster='/' + poster, video=f'/{video}.mp4', vw=vw, vh=vh, pause=h[4],
                           h_when=h[1] if game else h[0], h_price=h[2], h_faq=h[3], when=''.join(f'<li>{pic(i, wi[n], "", wo.get("cls", "")) if wi else ""}{"<span>" if wi else ""}{mark(w, "", l == "ja")}{"</span>" if wi else ""}</li>' for n, w in enumerate(x['when'])), feats=feats,
                           w_cls=f'{wb} w-{wk}' + (' w-photo' if wo.get('photo') else ''), w_bg=pic(i, wo['bg'], f'--o:{wo["o"]}', 'bgi') if 'bg' in wo else '',
-                          b_price=k['price'], b_faq=k['faq'], b_get=gb, g_art=f'<img class="fr" src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" loading="lazy" decoding="async">' if gk == 'shot' else pic(i, gi, '', {'foot': 'foot', 'pxl': 'foot pxl px', 'full': 'foot full'}[gk]),
-                          price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{esc(p)}</p>' for q, p in x['faq']),
+                          b_price=k['price'], b_faq=k['faq'], b_get=gb, g_art=f'<img class="fr" src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" loading="lazy" decoding="async">' if gk == 'shot' else f'<img src="/{shots[gi - 1]}" alt="" width="{size(shots[gi - 1])[0]}" height="{size(shots[gi - 1])[1]}" style="width:min(100%,820px);aspect-ratio:{k["win_ar"].get(f"ar:{l}", k["win_ar"]["ar"])};object-fit:cover;object-position:0 0;margin:48px auto 0;border-radius:12px;box-shadow:var(--shade)" loading="lazy" decoding="async">' if gk == 'win' else pic(i, gi, '', {'foot': 'foot', 'pxl': 'foot pxl px', 'full': 'foot full'}[gk]),
+                          price=''.join(f'<p>{esc(p)}</p>' for p in x['price']), faq=''.join(f'<h3>{esc(q)}</h3><p>{"<br>".join(map(esc, p.splitlines()))}</p>' for q, p in x['faq']),
                           links=localize(links_l, d), langs=localize(grab('app-langs'), d).replace('app-langs', 'langs'), meta=meta)
         urls.append(url)
+        if i in HOLD: continue
         os.makedirs(os.path.join(ROOT, path(i, l).strip('/')), exist_ok=True)
         open(os.path.join(ROOT, path(i, l).strip('/'), 'index.html'), 'w', encoding='utf-8').write(out)
     pages.append(i)
