@@ -49,6 +49,9 @@ for l in ('ko', 'en', 'es', 'ja'):
 if 'apps.apple.com/app/id6779591629' not in t: bad.append('더슬러 초대 페이지에 아이폰 스토어 길이 없음')
 if not re.search(r"\(isKakao \|\| isLine\) && params\.get\('ext'\) !== '1'.*?set\('ext', '1'\).*?isLine.*?set\('openExternalBrowser', '1'\)", t, re.S): bad.append('더슬러 초대 페이지가 라인에서 기본 브라우저로 한 번만 넘기지 않음')
 if 'id="in-app-hint" hidden' not in t or 'hint.textContent = t.inAppHint' not in t: bad.append('더슬러 초대 페이지에 다른 앱 안에서 보일 안내가 없음')
+for d, _, fs in os.walk(f'{ROOT}/chonchon'):  # 촌촌은 화살표와 꺾쇠를 글자로 쓰지 않는다(아이콘 svg)
+    for f in fs:
+        if f.endswith('.html') and re.search(r'[\u2190-\u21ff\u2039\u203a\u00ab\u00bb\u2794-\u27bf]|&(?:[lr]arr|[lr]s?aquo);|(?<=[가-힣]) &gt; ', open(f'{d}/{f}', encoding='utf-8').read()): bad.append(f'글자 화살표 {d}/{f}')
 if n != 60: bad.append(f'쪽수 {n}')
 for f, words in (('privacy-policy', 'Unity Crashlytics Supabase Unsplash iCloud clpak@clpak.dev'), ('terms-of-service', 'Unity iCloud clpak@clpak.dev')):  # 소각 안내와 약관은 세 언어가 실제 앱과 같은 말을 한다
     for t in open(f'{ROOT}/sogak/{f}.html', encoding='utf-8').read().split('<section id="')[1:]:
