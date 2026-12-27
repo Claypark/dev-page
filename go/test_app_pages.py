@@ -45,8 +45,10 @@ for l in ('', '_en', '_es', '_ja'):  # 더슬러 링크 그림은 언어마다 �
     if f'clpak.dev/{f}?v=2026122' not in t or Image.open(f'{ROOT}/{f}').size != (1200, 630) or 'ダスラー' in t: bad.append(f'더슬러{l} 링크 그림이나 이름이 옛것')
 t = open(f'{ROOT}/dustler/invite.html', encoding='utf-8').read()  # 앱이 네 언어로 이 초대 링크를 보낸다
 for l in ('ko', 'en', 'es', 'ja'):
-    if len(re.findall(r'^        \w+: ', (re.search(rf'^      {l}: {{(.*?)^      }}', t, re.M | re.S) or [''])[0], re.M)) != 8: bad.append(f'더슬러 초대 페이지 {l} 글이 빠짐')
+    if len(re.findall(r'^        \w+: ', (re.search(rf'^      {l}: {{(.*?)^      }}', t, re.M | re.S) or [''])[0], re.M)) != 9: bad.append(f'더슬러 초대 페이지 {l} 글이 빠짐')
 if 'apps.apple.com/app/id6779591629' not in t: bad.append('더슬러 초대 페이지에 아이폰 스토어 길이 없음')
+if not re.search(r"\(isKakao \|\| isLine\) && params\.get\('ext'\) !== '1'.*?set\('ext', '1'\).*?isLine.*?set\('openExternalBrowser', '1'\)", t, re.S): bad.append('더슬러 초대 페이지가 라인에서 기본 브라우저로 한 번만 넘기지 않음')
+if 'id="in-app-hint" hidden' not in t or 'hint.textContent = t.inAppHint' not in t: bad.append('더슬러 초대 페이지에 다른 앱 안에서 보일 안내가 없음')
 if n != 60: bad.append(f'쪽수 {n}')
 for f, words in (('privacy-policy', 'Unity Crashlytics Supabase Unsplash iCloud clpak@clpak.dev'), ('terms-of-service', 'Unity iCloud clpak@clpak.dev')):  # 소각 안내와 약관은 세 언어가 실제 앱과 같은 말을 한다
     for t in open(f'{ROOT}/sogak/{f}.html', encoding='utf-8').read().split('<section id="')[1:]:
