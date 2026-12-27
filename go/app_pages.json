@@ -2174,7 +2174,7 @@
    ],
    "price": [
     "AI 기도문은 하루 한 번 무료이고, 광고를 보면 그날 한 번 더 받아요. 성경과 기도 기록은 무료예요.",
-    "아멘 프리미엄은 월 2,900원 또는 연 24,000원이에요. 기도문을 횟수 제한 없이 받고 광고가 없어져요."
+    "아멘 프리미엄은 월 2,900원 또는 연 24,000원이에요. 기도문을 하루 50번까지 받고 광고가 없어져요."
    ],
    "faq": [
     [
@@ -2183,7 +2183,7 @@
     ],
     [
      "어떤 성경인가요?",
-     "한국어 개역한글, 영어 KJV, 스페인어 RVR1960이에요."
+     "한국어 개역한글, 영어 KJV, 스페인어 레이나 발레라 1909년판이에요."
     ],
     [
      "적은 내용은 다른 사람이 보나요?",
@@ -2228,7 +2228,7 @@
    ],
    "price": [
     "One AI prayer a day is free, plus one more if you watch an ad. The Bible and prayer records are free.",
-    "Premium, billed monthly or yearly, gives unlimited prayers and no ads. The store shows the price for your country."
+    "Premium, billed monthly or yearly, gives up to 50 prayers a day and no ads. The store shows the price for your country."
    ],
    "faq": [
     [
@@ -2237,7 +2237,7 @@
     ],
     [
      "Which Bible versions are included?",
-     "KJV in English, RVR1960 in Spanish and the Korean Revised Version."
+     "KJV in English, Reina-Valera 1909 in Spanish and the Korean Revised Version."
     ],
     [
      "Can others read what I write?",
@@ -2247,7 +2247,7 @@
   },
   "es": {
    "tag": "Escribe lo que llevas en el corazón y recibe una oración",
-   "d": "AMEN escribe una oración de intercesión a partir de lo que compartes y la acompaña con un versículo. Guarda peticiones y respuestas y lee la Biblia RVR1960. Una oración con IA al día es gratis.",
+   "d": "AMEN escribe una oración de intercesión a partir de lo que compartes y la acompaña con un versículo. Guarda peticiones y respuestas y lee la Biblia Reina-Valera 1909. Una oración con IA al día es gratis.",
    "lead": "Cuando no sepas cómo orar, escríbelo tal como lo sientes. Recibirás una oración por esa preocupación.",
    "when": [
     "Cuando la preocupación te deja sin palabras",
@@ -2269,7 +2269,7 @@
     ],
     [
      "La Biblia, en la misma app",
-     "Lee la Reina-Valera 1960 por libro y capítulo, o busca una palabra."
+     "Lee la Reina-Valera 1909 por libro y capítulo, o busca una palabra."
     ],
     [
      "Quédate con un versículo",
@@ -2282,7 +2282,7 @@
    ],
    "price": [
     "Una oración con IA al día es gratis, y otra más si ves un anuncio. La Biblia y tus registros son gratis.",
-    "Premium, mensual o anual, ofrece oraciones sin límite y sin anuncios. La tienda muestra el precio de tu país."
+    "Premium, mensual o anual, ofrece hasta 50 oraciones al día sin anuncios. La tienda muestra el precio de tu país."
    ],
    "faq": [
     [
@@ -2291,7 +2291,7 @@
     ],
     [
      "¿Qué versiones de la Biblia incluye?",
-     "RVR1960 en español, KJV en inglés y la versión revisada coreana."
+     "Reina-Valera 1909 en español, KJV en inglés y la versión revisada coreana."
     ],
     [
      "¿Otros pueden leer lo que escribo?",
@@ -2336,7 +2336,7 @@
    ],
    "price": [
     "AIの祈りは1日1回無料で、広告を見るともう1回受け取れます。聖書と記録は無料です。",
-    "プレミアム(月額または年額)では回数の制限と広告がなくなります。金額はお使いのストアに表示されます。"
+    "プレミアム(月額または年額)では1日50回まで祈りの言葉を受け取れて、広告がなくなります。金額はお使いのストアに表示されます。"
    ],
    "faq": [
     [
