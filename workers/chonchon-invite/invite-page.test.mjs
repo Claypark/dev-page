@@ -153,3 +153,12 @@ test('보이는 것은 12월 20일에 고른 화면 그대로다 — 모양이�
   const seen = html.slice(html.indexOf('<style>'), html.lastIndexOf('<script>'));
   assert.equal(createHash('sha256').update(seen).digest('hex'), '4a0d1386fe9b9235fae09fda4f062e2cceb1a110340a27856ab5e264b2fe4297');
 });
+
+test('처리방침이 Play 주소에 싣는 것과 맞다 — 싣는 값을 바꾸면 처리방침도 함께 고친다', () => {
+  const policy = readFileSync(new URL('../../chonchon/privacy-policy.html', import.meta.url), 'utf8');
+  const said = { invite_code: '초대 코드가 실립니다', kind: '한 사람 초대인지 단톡방 초대인지', btn: '누른 버튼', test: '시험용 초대인지도' };
+  const line = policy.split('\n').find((l) => l.includes('Google Play 주소에'));
+  const { store } = open(`/c/${one}?test=1`, { pre: { code: one, data: null } });
+  for (const key of new URLSearchParams(referrer(store.href)).keys()) assert.ok(said[key] && line?.includes(said[key]), key);
+  assert.ok(!/초대 코드[는를] Google에 보내지/.test(policy));
+});
