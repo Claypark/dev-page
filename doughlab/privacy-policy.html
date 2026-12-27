@@ -130,6 +130,7 @@
       <a href="#ko">한국어</a>
       <a href="#en">English</a>
       <a href="#es">Español</a>
+      <a href="#fr">Français</a>
     </nav>
 
     <section id="ko">
@@ -327,6 +328,73 @@
       <h2>12. Contacto</h2>
       <ul>
         <li>Correo: <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></li>
+      </ul>
+    </section>
+
+    <section id="fr" class="lang-divider">
+      <h1>Politique de confidentialité</h1>
+      <p class="date">Dernière mise à jour : 16 décembre 2026</p>
+
+      <p>DoughLab (ci-après « l'App ») est une application pour noter et tester des recettes de boulangerie avec les pourcentages boulangers. L'App respecte votre vie privée et protège les informations personnelles conformément aux lois applicables. Cette politique explique quelles informations l'App traite et comment.</p>
+
+      <h2>1. Informations que nous collectons</h2>
+      <div class="highlight">
+        <p><strong>Si vous ne vous connectez pas, l'App ne collecte aucune information personnelle.</strong></p>
+        <p>Les recettes, les pourcentages boulangers, les journaux d'essais et de fournées, les notes et les photos sont enregistrés par défaut sur votre appareil (dans une base de données locale). La connexion est facultative, et toutes les fonctions de suivi marchent hors ligne sans compte.</p>
+        <p>Si vous vous connectez (section 8), l'App traite les informations suivantes :</p>
+        <ul>
+          <li><strong>Informations de compte</strong> : l'adresse e-mail et l'identifiant de compte reçus d'Apple ou de Google, et le pseudo que vous choisissez</li>
+          <li><strong>Sauvegarde dans le cloud</strong> : si vous acceptez la sauvegarde, vos recettes, essais, journaux de fournées, ingrédients, notes et photos (compressées) sont enregistrés sur notre serveur, uniquement pour les restaurer ou les transférer sur un nouvel appareil.</li>
+          <li><strong>Recettes partagées</strong> : la formule, la méthode, la description, la photo de couverture (compressée) et le pseudo des recettes que vous choisissez de partager sont visibles par tous dans l'onglet Découvrir. Le nombre de mentions J'aime et d'enregistrements, les signalements que vous envoyez et les auteurs que vous masquez sont aussi conservés.</li>
+        </ul>
+        <p>Ces données sont stockées chez Supabase (base de données et stockage dans le cloud). Elles ne sont utilisées à aucune autre fin ni vendues à des tiers.</p>
+      </div>
+
+      <h2>2. Publicité (Google AdMob)</h2>
+      <p>L'App peut afficher des publicités (par exemple à l'ouverture de l'app) via Google AdMob. Google AdMob peut collecter certaines informations, comme les identifiants de l'appareil (identifiant publicitaire), pour diffuser des publicités. Consultez les règles de confidentialité de Google pour plus de détails.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+      </ul>
+
+      <h2>3. Analyse de l'app (Firebase Analytics)</h2>
+      <p>L'App utilise Firebase Analytics pour améliorer la qualité du service. Seuls des événements agrégés et non identifiants sont collectés (écrans consultés, nombre d'utilisations des fonctions, etc.) ; aucune information permettant de vous identifier n'est transmise. Consultez les règles de confidentialité de Google Firebase pour plus de détails.</p>
+      <ul>
+        <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a></li>
+      </ul>
+
+      <h2>4. Diagnostic des plantages (Firebase Crashlytics)</h2>
+      <p>L'App utilise Firebase Crashlytics pour améliorer sa stabilité. Si l'App plante, un minimum d'informations de diagnostic (modèle de l'appareil, version du système, trace d'exécution) est envoyé automatiquement pour aider à trouver et corriger le problème. La collecte est désactivée dans les versions de développement.</p>
+      <ul>
+        <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a></li>
+      </ul>
+
+      <h2>5. Notifications push (FCM)</h2>
+      <p>L'App utilise Firebase Cloud Messaging (FCM) pour envoyer des annonces. Un jeton d'appareil FCM est enregistré sur le serveur uniquement pour l'envoi des notifications. Il n'est associé à aucune autre information permettant de vous identifier. Vous pouvez désactiver les notifications à tout moment dans les réglages de l'appareil ou de l'App.</p>
+
+      <h2>6. Promotion croisée</h2>
+      <p>L'App récupère une liste d'apps et des bannières sur un serveur partagé (Supabase) pour recommander les autres apps du développeur et du matériel de boulangerie. Pour mesurer l'effet des bannières, lorsqu'une bannière est affichée, touchée ou fermée, l'App enregistre sur le serveur le numéro de la bannière et de l'image, son emplacement, le type d'appareil (Android/iOS) et la langue de l'App. Ces enregistrements et requêtes ne contiennent aucune information permettant de vous identifier, comme votre nom, des identifiants d'appareil ou l'identifiant publicitaire.</p>
+      <p>Certaines bannières sont des liens affiliés Amazon Associates ou Coupang Partners. Les toucher ouvre le site ou l'app d'Amazon ou de Coupang, dont la politique de confidentialité s'applique ensuite. En tant que Partenaire Amazon, le développeur réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+
+      <h2>7. Achats intégrés</h2>
+      <p>L'App peut proposer des achats intégrés, comme un pourboire au développeur ou la suppression des publicités. Tous les paiements sont entièrement gérés par Google Play ou l'App Store d'Apple. L'App ne collecte ni ne conserve d'informations de paiement, comme les numéros de carte.</p>
+      <p>Pour les achats qui débloquent des fonctions, comme la suppression des publicités, le reçu (numéro de commande, produit et preuve d'achat de la boutique) est envoyé à notre serveur et vérifié auprès de la boutique pour confirmer que l'achat est authentique ; le résultat est conservé jusqu'à 5 ans, associé à votre compte (ou à un numéro aléatoire créé sur votre appareil). Si un achat frauduleux, comme un faux reçu, est détecté, l'adresse IP et les informations sur l'appareil (détails de connexion envoyés par l'App) de cette requête sont enregistrées pour enquêter sur l'abus et y répondre, et conservées 1 an (ou jusqu'à la fin de tout litige ou de toute mesure en cours).</p>
+
+      <h2>8. Connexion et comptes</h2>
+      <p>La connexion est facultative. Vous vous connectez avec un compte Apple ou Google et choisissez un pseudo la première fois. Votre pseudo apparaît comme auteur des recettes que vous partagez, et vous pouvez le changer à tout moment dans l'onglet Profil.</p>
+
+      <h2>9. Suppression des données</h2>
+      <p>Désinstaller l'App supprime les données enregistrées sur votre appareil.</p>
+      <p>Toucher <strong>Supprimer le compte</strong> dans l'onglet Profil supprime immédiatement de notre serveur votre pseudo, la sauvegarde dans le cloud (photos comprises), les recettes et photos partagées, ainsi que les mentions J'aime, signalements et masquages. Les données sur votre appareil restent. Si vous ne pouvez pas utiliser l'App, demandez la suppression à l'adresse e-mail ci-dessous.</p>
+
+      <h2>10. Vie privée des enfants</h2>
+      <p>L'App ne s'adresse pas aux enfants de moins de 12 ans, et nous ne collectons pas sciemment d'informations personnelles auprès d'enfants.</p>
+
+      <h2>11. Modification de cette politique</h2>
+      <p>Cette politique peut être mise à jour. Tout changement sera indiqué dans la description de mise à jour de la boutique d'applications.</p>
+
+      <h2>12. Contact</h2>
+      <ul>
+        <li>E-mail : <a href="mailto:clpak@clpak.dev">clpak@clpak.dev</a></li>
       </ul>
     </section>
 
