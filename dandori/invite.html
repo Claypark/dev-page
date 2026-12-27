@@ -37,8 +37,8 @@
 
   <p class="desc" id="desc"></p>
 
+  <p class="desc" id="in-app-hint" style="display:none;text-wrap:balance"></p>
   <a class="btn" id="open-btn" href="#"></a>
-  <p class="desc" id="in-app-hint" style="display:none;white-space:pre-line;margin-top:16px"></p>
   <br>
   <button class="copy-btn" id="copy-btn"></button>
   <p class="copied" id="copied-msg"></p>
@@ -57,7 +57,7 @@
         copyBtn: '코드 복사하기',
         copied: '복사되었습니다!',
         footer: '앱이 없으면 자동으로 스토어로 이동합니다',
-        inAppHint: '카카오톡 안에서는 앱을 열 수 없어요.\n오른쪽 아래 ⋯ 를 눌러 "다른 브라우저로 열기"를 선택하거나,\n위 코드를 복사해 단도리 앱에서 직접 입력해 주세요.',
+        inAppHint: '이 화면에서는 앱이 안 열릴 수 있어요.\n메뉴에서 다른 브라우저로 열거나,\n위 코드를 복사해 단도리 앱에 넣어 주세요.',
       },
       en: {
         title: 'Dandori - Store Invite',
@@ -68,7 +68,7 @@
         copyBtn: 'Copy Code',
         copied: 'Copied!',
         footer: "If you don't have the app, you'll be redirected to the store",
-        inAppHint: "This in-app browser can't open the app.\nTap ⋯ and choose \"Open in browser\", or copy the code above and enter it in the Dandori app.",
+        inAppHint: 'The app may not open from this screen.\nOpen this page in another browser from the menu,\nor copy the code above\nand enter it in the Dandori app.',
       },
       es: {
         title: 'Dandori - Invitación',
@@ -79,7 +79,7 @@
         copyBtn: 'Copiar código',
         copied: '¡Copiado!',
         footer: 'Si no tienes la app, serás redirigido a la tienda',
-        inAppHint: "Este navegador integrado no puede abrir la app.\nToca ⋯ y elige \"Abrir en el navegador\", o copia el código y escríbelo en la app Dandori.",
+        inAppHint: 'Es posible que la app no se abra desde esta pantalla.\nAbre esta página en otro navegador desde el menú,\no copia el código de arriba\ny escríbelo en la app Dandori.',
       },
       ja: {
         title: 'Dandori - 店舗招待',
@@ -90,7 +90,7 @@
         copyBtn: 'コードをコピー',
         copied: 'コピーしました！',
         footer: 'アプリがない場合は自動的にストアに移動します',
-        inAppHint: "アプリ内ブラウザではアプリを開けません。\n⋯ から「ブラウザで開く」を選ぶか、上のコードをコピーして単道理アプリに入力してください。",
+        inAppHint: 'この画面ではアプリが開かないことがあります。\nメニューから別のブラウザで開くか、\n上のコードをコピーして\nDandoriアプリに入力してください。',
       },
     };
 
@@ -161,36 +161,37 @@
     const OTHER_IN_APP = /(Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|everytimeApp)/i.test(ua);
     const alreadyBounced = params.get('ext') === '1';
 
+    if (KAKAO || OTHER_IN_APP) {
+      // 카톡에서 처음 열 때도 보인다 — 못 넘어가면 이 화면에 그대로 남는다.
+      const hint = document.getElementById('in-app-hint');
+      hint.textContent = t.inAppHint;
+      hint.style.display = 'block';
+    }
     if (KAKAO && !alreadyBounced) {
       const target = new URL(window.location.href);
       target.searchParams.set('ext', '1');
       window.location.href =
         'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.toString());
-    } else if (KAKAO || OTHER_IN_APP) {
-      // 튕기지 못했거나(iOS 카톡 등) 다른 인앱 브라우저다 — 무엇을 하면 되는지
-      // 그 자리에서 말한다. 코드는 위에 그대로 있으니 앱에서 직접 입력하면 된다.
-      const hint = document.getElementById('in-app-hint');
-      hint.textContent = t.inAppHint;
-      hint.style.display = 'block';
     }
 
     // Copy
+    function showCopied() {
+      document.getElementById('copied-msg').style.display = 'block';
+      setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
+    }
+    function copyOldWay() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }
     document.getElementById('copy-btn').addEventListener('click', function() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(code).then(function() {
-          document.getElementById('copied-msg').style.display = 'block';
-          setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
-        });
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = code;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        document.getElementById('copied-msg').style.display = 'block';
-        setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
-      }
+      // 다른 앱 안의 브라우저는 clipboard가 있어도 거절할 수 있다.
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(showCopied, copyOldWay);
+      else copyOldWay();
     });
   </script>
 </body>
