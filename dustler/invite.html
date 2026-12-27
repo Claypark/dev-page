@@ -25,7 +25,9 @@
     .copy-btn { display: inline-block; padding: 10px 24px; background: transparent; color: #89B4E8; border: 1.5px solid #89B4E8; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
     .copy-btn:active { background: rgba(137,180,232,0.1); }
     .footer { margin-top: 28px; font-size: 11px; color: #ccc; }
-    :lang(ja) .subtitle, :lang(ja) .desc { white-space: pre-line; }
+    :lang(ja) .subtitle, :lang(ja) .desc, :lang(ja) .hint { white-space: pre-line; }
+    .hint { color: #333; margin: 0 auto 24px; max-width: 300px; font-size: 13px; line-height: 1.6; }
+    :lang(ko) .hint { word-break: keep-all; }
     .copied { color: #7ECFB3; font-size: 13px; margin-top: 8px; display: none; }
   </style>
 </head>
@@ -42,6 +44,8 @@
   </div>
 
   <p class="desc" id="desc"></p>
+
+  <p class="hint" id="in-app-hint" hidden></p>
 
   <a class="btn" id="open-btn" href="#" id="open-text"></a>
   <br><br>
@@ -62,6 +66,7 @@
         copyBtn: '코드 복사하기',
         copied: '복사되었습니다!',
         footer: '앱이 없으면 자동으로 스토어로 이동합니다',
+        inAppHint: '이 화면에서는 앱이 안 열릴 수 있어요. 메뉴에서 다른 브라우저로 열거나, 위 코드를 복사해 더슬러에 넣어 주세요.',
       },
       en: {
         title: 'Dustler - Space Invite',
@@ -72,6 +77,7 @@
         copyBtn: 'Copy Code',
         copied: 'Copied!',
         footer: "If you don't have the app, you'll be redirected to the store",
+        inAppHint: 'The app may not open from this screen. Open this page in another browser from the menu, or copy the code above and enter it in Dustler.',
       },
       es: {
         title: 'Dustler - Invitación',
@@ -82,6 +88,7 @@
         copyBtn: 'Copiar código',
         copied: '¡Copiado!',
         footer: 'Si no tienes la app, serás redirigido a la tienda',
+        inAppHint: 'Es posible que la app no se abra desde esta pantalla. Abre esta página en otro navegador desde el menú, o copia el código de arriba e ingrésalo en Dustler.',
       },
       ja: {
         title: 'Dustler - おうちへの招待',
@@ -92,6 +99,7 @@
         copyBtn: 'コードをコピー',
         copied: 'コピーしました！',
         footer: 'アプリがない場合は自動的にストアに移動します',
+        inAppHint: 'この画面ではアプリが開かないことがあります。\nメニューから別のブラウザで開くか、\n上のコードをコピーして\nDustlerに入力してください。',
       },
     };
 
@@ -150,30 +158,43 @@
       openBtn.href = intentUri;
     }
 
-    // 카카오톡 안의 브라우저는 앱을 못 열어 기본 브라우저로 한 번 넘긴다. ext=1은 되돌이 막기 (dandori/invite.html과 같음)
-    if (/KAKAOTALK/i.test(ua) && params.get('ext') !== '1') {
+    // 다른 앱 안의 브라우저는 앱을 못 열 수 있다. 카카오톡과 라인은 기본 브라우저로 한 번 넘기고, 못 넘어가 남은 사람에게는 안내를 보인다. ext=1은 되돌이 막기
+    const isKakao = /KAKAOTALK/i.test(ua);
+    const isLine = /\bLine\//i.test(ua);
+    if (isKakao || isLine || /Instagram|FBAN|FBAV|NAVER|DaumApps/i.test(ua)) {
+      const hint = document.getElementById('in-app-hint');
+      hint.textContent = t.inAppHint;
+      hint.hidden = false;
+    }
+    if ((isKakao || isLine) && params.get('ext') !== '1') {
       const target = new URL(window.location.href);
       target.searchParams.set('ext', '1');
-      window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.toString());
+      if (isLine) {
+        target.searchParams.set('openExternalBrowser', '1');
+        window.location.replace(target.toString()); // 뒤로 가기로 다시 넘어가지 않게 replace
+      } else {
+        window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.toString());
+      }
     }
 
     // Copy
+    function showCopied() {
+      document.getElementById('copied-msg').style.display = 'block';
+      setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
+    }
+    function copyOldWay() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showCopied();
+    }
     document.getElementById('copy-btn').addEventListener('click', function() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(code).then(function() {
-          document.getElementById('copied-msg').style.display = 'block';
-          setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
-        });
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = code;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        document.getElementById('copied-msg').style.display = 'block';
-        setTimeout(function() { document.getElementById('copied-msg').style.display = 'none'; }, 2000);
-      }
+      // 다른 앱 안의 브라우저는 clipboard가 있어도 거절할 수 있다
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(showCopied, copyOldWay);
+      else copyOldWay();
     });
   </script>
 </body>
