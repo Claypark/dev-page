@@ -201,12 +201,12 @@ ART = {'naru', 'cannon', 'muhanpalace'}  # 첫 화면에 큰 그림을 까는 �
 JA_BREAK = re.compile(r'(?<=[ぁ-ん、])(?<!わが)(?<!打ち)(?<!釣り)(?<!取り)(?<!残り)(?<!食べ)(?<!振り)(?=[一-龥ァ-ヴ0-9A-Za-z])|(?<=[一-龥])(?=[ァ-ヴー]{6})')
 
 # 촌촌은 화살표를 글자 대신 앱 아이콘으로, 마지막 낱말과 줄이 갈리지 않게(2026-12-27-일37). shortcut: 다른 앱은 아직 글자, 그 팀이 바꿀 때 조건을 뺀다
-ARROW = '<svg class="i" viewBox="3 0 18 24" aria-hidden="true" style="width:0.75em"><path d="M19.9 11.3l-6-6c-.4-.4-.9-.5-1.2-.1-.4.3-.4.8 0 1.2l4.8 4.8h-12.8c-.6 0-1 .3-1 .8s.4.8 1 .8h12.8l-4.8 4.8c-.4.4-.4.9 0 1.2.3.4.8.3 1.2-.1l6-6c.4-.4.4-1 0-1.4Z"/></svg>'
-ICON_CSS = '.i{height:1em;vertical-align:-.13em;fill:currentColor}\n'
+ARROW = '<svg class="i" viewBox="3 0 18 24" aria-hidden="true" style="width:0.75em;margin-left:.3em"><path d="M19.9 11.3l-6-6c-.4-.4-.9-.5-1.2-.1-.4.3-.4.8 0 1.2l4.8 4.8h-12.8c-.6 0-1 .3-1 .8s.4.8 1 .8h12.8l-4.8 4.8c-.4.4-.4.9 0 1.2.3.4.8.3 1.2-.1l6-6c.4-.4.4-1 0-1.4Z"/></svg>'
+ICON_CSS = '.i{height:1em;vertical-align:-.13em;fill:currentColor;stroke:currentColor;stroke-width:.6}\n'
 def more_link(i, l, t):
     if i != 'chonchon': return t + ' →'
     n = len(t) - 3 if l == 'ja' else t.rindex(' ') + 1
-    return f'{t[:n]}<span class="nb">{t[n:]} {ARROW}</span>'
+    return f'{t[:n]}<span class="nb">{t[n:]}{ARROW}</span>'
 
 HOLD = {'ipsomun', 'dustler'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
