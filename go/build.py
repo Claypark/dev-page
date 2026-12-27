@@ -48,11 +48,14 @@ I18N = json.loads(subprocess.run(['node', '-e', 'process.stdout.write(JSON.strin
                                  input=re.search(r'const I18N = (\{.*?\n        \});', src, re.S).group(1), capture_output=True, text=True, check=True).stdout)
 EXTRA = json.load(open(os.path.join(ROOT, 'go', 'app_pages.json'), encoding='utf-8'))  # 앱별 소개 글(언어별): tag 한 줄, d 검색 설명, lead, when, f 기능(화면 순서와 같다), price, faq
 
-OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226', 'ounwan': '20261226'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
+OGV = {'jukforest': '20261201', 'bagshot': '20261226', 'sogak': '20261226', 'amen': '20261226', 'ounwan': '20261226', 'dustler': '20261227'}  # 카드 그림을 바꾼 날(카카오·네이버가 다시 받게). 나머지는 20261116
 ogv = lambda i: OGV.get(i, '20261116')
 
 # 배너의 앱 화면이 옛것이라 지금 화면으로 카드를 그리는 앱: 화면 번호. 스토어 배너를 새 화면으로 바꾸면 여기서 빼고 --og
 OG_SHOT = {'bagshot': (2, '#b3261e'), 'sogak': (1, '#1b1412'), 'amen': (6, '#5a4a3f'), 'ounwan': (1, '#2b1846')}
+
+# 카드 그림을 밖에서 네 언어로 그려 go/에 둔 앱(더슬러: 회사 폴더 2026-12-27-일7/링크그림). 배너로 덮지 않는다
+OG_MADE = {'dustler'}
 
 def og_shot(i, l, out):
     """왼쪽에 아이콘·이름·한 줄, 오른쪽에 지금 앱 화면. 글은 app_pages.json의 tag."""
@@ -73,6 +76,7 @@ def og_shot(i, l, out):
 def og_image(i, name, desc, lang=''):
     out = os.path.join(ROOT, 'go', f'{i}{lang}.png' if not lang else f'{i}{lang}.jpg')
     if os.path.exists(out) and '--og' not in sys.argv: return  # 배너를 바꿨을 때만 --og로 다시 만든다
+    if i in OG_MADE: assert os.path.exists(out), out; return
     if i in OG_SHOT: og_shot(i, lang[1:] or 'ko', out); return
     banner = os.path.join(ROOT, 'banners', f'{i}{lang}.jpg')
     if os.path.exists(banner):
@@ -218,6 +222,7 @@ def size(f):
 
 def page_og(i, l):
     """링크 카드 그림 — 그 언어 배너가 있으면 그것으로, 없으면 한국어 카드."""
+    if i in OG_MADE and l != 'ko': og_image(i, '', '', f'_{l}'); return f'{BASE}/go/{i}_{l}.jpg?v={ogv(i)}'
     bl = 'en' if l == 'ja' else l
     if l == 'ko' or bl not in BANNER_LANGS.get(i, []): return f'{BASE}/go/{i}.png?v={ogv(i)}'
     og_image(i, '', '', f'_{bl}')

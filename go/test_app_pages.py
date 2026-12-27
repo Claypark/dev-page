@@ -40,6 +40,9 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     need(not u.endswith('/ja/') or '<wbr>' in body.split('</h1>')[0], '일본어 큰 제목에 끊을 자리가 없음')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if HEARD.search(open(f'{ROOT}/index.html', encoding='utf-8').read()): bad.append('앱 목록의 대나무숲 글이 누가 들어 줬다고 말함')
+for l in ('', '_en', '_es', '_ja'):  # 더슬러 링크 그림은 언어마다 새 화면. 옛 배너로 돌아가지 않게
+    t, f = open(f'{ROOT}/dustler/{l[1:] + "/" if l else ""}index.html', encoding='utf-8').read(), f'go/dustler{l}.' + ('jpg' if l else 'png')
+    if f'clpak.dev/{f}?v=2026122' not in t or Image.open(f'{ROOT}/{f}').size != (1200, 630) or 'ダスラー' in t: bad.append(f'더슬러{l} 링크 그림이나 이름이 옛것')
 if n != 60: bad.append(f'쪽수 {n}')
 for f, words in (('privacy-policy', 'Unity Crashlytics Supabase Unsplash iCloud clpak@clpak.dev'), ('terms-of-service', 'Unity iCloud clpak@clpak.dev')):  # 소각 안내와 약관은 세 언어가 실제 앱과 같은 말을 한다
     for t in open(f'{ROOT}/sogak/{f}.html', encoding='utf-8').read().split('<section id="')[1:]:
