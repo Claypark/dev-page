@@ -124,7 +124,7 @@
 <body>
   <div class="container">
     <h1>개인정보처리방침</h1>
-    <p class="date">시행일: 2026년 10월 15일</p>
+    <p class="date">시행일: 2026년 12월 28일</p>
 
     <nav class="lang-nav">
       <a href="#ko">한국어</a>
@@ -137,24 +137,28 @@
 
       <h2>1. 카메라 및 사진</h2>
       <div class="highlight">
-        <p><strong>사진은 기기 밖으로 나가지 않아요.</strong></p>
-        <p>샌드백에 붙일 사진을 고르거나 찍을 때 기기의 갤러리 또는 카메라에 접근해요. 고른 사진은 기기 안에서 가운데를 정사각형으로 잘라 작게 줄인 뒤 샌드백에 붙여요. 얼굴 인식 같은 분석은 하지 않으며, 사진을 파일로 따로 저장하거나 서버로 보내지 않아요.</p>
+        <p><strong>사진은 개발자 서버로 보내지 않아요. 직접 공유할 때만 기기 밖으로 나가요.</strong></p>
+        <p>샌드백에 붙일 사진을 고르거나 찍을 때 기기의 갤러리 또는 카메라에 접근해요. 고른 사진은 정사각형 틀 안에서 직접 옮기고 키워 자른 뒤 샌드백에 붙여요. 이 일은 모두 기기 안에서 이루어지고, 얼굴 인식 같은 분석은 하지 않아요.</p>
       </div>
       <ul>
-        <li>사진은 게임을 하는 동안 메모리에만 있다가 앱을 종료하면 사라져요.</li>
+        <li>앱을 종료하면 샌드백에 붙인 사진은 이어지지 않아서 다음에 다시 골라야 해요. 고르거나 찍은 사진의 사본과 마지막 결과 그림은 앱의 임시 공간에 남을 수 있고, 기기가 임시 공간을 정리하거나 앱을 삭제하면 지워져요.</li>
+        <li><strong>결과 저장과 공유</strong> — 결과 그림에는 맞은 사진, 붙인 이름, 직접 쓴 한마디, 때린 횟수가 들어가요. 저장을 누르면 움직이는 그림과 정지 그림이 기기 사진첩에 저장되고, 공유하기를 누르면 고른 앱으로 그림과 한마디가 전달돼요. 전달된 뒤에는 그 앱의 방침을 따라요.</li>
+        <li>사진에 붙인 이름과 한마디는 게임 기록에 저장하거나 서버로 보내지 않아요.</li>
         <li>이용 통계(§6)에는 사진이 어디서 왔는지(갤러리·카메라·기본 캐릭터)만 남고, 사진 자체는 남지 않아요.</li>
-        <li>카메라와 사진 접근 권한은 기기 설정에서 언제든 철회할 수 있어요. 철회해도 기본 캐릭터로 게임을 즐길 수 있어요.</li>
+        <li>iOS에서는 카메라와 사진 접근 권한을 기기 설정에서 언제든 철회할 수 있어요. Android에서는 이 두 권한을 받지 않고 기기의 사진 고르기 화면과 카메라 앱을 열며, Android 9 이하에서만 결과를 저장할 때 저장 공간 권한을 물어요. 허용하지 않아도 기본 캐릭터나 이름만 걸고 게임을 즐길 수 있어요.</li>
       </ul>
 
       <h2>2. 기기에 저장되는 데이터</h2>
-      <p>타격 횟수, 터트린 횟수, 최소 타격 기록, 업적, 설정 같은 게임 기록은 기기 안에 저장돼요. 아래 §3 클라우드 저장과 §4 리더보드에 쓰이는 정보, 그리고 이용 통계(§6)·크래시 보고(§7)·푸시 알림(§8)을 빼면 개발자 서버로 보내지 않아요.</p>
+      <p>타격 횟수, 터트린 횟수, 최소 타격 기록, 업적, 설정 같은 게임 기록은 기기 안에 저장돼요. 아래 §3 클라우드 저장과 §4 리더보드에 쓰이는 정보, 그리고 이용 통계(§6)·크래시 보고(§7)·푸시 알림(§8)·게임 소개 카드(§10)를 빼면 개발자 서버로 보내지 않아요.</p>
+
+      <p><strong>휴대폰 백업</strong>: Android의 Google 백업이나 iOS의 iCloud 백업을 켜 두었다면, 기기에 저장된 게임 기록과 설정, 식별 번호(§3)가 내 Google 계정이나 iCloud에도 백업될 수 있어요.</p>
 
       <h2>3. 로그인과 클라우드 저장</h2>
       <p>기기를 바꾸거나 앱을 다시 설치해도 기록을 이어 갈 수 있도록, 게임 기록을 클라우드에 저장해요. 로그인에 실패해도 게임은 그대로 즐길 수 있어요.</p>
       <ul>
-        <li><strong>Android</strong> — 앱을 열면 Google Play 게임즈 로그인을 시도해요. 로그인되면 Play 게임즈 플레이어 ID와 프로필 이름을 받아 와요. 게임 기록은 Play 게임즈 저장 게임(Google)과 개발자 서버(Supabase, 서버 지역: 미국·유럽연합·싱가포르)에 함께 저장돼요.</li>
+        <li><strong>Android</strong> — 앱을 열면 Google Play 게임즈 로그인을 시도해요. 로그인되면 Play 게임즈 플레이어 ID와 프로필 이름을 받아 와요. 게임 기록은 Play 게임즈 저장 게임(Google)과 개발자 서버(Supabase, 저장 위치: 싱가포르)에 함께 저장돼요.</li>
         <li><strong>iOS</strong> — Game Center 로그인은 쓰지 않아요. 앱이 처음 실행될 때 기기 안에서 임의의 식별 번호를 만들어, 이 번호로 개발자 서버(Supabase)에 기록을 저장해요. 이 번호는 이름이나 기기 식별자와 관계없어요.</li>
-        <li><strong>저장되는 내용</strong> — 무기별 타격 횟수, 터트린 횟수, 최소 타격 기록, 해금한 업적, 캐릭터별 터트린 횟수, 커피 후원·리뷰 버튼을 누른 적이 있는지, 저장 시각과 기기 종류(Android/iOS). 사진은 저장하지 않으며, 사진으로 만든 캐릭터는 고른 시각으로 만든 번호로만 남아요.</li>
+        <li><strong>저장되는 내용</strong> — 게임을 한 횟수, 무기별·피해 크기별 타격 횟수, 무기별·사진 출처별·캐릭터별 터트린 횟수, 최소 타격 기록, 해금한 업적, 커피 후원을 한 적이 있는지, 리뷰 버튼을 누른 적이 있는지, 저장 시각과 기기 종류(Android/iOS). 사진과 이름은 저장하지 않으며, 사진이나 이름으로 만든 캐릭터는 고른 시각으로 만든 번호로만 남아요.</li>
         <li>서버의 기록은 개발자 서버가 이용자마다 발급한 사용자 ID에 묶여 저장돼요.</li>
       </ul>
 
@@ -181,9 +185,10 @@
       <h2>6. 이용 통계 (Google Analytics for Firebase)</h2>
       <p>게임과 앱 품질을 개선하기 위해 Google Analytics for Firebase로 이용 통계를 수집해요.</p>
       <ul>
-        <li><strong>앱 이용 기록</strong> — 판 시작·완료·중도 이탈(캐릭터 종류, 사진 출처, 무기별 타격 수, 플레이 시간), 사진 출처 선택, 무기 변경, 업적 해금, 커피 후원 완료(상품과 가격), 광고 표시, 화면 이동, 누적 터트린 횟수 구간과 업적 수.</li>
-        <li><strong>기기 및 식별 정보</strong> — Firebase 앱 인스턴스 ID, 광고 식별자, 기기 모델, OS 버전, 앱 버전, 언어, IP 주소로 추정한 대략적인 지역(국가 수준).</li>
-        <li>이름·이메일, 사진, 닉네임은 이용 통계에 넣지 않아요.</li>
+        <li><strong>앱 이용 기록</strong> — 판 시작·완료·중도 이탈(캐릭터 번호, 사진 출처, 무기별 타격 수, 플레이 시간), 사진 출처 선택, 무기 변경, 업적 해금, 결과 공유 화면 열기와 결과 저장·공유(저장인지 공유인지, 움직이는 그림인지 정지 그림인지, 한마디를 썼는지), 커피 후원 완료(상품과 가격), 광고 표시와 클릭, 화면 이동, 앱 첫 실행·이용 시간·업데이트·삭제, 누적 터트린 횟수 구간과 업적 수.</li>
+        <li><strong>기기 및 식별 정보</strong> — Firebase 앱 인스턴스 ID, 광고 식별자, 기기 모델, OS 버전, 앱 버전, 언어, IP 주소로 추정한 대략적인 지역(도시 수준).</li>
+        <li>이름·이메일, 사진, 닉네임, 사진에 붙인 이름, 한마디 내용은 이용 통계에 넣지 않아요.</li>
+        <li>Google은 이 이용 통계를 자기 제품과 서비스를 개선하는 데에도 쓸 수 있어요. 이 통계는 개발자의 Google Ads 계정과도 연결되어 있어 광고를 고르거나 효과를 재는 데 쓰일 수 있어요.</li>
         <li>Google의 데이터 처리 방식: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 파트너 사이트·앱의 데이터 사용</a></li>
       </ul>
 
@@ -199,7 +204,7 @@
       <h2>8. 푸시 알림</h2>
       <p>공지·이벤트 알림은 Firebase Cloud Messaging(FCM)으로 발송돼요.</p>
       <ul>
-        <li>기기에서 알림 권한을 허용하면 FCM 기기 토큰과 함께 <strong>기기 종류(Android/iOS), 앱 언어, 시간대</strong>가 개발자의 푸시 서버(Supabase)에 저장돼요. 시간대는 알림을 이용자의 현지 시각에 맞춰 보내는 데 써요.</li>
+        <li>기기에서 알림 권한을 허용하면 FCM 기기 토큰과 함께 <strong>기기 종류(Android/iOS), 기기 언어, 시간대</strong>가 개발자의 푸시 서버(Supabase)에 저장돼요. 시간대는 알림을 이용자의 현지 시각에 맞춰 보내는 데 써요.</li>
         <li>기기 토큰은 리더보드·클라우드 저장의 사용자 ID와 연결하지 않아요.</li>
         <li><strong>수신 거부</strong>: 앱 설정의 알림 스위치를 끄면 서버에 수신 거부로 기록되어 더 이상 발송되지 않아요. 기기 설정에서 앱 알림을 꺼도 돼요.</li>
       </ul>
@@ -208,11 +213,11 @@
       <ul>
         <li>커피 후원 결제는 Google Play 또는 Apple App Store가 처리하며, 개발자는 카드번호 등 결제 수단 정보를 받지 않아요. 본 앱은 결제 영수증을 개발자 서버로 보내지 않아요.</li>
         <li>후원을 마치면 후원한 적이 있다는 표시가 게임 기록(§3)에 남고, 상품과 가격이 이용 통계(§6)에 기록돼요.</li>
-        <li>리뷰 쓰기를 누르면 Google Play 또는 App Store의 리뷰 화면이 열려요. 리뷰 내용은 각 스토어가 처리하며, 본 앱은 버튼을 누른 적이 있다는 표시만 게임 기록에 남겨요.</li>
+        <li>리뷰 남기기를 누르면 Google Play 또는 App Store의 리뷰 화면이 열려요. 리뷰 내용은 각 스토어가 처리하며, 본 앱은 버튼을 누른 적이 있다는 표시만 게임 기록에 남겨요.</li>
       </ul>
 
       <h2>10. 게임 소개 카드</h2>
-      <p><strong>게임 소개 카드</strong>: 홈 화면의 다른 게임 소개 카드를 보여 주기 위해 공용 서버(Supabase)에서 카드 목록을 받아 오고, 카드가 보이거나 눌렸을 때 카드·이미지 번호, 카드 자리, 기기 종류(Android/iOS), 앱 언어를 기록해요. 이 요청과 기록에는 이름, 기기 식별자 등 이용자를 식별할 수 있는 정보가 포함되지 않아요. 카드를 누르면 Google Play 또는 App Store로 이동해요.</p>
+      <p><strong>게임 소개 카드</strong>: 홈 화면의 다른 게임 소개 카드를 보여 주기 위해 공용 서버(Supabase)에서 카드 목록을 받아 오고, 카드가 보이거나 눌렸을 때 카드·이미지 번호, 카드 자리, 기기 종류(Android/iOS), 앱 언어를 기록해요. 이 요청과 기록에는 이름, 기기 식별자 등 이용자를 식별할 수 있는 정보가 포함되지 않아요. 설정 화면의 다른 앱 목록도 같은 서버에서 받아 오며, 보거나 누른 것은 기록하지 않아요. 카드나 앱을 누르면 Google Play 또는 App Store로 이동해요.</p>
 
       <h2>11. 수집하지 않는 정보</h2>
       <ul>
@@ -228,12 +233,12 @@
         <li>Google (Firebase, 미국) — 이용 통계(Analytics)·크래시 보고(Crashlytics)·푸시 알림 발송(FCM) (Google 정책에 따름)</li>
         <li>Google (AdMob, 미국) — 광고 게재 (Google 정책에 따름)</li>
         <li>Google Play / Apple App Store (미국) — 인앱 결제·리뷰 처리 (각 사 정책에 따름)</li>
-        <li>Supabase (미국·유럽연합·싱가포르) — 클라우드 저장·리더보드·푸시 알림 기기 토큰·게임 소개 카드 (삭제 요청 시까지)</li>
+        <li>Supabase (저장 위치: 싱가포르) — 클라우드 저장·리더보드·푸시 알림 기기 토큰·게임 소개 카드 (삭제 요청 시까지)</li>
       </ul>
 
       <h2>13. 보관 및 파기</h2>
       <ul>
-        <li>기기 내 데이터는 앱을 삭제하면 함께 삭제돼요. iOS에서는 기기 안의 식별 번호도 함께 지워져, 다시 설치하면 서버의 이전 기록과 이어지지 않아요.</li>
+        <li>기기 내 데이터는 앱을 삭제하면 함께 삭제돼요. 사진첩에 저장한 결과 그림은 남으니 사진첩에서 직접 지워 주세요. 백업(§2)에 남은 것은 Google 계정이나 iCloud의 백업 관리에서 따로 지워야 해요. iOS에서는 기기 안의 식별 번호도 함께 지워져, 다시 설치하면 서버의 이전 기록과 이어지지 않아요.</li>
         <li>앱 안에는 계정 삭제 버튼이 없어요. 서버에 저장된 클라우드 저장 기록, 리더보드 기록과 닉네임은 아래 이메일로 삭제를 요청하면 지체 없이 파기해 드려요.</li>
         <li>Play 게임즈 저장 게임은 Google 계정의 Play 게임즈 설정에서 지울 수 있어요.</li>
         <li>푸시 알림 기기 토큰은 알림을 끄면 수신 거부로 바뀌고, 삭제를 요청하면 파기해요.</li>
@@ -242,7 +247,7 @@
 
       <h2>14. 이용자의 권리</h2>
       <ul>
-        <li>카메라·사진 접근 권한과 알림 권한은 기기 설정에서 언제든 철회할 수 있어요.</li>
+        <li>알림 권한과 iOS의 카메라·사진 접근 권한은 기기 설정에서 언제든 철회할 수 있어요.</li>
         <li>iOS 광고 추적 허용 여부는 기기 설정에서 바꿀 수 있어요.</li>
         <li>서버에 저장된 기록의 열람이나 삭제는 이메일로 요청할 수 있어요.</li>
         <li>푸시 알림은 앱 설정이나 기기 설정에서 언제든 끌 수 있어요.</li>
@@ -259,41 +264,45 @@
       <ul>
         <li>개발자: CLPAK (박정수)</li>
         <li>개인정보 보호책임자: 박정수</li>
-        <li>이메일: <a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a></li>
+        <li>이메일: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
       </ul>
     </section>
 
     <section id="en" class="lang-divider">
       <h1>Privacy Policy</h1>
-      <p class="date">Last updated: October 15, 2026</p>
+      <p class="date">Last updated: December 28, 2026</p>
 
       <p>Bagshot (hereinafter "the App") values your privacy and protects personal information in accordance with applicable laws. This policy explains what information the App handles, how it is used, and what rights you have.</p>
 
       <h2>1. Camera and Photos</h2>
       <div class="highlight">
-        <p><strong>Photos never leave your device.</strong></p>
-        <p>When you select or take a photo to attach to the punching bag, the App accesses your device's gallery or camera. The selected photo is cropped to a square from the center, resized, and applied to the punching bag — all on your device. No analysis such as facial recognition is performed, and photos are not saved as files or sent to any server.</p>
+        <p><strong>Photos are never sent to the developer's server. They leave your device only when you share them yourself.</strong></p>
+        <p>When you select or take a photo to attach to the punching bag, the App accesses your device's gallery or camera. You move and zoom the selected photo inside a square frame to crop it yourself, and it is then attached to the punching bag. All of this happens on your device, and no analysis such as facial recognition is performed.</p>
       </div>
       <ul>
-        <li>Photos are held in memory only while you play; they disappear when you close the App.</li>
+        <li>The photo on the punching bag is not carried over once you close the App, so you need to pick it again next time. A copy of the photo you picked or took and the last result image may remain in the App's temporary storage; they are deleted when your device clears temporary storage or you uninstall the App.</li>
+        <li><strong>Saving and sharing results</strong> — The result image contains the photo you hit, the name you attached, the message you wrote, and your hit count. Tapping "Save" stores an animated image and a still image in your device's photo library, and tapping "Share" passes the image and your message to the app you choose. After that, that app's policy applies.</li>
+        <li>The name attached to a photo and your message are not saved in game records or sent to any server.</li>
         <li>Usage statistics (§6) record only where a photo came from (gallery, camera, or default character), not the photo itself.</li>
-        <li>Camera and photo access permissions can be revoked at any time in device settings. You can still enjoy the game with the default character if you do.</li>
+        <li>On iOS, camera and photo access permissions can be revoked at any time in device settings. On Android, the App does not request these two permissions and instead opens your device's photo picker and camera app; only on Android 9 or earlier does it ask for storage permission when you save a result. Even without permission, you can play with a default character or just a name.</li>
       </ul>
 
       <h2>2. Data Stored on Device</h2>
-      <p>Game records such as hit count, pop count, best hit record, achievements, and settings are stored on your device. Except for the information used in cloud save (§3), leaderboard (§4), usage statistics (§6), crash reporting (§7), and push notifications (§8), nothing is sent to the developer's server.</p>
+      <p>Game records such as hit count, bags destroyed, fewest hits to a K.O., achievements, and settings are stored on your device. Except for the information used in cloud save (§3), leaderboard (§4), usage statistics (§6), crash reporting (§7), push notifications (§8), and game introduction cards (§10), nothing is sent to the developer's server.</p>
+
+      <p><strong>Phone backup</strong>: If Google backup (Android) or iCloud backup (iOS) is on, the game records, settings, and identification number (§3) stored on your device may also be backed up to your Google account or iCloud.</p>
 
       <h2>3. Login and Cloud Save</h2>
       <p>To let you continue your records even when you switch devices or reinstall the App, game records are saved to the cloud. You can still enjoy the game even if login fails.</p>
       <ul>
-        <li><strong>Android</strong> — When you open the App, it attempts to sign in to Google Play Games. If signed in, it retrieves your Play Games player ID and profile name. Game records are saved to both Play Games Saved Games (Google) and the developer's server (Supabase, server regions: United States, European Union, Singapore).</li>
-        <li><strong>iOS</strong> — Google Play Games login is not used. When the App first runs, a random identification number is generated on your device. Records are saved to the developer's server (Supabase) under this number. This number is unrelated to your name or device identifier.</li>
-        <li><strong>What is saved</strong> — Hit count per weapon, pop count, best hit record, unlocked achievements, pop count per character, whether you have tapped the coffee donation or review button, save timestamp, and device type (Android/iOS). Photos are not saved; a character created from a photo is kept only as a number derived from the selection time.</li>
+        <li><strong>Android</strong> — When you open the App, it attempts to sign in to Google Play Games. If signed in, it retrieves your Play Games player ID and profile name. Game records are saved to both Play Games Saved Games (Google) and the developer's server (Supabase, stored in Singapore).</li>
+        <li><strong>iOS</strong> — Game Center login is not used. When the App first runs, a random identification number is generated on your device. Records are saved to the developer's server (Supabase) under this number. This number is unrelated to your name or device identifier.</li>
+        <li><strong>What is saved</strong> — Number of games played, hit count per weapon and per damage size, bags destroyed per weapon, photo source, and character, fewest hits to a K.O., unlocked achievements, whether you have made a coffee donation, whether you have tapped the review button, save timestamp, and device type (Android/iOS). Photos and names are not saved; a character created from a photo or a name is kept only as a number derived from the selection time.</li>
         <li>Records on the server are tied to a user ID assigned by the developer's server for each user.</li>
       </ul>
 
       <h2>4. Leaderboard</h2>
-      <p>Once a user ID is assigned (§3), you join the leaderboard. Your cumulative hit count, cumulative pop count, and best hit record are stored on the shared leaderboard server (Supabase) and made public to other users along with your ranking.</p>
+      <p>Once a user ID is assigned (§3), you join the leaderboard. Your cumulative hit count, cumulative bags destroyed, and fewest hits to a K.O. are stored on the shared leaderboard server (Supabase) and made public to other users along with your ranking.</p>
       <ul>
         <li><strong>Nickname</strong> — On Android, your Play Games profile name is stored as your initial nickname. You can change your nickname on the leaderboard screen; changed nicknames are verified for length, duplicates, and profanity on the server before saving. If you have no nickname, you appear anonymously on the leaderboard.</li>
         <li>Information visible on the leaderboard: nickname, score, and ranking.</li>
@@ -315,9 +324,10 @@
       <h2>6. Usage Statistics (Google Analytics for Firebase)</h2>
       <p>To improve the game and app quality, the App collects usage statistics through Google Analytics for Firebase.</p>
       <ul>
-        <li><strong>App usage records</strong> — Round start, completion, and abandonment (character type, photo source, hit count per weapon, play time); photo source selection; weapon change; achievement unlock; coffee donation completion (product and price); ad display; screen navigation; cumulative pop count range and achievement count.</li>
-        <li><strong>Device and identity information</strong> — Firebase app instance ID, advertising identifier, device model, OS version, app version, language, approximate region (country level) estimated from IP address.</li>
-        <li>Name, email, photos, and nickname are not included in usage statistics.</li>
+        <li><strong>App usage records</strong> — Round start, completion, and abandonment (character number, photo source, hit count per weapon, play time); photo source selection; weapon change; achievement unlock; opening the share screen and saving or sharing a result (whether it was saved or shared, whether the image was animated or still, and whether a message was written); coffee donation completion (product and price); ad display and clicks; screen navigation; first launch, usage time, update, and removal of the App; range of cumulative bags destroyed and achievement count.</li>
+        <li><strong>Device and identity information</strong> — Firebase app instance ID, advertising identifier, device model, OS version, app version, language, approximate region (city level) estimated from IP address.</li>
+        <li>Your name, email, photos, nickname, the name attached to a photo, and the content of your message are not included in usage statistics.</li>
+        <li>Google may also use these statistics to improve its own products and services. They are also linked to the developer's Google Ads account, so they may be used to choose ads or measure how they perform.</li>
         <li>Google's data processing: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's use of data from partner sites and apps</a></li>
       </ul>
 
@@ -333,7 +343,7 @@
       <h2>8. Push Notifications</h2>
       <p>Announcements and event notifications are sent via Firebase Cloud Messaging (FCM).</p>
       <ul>
-        <li>If you allow notification permission on your device, the FCM device token along with <strong>device type (Android/iOS), app language, and time zone</strong> are stored on the developer's push server (Supabase). The time zone is used to send notifications at the appropriate local time.</li>
+        <li>If you allow notification permission on your device, the FCM device token along with <strong>device type (Android/iOS), device language, and time zone</strong> are stored on the developer's push server (Supabase). The time zone is used to send notifications at the appropriate local time.</li>
         <li>The device token is not linked to the user ID used in the leaderboard or cloud save.</li>
         <li><strong>Opt-out</strong>: Turning off the notification switch in app settings records an opt-out on the server and stops further notifications. You can also turn off app notifications in device settings.</li>
       </ul>
@@ -346,7 +356,7 @@
       </ul>
 
       <h2>10. Game Introduction Cards</h2>
-      <p><strong>Game introduction cards</strong>: To display other game introduction cards on the home screen, the App fetches the card list from our shared server (Supabase) and, when a card is shown or tapped, records the card and image number, the card slot, the device type (Android/iOS), and the app language. These requests and records contain nothing that identifies you, such as your name or a device identifier. Tapping a card takes you to Google Play or the App Store.</p>
+      <p><strong>Game introduction cards</strong>: To display other game introduction cards on the home screen, the App fetches the card list from our shared server (Supabase) and, when a card is shown or tapped, records the card and image number, the card slot, the device type (Android/iOS), and the app language. These requests and records contain nothing that identifies you, such as your name or a device identifier. The list of other apps on the settings screen comes from the same server, and viewing or tapping it is not recorded. Tapping a card or an app takes you to Google Play or the App Store.</p>
 
       <h2>11. Information Not Collected</h2>
       <ul>
@@ -362,12 +372,12 @@
         <li>Google (Firebase, United States) — Usage statistics (Analytics), crash reporting (Crashlytics), push notification delivery (FCM) (subject to Google's policy)</li>
         <li>Google (AdMob, United States) — Ad serving (subject to Google's policy)</li>
         <li>Google Play / Apple App Store (United States) — In-app purchases and review processing (subject to each party's policy)</li>
-        <li>Supabase (United States, European Union, Singapore) — Cloud save, leaderboard, push notification device tokens, game introduction cards (until deletion is requested)</li>
+        <li>Supabase (stored in Singapore) — Cloud save, leaderboard, push notification device tokens, game introduction cards (until deletion is requested)</li>
       </ul>
 
       <h2>13. Retention and Deletion</h2>
       <ul>
-        <li>Data on your device is deleted when you uninstall the App. On iOS, the identification number on your device is also deleted, so reinstalling the App will not reconnect to your previous server records.</li>
+        <li>Data on your device is deleted when you uninstall the App. Result images saved to your photo library remain, so please delete them there yourself. Copies in a backup (§2) must be deleted separately in the backup settings of your Google account or iCloud. On iOS, the identification number on your device is also deleted, so reinstalling the App will not reconnect to your previous server records.</li>
         <li>There is no account deletion button in the App. You can request deletion of cloud save records, leaderboard records, and nicknames stored on the server by emailing us, and they will be deleted without delay.</li>
         <li>Play Games saved games can be deleted from Play Games settings in your Google account.</li>
         <li>Push notification device tokens are changed to opt-out when you disable notifications, and deleted upon request.</li>
@@ -376,7 +386,7 @@
 
       <h2>14. Your Rights</h2>
       <ul>
-        <li>Camera and photo access permissions, and notification permissions, can be revoked at any time in device settings.</li>
+        <li>Notification permission, and camera and photo access permissions on iOS, can be revoked at any time in device settings.</li>
         <li>On iOS, you can change your ad tracking permission in device settings.</li>
         <li>You can request to view or delete records stored on the server by email.</li>
         <li>Push notifications can be turned off at any time in the app settings or device settings.</li>
@@ -393,41 +403,45 @@
       <ul>
         <li>Developer: CLPAK (Jeongsoo Park)</li>
         <li>Privacy Officer: Jeongsoo Park</li>
-        <li>Email: <a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a></li>
+        <li>Email: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
       </ul>
     </section>
 
     <section id="es" class="lang-divider">
       <h1>Política de Privacidad</h1>
-      <p class="date">Última actualización: 15 de octubre de 2026</p>
+      <p class="date">Última actualización: 28 de diciembre de 2026</p>
 
       <p>Bagshot (en adelante, "la App") valora tu privacidad y protege la información personal de acuerdo con la legislación aplicable. Esta política explica qué información maneja la App, cómo se utiliza y qué derechos tienes.</p>
 
       <h2>1. Cámara y fotos</h2>
       <div class="highlight">
-        <p><strong>Las fotos no salen de tu dispositivo.</strong></p>
-        <p>Cuando seleccionas o tomas una foto para pegarla en el saco de boxeo, la App accede a la galería o cámara de tu dispositivo. La foto seleccionada se recorta al centro en forma cuadrada, se reduce y se aplica al saco de boxeo, todo en tu dispositivo. No se realiza ningún análisis como reconocimiento facial, y las fotos no se guardan como archivos ni se envían a ningún servidor.</p>
+        <p><strong>Las fotos nunca se envían al servidor del desarrollador. Solo salen de tu dispositivo cuando tú las compartes.</strong></p>
+        <p>Cuando seleccionas o tomas una foto para pegarla en el saco de boxeo, la App accede a la galería o cámara de tu dispositivo. Tú mueves y amplías la foto seleccionada dentro de un marco cuadrado para recortarla, y después se pega en el saco de boxeo. Todo esto ocurre en tu dispositivo y no se realiza ningún análisis como reconocimiento facial.</p>
       </div>
       <ul>
-        <li>Las fotos se mantienen en memoria solo mientras juegas; desaparecen cuando cierras la App.</li>
+        <li>La foto del saco de boxeo no se conserva al cerrar la App, así que tendrás que elegirla de nuevo la próxima vez. Una copia de la foto que elegiste o tomaste y la última imagen de resultado pueden quedar en el almacenamiento temporal de la App; se borran cuando tu dispositivo limpia ese almacenamiento o cuando desinstalas la App.</li>
+        <li><strong>Guardar y compartir resultados</strong> — La imagen de resultado contiene la foto golpeada, el nombre que pusiste, el mensaje que escribiste y tu número de golpes. Al pulsar "Guardar", se guardan una imagen animada y una imagen fija en las fotos de tu dispositivo; al pulsar "Compartir", la imagen y tu mensaje pasan a la app que elijas. A partir de ahí se aplica la política de esa app.</li>
+        <li>El nombre que pones en la foto y tu mensaje no se guardan en los registros del juego ni se envían a ningún servidor.</li>
         <li>Las estadísticas de uso (§6) solo registran de dónde vino la foto (galería, cámara o personaje predeterminado), no la foto en sí.</li>
-        <li>Los permisos de acceso a la cámara y fotos pueden revocarse en cualquier momento desde la configuración del dispositivo. Si lo haces, puedes seguir disfrutando del juego con el personaje predeterminado.</li>
+        <li>En iOS, los permisos de acceso a la cámara y a las fotos pueden revocarse en cualquier momento desde la configuración del dispositivo. En Android, la App no solicita estos dos permisos, sino que abre el selector de fotos y la app de cámara de tu dispositivo; solo en Android 9 o anterior pide permiso de almacenamiento al guardar un resultado. Aunque no des permiso, puedes jugar con un personaje predeterminado o solo con un nombre.</li>
       </ul>
 
       <h2>2. Datos almacenados en el dispositivo</h2>
-      <p>Los registros del juego, como el número de golpes, el número de explosiones, el mejor récord de golpes, los logros y la configuración, se almacenan en tu dispositivo. Salvo la información utilizada en el guardado en la nube (§3), la clasificación (§4), las estadísticas de uso (§6), los informes de fallos (§7) y las notificaciones push (§8), nada se envía al servidor del desarrollador.</p>
+      <p>Los registros del juego, como el número de golpes, los sacos destruidos, el K.O. con menos golpes, los logros y la configuración, se almacenan en tu dispositivo. Salvo la información utilizada en el guardado en la nube (§3), la clasificación (§4), las estadísticas de uso (§6), los informes de fallos (§7), las notificaciones push (§8) y las tarjetas de presentación del juego (§10), nada se envía al servidor del desarrollador.</p>
+
+      <p><strong>Copia de seguridad del teléfono</strong>: Si tienes activada la copia de seguridad de Google (Android) o de iCloud (iOS), los registros del juego, la configuración y el número de identificación (§3) guardados en tu dispositivo también pueden copiarse en tu cuenta de Google o en iCloud.</p>
 
       <h2>3. Inicio de sesión y guardado en la nube</h2>
       <p>Para que puedas continuar tus registros aunque cambies de dispositivo o reinstales la App, los registros del juego se guardan en la nube. Puedes disfrutar del juego igualmente aunque el inicio de sesión falle.</p>
       <ul>
-        <li><strong>Android</strong> — Al abrir la App, se intenta iniciar sesión en Google Play Juegos. Si se inicia sesión, se obtiene el ID de jugador de Play Juegos y el nombre de perfil. Los registros del juego se guardan tanto en Partidas guardadas de Play Juegos (Google) como en el servidor del desarrollador (Supabase, regiones del servidor: Estados Unidos, Unión Europea, Singapur).</li>
-        <li><strong>iOS</strong> — No se utiliza el inicio de sesión de Google Play Juegos. La primera vez que se ejecuta la App, se genera en tu dispositivo un número de identificación aleatorio. Los registros se guardan en el servidor del desarrollador (Supabase) con este número. Este número no tiene relación con tu nombre ni con el identificador de tu dispositivo.</li>
-        <li><strong>Qué se guarda</strong> — Número de golpes por arma, número de explosiones, mejor récord de golpes, logros desbloqueados, explosiones por personaje, si has pulsado alguna vez el botón de donación de café o de reseña, fecha y hora del guardado, y tipo de dispositivo (Android/iOS). Las fotos no se guardan; un personaje creado a partir de una foto solo queda registrado como un número derivado del momento de selección.</li>
+        <li><strong>Android</strong> — Al abrir la App, se intenta iniciar sesión en Google Play Juegos. Si se inicia sesión, se obtiene el ID de jugador de Play Juegos y el nombre de perfil. Los registros del juego se guardan tanto en Partidas guardadas de Play Juegos (Google) como en el servidor del desarrollador (Supabase, almacenamiento en Singapur).</li>
+        <li><strong>iOS</strong> — No se utiliza el inicio de sesión de Game Center. La primera vez que se ejecuta la App, se genera en tu dispositivo un número de identificación aleatorio. Los registros se guardan en el servidor del desarrollador (Supabase) con este número. Este número no tiene relación con tu nombre ni con el identificador de tu dispositivo.</li>
+        <li><strong>Qué se guarda</strong> — Número de partidas jugadas, golpes por arma y por nivel de daño, sacos destruidos por arma, por origen de la foto y por personaje, K.O. con menos golpes, logros desbloqueados, si has hecho alguna donación de café, si has pulsado alguna vez el botón de reseña, fecha y hora del guardado, y tipo de dispositivo (Android/iOS). Las fotos y los nombres no se guardan; un personaje creado a partir de una foto o un nombre solo queda registrado como un número derivado del momento de selección.</li>
         <li>Los registros en el servidor están vinculados a un ID de usuario asignado por el servidor del desarrollador para cada usuario.</li>
       </ul>
 
       <h2>4. Clasificación (Leaderboard)</h2>
-      <p>Una vez asignado el ID de usuario (§3), participas en la clasificación. Tu total acumulado de golpes, tu total acumulado de explosiones y tu mejor récord de golpes se almacenan en el servidor público de clasificación (Supabase) y se hacen públicos a otros usuarios junto con tu posición.</p>
+      <p>Una vez asignado el ID de usuario (§3), participas en la clasificación. Tu total acumulado de golpes, tu total acumulado de sacos destruidos y tu K.O. con menos golpes se almacenan en el servidor público de clasificación (Supabase) y se hacen públicos a otros usuarios junto con tu posición.</p>
       <ul>
         <li><strong>Apodo</strong> — En Android, el nombre de perfil de Play Juegos se guarda inicialmente como apodo. Puedes cambiar tu apodo en la pantalla de clasificación; los apodos modificados se verifican en el servidor en cuanto a longitud, duplicados y palabras inapropiadas antes de guardarse. Si no tienes apodo, aparecerás como anónimo en la clasificación.</li>
         <li>Información visible en la clasificación: apodo, puntuación y posición.</li>
@@ -449,9 +463,10 @@
       <h2>6. Estadísticas de uso (Google Analytics for Firebase)</h2>
       <p>Para mejorar la calidad del juego y de la App, se recopilan estadísticas de uso a través de Google Analytics for Firebase.</p>
       <ul>
-        <li><strong>Registros de uso de la App</strong> — Inicio, finalización y abandono de rondas (tipo de personaje, origen de la foto, golpes por arma, tiempo de juego); selección del origen de la foto; cambio de arma; desbloqueo de logros; donación de café completada (producto y precio); visualización de anuncios; navegación por pantallas; rango de explosiones acumuladas y número de logros.</li>
-        <li><strong>Información del dispositivo e identificación</strong> — ID de instancia de la App en Firebase, identificador publicitario, modelo del dispositivo, versión del SO, versión de la App, idioma, región aproximada (a nivel de país) estimada a partir de la dirección IP.</li>
-        <li>El nombre, el correo electrónico, las fotos y el apodo no se incluyen en las estadísticas de uso.</li>
+        <li><strong>Registros de uso de la App</strong> — Inicio, finalización y abandono de rondas (número de personaje, origen de la foto, golpes por arma, tiempo de juego); selección del origen de la foto; cambio de arma; desbloqueo de logros; apertura de la pantalla para compartir y guardado o envío de un resultado (si se guardó o se compartió, si la imagen era animada o fija y si se escribió un mensaje); donación de café completada (producto y precio); visualización de anuncios y clics en ellos; navegación por pantallas; primera apertura, tiempo de uso, actualización y eliminación de la App; rango de sacos destruidos acumulados y número de logros.</li>
+        <li><strong>Información del dispositivo e identificación</strong> — ID de instancia de la App en Firebase, identificador publicitario, modelo del dispositivo, versión del SO, versión de la App, idioma, región aproximada (a nivel de ciudad) estimada a partir de la dirección IP.</li>
+        <li>Tu nombre, el correo electrónico, las fotos, el apodo, el nombre que pones en la foto y el contenido de tu mensaje no se incluyen en las estadísticas de uso.</li>
+        <li>Google también puede usar estas estadísticas para mejorar sus propios productos y servicios. Además, están vinculadas a la cuenta de Google Ads del desarrollador, por lo que pueden usarse para elegir anuncios o medir sus resultados.</li>
         <li>Procesamiento de datos por parte de Google: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Uso de datos de Google en sitios y apps de socios</a></li>
       </ul>
 
@@ -467,7 +482,7 @@
       <h2>8. Notificaciones push</h2>
       <p>Los avisos y notificaciones de eventos se envían mediante Firebase Cloud Messaging (FCM).</p>
       <ul>
-        <li>Si permites las notificaciones en tu dispositivo, el token FCM del dispositivo junto con el <strong>tipo de dispositivo (Android/iOS), el idioma de la App y la zona horaria</strong> se almacenan en el servidor push del desarrollador (Supabase). La zona horaria se usa para enviarte notificaciones a la hora local adecuada.</li>
+        <li>Si permites las notificaciones en tu dispositivo, el token FCM del dispositivo junto con el <strong>tipo de dispositivo (Android/iOS), el idioma del dispositivo y la zona horaria</strong> se almacenan en el servidor push del desarrollador (Supabase). La zona horaria se usa para enviarte notificaciones a la hora local adecuada.</li>
         <li>El token del dispositivo no está vinculado al ID de usuario de la clasificación ni del guardado en la nube.</li>
         <li><strong>Cancelar suscripción</strong>: Al desactivar el interruptor de notificaciones en la configuración de la App, se registra una cancelación de suscripción en el servidor y no se envían más notificaciones. También puedes desactivar las notificaciones de la App desde la configuración del dispositivo.</li>
       </ul>
@@ -480,7 +495,7 @@
       </ul>
 
       <h2>10. Tarjetas de presentación del juego</h2>
-      <p><strong>Tarjetas de presentación del juego</strong>: Para mostrar las tarjetas de presentación de otros juegos en la pantalla de inicio, la App obtiene la lista de tarjetas del servidor compartido (Supabase) y, cuando una tarjeta se muestra o se toca, registra el número de tarjeta e imagen, el espacio de la tarjeta, el tipo de dispositivo (Android/iOS) y el idioma de la App. Estas solicitudes y registros no contienen nada que te identifique, como tu nombre o un identificador del dispositivo. Al tocar una tarjeta, accedes a Google Play o al App Store.</p>
+      <p><strong>Tarjetas de presentación del juego</strong>: Para mostrar las tarjetas de presentación de otros juegos en la pantalla de inicio, la App obtiene la lista de tarjetas del servidor compartido (Supabase) y, cuando una tarjeta se muestra o se toca, registra el número de tarjeta e imagen, el espacio de la tarjeta, el tipo de dispositivo (Android/iOS) y el idioma de la App. Estas solicitudes y registros no contienen nada que te identifique, como tu nombre o un identificador del dispositivo. La lista de otras apps de la pantalla de configuración viene del mismo servidor, y no se registra si la ves o la tocas. Al tocar una tarjeta o una app, accedes a Google Play o al App Store.</p>
 
       <h2>11. Información que no recopilamos</h2>
       <ul>
@@ -496,12 +511,12 @@
         <li>Google (Firebase, Estados Unidos) — estadísticas de uso (Analytics), informes de fallos (Crashlytics), envío de notificaciones push (FCM) (sujeto a la política de Google)</li>
         <li>Google (AdMob, Estados Unidos) — publicación de anuncios (sujeto a la política de Google)</li>
         <li>Google Play / Apple App Store (Estados Unidos) — compras integradas y procesamiento de reseñas (sujeto a la política de cada uno)</li>
-        <li>Supabase (Estados Unidos, Unión Europea, Singapur) — guardado en la nube, clasificación, tokens de dispositivo para notificaciones push, tarjetas de presentación del juego (hasta que se solicite la eliminación)</li>
+        <li>Supabase (almacenamiento en Singapur) — guardado en la nube, clasificación, tokens de dispositivo para notificaciones push, tarjetas de presentación del juego (hasta que se solicite la eliminación)</li>
       </ul>
 
       <h2>13. Conservación y eliminación</h2>
       <ul>
-        <li>Los datos en tu dispositivo se eliminan al desinstalar la App. En iOS, el número de identificación del dispositivo también se elimina, por lo que al reinstalar la App no se conectará con tus registros anteriores del servidor.</li>
+        <li>Los datos en tu dispositivo se eliminan al desinstalar la App. Las imágenes de resultado guardadas en tus fotos permanecen, así que bórralas tú desde ahí. Las copias de seguridad (§2) deben borrarse aparte en los ajustes de copias de tu cuenta de Google o de iCloud. En iOS, el número de identificación del dispositivo también se elimina, por lo que al reinstalar la App no se conectará con tus registros anteriores del servidor.</li>
         <li>No hay botón de eliminación de cuenta en la App. Puedes solicitar la eliminación de los registros de guardado en la nube, registros de la clasificación y apodos almacenados en el servidor enviándonos un correo electrónico, y se eliminarán sin demora.</li>
         <li>Las partidas guardadas de Play Juegos pueden eliminarse desde la configuración de Play Juegos en tu cuenta de Google.</li>
         <li>Los tokens de dispositivo para notificaciones push se cambian a estado de cancelación de suscripción al desactivar las notificaciones, y se eliminan a solicitud.</li>
@@ -510,7 +525,7 @@
 
       <h2>14. Tus derechos</h2>
       <ul>
-        <li>Los permisos de acceso a la cámara y fotos, y los permisos de notificación, pueden revocarse en cualquier momento desde la configuración del dispositivo.</li>
+        <li>El permiso de notificaciones y, en iOS, los permisos de acceso a la cámara y a las fotos pueden revocarse en cualquier momento desde la configuración del dispositivo.</li>
         <li>En iOS, puedes cambiar tu permiso de seguimiento publicitario en la configuración del dispositivo.</li>
         <li>Puedes solicitar ver o eliminar los registros almacenados en el servidor por correo electrónico.</li>
         <li>Las notificaciones push pueden desactivarse en cualquier momento desde la configuración de la App o del dispositivo.</li>
@@ -527,7 +542,7 @@
       <ul>
         <li>Desarrollador: CLPAK (Jeongsoo Park)</li>
         <li>Responsable de privacidad: Jeongsoo Park</li>
-        <li>Correo: <a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a></li>
+        <li>Correo: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
       </ul>
     </section>
 

@@ -60,13 +60,19 @@
       color: var(--accent);
     }
 
+    .lang-divider {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
     p, li {
       color: #ccc;
       font-size: 0.95rem;
       margin-bottom: 0.5rem;
     }
 
-    ul, ol {
+    ul {
       padding-left: 1.25rem;
       margin-bottom: 0.75rem;
     }
@@ -81,6 +87,31 @@
       margin: 1rem 0;
     }
 
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .lang-nav {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-nav a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lang-nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+      border-color: var(--accent);
+    }
+
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -93,58 +124,283 @@
 <body>
   <div class="container">
     <h1>이용약관</h1>
-    <p class="date">시행일: 2025년 1월 1일</p>
+    <p class="date">시행일: 2026년 12월 28일</p>
 
-    <p>이 약관은 Bagshot(이하 "본 앱")의 이용 조건을 안내해요. 앱을 설치하거나 이용하면 이 약관에 동의한 것으로 봐요.</p>
+    <nav class="lang-nav">
+      <a href="#ko">한국어</a>
+      <a href="#en">English</a>
+      <a href="#es">Español</a>
+    </nav>
 
-    <h2>제1조 (목적)</h2>
-    <p>이 약관은 본 앱이 제공하는 서비스의 이용 조건과 절차, 이용자와 운영자의 권리와 의무를 정하는 것을 목적으로 해요.</p>
+    <section id="ko" lang="ko">
+      <p>이 약관은 Bagshot(이하 "본 앱")의 이용 조건을 안내해요. 앱을 설치하거나 이용하면 이 약관에 동의한 것으로 봐요.</p>
 
-    <h2>제2조 (서비스의 내용)</h2>
-    <p>본 앱은 아래 서비스를 제공해요.</p>
-    <ul>
-      <li>샌드백 펀칭 게임</li>
-      <li>카메라 또는 갤러리 사진을 활용한 얼굴 합성 기능</li>
-    </ul>
+      <h2>제1조 (목적)</h2>
+      <p>이 약관은 본 앱이 제공하는 서비스의 이용 조건과 절차, 이용자와 운영자의 권리와 의무를 정하는 것을 목적으로 해요.</p>
 
-    <h2>제3조 (서비스 이용)</h2>
-    <ul>
-      <li>본 앱은 무료로 제공돼요.</li>
-      <li>카메라 및 갤러리 접근은 선택 권한이에요. 허용하지 않아도 기본 게임을 이용할 수 있어요.</li>
-      <li>서비스 내용은 사전 공지 없이 변경되거나 중단될 수 있어요.</li>
-    </ul>
-
-    <h2>제4조 (이용자의 의무)</h2>
-    <p>이용자는 아래 사항을 지켜 주세요.</p>
-    <ul>
-      <li>타인의 초상권이나 개인정보를 침해하는 용도로 앱을 사용하지 않아요.</li>
-      <li>앱을 역설계, 수정, 재배포하지 않아요.</li>
-      <li>앱을 불법적인 목적으로 사용하지 않아요.</li>
-    </ul>
-
-    <h2>제5조 (지적재산권)</h2>
-    <p>본 앱에 포함된 디자인, 코드, 이미지, 사운드 등 모든 콘텐츠에 대한 지적재산권은 운영자에게 있어요.</p>
-
-    <h2>제6조 (면책사항)</h2>
-    <div class="highlight">
+      <h2>제2조 (서비스의 내용)</h2>
+      <p>본 앱은 아래 서비스를 제공해요.</p>
       <ul>
-        <li>본 앱은 "있는 그대로" 제공되며, 특정 목적에 대한 적합성을 보장하지 않아요.</li>
-        <li>앱 이용 과정에서 발생한 기기 문제나 데이터 손실에 대해 운영자는 책임지지 않아요.</li>
-        <li>이용자가 제공한 이미지로 인해 발생하는 법적 문제에 대해 운영자는 책임지지 않아요.</li>
+        <li>앨범에서 고르거나 직접 찍은 사진을 잘라 샌드백에 붙이고 글러브, 방망이, 몽둥이로 때리는 게임. 사진 대신 이름이나 기본 캐릭터를 걸 수도 있어요.</li>
+        <li>때린 결과를 그림으로 만들어 사진첩에 저장하거나 다른 앱으로 공유하는 기능</li>
+        <li>업적과 순위표</li>
+        <li>게임 기록 저장</li>
+        <li>공지와 이벤트 알림</li>
       </ul>
-    </div>
 
-    <h2>제7조 (약관의 변경)</h2>
-    <p>이 약관은 필요에 따라 변경될 수 있으며, 변경된 약관은 이 페이지를 통해 공지해요. 변경 후에도 앱을 계속 이용하면 변경된 약관에 동의한 것으로 봐요.</p>
+      <h2>제3조 (서비스 이용)</h2>
+      <ul>
+        <li>본 앱은 무료로 제공되며 광고가 나와요. 커피 후원은 원할 때만 하는 결제예요.</li>
+        <li>카메라와 사진 접근은 선택 권한이에요. 허용하지 않아도 기본 캐릭터나 이름을 걸고 게임을 이용할 수 있어요.</li>
+        <li>서비스 내용은 사전 공지 없이 변경되거나 중단될 수 있어요.</li>
+      </ul>
 
-    <h2>제8조 (분쟁 해결)</h2>
-    <p>이 약관과 관련된 분쟁은 대한민국 법률에 따르며, 관할 법원은 운영자의 소재지를 관할하는 법원으로 해요.</p>
+      <h2>제4조 (사진과 결과 공유)</h2>
+      <ul>
+        <li>고른 사진은 기기 안에서만 샌드백에 붙이고 운영자의 서버로 보내지 않아요.</li>
+        <li>결과 그림에는 맞은 사진, 붙인 이름, 직접 쓴 한마디, 때린 횟수가 들어가요. 저장하거나 공유하기 전에 확인해 주세요.</li>
+        <li>이용자가 저장하거나 공유한 그림은 운영자가 지우거나 되돌릴 수 없어요.</li>
+      </ul>
 
-    <h2>제9조 (문의)</h2>
-    <p>서비스 이용 관련 문의는 아래로 연락해 주세요.</p>
-    <ul>
-      <li>이메일: clpak@clpak.dev</li>
-    </ul>
+      <h2>제5조 (기록 저장과 순위표)</h2>
+      <ul>
+        <li>게임 기록은 기기와 운영자의 서버에 저장돼요. Android에서 Play 게임즈에 로그인하면 Play 게임즈에도 저장돼요.</li>
+        <li>Android에서는 Play 게임즈에 로그인해야 기록이 서버에 저장되고 순위표에 올라가요. iOS에서는 로그인 없이 이용하며, 앱을 삭제하면 이전 기록과 이어지지 않아요.</li>
+        <li>누적 타격 횟수, 누적 터트린 횟수, 최소 타격 기록은 닉네임, 순위와 함께 순위표에 공개돼요.</li>
+        <li>Android에서는 Play 게임즈 이름이 처음 닉네임이 돼요. 닉네임은 순위표 화면에서 바꿀 수 있고, 닉네임이 없으면 익명으로 표시돼요.</li>
+        <li>이미 쓰고 있는 이름과 비속어가 든 이름은 닉네임으로 쓸 수 없어요.</li>
+        <li>서버에 저장된 기록과 닉네임을 지우려면 제13조의 이메일로 요청해 주세요.</li>
+      </ul>
+
+      <h2>제6조 (광고)</h2>
+      <ul>
+        <li>앱으로 다시 돌아올 때, 판을 시작할 때 가끔, 그리고 설정 화면에 Google AdMob 광고가 나와요.</li>
+        <li>홈 화면과 설정 화면에는 운영자가 만든 다른 앱을 소개하는 자리가 있어요.</li>
+      </ul>
+
+      <h2>제7조 (커피 후원)</h2>
+      <ul>
+        <li>설정 화면에서 커피믹스, 아메리카노, 바닐라라떼 가운데 하나를 골라 개발자를 후원할 수 있어요. 가격은 고르는 화면에 표시되고, 한 번만 결제되며 정기 결제가 아니에요.</li>
+        <li>후원하지 않아도 게임을 그대로 이용할 수 있어요. 후원하면 "든든한 서포터" 업적이 열리며, 광고가 없어지거나 게임이 유리해지지는 않아요.</li>
+        <li>결제는 Google Play 또는 Apple App Store가 처리해요. 취소와 환불은 결제한 스토어의 정책과 관련 법령을 따라요.</li>
+      </ul>
+
+      <h2>제8조 (이용자의 의무)</h2>
+      <p>이용자는 아래 사항을 지켜 주세요.</p>
+      <ul>
+        <li>타인의 초상권이나 개인정보를 침해하는 용도로 앱을 사용하지 않아요.</li>
+        <li>결과 그림, 한마디, 닉네임으로 다른 사람을 괴롭히거나 모욕하지 않아요.</li>
+        <li>앱을 역설계, 수정, 재배포하지 않아요.</li>
+        <li>앱을 불법적인 목적으로 사용하지 않아요.</li>
+      </ul>
+
+      <h2>제9조 (지적재산권)</h2>
+      <p>본 앱에 포함된 디자인, 코드, 이미지, 사운드 등 모든 콘텐츠에 대한 지적재산권은 운영자에게 있어요.</p>
+
+      <h2>제10조 (면책사항)</h2>
+      <div class="highlight">
+        <ul>
+          <li>본 앱은 "있는 그대로" 제공되며, 특정 목적에 대한 적합성을 보장하지 않아요.</li>
+          <li>앱 이용 과정에서 발생한 기기 문제나 데이터 손실에 대해 운영자는 책임지지 않아요.</li>
+          <li>이용자가 제공한 이미지로 인해 발생하는 법적 문제에 대해 운영자는 책임지지 않아요.</li>
+        </ul>
+      </div>
+
+      <h2>제11조 (약관의 변경)</h2>
+      <p>이 약관은 필요에 따라 변경될 수 있으며, 변경된 약관은 이 페이지를 통해 공지해요. 변경 후에도 앱을 계속 이용하면 변경된 약관에 동의한 것으로 봐요.</p>
+
+      <h2>제12조 (분쟁 해결)</h2>
+      <p>이 약관과 관련된 분쟁은 대한민국 법률에 따르며, 관할 법원은 운영자의 소재지를 관할하는 법원으로 해요.</p>
+
+      <h2>제13조 (문의)</h2>
+      <p>서비스 이용 관련 문의는 아래로 연락해 주세요.</p>
+      <ul>
+        <li>이메일: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
+        <li><a href="privacy-policy.html#ko">개인정보처리방침</a></li>
+      </ul>
+    </section>
+
+    <section id="en" lang="en" class="lang-divider">
+      <h1>Terms of Service</h1>
+      <p class="date">Effective date: December 28, 2026</p>
+
+      <p>These terms explain the conditions for using Bagshot (hereinafter "the App"). By installing or using the App, you are considered to have agreed to these terms.</p>
+
+      <h2>Article 1 (Purpose)</h2>
+      <p>These terms set out the conditions and procedures for using the service provided by the App, and the rights and obligations of users and the operator.</p>
+
+      <h2>Article 2 (The Service)</h2>
+      <p>The App provides the following.</p>
+      <ul>
+        <li>A game where you crop a photo picked from your album or taken with your camera, attach it to a punching bag, and hit it with a glove, bat, or stick. You can also hang a name or a default character instead of a photo.</li>
+        <li>A feature that turns your result into an image you can save to your photo library or share to another app</li>
+        <li>Achievements and a ranking</li>
+        <li>Saving of game records</li>
+        <li>Announcement and event notifications</li>
+      </ul>
+
+      <h2>Article 3 (Using the Service)</h2>
+      <ul>
+        <li>The App is free and shows ads. The coffee donation is a payment you make only if you want to.</li>
+        <li>Camera and photo access are optional permissions. Without them, you can still play with a default character or a name.</li>
+        <li>The service may be changed or discontinued without prior notice.</li>
+      </ul>
+
+      <h2>Article 4 (Photos and Sharing Results)</h2>
+      <ul>
+        <li>The photo you pick is attached to the punching bag only on your device and is not sent to the operator's server.</li>
+        <li>The result image contains the photo you hit, the name you attached, the message you wrote, and your hit count. Please check it before you save or share it.</li>
+        <li>The operator cannot delete or take back images you have saved or shared.</li>
+      </ul>
+
+      <h2>Article 5 (Saved Records and Ranking)</h2>
+      <ul>
+        <li>Game records are stored on your device and on the operator's server. If you sign in to Play Games on Android, they are also saved to Play Games.</li>
+        <li>On Android, your records are saved to the server and entered in the ranking only if you are signed in to Play Games. On iOS, no sign-in is needed, and if you uninstall the App you will not be reconnected to your previous records.</li>
+        <li>Your cumulative hit count, cumulative bags destroyed, and fewest hits to a K.O. are shown publicly in the ranking along with your nickname and rank.</li>
+        <li>On Android, your Play Games name becomes your first nickname. You can change your nickname on the ranking screen, and if you have none you appear as Anonymous.</li>
+        <li>Names already in use and names containing profanity cannot be used as nicknames.</li>
+        <li>To delete the records and nickname stored on the server, please send a request to the email address in Article 13.</li>
+      </ul>
+
+      <h2>Article 6 (Advertising)</h2>
+      <ul>
+        <li>Google AdMob ads appear when you return to the App, occasionally when you start a round, and on the settings screen.</li>
+        <li>The home screen and settings screen have a place that introduces other apps made by the operator.</li>
+      </ul>
+
+      <h2>Article 7 (Coffee Donation)</h2>
+      <ul>
+        <li>On the settings screen, you can support the developer by choosing a coffee mix, an Americano, or a vanilla latte. The price is shown on the selection screen; you are charged once, and it is not a subscription.</li>
+        <li>You can use the game just the same without donating. A donation unlocks the "Supporter" achievement; it does not remove ads or give you an advantage in the game.</li>
+        <li>Payments are processed by Google Play or the Apple App Store. Cancellations and refunds follow the policy of the store where you paid and applicable law.</li>
+      </ul>
+
+      <h2>Article 8 (User Obligations)</h2>
+      <p>Please observe the following.</p>
+      <ul>
+        <li>Do not use the App in a way that violates another person's portrait rights or privacy.</li>
+        <li>Do not harass or insult others with result images, messages, or nicknames.</li>
+        <li>Do not reverse engineer, modify, or redistribute the App.</li>
+        <li>Do not use the App for illegal purposes.</li>
+      </ul>
+
+      <h2>Article 9 (Intellectual Property)</h2>
+      <p>The operator owns the intellectual property rights to all content included in the App, such as its design, code, images, and sounds.</p>
+
+      <h2>Article 10 (Disclaimer)</h2>
+      <div class="highlight">
+        <ul>
+          <li>The App is provided "as is", without any guarantee of fitness for a particular purpose.</li>
+          <li>The operator is not responsible for device problems or data loss that occur while using the App.</li>
+          <li>The operator is not responsible for legal issues arising from images provided by the user.</li>
+        </ul>
+      </div>
+
+      <h2>Article 11 (Changes to These Terms)</h2>
+      <p>These terms may be changed when necessary, and changed terms will be announced on this page. If you continue to use the App after a change, you are considered to have agreed to the changed terms.</p>
+
+      <h2>Article 12 (Dispute Resolution)</h2>
+      <p>Disputes related to these terms are governed by the laws of the Republic of Korea, and the competent court is the court with jurisdiction over the operator's location.</p>
+
+      <h2>Article 13 (Contact)</h2>
+      <p>For questions about using the service, please contact us at:</p>
+      <ul>
+        <li>Email: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
+        <li><a href="privacy-policy.html#en">Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <section id="es" lang="es" class="lang-divider">
+      <h1>Términos de servicio</h1>
+      <p class="date">Fecha de entrada en vigor: 28 de diciembre de 2026</p>
+
+      <p>Estos términos explican las condiciones de uso de Bagshot (en adelante, "la App"). Al instalar o usar la App, se considera que aceptas estos términos.</p>
+
+      <h2>Artículo 1 (Objeto)</h2>
+      <p>Estos términos establecen las condiciones y los procedimientos de uso del servicio que ofrece la App, así como los derechos y obligaciones de los usuarios y del operador.</p>
+
+      <h2>Artículo 2 (El servicio)</h2>
+      <p>La App ofrece lo siguiente.</p>
+      <ul>
+        <li>Un juego en el que recortas una foto elegida del álbum o tomada con la cámara, la pegas en un saco de boxeo y la golpeas con un guante, un bate o un palo. En lugar de una foto, también puedes colgar un nombre o un personaje predeterminado.</li>
+        <li>Una función que convierte tu resultado en una imagen que puedes guardar en tus fotos o compartir con otra app</li>
+        <li>Logros y clasificación</li>
+        <li>Guardado de los registros del juego</li>
+        <li>Notificaciones de avisos y eventos</li>
+      </ul>
+
+      <h2>Artículo 3 (Uso del servicio)</h2>
+      <ul>
+        <li>La App es gratuita y muestra anuncios. La donación de café es un pago que haces solo si quieres.</li>
+        <li>El acceso a la cámara y a las fotos es un permiso opcional. Sin él, puedes jugar igualmente con un personaje predeterminado o un nombre.</li>
+        <li>El servicio puede cambiar o interrumpirse sin previo aviso.</li>
+      </ul>
+
+      <h2>Artículo 4 (Fotos y resultados compartidos)</h2>
+      <ul>
+        <li>La foto que eliges se pega en el saco de boxeo solo en tu dispositivo y no se envía al servidor del operador.</li>
+        <li>La imagen de resultado contiene la foto golpeada, el nombre que pusiste, el mensaje que escribiste y tu número de golpes. Revísala antes de guardarla o compartirla.</li>
+        <li>El operador no puede borrar ni recuperar las imágenes que hayas guardado o compartido.</li>
+      </ul>
+
+      <h2>Artículo 5 (Registros guardados y clasificación)</h2>
+      <ul>
+        <li>Los registros del juego se guardan en tu dispositivo y en el servidor del operador. Si inicias sesión en Play Juegos en Android, también se guardan en Play Juegos.</li>
+        <li>En Android, tus registros se guardan en el servidor y entran en la clasificación solo si has iniciado sesión en Play Juegos. En iOS no hace falta iniciar sesión y, si desinstalas la App, no podrás volver a conectar con tus registros anteriores.</li>
+        <li>Tu total acumulado de golpes, tu total acumulado de sacos destruidos y tu K.O. con menos golpes se muestran públicamente en la clasificación junto con tu apodo y tu posición.</li>
+        <li>En Android, tu nombre de Play Juegos es tu primer apodo. Puedes cambiar el apodo en la pantalla de clasificación y, si no tienes, apareces como Anónimo.</li>
+        <li>No se pueden usar como apodo nombres que ya estén en uso ni nombres con palabras inapropiadas.</li>
+        <li>Para eliminar los registros y el apodo guardados en el servidor, solicítalo al correo indicado en el artículo 13.</li>
+      </ul>
+
+      <h2>Artículo 6 (Publicidad)</h2>
+      <ul>
+        <li>Aparecen anuncios de Google AdMob cuando vuelves a la App, a veces al iniciar una ronda y en la pantalla de configuración.</li>
+        <li>La pantalla de inicio y la de configuración tienen un espacio que presenta otras apps creadas por el operador.</li>
+      </ul>
+
+      <h2>Artículo 7 (Donación de café)</h2>
+      <ul>
+        <li>En la pantalla de configuración puedes apoyar al desarrollador eligiendo un café instantáneo, un americano o un latte de vainilla. El precio se muestra en la pantalla de selección; se cobra una sola vez y no es una suscripción.</li>
+        <li>Puedes usar el juego igualmente sin donar. Al donar se desbloquea el logro "Patrocinador"; no se eliminan los anuncios ni obtienes ventajas en el juego.</li>
+        <li>Los pagos los procesa Google Play o el Apple App Store. Las cancelaciones y los reembolsos siguen la política de la tienda donde pagaste y la legislación aplicable.</li>
+      </ul>
+
+      <h2>Artículo 8 (Obligaciones del usuario)</h2>
+      <p>Cumple con lo siguiente.</p>
+      <ul>
+        <li>No uses la App de forma que vulnere el derecho a la propia imagen o la privacidad de otras personas.</li>
+        <li>No acoses ni insultes a otras personas con imágenes de resultado, mensajes o apodos.</li>
+        <li>No apliques ingeniería inversa a la App ni la modifiques o redistribuyas.</li>
+        <li>No uses la App con fines ilegales.</li>
+      </ul>
+
+      <h2>Artículo 9 (Propiedad intelectual)</h2>
+      <p>Los derechos de propiedad intelectual de todo el contenido incluido en la App, como el diseño, el código, las imágenes y los sonidos, pertenecen al operador.</p>
+
+      <h2>Artículo 10 (Exención de responsabilidad)</h2>
+      <div class="highlight">
+        <ul>
+          <li>La App se ofrece "tal cual", sin garantía de idoneidad para un fin determinado.</li>
+          <li>El operador no se hace responsable de los problemas del dispositivo ni de la pérdida de datos que se produzcan al usar la App.</li>
+          <li>El operador no se hace responsable de los problemas legales derivados de las imágenes proporcionadas por el usuario.</li>
+        </ul>
+      </div>
+
+      <h2>Artículo 11 (Cambios en estos términos)</h2>
+      <p>Estos términos pueden cambiar cuando sea necesario, y los cambios se anunciarán en esta página. Si sigues usando la App después de un cambio, se considera que aceptas los términos modificados.</p>
+
+      <h2>Artículo 12 (Resolución de conflictos)</h2>
+      <p>Los conflictos relacionados con estos términos se rigen por las leyes de la República de Corea, y el tribunal competente es el de la jurisdicción del domicilio del operador.</p>
+
+      <h2>Artículo 13 (Contacto)</h2>
+      <p>Para consultas sobre el uso del servicio, contáctanos en:</p>
+      <ul>
+        <li>Correo: <!--email_off--><a href="mailto:clpak@clpak.dev" style="color: inherit;">clpak@clpak.dev</a><!--/email_off--></li>
+        <li><a href="privacy-policy.html#es">Política de privacidad</a></li>
+      </ul>
+    </section>
 
     <footer>&copy; 2026 CLPAK. All rights reserved.</footer>
   </div>
