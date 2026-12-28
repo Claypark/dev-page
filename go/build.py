@@ -208,7 +208,7 @@ def more_link(i, l, t):
     n = len(t) - 3 if l == 'ja' else t.rindex(' ') + 1
     return f'{t[:n]}<span class="nb">{t[n:]}{ARROW}</span>'
 
-HOLD = {'ipsomun', 'dustler'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
+HOLD = {'ipsomun'}  # 글과 화면은 준비했지만 앱 새 버전이 두 스토어에 나온 것을 본 뒤 쓰는 앱. 앱마다 따로 여기서 빼고 다시 돌린다
 
 def media(i, l):
     """그 언어의 화면 그림들과 영상(표지). 없으면 영어, 영어도 없으면 한국어 것."""

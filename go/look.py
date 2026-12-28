@@ -178,7 +178,7 @@ LOOK = {
   dark=dict(c0='#0d131d', c1='#182131', c2='#2a5cb0', c3='#c4ead3', i3='#152033', h3='#17633a', ink='#eef2f9', dim='#a5b0c2', acc='#82acf5', pop='#bdeccd', panel='#273a5c'),
   when=('b1', 'talk', []),
   f=[('b0', 'stage', {}), ('b3', 'zoom', dict(ar='.92', y='36%')), ('b1', 'zoom', dict(ar='1', y='8%')), ('b2', 'hang', {}), ('b0', 'tilt', {})],
-  price='b1', faq='b0', get=('b2', 'butler.webp', 'pxl')),
+  price='b1', faq='b0', get=('b2', 'butler.webp', 'pxl'), css='@media (max-width:819px){.show{width:204px}}\n'),  # 390x844 첫 화면에 앱 화면이 아래 메뉴까지 다 보이게
  'chonchon': dict(font='Pretendard', r=24, back='bike.webp',
   light=dict(c0='#f4f9fc', c1='#ffffff', c2='#2a668a', c3='#fde3bd', i3='#23313b', h3='#a04a12', ink='#1e2b34', dim='#5b6b77', acc='#2a7099', pop='#ffd98f', panel='#d3e8f3'),
   dark=dict(c0='#0e161b', c1='#18242c', c2='#2a668a', c3='#fde3bd', i3='#23313b', h3='#a04a12', ink='#eef5f9', dim='#a5b6c1', acc='#74bde4', pop='#ffd98f', panel='#23465a'),

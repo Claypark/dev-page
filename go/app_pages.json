@@ -1980,7 +1980,7 @@
     ],
     [
      "며칠 못 하면 어떻게 되나요?",
-     "밀린 청소가 오늘 목록에 남아 있어요. 지금 했다고 누르면 다음 차례가 다시 잡혀요."
+     "어제 못 한 청소는 오늘 할 일 아래에 모여 있어요. 매주 하거나 더 드물게 하는 청소는 할일 탭에 할 때가 됐다고 나와요."
     ]
    ]
   },
@@ -2030,7 +2030,7 @@
     ],
     [
      "What if I miss a few days?",
-     "Missed tasks stay on today’s list. Mark one done and its next date moves."
+     "Yesterday’s missed tasks wait below today’s list. Tasks due weekly or less often show as due in the Tasks tab."
     ]
    ]
   },
@@ -2080,7 +2080,7 @@
     ],
     [
      "¿Y si no limpio unos días?",
-     "Lo pendiente sigue en la lista de hoy. Al marcarlo, se mueve la próxima fecha."
+     "Lo que faltó ayer queda debajo de la lista de hoy. Las tareas semanales o menos frecuentes aparecen en Tareas cuando ya toca hacerlas."
     ]
    ]
   },
@@ -2122,7 +2122,7 @@
    "faq": [
     [
      "部屋をひとつずつ作る必要は？",
-     "ありません。家のタイプを選ぶと部屋と掃除が用意されるので、そこから直せます。"
+     "ありません。家のタイプを選ぶと部屋と掃除が用意されるので、そこから直せます。おすすめの掃除の名前は、今のところ英語で入ります。"
     ],
     [
      "家族はどう招待しますか？",
@@ -2130,7 +2130,7 @@
     ],
     [
      "何日かできなかったら？",
-     "残った掃除は今日のリストに残ります。終えたら次の日付が決まります。"
+     "昨日できなかった掃除は、今日のリストの下にまとまっています。週1回以下の掃除は、タスクのタブに「そろそろやる時です」と出ます。"
     ]
    ]
   }
