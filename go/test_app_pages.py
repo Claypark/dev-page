@@ -37,7 +37,7 @@ for u in re.findall(r'<loc>https://clpak\.dev(/[a-z]+/(?:[a-z]{2}/)?)</loc>', op
     need(i != 'sogak' or not re.search(r'휴대폰에만|only on your phone|stays on your phone|solo en el teléfono|se quedan en tu teléfono|端末だけに', t), '소각은 사용 기록과 알림 주소를 보낸다')
     need(i != 'jukforest' or not HEARD.search(re.sub('<wbr>', '', t)), '대나무숲 공감에는 자동도 있어 누가 들어 줬다고 쓰지 않는다')
     need(i != 'chonchon' or not re.search(r'네이버|(?i:naver)|家族プラス', t), '촌촌 아이폰 1.0.2는 네이버 로그인이 막혀 있다(고친 아이폰 버전이 나오면 네이버를 뺀다). 일본어 구독 이름은 ファミリープラス')
-    need(i != 'dustler' or not re.search(r'오늘 목록에 남아|stay on today|sigue en la lista de hoy|今日のリストに残ります', t), '더슬러 오늘 목록에는 어제 못 한 것만 따로 보인다')
+    need(i != 'dustler' or not re.search(r'오늘 목록에 남아|stay on today|sigue en la lista de hoy|今日のリストに残ります|할 때가 됐다고|show as due|cuando ya toca|そろそろやる時', t), '더슬러 오늘 목록에는 어제 못 한 것만 따로 보이고, 한 번도 안 한 청소는 할 때가 됐다고 나오지 않는다')
     need(not u.endswith('/ja/') or '<wbr>' in body.split('</h1>')[0], '일본어 큰 제목에 끊을 자리가 없음')
     need('{' not in re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S), '안 채워진 자리')
 if HEARD.search(open(f'{ROOT}/index.html', encoding='utf-8').read()): bad.append('앱 목록의 대나무숲 글이 누가 들어 줬다고 말함')
