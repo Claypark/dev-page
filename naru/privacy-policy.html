@@ -109,6 +109,7 @@
       <button class="lang-btn" data-lang="ko">한국어</button>
       <button class="lang-btn" data-lang="en">English</button>
       <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
     </div>
 
     <!-- ═══════════ 한국어 ═══════════ -->
@@ -318,12 +319,81 @@
       </ul>
     </article>
 
+    <!-- ═══════════ 日本語 ═══════════ -->
+    <article class="lang" id="lang-ja">
+      <h1>プライバシーポリシー</h1>
+      <p class="date">施行日: 2026年12月16日(制定: 2026年3月20日)</p>
+
+      <p>ナル(以下「本アプリ」)は、利用者の個人情報を大切に扱い、関連法令に従って保護します。このポリシーでは、本アプリが扱う情報、その利用方法、利用者の権利についてお知らせします。</p>
+
+      <h2>1. 収集・利用する情報</h2>
+      <p>本アプリは会員登録なしで利用でき、氏名や電話番号などの情報を直接収集することはありません。ただし、サービスの提供のために以下の情報が処理されます。</p>
+      <ul>
+        <li><strong>ゲームデータ</strong> — 集めた魚、実績、設定などは、基本的に端末内に保存されます。Google Play ゲーム / Apple Game Centerでログインすると、進行データがクラウドに同期されます(機種変更・復元用)。</li>
+        <li><strong>ランキング</strong> — 参加すると、ニックネーム、スコア、地域情報がサーバーに保存され、他の利用者に公開されます。</li>
+        <li><strong>広告に関する情報</strong> — 広告ID、IPアドレスに基づくおおよその位置、端末情報、広告の操作履歴が広告パートナーによって処理されます(下記の第2項を参照)。</li>
+        <li><strong>利用統計・エラーログ</strong> — サービス改善のため、匿名化された利用統計(Google Analytics for Firebase)とアプリのエラーログ(Firebase Crashlytics)が収集されます。</li>
+        <li><strong>プッシュ通知</strong> — 通知の受信に同意すると、端末トークンとタイムゾーンの情報が保存されます。アプリの設定からいつでもオフにできます。</li>
+        <li><strong>アプリ内課金</strong> — 決済はGoogle Play / App Storeが処理し、本アプリはカード番号などの決済情報を収集しません。購入が正当なものかを確認するため、購入レシート(注文番号、商品、ストアの購入証明)をサーバーに送ってストアに照会し、その結果を記録します。このとき、購入をアカウント(ログイン前は端末で生成した無作為の番号)と結び付けて記録します。偽造レシートなどの不正な購入が確認された場合は、そのリクエストの接続元IPアドレスと端末情報(アプリが送る接続情報)を記録し、不正利用の確認と対応に使います。</li>
+        <li><strong>ゲーム紹介カード</strong> — 設定画面に他のゲームの紹介カードを表示するため、共用サーバー(Supabase)からカードの一覧を受け取り、カードが表示または押されたときに、カード・画像の番号、カードの位置、端末の種類(Android/iOS)、アプリの言語を記録します。この記録には、氏名や端末の識別子など、利用者を特定できる情報は含まれません。カードを押すとGoogle PlayまたはApp Storeに移動します。</li>
+      </ul>
+
+      <h2>2. 広告と個人情報</h2>
+      <p>本アプリは広告によって運営されています。広告はGoogle AdMobを通じて配信され、メディエーションを通じて以下の広告パートナーが参加することがあります。</p>
+      <div class="highlight">
+        <ul>
+          <li>Google AdMob — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+          <li>Unity Ads — <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <ul>
+        <li>iOSでは、アプリのトラッキングの透明性(ATT)の許可に従い、広告IDを使用するかどうかを利用者が決められます。端末の設定 &gt; プライバシーからいつでも変更できます。</li>
+        <li>欧州経済領域(EEA)・英国の利用者は、アプリの初回起動時に表示される同意画面(Google CMP)でパーソナライズ広告の可否を選択でき、アプリの設定にある「広告プライバシー設定」からいつでも変更できます。</li>
+        <li>同意しなくてもアプリは通常どおり利用できます。その場合、パーソナライズされていない広告が表示されるか、広告が制限されることがあります。</li>
+      </ul>
+
+      <h2>3. 処理の委託と第三者</h2>
+      <p>本アプリは、以下のサービスにデータの処理を委託しています。</p>
+      <ul>
+        <li>Google(AdMob広告、Firebaseによる分析・エラー収集・プッシュ通知)</li>
+        <li>Unity Technologies(広告メディエーションのパートナー)</li>
+        <li>Supabase(クラウド保存・ランキング・ゲーム紹介カードのサーバーホスティング)</li>
+      </ul>
+      <p>これらのサーバーは海外に設置されている場合があり、データが国外で処理されることがあります。</p>
+
+      <h2>4. 保管と破棄</h2>
+      <ul>
+        <li>端末内のゲームデータは、アプリを削除すると一緒に削除されます。</li>
+        <li>クラウドの保存データとランキングの記録は、削除のご依頼があれば遅滞なく削除します(下記のお問い合わせ先)。</li>
+        <li>購入確認の記録は、決済に関する紛争や不正利用に対応するため最長5年、不正利用の確認のための接続記録は1年(紛争や措置が進行中の場合は終了するまで)保管します。</li>
+        <li>広告・分析データの保管期間は、各パートナーのポリシーに従います。</li>
+      </ul>
+
+      <h2>5. 利用者の権利</h2>
+      <ul>
+        <li>広告トラッキングへの同意は、iOSの端末設定(ATT)またはアプリ内の「広告プライバシー設定」(EEA)から変更できます。</li>
+        <li>クラウドデータ・ランキングの記録の閲覧や削除は、メールで依頼できます。</li>
+        <li>プッシュ通知はアプリの設定からオフにできます。</li>
+      </ul>
+
+      <h2>6. 子どもの個人情報</h2>
+      <p>本アプリは、14歳未満の子どもの個人情報を意図的に収集しません。子どもの情報が収集されたことが分かった場合は、直ちに削除します。</p>
+
+      <h2>7. ポリシーの変更</h2>
+      <p>このポリシーは、法令の改正やサービスの変更(例: 広告パートナーの追加)に応じて改定されることがあります。変更内容はこのページでお知らせします。</p>
+
+      <h2>8. お問い合わせ</h2>
+      <ul>
+        <li>メール: clpak@clpak.dev</li>
+      </ul>
+    </article>
+
     <footer>&copy; 2026 CLPAK. All rights reserved.</footer>
   </div>
 
   <script>
     (function () {
-      var SUPPORTED = ['ko', 'en', 'es'];
+      var SUPPORTED = ['ko', 'en', 'es', 'ja'];
       var params = new URLSearchParams(location.search);
       var lang = params.get('lang')
         || localStorage.getItem('clpak_lang')
@@ -338,7 +408,7 @@
           b.classList.toggle('active', b.dataset.lang === l);
         });
         document.documentElement.lang = l;
-        var titles = { ko: '개인정보처리방침 - 나루', en: 'Privacy Policy - Naru', es: 'Política de Privacidad - Naru' };
+        var titles = { ko: '개인정보처리방침 - 나루', en: 'Privacy Policy - Naru', es: 'Política de Privacidad - Naru', ja: 'プライバシーポリシー - ナル' };
         document.title = titles[l];
       }
 
